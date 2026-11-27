@@ -1,0 +1,1389 @@
+{
+  "schema": 1,
+  "date": "2026-11-27",
+  "scope": "Source snapshots only. Each incremental Git bundle requires the corresponding owner base commit. Tags were created in isolation. Firmware, device state, signing inputs and build outputs are outside these snapshots.",
+  "snapshots": [
+    {
+      "owner": "sdv-carplay",
+      "tag": "pi-jetson-source/g011-20261127",
+      "tagObject": "0cff02e54cb9f4ac874803bbf89395f7f7e3d988",
+      "base": "f20c467a14715a142d856c9e0436c46538047bc3",
+      "commit": "f4e7cbdfe346dfc743d15d9d2a354742864072d0",
+      "scope": "Capture retained G011 engineering sources for sdv-carplay",
+      "files": [
+        {
+          "path": "platform/jetson/meta-aos-jetson/conf/layer.conf",
+          "gitMode": "100644",
+          "sha256": "8ab35017dd9cde5697fdb9acf7b75c06aeb9194f32966a197f79fea60f7c85f4"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-camera-access-platform/aos-camera-access-platform_0.1.0.bb",
+          "gitMode": "100644",
+          "sha256": "c810e7326c2af31920af511f35090a5676c23c38fdd8d3dc9d0867ca1cf0562d"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-deprov/aos-deprov.bbappend",
+          "gitMode": "100644",
+          "sha256": "1093c23765b414665d50140bcc87cd646688a102e705e2dad5e65381ace0bd28"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-deprov/files/clearhsm.sh",
+          "gitMode": "100644",
+          "sha256": "d8109c5b548761f61108fec355fe78953a050acb1387ce8c2ce96bed779c4f70"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-iamanager/aos-iamanager_git.bbappend",
+          "gitMode": "100644",
+          "sha256": "9d86fde191d1194d4da6bf3bd9330434cf7651e708c5bf197811ce7611a463e4"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-servicemanager/aos-servicemanager_git.bbappend",
+          "gitMode": "100644",
+          "sha256": "79fe912dc2d1b69b90648050b0f36527b2a7e416be349866b41003d2b67c48d0"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-servicemanager/files/0001-monitoring-request-verbose-quota-output.patch",
+          "gitMode": "100644",
+          "sha256": "e8a988b7d4357cde077ceb71e908d9c362a1149b301fa21ec09af82710744d61"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-setupdisk/aos-setupdisk.bbappend",
+          "gitMode": "100644",
+          "sha256": "1093c23765b414665d50140bcc87cd646688a102e705e2dad5e65381ace0bd28"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-setupdisk/files/aosdisk_secondary.cfg",
+          "gitMode": "100644",
+          "sha256": "321acf541232b0c65686353e1ea95f16e6dbf8dd718b57b8e266cf96fa380d29"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/images/files/jetson-layout.py",
+          "gitMode": "100644",
+          "sha256": "b11887e4db3b80c32f396d35f5d1b78613c254d936db55edbe11ea2520a0141d"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/images/files/jetson-nvme-profile.py",
+          "gitMode": "100644",
+          "sha256": "e241576afa0f172999114c550ddf65a60f2272c499f6339ff2d1ec9f44d29ee5"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/images/jetson-image-aos.bb",
+          "gitMode": "100644",
+          "sha256": "39e9672af3d0818962e6c48b97cd5fa9e31b18a8a7ffb3823a2254bae745d7ec"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/images/jetson-image-base.bb",
+          "gitMode": "100644",
+          "sha256": "b66be274996c41d46fd2e74b8b63b9f3e15a82e0b3ec56e44b60ae597907e2ad"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/20-jetson-ethernet.network",
+          "gitMode": "100644",
+          "sha256": "d4578dad9b9cfc3133cb9ad7b2f59aeb095abf08f0d63997d22dda273aa0b62d"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/20-jetson-nfs-network.conf",
+          "gitMode": "100644",
+          "sha256": "ee5829308a4ab0f878e2b58167b2e6d06178d1b996db52df8dee3ef179a39a15"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/aos-storage.conf",
+          "gitMode": "100644",
+          "sha256": "2f384fc65e4ae4ec2557097665c8144aedcd26a3b76818aa9c21489e6af3e813"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-label.service",
+          "gitMode": "100644",
+          "sha256": "b3b8d1dbc1cde40b8da91105d94bc71a4e6f28f95ed641313a6037d1deb9a5c0"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-open",
+          "gitMode": "100644",
+          "sha256": "9360079c856b88e947b452ca36a18c544abcbd5da3393f8e522d3b8dd014e074"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-open.service",
+          "gitMode": "100644",
+          "sha256": "e3c7c9ee9683168285da5dc1bfecb0ed537e55bbfb4472cb7a929bff434a1ce7"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-unlock",
+          "gitMode": "100644",
+          "sha256": "77dfc678b98aa10ab9d2d78b1f94f0feb02cefc4b4f647e4acf864094aa3d864"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-camera-order.conf",
+          "gitMode": "100644",
+          "sha256": "e69a775b0e8c0baf67f4dc6019e8502fca1c4c73878e9e3ac5424ecdec441a47"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-retained-state-check",
+          "gitMode": "100644",
+          "sha256": "923797e41151045caf7387317926f0efb38bdb7acb5aec3b2a01ece248a85dcb"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-retained-state.service",
+          "gitMode": "100644",
+          "sha256": "e8b7b8577afe17aef11023a578f33fb2d446bc0fa62acba552d7751648651a77"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-volume-order.conf",
+          "gitMode": "100644",
+          "sha256": "6b5c972f965cecf5a741240cbfed84fae93fbddc1bb130c53866e3642c568899"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-volumes-label.service",
+          "gitMode": "100644",
+          "sha256": "c46d4de3fce42261158f6da288ed0ebf6dd7f119fb6bb81a7369d0bde9ac906a"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/softhsm2.conf",
+          "gitMode": "100644",
+          "sha256": "afc8e06ac74bee5057d63364310cd4d8b92d468c17dbc62b5661ab62b34d1824"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/var-aos.mount",
+          "gitMode": "100644",
+          "sha256": "2d53ee19d472690ccc8c8a096dc3d619e8e44128591010a56465aa9d6eed7cab"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/var-lib-softhsm.mount",
+          "gitMode": "100644",
+          "sha256": "f6b43c564f33c704b32f7b9c0d117ef3ffb5b3e867787e7ff7283e1b4b14236a"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/vision-resources.cfg",
+          "gitMode": "100644",
+          "sha256": "71b1620115d3c27366585c5ab438c717e7e58981128acfcc40ec1a7faa4a0f42"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/jetson-node.bb",
+          "gitMode": "100644",
+          "sha256": "143ed1066e70970ee481c0bf0ad4e6a34416391fc59f92c548a3efa906cf91bc"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-vision-platform/files/jetson_vision_consumer.cil",
+          "gitMode": "100644",
+          "sha256": "41edb2dd774d9e546eb07d7e7e37a086e4cf1fa1c1dc90b08c055f99ba52a238"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-vision-platform/jetson-vision-platform.bb",
+          "gitMode": "100644",
+          "sha256": "f76776bdafe03aadf856dbc0ff13a6be362661d4a80e4f821e0166b2d80d5c69"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-kernel/linux/files/aos-secondary.cfg",
+          "gitMode": "100644",
+          "sha256": "d0557858a94d0752e2a946c4f725db8500d69b9d0abf9174482f5d4d749e8c3b"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-kernel/linux/linux-jammy-nvidia-tegra_%.bbappend",
+          "gitMode": "100644",
+          "sha256": "a353d1cc9d67ecd4e932d28fb0527ff570387fc3f064726b6a00b632d067c862"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-security/refpolicy/files/0001-mount-allow-configfs-directory-getattr.patch",
+          "gitMode": "100644",
+          "sha256": "32a67671396934526a29c1daf5eae8d603dd348a0a3474663640d578357b91de"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-security/refpolicy/refpolicy-aos_%.bbappend",
+          "gitMode": "100644",
+          "sha256": "0cd3eaa2417e301cdaba74db8eb4f4d301a53a2302c53a099a7c3ffb1a1c9a09"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-support/vim/vim_%.bbappend",
+          "gitMode": "100644",
+          "sha256": "8b272c145cb07fdbcc2ee1b8a88d8c5e2477fda1a1cc9a3e2e2e4f60003b6024"
+        },
+        {
+          "path": "tools/build/jetson_delivery.py",
+          "gitMode": "100644",
+          "sha256": "f115b552b43add1fc3bb9dd775c9942ef5d039d82e393e9d93d81981fb949d32"
+        },
+        {
+          "path": "tools/build/jetson_nvme_candidate.py",
+          "gitMode": "100644",
+          "sha256": "95f25625097f33030c5ccf03c310d956baa94b690776e7e5c163eb0891ff05bd"
+        },
+        {
+          "path": "tools/build/jetson_nvme_guest.py",
+          "gitMode": "100644",
+          "sha256": "ed1ba1950208a70ec45e02f9a637e76f7b4ab91feeec5cb5f016b65700adecc2"
+        },
+        {
+          "path": "tools/build/jetson_nvme_media.py",
+          "gitMode": "100644",
+          "sha256": "22200383a490a186afa6b2db3a1296c104c889df93d5e3cfc6dd7ab610ab1a7b"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/README.md",
+          "gitMode": "100644",
+          "sha256": "dad61e4a6d3c1af52abbd28c75a2ee64fa7c9057c59fc7187f370d00ac7265f4"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/build-fp16-plans.py",
+          "gitMode": "100644",
+          "sha256": "40de4505cae8bfe40fcc1796e10e19562886197c4bb2f65fa21be65e89000173"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/engine.cpp",
+          "gitMode": "100644",
+          "sha256": "7da2cd3a4508aea0deb9f91e3922f19fc339e5f00f831307b15da5b63431a505"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/install-profile.sh",
+          "gitMode": "100644",
+          "sha256": "400f3452a5fa687e18b3730cc2ae8224c6ab10eeb830347f461d6598f3449ea8"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/launcher.c",
+          "gitMode": "100644",
+          "sha256": "f89d2efd7b6580d99839691bf50f53ae9647b37186d492f8ea7250fd5ebf6704"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/policy.cil",
+          "gitMode": "100644",
+          "sha256": "871e8e0b074cd1652831e7f2cca08fdc5f685dc9bccfdc101834d3ba1131dc83"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/runtime-tensorrt.patch",
+          "gitMode": "100644",
+          "sha256": "512ffcba034b5dec1c217f5043c2e965e4cb241272d00feddfdab3814990cdf8"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/tensorrt_backend.py",
+          "gitMode": "100644",
+          "sha256": "fb877e157e1f37e6955a6a98d09ee31cb76c79a32ffbe8612ef48474a35d755e"
+        },
+        {
+          "path": "tools/lab/artifact_lifecycle.py",
+          "gitMode": "100644",
+          "sha256": "5c4e0454d2064e7feac0610a624bbd3d735d32ec304fc3eb02e6a29a178d31ee"
+        },
+        {
+          "path": "tools/lab/run_qualification.py",
+          "gitMode": "100644",
+          "sha256": "b1047439649e56d3244879fd0800a9d7e422130d20d00a7b28dbdfeee32827c8"
+        }
+      ]
+    },
+    {
+      "owner": "aos-vehicle-platform",
+      "tag": "pi-jetson-source/g011-20261127",
+      "tagObject": "a013519b905d93ad53c1d334f5b2a858ea5e312d",
+      "base": "b4aaac446ff420a56c6111d23fb95719e20c804d",
+      "commit": "2e8a5a48ca9a88c7c7e064817d3c8e88ba9fb6d2",
+      "scope": "Capture retained G011 engineering sources for aos-vehicle-platform",
+      "files": [
+        {
+          "path": "contracts/camera-access/jetson-native-profile.json",
+          "gitMode": "100644",
+          "sha256": "6cf97cae5e7f9dd6e3abbf317bd7eda9a52ac6552619f7c4be5446be2d7e7a9c"
+        },
+        {
+          "path": "contracts/camera-access/native-profile.json",
+          "gitMode": "100644",
+          "sha256": "dfcabe998035670d4d597bf6ce0acfc4abf2e28dcc02a38936992bde7f6dd03b"
+        },
+        {
+          "path": "contracts/camera-access/native-services-profile.json",
+          "gitMode": "100644",
+          "sha256": "796bd127cc2354d569f85c8689f8f8f168ab817287bd3c2ac738d4d9780d58f2"
+        },
+        {
+          "path": "contracts/camera-access/profile.json",
+          "gitMode": "100644",
+          "sha256": "1de8e3a48e97a6aaf27cdfbb615527562736940c363687218e9560138a116bfe"
+        },
+        {
+          "path": "contracts/camera-access/store.v1.json",
+          "gitMode": "100644",
+          "sha256": "441b043142c67ae70f7f88554e873964d3ea04d35734b2659b7cd7186cc76341"
+        },
+        {
+          "path": "contracts/camera-access/vision-exchange-source.json",
+          "gitMode": "100644",
+          "sha256": "9bb6996438d1ef1095bb7426e9c3cfdd04cf3de4d6f48992ad25a4f4ddfc13e6"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/aos-camera-access-platform_0.1.0.bb",
+          "gitMode": "100644",
+          "sha256": "44e61c0351df7ef51b01eaf6ae1e45ae57f4560855efd8563233da627f1a285a"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/30-aos-camera-access.conf",
+          "gitMode": "100644",
+          "sha256": "234686b370744ecd4a7d4e18b7a3ccdfaac345e93bd1b0750032a1a0e7f7fd6b"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/36-vision-image-storage.conf",
+          "gitMode": "100644",
+          "sha256": "84c4da4aa481b6b249b2612a5bb3e53d4c45777f9d889e4f5f6cdf44990c9583"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-bootstrap.service",
+          "gitMode": "100644",
+          "sha256": "8be2a104b88faf091110e6cf3250ffb829b1c1f7636c8418b5fe8ec6495af495"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-health",
+          "gitMode": "100644",
+          "sha256": "2679594da65d42b65dd5a6e369bc540c9f139ac44ec702246aa162f623565b9a"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-launcher.c",
+          "gitMode": "100644",
+          "sha256": "e15903bfc61de9f17d43ec20788bef427a1cc7497cabcefd6ade6089f5245cbb"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-loop.c",
+          "gitMode": "100644",
+          "sha256": "5f7eb1ac8db4be77e726a59b49f5cf0c1a8cfa865691ed4aa059d5febe6faf0c"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-loop.conf",
+          "gitMode": "100644",
+          "sha256": "49a26d6a06da29a8fabdafc3a80fe70c07820d336471cfc4c1d738c48f6e3399"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-selftest@.service",
+          "gitMode": "100644",
+          "sha256": "097186e4ddfd79a2e99c6b0a7bf0bb05a1b84407eec5090808b2482abd349655"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-attach.service",
+          "gitMode": "100644",
+          "sha256": "887ee5d017fb0fc55aeae6a3b04dbf5c79aad6ba25e0cb1d58cbdc16b45a7153"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-check",
+          "gitMode": "100644",
+          "sha256": "11bdd38f34b1c3def15886ffdddb4464ddac89bcd1aa98a2545cd890a665c208"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-layout",
+          "gitMode": "100644",
+          "sha256": "b6ecab8cc1d882d393c7393542079fb94654b5ca28627665a7d4995b5bce60c3"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-layout.service",
+          "gitMode": "100644",
+          "sha256": "c6ae062d139c7b6c8c8cd2ebf960607c3e82a0699b2475910938b93a078bc1ec"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-prepare",
+          "gitMode": "100644",
+          "sha256": "85250546606afd232509dd7e3429249fed4bdf97d5d1146cf72bf39a5aafb712"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-prepare.service",
+          "gitMode": "100644",
+          "sha256": "26ff9d1515ab5177e6dd182870e097e1c2d6ccb69db81bf422fb7942d4411f01"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store.mount",
+          "gitMode": "100644",
+          "sha256": "2860b8b21b312e476bd46a2957530b9ebbbe3a3357dc9154a8aefe24e7a1c6a5"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access.conf",
+          "gitMode": "100644",
+          "sha256": "76668389cd70dc93df2beba348ae872bee56c9d2010c36da4378a06bf42c2e1c"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access.service",
+          "gitMode": "100644",
+          "sha256": "ae5feab9bdf80515256ffdff675850b742968c4453415c214fd6a3481f995e30"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-ingress-launcher.c",
+          "gitMode": "100644",
+          "sha256": "b2963a415f7f6cc0d6c202dbe8db1b78b859e9f2b84ea5bced99936e46844977"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-ingress.service",
+          "gitMode": "100644",
+          "sha256": "ad476ea87eb1e2b65ff15e4e6a4184792e1c7fe417a962888f0ec761b5ce83a5"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-vision-exchange.conf",
+          "gitMode": "100644",
+          "sha256": "0f8efe5b6bf0f8d86e545a3ea6d5746c28c2eccbfa28b8a7b394726a831d2c5d"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/camera-store.conf",
+          "gitMode": "100644",
+          "sha256": "53ef202ecbed735d67e4f9d4515884119a672e907995450184151628b31946f8"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/aos-servicemanager_git.bbappend",
+          "gitMode": "100644",
+          "sha256": "e591ffbabb282ec9cde1374ab4816710a2b9138480ff136390f54e5e910c2219"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0001-add-production-systemd-slot-component-runtime.patch",
+          "gitMode": "100644",
+          "sha256": "3992f9a740eb084f46035d2de2d45b4943e2aecfdba4062414728a69e9798998"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0001-add-production-systemd-slot-component-runtime.patch.license",
+          "gitMode": "100644",
+          "sha256": "204178a266d9c6f5e925d14f4d2cf5305c9cf8476ae30517e9abe2d824e4f747"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0002-idempotent-service-container-teardown.patch",
+          "gitMode": "100644",
+          "sha256": "807e11ca16f1eb93bd4a52933c1247a2da52782c6f716517ead4dd2b9601e6f9"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0002-idempotent-service-container-teardown.patch.license",
+          "gitMode": "100644",
+          "sha256": "204178a266d9c6f5e925d14f4d2cf5305c9cf8476ae30517e9abe2d824e4f747"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0003-mainline-service-replacement.patch",
+          "gitMode": "100644",
+          "sha256": "81d88ddfb19d534bb6ee3662019cd980ff0412ff8cfb86046cdfb85802c5d7cb"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0003-mainline-service-replacement.patch.license",
+          "gitMode": "100644",
+          "sha256": "204178a266d9c6f5e925d14f4d2cf5305c9cf8476ae30517e9abe2d824e4f747"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0004-preserve-async-instance-status.patch",
+          "gitMode": "100644",
+          "sha256": "5b76add0b6a99e3c41b727de0136faca34c7c1bd71f15d89997b35e31fbdb657"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0004-preserve-async-instance-status.patch.license",
+          "gitMode": "100644",
+          "sha256": "204178a266d9c6f5e925d14f4d2cf5305c9cf8476ae30517e9abe2d824e4f747"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/40-aos-demo-service-inputs.conf",
+          "gitMode": "100644",
+          "sha256": "6faddb54c55541270fff3c275919b63db6888fa35f3c0b241e51c3be4409cb0a"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/aos-demo-service-inputs.py",
+          "gitMode": "100644",
+          "sha256": "13eaf424af56a2d172714c5aff7d1122b7e8824b755a634c1d3054d17a335203"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/resources-demo-services.cfg",
+          "gitMode": "100644",
+          "sha256": "b42ad1dca1e9a79cecdcf39e548ba1f133a50bf2f37287022231d633e875b447"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/resources.cfg",
+          "gitMode": "100644",
+          "sha256": "d8288ef393b57ff07af8f12e774879f13696b731b04f768087927ffb205b9735"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/sm.cfg",
+          "gitMode": "100644",
+          "sha256": "6b1f378886d3c0780a0c02b95cf0ddf035a8c356847ffd3b047ee25464abc34a"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/CMakeLists.txt",
+          "gitMode": "100644",
+          "sha256": "27b5ab171c25b648c36539a819f9b67787efa9095f740c9e50c7b3dbca38d1f2"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/config.cpp",
+          "gitMode": "100644",
+          "sha256": "328a99d338e6200da9a7dd15d9dea68fef2a80a1d41d76b8659d3271eabb66b1"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/config.hpp",
+          "gitMode": "100644",
+          "sha256": "d20cec32647f16a86d0e912661ef5b733a6fffde040d41231baf91adec7503c2"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/pocovisstransport.cpp",
+          "gitMode": "100644",
+          "sha256": "741cb189cfd07da6bc5f7ba0b60c2f9d786a9c27f3c8347f2c3dd7ae1f528635"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/providerarchive.hpp",
+          "gitMode": "100644",
+          "sha256": "6bbed2b9381e4328871e61266bbf729dee9216109e64b979a156653561b16942"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/providerprofile.cpp",
+          "gitMode": "100644",
+          "sha256": "e25844bc6ae2aec0b76dadc4dbf4a6c26364db7dd1d73139e0517e272c24c591"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/providerprofile.hpp",
+          "gitMode": "100644",
+          "sha256": "c8227fbf942dc7d07915284a987d7fe0f825ee1558bd834cb5e1ecd717115da7"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/runtime.cpp",
+          "gitMode": "100644",
+          "sha256": "086041dcc462ac51c81deb88076f30b8c52b6c0605b287779c46efd79133ae53"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/runtime.hpp",
+          "gitMode": "100644",
+          "sha256": "6187c7a00ff3e63a5b5e6244569c1b2520e161a6bce5f6778affcf19d614a1ec"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/safestop.cpp",
+          "gitMode": "100644",
+          "sha256": "14cd701d1067ba5a93aaeeee59eda6bc529b3c9b3dc84303837ab17829120455"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/safestop.hpp",
+          "gitMode": "100644",
+          "sha256": "05cfdd96c7e2768b19ce2274390bde578b700d13109cba496275413f9ca1c131"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/CMakeLists.txt",
+          "gitMode": "100644",
+          "sha256": "8c2c38988e77af8b7913128db55e85c6e6f325ce1182e33d62eb5948824371f5"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/providerarchive.cpp",
+          "gitMode": "100644",
+          "sha256": "f12547d6d7af0976ea1b41391ba54c3f1bc8d40804778103929e281256495e55"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/runtime.cpp",
+          "gitMode": "100644",
+          "sha256": "cce7c2f54896d3283127e730840eb020326f8b1eadff21be26c2470c730c9dff"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/safestop.cpp",
+          "gitMode": "100644",
+          "sha256": "e72968dd748bc87b80904c549600c8e3003306f65a048122b9f57bdf202b500c"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/vissvehiclestate.cpp",
+          "gitMode": "100644",
+          "sha256": "2ef9a98d2756ec46212f77cdd49c2d999e8b16f64f08a87833e42b8afe9880b9"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/vissvehiclestate.cpp",
+          "gitMode": "100644",
+          "sha256": "90d164e7bafc181333d8fa616f5d127babc9c49cee0fb22250daf9b8e132c368"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/vissvehiclestate.hpp",
+          "gitMode": "100644",
+          "sha256": "ca3bf4c495e4aa5d278d7e5c21399c65f96ded34c97f4a006d122f5556f8f7e1"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/0001-corenetwork-label-aos-kuksa-iam-port.patch",
+          "gitMode": "100644",
+          "sha256": "d3120a9458338df63402cde62c2f96e86bd8428576585dfb764c08586fef171c"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_auth_compat.fc",
+          "gitMode": "100644",
+          "sha256": "a6431e936cf8cce48658a481a0ad33bee78077ff94c2f75a63f59e5b9e7f80e0"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_auth_compat.if",
+          "gitMode": "100644",
+          "sha256": "836ebbd4b9662fbd1066eaf004644bd8ed5d4e353592c5d0c48810c1363904fa"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_auth_compat.te",
+          "gitMode": "100644",
+          "sha256": "46ffef7bd88644c79cd2b2aa919a9572e17456417e9bab30ae5e647c095e9cd0"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_factory_integration.fc",
+          "gitMode": "100644",
+          "sha256": "0d39e62199dc173a06953bca87f3225a4e82d42854460e6592b38c53fcad19ff"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_factory_integration.if",
+          "gitMode": "100644",
+          "sha256": "c171c23067e874690dad41c030c225ee0340a6a6a4bc0459615aa63f9d338ce4"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_factory_integration.te",
+          "gitMode": "100644",
+          "sha256": "302e03efeac90c32a61548be5fa19640457343f92031c968921468ccafe18fd1"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_access.fc",
+          "gitMode": "100644",
+          "sha256": "22bd3e9e58a8a089acfc3989aa8ad3b3bd865793c5b6c4960d2a584944caac38"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_access.if",
+          "gitMode": "100644",
+          "sha256": "9dc8d580b3a286caaac85c772b8907a762dbf0274dfca567df28f0e869062689"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_access.te",
+          "gitMode": "100644",
+          "sha256": "01a76017f3d77b06cb344ad9c7c743e5e91ddc00bd5e88dbc38e7e1977b5b572"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_ingress.fc",
+          "gitMode": "100644",
+          "sha256": "40d5329849bfe56a9fb68a64835b3a78c6ef5888393b3b6a692a286e3e9b39aa"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_ingress.if",
+          "gitMode": "100644",
+          "sha256": "97884b03871348a4f7e1725a55707839c381fa676bef88a8a41d0f013893f82c"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_ingress.te",
+          "gitMode": "100644",
+          "sha256": "1748fb2a9d6c2b1ed41c628c1a93b394e6b81be61c5d6362e2150bf312e7c682"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/vehicle_data_provider.fc",
+          "gitMode": "100644",
+          "sha256": "cab740101e86c8ab15f935bc676742f01cb76832fb4c9751e5951dcb5bc43722"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/vehicle_data_provider.if",
+          "gitMode": "100644",
+          "sha256": "f732767e9f11cfbd630257c0b84b6bf8a8f55c78347bac9b2c4cdf2c04d26f3a"
+        },
+        {
+          "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/vehicle_data_provider.te",
+          "gitMode": "100644",
+          "sha256": "91ca00da5fd7b95fe8f321f9ae0b1e95d2a60cd7f8430e60e31a4a627cd2d5f5"
+        },
+        {
+          "path": "tests/fixtures/vision-native-exchange/aos-vision-exchange-launcher.c",
+          "gitMode": "100644",
+          "sha256": "da2ab15ae53d5b8327d24be92faecd48645e4f7df82ba410e77779be126a03a7"
+        },
+        {
+          "path": "tests/fixtures/vision-native-exchange/aos-vision-exchange.service",
+          "gitMode": "100644",
+          "sha256": "5c655e7e40b9fa82be4ea6840e784bab85daff795acfe7417b18a947ce5ecabb"
+        },
+        {
+          "path": "tests/fixtures/vision-native-exchange/vision_exchange.fc",
+          "gitMode": "100644",
+          "sha256": "3ea355195cb26e3764dbc46a2560427b549ce14aab20ee218c1d5f8389a7f92d"
+        },
+        {
+          "path": "tests/fixtures/vision-native-exchange/vision_exchange.if",
+          "gitMode": "100644",
+          "sha256": "f2950b6d2aa93d34a0c1427f86ca3e7cc7c4372e581a86c0dc97d912741f4a55"
+        },
+        {
+          "path": "tests/fixtures/vision-native-exchange/vision_exchange.te",
+          "gitMode": "100644",
+          "sha256": "b2918249a6e4612458e69eae45c669d15143c734ca5ba2f5df18859c654ecef9"
+        }
+      ]
+    },
+    {
+      "owner": "sdv-carplay",
+      "tag": "pi-jetson-source/nvme-builder-20261127",
+      "tagObject": "89527be1d9fe9ea6a0ab44a17368ca37d6aa88eb",
+      "base": "f20c467a14715a142d856c9e0436c46538047bc3",
+      "commit": "ebf987dde8d5ed189737e71aaebb2b0c1d4701b2",
+      "scope": "Capture the current Jetson NVMe builder working copy, including its build manifest, tests and cleanup integration",
+      "files": [
+        {
+          "path": "docs/jetson-gpu-inference.md",
+          "gitMode": "100644",
+          "sha256": "b9ebd33b7a750ca515048cd64c6c8a12715b4f1e6573dae85a08f6e253c56214"
+        },
+        {
+          "path": "docs/jetson-nvme-preparation.md",
+          "gitMode": "100644",
+          "sha256": "516ea76af7ee361769b4777ec949aae9c5ee3d98523f6b672b7b5946968f73a9"
+        },
+        {
+          "path": "docs/jetson-oem-gpu-smoke.md",
+          "gitMode": "100644",
+          "sha256": "48fbf8a8047a264e7486c666ec860701174a64b660d5234eaae3d9cf16463292"
+        },
+        {
+          "path": "docs/jetson-orin-nano-builder.md",
+          "gitMode": "100644",
+          "sha256": "eb4c4b095e84484b52f24a99bcf10d679459dc7471135afb2036ef8a5659e3e3"
+        },
+        {
+          "path": "docs/jetson-orin-nano-nfs.md",
+          "gitMode": "100644",
+          "sha256": "e5c6ed0d1290a01646cbc6806897d20ef3d1a1f5643f31238f6b0431a3aeb034"
+        },
+        {
+          "path": "docs/research/vision-pilot-jetson-cpu-replay-20261121.md",
+          "gitMode": "100644",
+          "sha256": "71c4713cb23266adc5f9ecb33f05ec0b8ebb83d81e50c470f15b5efc73539bcb"
+        },
+        {
+          "path": "docs/research/vision-pilot-jetson-service-plan-20261121.md",
+          "gitMode": "100644",
+          "sha256": "1e00d556835b967b64637f3d59c38fc137b3f201456963767426b4867cf35b34"
+        },
+        {
+          "path": "docs/research/vision-pilot-jetson-tensorrt-replay-20261122.md",
+          "gitMode": "100644",
+          "sha256": "6fdf81a8a3cb9edcbe3af8217a57b3a60504df272142d4dbbfb0c542871d540d"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/conf/layer.conf",
+          "gitMode": "100644",
+          "sha256": "8ab35017dd9cde5697fdb9acf7b75c06aeb9194f32966a197f79fea60f7c85f4"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-camera-access-platform/aos-camera-access-platform_0.1.0.bb",
+          "gitMode": "100644",
+          "sha256": "c810e7326c2af31920af511f35090a5676c23c38fdd8d3dc9d0867ca1cf0562d"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-deprov/aos-deprov.bbappend",
+          "gitMode": "100644",
+          "sha256": "1093c23765b414665d50140bcc87cd646688a102e705e2dad5e65381ace0bd28"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-deprov/files/clearhsm.sh",
+          "gitMode": "100644",
+          "sha256": "d8109c5b548761f61108fec355fe78953a050acb1387ce8c2ce96bed779c4f70"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-iamanager/aos-iamanager_git.bbappend",
+          "gitMode": "100644",
+          "sha256": "9d86fde191d1194d4da6bf3bd9330434cf7651e708c5bf197811ce7611a463e4"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-servicemanager/aos-servicemanager_git.bbappend",
+          "gitMode": "100644",
+          "sha256": "79fe912dc2d1b69b90648050b0f36527b2a7e416be349866b41003d2b67c48d0"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-servicemanager/files/0001-monitoring-request-verbose-quota-output.patch",
+          "gitMode": "100644",
+          "sha256": "e8a988b7d4357cde077ceb71e908d9c362a1149b301fa21ec09af82710744d61"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-setupdisk/aos-setupdisk.bbappend",
+          "gitMode": "100644",
+          "sha256": "1093c23765b414665d50140bcc87cd646688a102e705e2dad5e65381ace0bd28"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-setupdisk/files/aosdisk_secondary.cfg",
+          "gitMode": "100644",
+          "sha256": "321acf541232b0c65686353e1ea95f16e6dbf8dd718b57b8e266cf96fa380d29"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/images/files/jetson-layout.py",
+          "gitMode": "100644",
+          "sha256": "b11887e4db3b80c32f396d35f5d1b78613c254d936db55edbe11ea2520a0141d"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/images/files/jetson-nvme-profile.py",
+          "gitMode": "100644",
+          "sha256": "34471587b99c4e8dae40fd2802c789164431e2af1ade723fbfcdadc08e99c55d"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/images/jetson-image-aos.bb",
+          "gitMode": "100644",
+          "sha256": "26491af747587291a75c8f7299ab7db5f5872d3de87dd24c79aecea4c56fb893"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/images/jetson-image-base.bb",
+          "gitMode": "100644",
+          "sha256": "b66be274996c41d46fd2e74b8b63b9f3e15a82e0b3ec56e44b60ae597907e2ad"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/20-jetson-ethernet.network",
+          "gitMode": "100644",
+          "sha256": "d4578dad9b9cfc3133cb9ad7b2f59aeb095abf08f0d63997d22dda273aa0b62d"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/20-jetson-nfs-network.conf",
+          "gitMode": "100644",
+          "sha256": "ee5829308a4ab0f878e2b58167b2e6d06178d1b996db52df8dee3ef179a39a15"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/aos-sm-tls.conf",
+          "gitMode": "100644",
+          "sha256": "93704efef0b04f00809cabece8875456ac582483a57c384798fcc10ce6a3ef2e"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/aos-storage.conf",
+          "gitMode": "100644",
+          "sha256": "2f384fc65e4ae4ec2557097665c8144aedcd26a3b76818aa9c21489e6af3e813"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-label.service",
+          "gitMode": "100644",
+          "sha256": "b3b8d1dbc1cde40b8da91105d94bc71a4e6f28f95ed641313a6037d1deb9a5c0"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-open",
+          "gitMode": "100644",
+          "sha256": "9360079c856b88e947b452ca36a18c544abcbd5da3393f8e522d3b8dd014e074"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-open.service",
+          "gitMode": "100644",
+          "sha256": "e3c7c9ee9683168285da5dc1bfecb0ed537e55bbfb4472cb7a929bff434a1ce7"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-unlock",
+          "gitMode": "100644",
+          "sha256": "77dfc678b98aa10ab9d2d78b1f94f0feb02cefc4b4f647e4acf864094aa3d864"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-camera-order.conf",
+          "gitMode": "100644",
+          "sha256": "e69a775b0e8c0baf67f4dc6019e8502fca1c4c73878e9e3ac5424ecdec441a47"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-retained-state-check",
+          "gitMode": "100644",
+          "sha256": "923797e41151045caf7387317926f0efb38bdb7acb5aec3b2a01ece248a85dcb"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-retained-state.service",
+          "gitMode": "100644",
+          "sha256": "e8b7b8577afe17aef11023a578f33fb2d446bc0fa62acba552d7751648651a77"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-volume-order.conf",
+          "gitMode": "100644",
+          "sha256": "6b5c972f965cecf5a741240cbfed84fae93fbddc1bb130c53866e3642c568899"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-volumes-label.service",
+          "gitMode": "100644",
+          "sha256": "c46d4de3fce42261158f6da288ed0ebf6dd7f119fb6bb81a7369d0bde9ac906a"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/softhsm2.conf",
+          "gitMode": "100644",
+          "sha256": "afc8e06ac74bee5057d63364310cd4d8b92d468c17dbc62b5661ab62b34d1824"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/var-aos.mount",
+          "gitMode": "100644",
+          "sha256": "2d53ee19d472690ccc8c8a096dc3d619e8e44128591010a56465aa9d6eed7cab"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/var-lib-softhsm.mount",
+          "gitMode": "100644",
+          "sha256": "f6b43c564f33c704b32f7b9c0d117ef3ffb5b3e867787e7ff7283e1b4b14236a"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/vision-resources.cfg",
+          "gitMode": "100644",
+          "sha256": "71b1620115d3c27366585c5ab438c717e7e58981128acfcc40ec1a7faa4a0f42"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/jetson-node.bb",
+          "gitMode": "100644",
+          "sha256": "106be16cd56213343a8d0ffeb20a1521ef7f13f48fe1556861e5aeede4f78cb6"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-vision-platform/files/jetson_vision_consumer.cil",
+          "gitMode": "100644",
+          "sha256": "41edb2dd774d9e546eb07d7e7e37a086e4cf1fa1c1dc90b08c055f99ba52a238"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-vision-platform/jetson-vision-platform.bb",
+          "gitMode": "100644",
+          "sha256": "f76776bdafe03aadf856dbc0ff13a6be362661d4a80e4f821e0166b2d80d5c69"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-kernel/linux/files/aos-secondary.cfg",
+          "gitMode": "100644",
+          "sha256": "d0557858a94d0752e2a946c4f725db8500d69b9d0abf9174482f5d4d749e8c3b"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-kernel/linux/linux-jammy-nvidia-tegra_%.bbappend",
+          "gitMode": "100644",
+          "sha256": "a353d1cc9d67ecd4e932d28fb0527ff570387fc3f064726b6a00b632d067c862"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-security/refpolicy/files/0001-mount-allow-configfs-directory-getattr.patch",
+          "gitMode": "100644",
+          "sha256": "32a67671396934526a29c1daf5eae8d603dd348a0a3474663640d578357b91de"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-security/refpolicy/refpolicy-aos_%.bbappend",
+          "gitMode": "100644",
+          "sha256": "0cd3eaa2417e301cdaba74db8eb4f4d301a53a2302c53a099a7c3ffb1a1c9a09"
+        },
+        {
+          "path": "platform/jetson/meta-aos-jetson/recipes-support/vim/vim_%.bbappend",
+          "gitMode": "100644",
+          "sha256": "8b272c145cb07fdbcc2ee1b8a88d8c5e2477fda1a1cc9a3e2e2e4f60003b6024"
+        },
+        {
+          "path": "platform/manifests/jetson-orin-nano-build.json",
+          "gitMode": "100644",
+          "sha256": "7fe40abbad51175d7fff43d9e559220365de6a9c3c4d477b9337e569086f02c1"
+        },
+        {
+          "path": "tests/test_cleanup_sites.py",
+          "gitMode": "100644",
+          "sha256": "683af30fc3f1ba8136e21e81446a9de4269f7753916a48b5b6cafaccfde003e9"
+        },
+        {
+          "path": "tests/test_jetson_builder.py",
+          "gitMode": "100644",
+          "sha256": "8f8bf2caf0213016c9b1d5a5fcff5a71cf456be3934cf88b86b3891c031f0f0c"
+        },
+        {
+          "path": "tests/test_jetson_delivery.py",
+          "gitMode": "100644",
+          "sha256": "664effd804f0759ab614cdf4ce64d9327ffc2e83983583c589ddb86683371ba9"
+        },
+        {
+          "path": "tests/test_jetson_gpu_inference.py",
+          "gitMode": "100644",
+          "sha256": "5554283022d7750f7a07e68815c481c9994c7ec19f3559fef35dccdde0a4b2cc"
+        },
+        {
+          "path": "tests/test_jetson_guest.py",
+          "gitMode": "100644",
+          "sha256": "63520b7baf53f8d60798b63a6b7e9868fef0f97af36595a844b7c48d74be2b42"
+        },
+        {
+          "path": "tests/test_jetson_layout.py",
+          "gitMode": "100644",
+          "sha256": "e6f7b81f39f6b7c5130b70961374f8659c7b284e86b65453aff4ca4d36b1407d"
+        },
+        {
+          "path": "tests/test_jetson_nfs.py",
+          "gitMode": "100644",
+          "sha256": "61676bcf92146dfc76fe631f5ba862d4c733f635e40c2024982fa77c71e2cb3c"
+        },
+        {
+          "path": "tests/test_jetson_nvme.py",
+          "gitMode": "100644",
+          "sha256": "4d1be307320456e3ff9fa906691bc5708c8e5cca3e928f786e1474eaa1e86489"
+        },
+        {
+          "path": "tests/test_jetson_vision_fp16.py",
+          "gitMode": "100644",
+          "sha256": "8a82291124902ee60346f455f80a16107fc8dbb351c1e5057dd828ff91e83251"
+        },
+        {
+          "path": "tools/build/jetson/aos-nfs-root-script",
+          "gitMode": "100644",
+          "sha256": "dffd21d06aaeeb3620b37e00afb5eddbfed3a0fd7606441d127b243f6aabe160"
+        },
+        {
+          "path": "tools/build/jetson/install-aos-nfs-boot.sh",
+          "gitMode": "100644",
+          "sha256": "8dec200440947a3e7e4af4d17f2902ca28b15478c5fc5a6cd22380e2a7b87214"
+        },
+        {
+          "path": "tools/build/jetson/nfs-mount-helper",
+          "gitMode": "100755",
+          "sha256": "4dfaa2d6f05e166de0c500ceebaa5e727a77131c89a78a77d29be49832177416"
+        },
+        {
+          "path": "tools/build/jetson/nfs-mount-wrapper.sh",
+          "gitMode": "100644",
+          "sha256": "bf4495c5a8017e6efedf81bd3f63a835c3fff799f4b587be1da0019290a305a3"
+        },
+        {
+          "path": "tools/build/jetson/nfs-root-script",
+          "gitMode": "100755",
+          "sha256": "c62a1ae43d4c6d983a83c30bad5ba9df8194cff4fab7caecda772c8bffaaaa80"
+        },
+        {
+          "path": "tools/build/jetson/prepare-aos-nfs-guest.sh",
+          "gitMode": "100644",
+          "sha256": "c532a2873fed26dd26cd3fe5840fd98c7e6d33d98acc40f2fdbb34213faaae02"
+        },
+        {
+          "path": "tools/build/jetson/prepare-vision-nfs-guest.sh",
+          "gitMode": "100644",
+          "sha256": "e88184cb2326b816e703baa2cc79b991e87212fe29664e64339102d27ac3f528"
+        },
+        {
+          "path": "tools/build/jetson/target-nfs-setup.sh",
+          "gitMode": "100755",
+          "sha256": "a1c184b03c999e68c1a4b707637a42e4e6845c67e1f845d37c9656b1dc68552d"
+        },
+        {
+          "path": "tools/build/jetson_builder.py",
+          "gitMode": "100644",
+          "sha256": "30bfbc3b9b5e9b047c61acbbcce08a32cea8f6ceaa6c832d4eae8fea7ceb58f9"
+        },
+        {
+          "path": "tools/build/jetson_delivery.py",
+          "gitMode": "100644",
+          "sha256": "f115b552b43add1fc3bb9dd775c9942ef5d039d82e393e9d93d81981fb949d32"
+        },
+        {
+          "path": "tools/build/jetson_guest.py",
+          "gitMode": "100644",
+          "sha256": "dcec01dfd2f2dccbff8871ef669940de8b0244312516a29b2a827feb755d2c7d"
+        },
+        {
+          "path": "tools/build/jetson_nfs.py",
+          "gitMode": "100644",
+          "sha256": "2205a4173d85e77ba2bb8fda66d989197d6c3992781b07649360edf6a775ec10"
+        },
+        {
+          "path": "tools/build/jetson_nfs_guest.py",
+          "gitMode": "100644",
+          "sha256": "d2baa75cfd1ebb62599f0de14dd8befef7fb8f65c82558e77d5bd8f0fa346d4e"
+        },
+        {
+          "path": "tools/build/jetson_nvme_baseline.py",
+          "gitMode": "100644",
+          "sha256": "6c729c284a9a0f23d18b940fa5d9824b33bdefb31a2f7e5669ce2773d814bfb9"
+        },
+        {
+          "path": "tools/build/jetson_nvme_candidate.py",
+          "gitMode": "100644",
+          "sha256": "95f25625097f33030c5ccf03c310d956baa94b690776e7e5c163eb0891ff05bd"
+        },
+        {
+          "path": "tools/build/jetson_nvme_guest.py",
+          "gitMode": "100644",
+          "sha256": "ed1ba1950208a70ec45e02f9a637e76f7b4ab91feeec5cb5f016b65700adecc2"
+        },
+        {
+          "path": "tools/build/jetson_nvme_media.py",
+          "gitMode": "100644",
+          "sha256": "22200383a490a186afa6b2db3a1296c104c889df93d5e3cfc6dd7ab610ab1a7b"
+        },
+        {
+          "path": "tools/build/jetson_nvme_prepare.py",
+          "gitMode": "100644",
+          "sha256": "19818832f7e368de3464df32a7bee682045ce6c31e5c0fd7379754b594a86f31"
+        },
+        {
+          "path": "tools/integration/jetson-aos-secondary-enrollment.py",
+          "gitMode": "100644",
+          "sha256": "54ae36d5e872473e56c39d3e65077e5c30b3e6fe674a675b6732cf4e2018422e"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-inference/bundle.yaml",
+          "gitMode": "100644",
+          "sha256": "edaa0969fa1b8068e77ce0fba877845f1f6f32ef904d1458088c7a28b7ebfe35"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-inference/install-profile.sh",
+          "gitMode": "100644",
+          "sha256": "f071e8f8b8a6152d4629e321f5bf0422da76f8f50d263ab2497e9cdb66af47a9"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-inference/launcher.c",
+          "gitMode": "100644",
+          "sha256": "24d6dd0df8d0fd6e8a813463414cff23e936442d466842f5f513eb80f3fc6077"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-inference/policy.cil",
+          "gitMode": "100644",
+          "sha256": "e055cf07bce45eb412884ea2fe6dcac074e71f0a35e1e6e438801204064fa041"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-inference/resource.json",
+          "gitMode": "100644",
+          "sha256": "969d347e1635ee47930193f80fd7e83486c93e80735a4a8b4852023235cf743e"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-inference/smoke.py",
+          "gitMode": "100644",
+          "sha256": "53e10aef3c7991834738d772d47d14193d138f5ed4296439775966c6f80d581c"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-smoke/client.py",
+          "gitMode": "100644",
+          "sha256": "bb6ccdcd669395bf33e11808a0164dd79d5588081fccb871cfb1dcf06a1e224d"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-smoke/jetson-gpu-smoke.service",
+          "gitMode": "100644",
+          "sha256": "af45ca0a5ee4fc582517d896b7dcf1ba7db70deba76de7daa6c508a867a4f323"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-smoke/protocol.py",
+          "gitMode": "100644",
+          "sha256": "de1cf29d162dabd9724fddb26229f2297c97d09be5539e6291678722df001827"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-smoke/resource.json",
+          "gitMode": "100644",
+          "sha256": "437c3c8c81159e2ca6c7fcbf605de4874b6b636dd51f4d44a0c93b13c5af88a5"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-smoke/server.py",
+          "gitMode": "100644",
+          "sha256": "bd2f8099c9c886817a03550d4e3c42b4905a1b67d207e9b032c728197b517597"
+        },
+        {
+          "path": "tools/integration/jetson-gpu-smoke/test_protocol.py",
+          "gitMode": "100644",
+          "sha256": "c0cc6294d3b13adf1c7916c88fd69e80d0b0278235f8b5451204f2bc32262cc8"
+        },
+        {
+          "path": "tools/integration/jetson-nfs-initramfs-proof.py",
+          "gitMode": "100644",
+          "sha256": "aa12475e16de8d052cc53334eb066da1670d41459f75dd79d36d29c239b42739"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/README.md",
+          "gitMode": "100644",
+          "sha256": "dad61e4a6d3c1af52abbd28c75a2ee64fa7c9057c59fc7187f370d00ac7265f4"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/build-fp16-plans.py",
+          "gitMode": "100644",
+          "sha256": "40de4505cae8bfe40fcc1796e10e19562886197c4bb2f65fa21be65e89000173"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/engine.cpp",
+          "gitMode": "100644",
+          "sha256": "7da2cd3a4508aea0deb9f91e3922f19fc339e5f00f831307b15da5b63431a505"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/install-profile.sh",
+          "gitMode": "100644",
+          "sha256": "400f3452a5fa687e18b3730cc2ae8224c6ab10eeb830347f461d6598f3449ea8"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/launcher.c",
+          "gitMode": "100644",
+          "sha256": "f89d2efd7b6580d99839691bf50f53ae9647b37186d492f8ea7250fd5ebf6704"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/policy.cil",
+          "gitMode": "100644",
+          "sha256": "871e8e0b074cd1652831e7f2cca08fdc5f685dc9bccfdc101834d3ba1131dc83"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/runtime-tensorrt.patch",
+          "gitMode": "100644",
+          "sha256": "512ffcba034b5dec1c217f5043c2e965e4cb241272d00feddfdab3814990cdf8"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/tensorrt_backend.py",
+          "gitMode": "100644",
+          "sha256": "fb877e157e1f37e6955a6a98d09ee31cb76c79a32ffbe8612ef48474a35d755e"
+        },
+        {
+          "path": "tools/integration/qualify-jetson-nfs.py",
+          "gitMode": "100644",
+          "sha256": "0294e58ff9bf2e7808d5b621394269914e41839168337811ec63ca1b6f4e9bd5"
+        },
+        {
+          "path": "tools/integration/qualify-jetson-nvme-ordering.py",
+          "gitMode": "100644",
+          "sha256": "5bdf88023e8879d54b05720f260f45ca0194e7a9411a8187523fe792b051861a"
+        },
+        {
+          "path": "tools/integration/qualify-jetson-nvme-runtime.py",
+          "gitMode": "100644",
+          "sha256": "c52956f06fcef9ff143b5217b84018c72f669c716ef6fa525bbcfe627f6adbd0"
+        },
+        {
+          "path": "tools/integration/qualify-jetson-nvme.py",
+          "gitMode": "100644",
+          "sha256": "cbb980de4e5e899d9ea270d976cc5d6e2fa01b9b4d8736ae33aba3a81a127003"
+        },
+        {
+          "path": "tools/lab/cleanup_coordinator.py",
+          "gitMode": "100644",
+          "sha256": "1972d43a129adda33a071205f0cafc69ea2910091d61e7ed1016ae7c6ac70a16"
+        },
+        {
+          "path": "tools/lab/cleanup_sites.py",
+          "gitMode": "100644",
+          "sha256": "e7735347f75390331a88c2169dbe8219dfef3eaf1bdb26374674fdf5864fbff3"
+        }
+      ]
+    },
+    {
+      "owner": "sdv-carplay",
+      "tag": "pi-jetson-source/tensorrt-20261127",
+      "tagObject": "a14bc5d98a9a2b963d5e0a77f3e89624ed86f179",
+      "base": "f20c467a14715a142d856c9e0436c46538047bc3",
+      "commit": "efa61eba250fa7274a92a6519408897204b1f4a2",
+      "scope": "Capture the root integration working copy of the Jetson TensorRT adapter",
+      "files": [
+        {
+          "path": "tools/integration/jetson-vision-perception/README.md",
+          "gitMode": "100644",
+          "sha256": "cadd1c1fb828c6affbb7c5cde679d83abacefaa808a8785b276dad5091e18763"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/build-fp16-plans.py",
+          "gitMode": "100644",
+          "sha256": "40de4505cae8bfe40fcc1796e10e19562886197c4bb2f65fa21be65e89000173"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/engine.cpp",
+          "gitMode": "100644",
+          "sha256": "7da2cd3a4508aea0deb9f91e3922f19fc339e5f00f831307b15da5b63431a505"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/install-profile.sh",
+          "gitMode": "100644",
+          "sha256": "400f3452a5fa687e18b3730cc2ae8224c6ab10eeb830347f461d6598f3449ea8"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/launcher.c",
+          "gitMode": "100644",
+          "sha256": "f89d2efd7b6580d99839691bf50f53ae9647b37186d492f8ea7250fd5ebf6704"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/policy.cil",
+          "gitMode": "100644",
+          "sha256": "871e8e0b074cd1652831e7f2cca08fdc5f685dc9bccfdc101834d3ba1131dc83"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/runtime-tensorrt.patch",
+          "gitMode": "100644",
+          "sha256": "9271202d370f409c1a5b55d2e99ccae178214d9292030b4184e62abc571bb079"
+        },
+        {
+          "path": "tools/integration/jetson-vision-perception/tensorrt_backend.py",
+          "gitMode": "100644",
+          "sha256": "fb877e157e1f37e6955a6a98d09ee31cb76c79a32ffbe8612ef48474a35d755e"
+        }
+      ]
+    }
+  ],
+  "bundles": {
+    "sdv-carplay": {
+      "path": "sdv-carplay-jetson-source.bundle",
+      "bytes": 167987,
+      "sha256": "69349ff95780fb05c4bc1aade234eca2eed18631b12fd05baf3e291f193c9228",
+      "prerequisite": "f20c467a14715a142d856c9e0436c46538047bc3"
+    },
+    "aos-vehicle-platform": {
+      "path": "aos-vehicle-platform-jetson-source.bundle",
+      "bytes": 2346,
+      "sha256": "4a2ee2796ac07dfb288f71f3c2a3a3d15d1d8fe262cd3e509a324f5bc652c248",
+      "prerequisite": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+    }
+  },
+  "unchangedSources": [
+    {
+      "owner": "vision-pilot-services",
+      "path": "apps/common/launcher.c",
+      "commit": "a10c6f354866e5d3e839ee59a18344bb7cad96df",
+      "sha256": "a5869f5fa00c40347288af6c70c100e2875071d7b70f7ee6388a84132aeaeed5"
+    }
+  ],
+  "retainedVisionSources": [
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/m4_run.py",
+      "sha256": "250bae32d0bb3e5f8be411e67d38b194c9a8f1259c73aac53c7b0cffcec5bd0b",
+      "packagedPath": "retained-sources/vision-rtsp-live/live-pilot/m4_run.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/source_context.py",
+      "sha256": "d5978228fba57fd95e9cc4ee7e85c046233ba0590cc590b48ea7f91e8f15d531",
+      "packagedPath": "retained-sources/vision-rtsp-live/live-pilot/source_context.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/transport.py",
+      "sha256": "5c80c2e01f2f3c2acc7a6a69b180f98d7e3988221f3e552291d79ff0e274ac40",
+      "packagedPath": "retained-sources/vision-rtsp-live/live-pilot/transport.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/worker.py",
+      "sha256": "5b17d1a701ac8c10ae71156ecc5e92eda71882a8a9e19b0c66db5428098aa599",
+      "packagedPath": "retained-sources/vision-rtsp-live/live-pilot/worker.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/jetson_run.py",
+      "sha256": "2d2be8e4843780374cc0137e2abfc53eef0b4d24cbeee863763fa937ea871539",
+      "packagedPath": "retained-sources/vision-rtsp-live/live-pilot/jetson_run.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/jetson_stage.py",
+      "sha256": "605fcf225fa2ca228edf80517c8c353d8d7682b765625c436cf3e0c61daaf7b2",
+      "packagedPath": "retained-sources/vision-rtsp-live/live-pilot/jetson_stage.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/scenario.py",
+      "sha256": "f5ce6c219d7e7cf72ef919740be05a12813d2f17eeb03015cb351d8e32f7b546",
+      "packagedPath": "retained-sources/vision-rtsp-live/live-pilot/scenario.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/rig_geometry.py",
+      "sha256": "ec740e474a965e048449eeedb05089103f010edf69b4161c75b8fe1b98c9bafc",
+      "packagedPath": "retained-sources/vision-rtsp-live/m4-front-service/rig_geometry.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/rtsp_rgb.py",
+      "sha256": "62cc7b30ea1a629430cb3c1949955b0173a2c44e757add8ea278f494772df8bc",
+      "packagedPath": "retained-sources/vision-rtsp-live/rtsp_rgb.py"
+    },
+    {
+      "sourceRoot": "dev",
+      "sourcePath": "worktrees/vision-camera-platform/camera-access/src/aos_vision_exchange/visualization.py",
+      "sha256": "5d3a69f85d05cff703cd2023aedcb35fe542d4fefce15c0ddc1e40db57e89c63",
+      "owner": "aos-vehicle-platform",
+      "commit": "b4aaac446ff420a56c6111d23fb95719e20c804d",
+      "path": "camera-access/src/aos_vision_exchange/visualization.py"
+    },
+    {
+      "sourceRoot": "dev",
+      "sourcePath": "worktrees/vision-pilot-services/common/vision_common/__init__.py",
+      "sha256": "b8f3c99f76967b933b7fa07c56d725f04cce1b25edf2e8b49ac866326dbd09c2",
+      "owner": "vision-pilot-services",
+      "commit": "a10c6f354866e5d3e839ee59a18344bb7cad96df",
+      "path": "common/vision_common/__init__.py"
+    },
+    {
+      "sourceRoot": "dev",
+      "sourcePath": "worktrees/vision-pilot-services/common/vision_common/protocol.py",
+      "sha256": "09c88069b582bb7c458c9ffa1181626e6a40e759df69a9cf0c50fd946039425a",
+      "owner": "vision-pilot-services",
+      "commit": "a10c6f354866e5d3e839ee59a18344bb7cad96df",
+      "path": "common/vision_common/protocol.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/capsule_probe.py",
+      "sha256": "7c4a76d95a23e3cbd03e3717059614e440686c4fdfbe91f2715510f8a40bf56d",
+      "packagedPath": "retained-sources/vision-rtsp-live/capsule_probe.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/front_camera.py",
+      "sha256": "e14d1291254ef83d75088662814ef2b6ff567889b5a9eb353125a4c463aa6a57",
+      "packagedPath": "retained-sources/vision-rtsp-live/m4-front-service/front_camera.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/mediamtx.yml",
+      "sha256": "dd9077c33c4fe98dde1a9a5e8456bbd36e692bd3e33a8a3fcadbf28f185d451a",
+      "packagedPath": "retained-sources/vision-rtsp-live/m4-front-service/mediamtx.yml"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/rtsp_rgb.py",
+      "sha256": "b583fc362333a6a4173a4af443f333ad0f47e6cfb0636198e6098cbc656efb20",
+      "packagedPath": "retained-sources/vision-rtsp-live/m4-front-service/rtsp_rgb.py"
+    },
+    {
+      "sourceRoot": "lab",
+      "sourcePath": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/test_rig_geometry.py",
+      "sha256": "ceab89a99466390cf50a7c50c6337d89626ece3e5fade446d7ae64e11fa00ad1",
+      "packagedPath": "retained-sources/vision-rtsp-live/m4-front-service/test_rig_geometry.py"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: MIT
+
+rtspAddress: 192.168.247.4:8554
+rtspTransports: [tcp]
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+moq: false
+
+authInternalUsers:
+  - user: any
+    ips: [192.168.247.4]
+    permissions:
+      - action: publish
+        path: carla/front
+  - user: any
+    ips: [192.168.247.4, 192.168.247.5]
+    permissions:
+      - action: read
+        path: carla/front
+
+paths:
+  carla/front:
+    overridePublisher: false

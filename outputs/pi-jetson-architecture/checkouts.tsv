@@ -1,0 +1,56 @@
+repository	local_path	branch	head_commit	worktree_status	project_remote
+UnrealEngine5_carla	/Volumes/SDV-Dev/sdv/workspace/UnrealEngine5_carla	main	796eadfc69dee9b8672affaa8a869c3a9a3663fc	local changes	https://github.com/alexmaninblack/UnrealEngine.git
+aos-vehicle-platform	/Volumes/SDV-Dev/sdv/workspace/aos-vehicle-platform	main	81d098e5a958710d8c12a6bfdb86c7c493274920	clean	https://github.com/alexmaninblack/aos-vehicle-platform.git
+aos-vehicle-platform	/Volumes/SDV-Dev/sdv/worktrees/jetson-camera-nvme-platform	codex/jetson-camera-nvme	b4aaac446ff420a56c6111d23fb95719e20c804d	local changes	https://github.com/alexmaninblack/aos-vehicle-platform.git
+aos-vehicle-platform	/Volumes/SDV-Dev/sdv/worktrees/jetson-rtsp-platform	codex/jetson-rtsp-native	b4aaac446ff420a56c6111d23fb95719e20c804d	clean	https://github.com/alexmaninblack/aos-vehicle-platform.git
+aos-vehicle-platform	/Volumes/SDV-Dev/sdv/worktrees/vision-camera-platform	codex/vision-pilot-single-node	b4aaac446ff420a56c6111d23fb95719e20c804d	local changes	https://github.com/alexmaninblack/aos-vehicle-platform.git
+aosedge-sdv-demo	/Volumes/SDV-Dev/sdv/source	detached	d14e837c4cca30d8d9ebe83df996974b92c46f3b	clean	https://github.com/alexmaninblack/aosedge-sdv-demo.git
+aosedge-sdv-demo	/Volumes/SDV-Dev/sdv/workspace/aosedge-sdv-demo	main	d5923748ba3e16eb7b967a06633c82938e0a758c	local changes	https://github.com/alexmaninblack/aosedge-sdv-demo.git
+aosedge-sdv-demo	/Volumes/SDV-Dev/sdv/worktrees/demo-stand-update-catalog	codex/demo-stand-update-catalog	ef687a3da056afd603cc114997bf4b73cb00e6fd	clean	https://github.com/alexmaninblack/aosedge-sdv-demo.git
+aosedge-sdv-demo	/Volumes/SDV-Dev/sdv/worktrees/vision-pilot-single-node	codex/vision-pilot-single-node	427e776042c8d7251db73c5b863749811b99ed16	local changes	https://github.com/alexmaninblack/aosedge-sdv-demo.git
+brake-health-cloud	/Volumes/SDV-Dev/sdv/workspace/brake-health-cloud	main	660b45fe3955468b4b171ce610b60777382489ff	clean	https://github.com/alexmaninblack/brake-health-cloud.git
+brake-health-service	/Volumes/SDV-Dev/sdv/workspace/brake-health-service	main	efdbd258b9a21b57435b2dd30bb88aa437c67ba6	clean	https://github.com/alexmaninblack/brake-health-service.git
+carla	/Users/alexagizim/OpenAI/CarlaSim	main	86e5a2cb85726194c6cb25f396e9b1ea9c48653a	local changes	https://github.com/alexmaninblack/carla.git
+carla	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/carla-rgb-capture-header	codex/carla-rgb-capture-header	8c2d2bd7e644b40ec7a8f03f600f6d65f7c4c1e4	clean	https://github.com/alexmaninblack/carla.git
+carla	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/carla-rgb-main-integration	codex/carla-rgb-main-integration	6db70c46cfa88e8a79fb821eba81755289291f47	clean	https://github.com/alexmaninblack/carla.git
+carla-ego-runtime	/Volumes/SDV-Dev/sdv/workspace/carla-ego-runtime	main	19354402594ab2facf5f99f58bc3105740b4ad55	clean	https://github.com/alexmaninblack/carla-ego-runtime.git
+carla-ego-runtime	/Volumes/SDV-Dev/sdv/worktrees/jetson-rtsp-gateway	codex/jetson-rtsp-native	998939f4d7d9ac1c4f6adc58d3be9857785ee7b5	clean	https://github.com/alexmaninblack/carla-ego-runtime.git
+carla-ego-runtime	/Volumes/SDV-Dev/sdv/worktrees/vision-camera-gateway	codex/vision-pilot-single-node	998939f4d7d9ac1c4f6adc58d3be9857785ee7b5	local changes	https://github.com/alexmaninblack/carla-ego-runtime.git
+carla-ego-runtime	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/carla-reverse-control	codex/carla-reverse-control	19354402594ab2facf5f99f58bc3105740b4ad55	local changes	https://github.com/alexmaninblack/carla-ego-runtime.git
+sdv-carplay	/Volumes/SDV-Lab/AAOS SDV Cockpit/.local/lab-media-har	detached	5b0178a7d56dcef9ac6d0d8812ecf55e8bca3808	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/AAOS SDV Cockpit/.local/lab-media-har-current	detached	00f05dd245b2bba6fd776b3b0ace737d8c5e0029	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/AAOS SDV Cockpit/.local/lab-xen-carplay	detached	325c18e6a709cf91b51fd7e0e9c4d306bb0002ee	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay	codex/lab-jetson-build-drafts	f20c467a14715a142d856c9e0436c46538047bc3	local changes	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aaos-consolidation	detached	0113e666300778d5ae6b50fda4fb705aa21bcf95	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aaos-system-ota	codex/aaos-system-ota	80b6d334b08a1f4d41942ed4d2ca01ee56a479c4	local changes	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform	codex/aosedge-domd-platform	f20c467a14715a142d856c9e0436c46538047bc3	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/carplay-fixed-ivi	codex/carplay-fixed-ivi	491db39535488d26bea65786c291e9b703f6db2a	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/carplay-media-focus	codex/carplay-media-focus	4dd3f63586a6c94f3b90b4de433ea4babcbc7918	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/carplay-ota	codex/carplay-ota	022bd407f65a4d5fabd887c214e29b48215cbba2	local changes	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/carplay-ota-nvme	codex/carplay-ota-nvme	94c1dc54e00201b903e8ed28d0bec020a745b8fc	local changes	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/carplay-wifi-recovery	codex/carplay-wifi-recovery	70a23f31103117ca93c6676ec615003094461bca	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/driverui	codex/driverui	022bd407f65a4d5fabd887c214e29b48215cbba2	local changes	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/driverui-aosedge-nvme	codex/driverui-aosedge-nvme	c1880ef0ead5768c7b241fa0497e20bf49f6624c	local changes	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/driverui-media-recovery	codex/driverui-media-recovery	dc6f1a61658ff667268caef873fbd3a7d83f02ee	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/driverui-staged-ota	codex/driverui-staged-ota	80b6d334b08a1f4d41942ed4d2ca01ee56a479c4	local changes	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/driverui-vision-raw	codex/driverui-vision-raw	36d880700aa3a567f362713d1fa848736c52bec1	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/driverui-vision-rtsp	codex/driverui-vision-rtsp	1b2aa7d7601f1f8d3b6208a7dc8baaa231cec9e4	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/har-demo-speed-units	codex/har-demo-speed-units	b40f1368c4954b747853695990a5f74b98c2f7d8	local changes	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/har-vision-layout	codex/har-vision-layout	4ffb15af17d5993087b73d44541b00f62317813a	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/ivi-overlay-scanout	codex/ivi-overlay-scanout	b9c52bb99e8e8bdc0c1167b5bc50e1d6723ca020	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/ivi-sdv-gateway	detached	372a10748051a62c77c777c797c633331d7ae8b0	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/ivi-vsidl-provider-acl	codex/ivi-vsidl-provider-acl	33c4d35ecc1d876407b94d9e5def50fd6067b43f	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/jetson-nvme-camera	codex/jetson-nvme-camera	f20c467a14715a142d856c9e0436c46538047bc3	local changes	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/kuksa-media-publisher	detached	8a8398a87f44c48e4df46fb481a1dff450cd78d0	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/pi-test-cold-start	codex/pi-test-cold-start	47dded65178923f0d46e706ab64baecbac4affd3	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/pi-test-v0.11-integration	main	2012d63026ec459704ee271f5fdc02f007ea6549	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/pi5-nvme	codex/pi5-nvme	80b6d334b08a1f4d41942ed4d2ca01ee56a479c4	local changes	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/s2-publisher-ivi	detached	37fa6254bba4ed2910dc94d2d16b2310e3ef6d04	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/shutdown-publication	detached	022bd407f65a4d5fabd887c214e29b48215cbba2	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/v0.9-integration	detached	6cff91ec59fc0973acf5fa0002c784b9eca9f096	clean	https://github.com/alexmaninblack/sdv-carplay.git
+sdv-carplay	/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/vision-rtsp-recovery	codex/vision-boot-recovery	5cd2ce475bac7d3031b26edcc3f0b795f3f9ab6b	clean	https://github.com/alexmaninblack/sdv-carplay.git
+tire-health-cloud	/Volumes/SDV-Dev/sdv/workspace/tire-health-cloud	main	3c5669a1350acb17dd04b6e322bc75964c8837ba	clean	https://github.com/alexmaninblack/tire-health-cloud.git
+tire-health-service	/Volumes/SDV-Dev/sdv/workspace/tire-health-service	main	830a07764329842b709daf5d34e4ae2b8433dc30	clean	https://github.com/alexmaninblack/tire-health-service.git
+vision-pilot-services	/Volumes/SDV-Dev/sdv/worktrees/jetson-rtsp-services	codex/jetson-rtsp-native	a10c6f354866e5d3e839ee59a18344bb7cad96df	clean	https://github.com/alexmaninblack/vision-pilot-services.git
+vision-pilot-services	/Volumes/SDV-Dev/sdv/worktrees/vision-pilot-services	codex/vision-pilot-single-node	a10c6f354866e5d3e839ee59a18344bb7cad96df	local changes	https://github.com/alexmaninblack/vision-pilot-services.git
+vision_pilot (upstream)	/Volumes/SDV-Lab/VisionPilot - AosEdge/VisionPilot/vision_pilot	main	421b307ad4f58cd473719c6771d32576dcc4fb92	local changes	https://github.com/autowarefoundation/vision_pilot.git
