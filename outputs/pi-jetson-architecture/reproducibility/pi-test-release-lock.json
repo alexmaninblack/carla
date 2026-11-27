@@ -1,0 +1,1676 @@
+{
+  "schema": 1,
+  "date": "2026-11-27",
+  "scope": "Supplemental offline provenance for the physical Pi Test stand. Incomplete source closure; no system rebuild claimed.",
+  "roots": {
+    "lab": "SDV-Lab volume",
+    "dev": "SDV-Dev/sdv directory",
+    "carla": "CARLA fork checkout",
+    "delivery": "Directory containing this manifest"
+  },
+  "sdvCarplayTagIndex": [
+    {
+      "tag": "carplay-pi-test-1.0.9",
+      "tagObject": "58cbf83b412c9038e3101424aca61fe7b32771e6",
+      "commit": "70a23f31103117ca93c6676ec615003094461bca",
+      "inTreeManifest": {
+        "path": "releases/carplay-pi-test-1.0.9/manifest.json",
+        "blob": "df0310e695bb813113bbb7dafc72c5305f91e426",
+        "sha256": "c4604c64317cbc27bca496b6fd7e0b8dc9f404ff308fc039e8b7e3f7ebdec515"
+      }
+    },
+    {
+      "tag": "v0.1",
+      "tagObject": "a25b1ce0ccea539679ef89390da1487fe8ac97a5",
+      "commit": "efecb1da9134b1fa321e78eb25eb1347e5ce3d1b",
+      "inTreeManifest": {
+        "path": "releases/v0.1/manifest.json",
+        "blob": "97fdb58885ba8517cc8be4110c4e9858fea1f8d0",
+        "sha256": "e38613650fbb07cb39ecab9de47093e0ed64fe43853e6bf9a0ef074eae8aa383"
+      }
+    },
+    {
+      "tag": "v0.2",
+      "tagObject": "47130719b8bba9d9adfda9c30f2f83e758ea7355",
+      "commit": "3857651e4febacf07516f89158b2a018561f77ce",
+      "inTreeManifest": {
+        "path": "releases/v0.2/manifest.json",
+        "blob": "bbd9ec654d8891f2836fa429a28d89eecf9ac938",
+        "sha256": "534714a1a9311ca2d4a5dc0a2901ef4aba5baa481580829c805054ed9a9e2317"
+      }
+    },
+    {
+      "tag": "v0.3",
+      "tagObject": "a181a0e8c6b1ff79a352eeee2891b45b0638aa71",
+      "commit": "3c0b9cea89b5b6781aabeeefab4ddb215c7038aa",
+      "inTreeManifest": {
+        "path": "releases/v0.3/manifest.json",
+        "blob": "5bbc7cdc2984a6913bb3ff7f6f7430e0b0e333c6",
+        "sha256": "39a51eacda9c477ce7c0ba14a76b0ddf7117d812dc8486b699fde8d39d032674"
+      }
+    },
+    {
+      "tag": "v0.4",
+      "tagObject": "3451dcd99deb62c8fe719da51ca0f144d35f297f",
+      "commit": "eaa82c49aa06c26eabdd29849e91a6dbd777c6cd",
+      "externalReleaseManifest": {
+        "root": "lab",
+        "path": "sdv-carplay/.local/checkpoints/v0.4/manifest.json",
+        "bytes": 783,
+        "sha256": "207f53fc12eeeb4b3113aa6fcfe06bce93a878bfadd2115950e2a20bd9b7fcb5"
+      },
+      "receiverAnchoredInTagAnnotation": {
+        "root": "lab",
+        "path": "sdv-carplay/.local/checkpoints/v0.4/receiver.apk",
+        "bytes": 12788627,
+        "sha256": "fd24e43fe4fce7ac86e31fb6160ce70015adf81b62e3ada03c563bb9e8fafdee"
+      }
+    },
+    {
+      "tag": "v0.5",
+      "tagObject": "4b0ed9b14c560fa13c99b906ae1dcd90700ba0ea",
+      "commit": "7a6d8a7d1b20f5b7756130a9d321fcecdbd54327",
+      "inTreeManifest": {
+        "path": "releases/v0.5/manifest.json",
+        "blob": "92c8382fdc5ff834b696ece97d8351a4f31de56d",
+        "sha256": "8e6894bdc031f5e717178805d0260ae24d48a451d77e41e6eab9df8ce5e76df9"
+      }
+    },
+    {
+      "tag": "v0.6",
+      "tagObject": "01267898e8ed3ae74436b4c18f300ffcfd1696e1",
+      "commit": "325c18e6a709cf91b51fd7e0e9c4d306bb0002ee",
+      "inTreeManifest": {
+        "path": "releases/v0.6/manifest.json",
+        "blob": "d64bb32a766a4b85e3ca1f859543f72218a90de2",
+        "sha256": "0add93e2f03b17b2071cf5642c5f8bb81923a5c1ec62ee07f8b0d1a983454766"
+      }
+    },
+    {
+      "tag": "v0.7",
+      "tagObject": "a8bb5159ae8465a1e1c3d74351f969ef4b619e78",
+      "commit": "c7f25628c8313e0e75048a1f5b4710fd05094664",
+      "inTreeManifest": {
+        "path": "releases/v0.7/manifest.json",
+        "blob": "872bbdc6a78b19dc43442ad34693e8de22683564",
+        "sha256": "bd44c1b205b15918a12c42bc4500d46272a831613ef3f598ee1c500c126dd498"
+      }
+    },
+    {
+      "tag": "v0.8",
+      "tagObject": "4bed59a93afb9bfe0512b3b7b7bfbabab4b6374d",
+      "commit": "8261ecff22a1f53d9b92300cb18d79b27dc8f264",
+      "inTreeManifest": {
+        "path": "releases/v0.8/manifest.json",
+        "blob": "a6cf96a3e9b38572a6e404f6bb3328b8a5dc4ea0",
+        "sha256": "45891454d817c0a0b7a6dfaa3b0bc57b4531f58201e653264878de2ef444c2c6"
+      }
+    },
+    {
+      "tag": "v0.9",
+      "tagObject": "4aa8e4a1a789d310cf9e2c021e1a54f0d20fcf9b",
+      "commit": "6cff91ec59fc0973acf5fa0002c784b9eca9f096",
+      "inTreeManifest": {
+        "path": "releases/v0.9/manifest.json",
+        "blob": "af1526e396051b9fec09c195e986592d2b963b18",
+        "sha256": "6a17417d66fb3e12ca0f91439350fb865fa6d8a5cff24bee55ce7375484e853b"
+      }
+    },
+    {
+      "tag": "v0.10",
+      "tagObject": "71c3e1e431e94f1bbe3b02000caf849ecf54f285",
+      "commit": "f20c467a14715a142d856c9e0436c46538047bc3",
+      "inTreeManifest": {
+        "path": "releases/v0.10/manifest.json",
+        "blob": "f3420ae099ca6cef7b79865243d62641b9afcce9",
+        "sha256": "d772e5413525aa92bbd7087444a18e87f5a01a3f6da6310c43f5e621c7042ee4"
+      }
+    },
+    {
+      "tag": "v0.11",
+      "tagObject": "9374e1396bb95c4e243fbb716031c02b893cbfdc",
+      "commit": "2012d63026ec459704ee271f5fdc02f007ea6549",
+      "inTreeManifest": {
+        "path": "releases/v0.11/manifest.json",
+        "blob": "09c5f15281dc58ed5c67bf1fb8fc7e3669242606",
+        "sha256": "ca6c04d57d436454ab791f8bbcdd862a7407b32adf5986bbf01dde9a912f71c2"
+      }
+    }
+  ],
+  "profiles": {
+    "v0.11": {
+      "pi": {
+        "carplay": {
+          "version": "1.0.7",
+          "bundle": {
+            "root": "lab",
+            "path": "sdv-carplay/.local/worktrees/carplay-fixed-ivi/.local/qualification-runs/20261125T080112Z-fb39iyk1/evidence/carplay-component/batch.tar.gz",
+            "bytes": 12851558,
+            "sha256": "fa4c723c94c01ee8489bdfafa05532bf42d305a4a424c8b1051dddb731d25e12"
+          },
+          "unavailableTaggedLocation": "demo-update-artifacts/carplay/carplay-1.0.7/carplay-1.0.7.batch.tar.gz",
+          "sourceCommit": "491db39535488d26bea65786c291e9b703f6db2a"
+        },
+        "har": {
+          "version": "18.0.0",
+          "bundle": {
+            "root": "lab",
+            "path": "demo-update-artifacts/vision-pilot/har-18.0.0/har-18.0.0.batch.tar.gz",
+            "bytes": 88721954,
+            "sha256": "ee27c2ace0567e9def6d22b55c019b5d354159f35d65c343acd29bbe63cb34fd"
+          }
+        },
+        "driverui": {
+          "version": "0.0.14",
+          "bundle": {
+            "root": "lab",
+            "path": "sdv-carplay/.local/worktrees/pi-test-cold-start/.local/qualification-runs/20261123T231710Z-_4rxkrlv/evidence/driverui-0.0.14.batch.tar.gz",
+            "bytes": 73567036,
+            "sha256": "01d7870bc85bcb48e6b9318b28b997e67fe96016fb1aa93fab1a0ef54e3dbd95"
+          },
+          "unavailableTaggedLocation": "demo-update-artifacts/vision-pilot/driverui-0.0.14/driverui-0.0.14.batch.tar.gz"
+        },
+        "vehicle-data-provider": {
+          "version": "1.2.3",
+          "bundle": {
+            "root": "lab",
+            "path": "demo-update-artifacts/vehicle-data-provider/vdp-1.2.3/vdp-1.2.3.batch.tar.gz",
+            "bytes": 6619034,
+            "sha256": "1051d615d58f87166e772a644cca169692eea6ea719df3f34f51939d136b4b4a"
+          }
+        }
+      },
+      "jetson": {
+        "perception": {
+          "version": "0.2.5",
+          "receipt": {
+            "root": "lab",
+            "path": "Jetson Orin Nano - AosEdge/results/aos-secondary/20261121T043318Z-166b709f/vision-double-buffer-cloud/prepared.json",
+            "bytes": 937,
+            "sha256": "37369e9909130c9951b3b72791d25945d3d0aed3527b8a77257b86292058f9f8"
+          },
+          "signedBundle": {
+            "root": "lab",
+            "path": "Jetson Orin Nano - AosEdge/results/aos-secondary/20261121T043318Z-166b709f/vision-double-buffer-cloud/bundle/batch.tar.gz",
+            "bytes": 147190321,
+            "sha256": "2d0a372ae94379135ed9361d7dc68df554bf8e5227bdbfeb56b2a8dc64b00a96"
+          }
+        },
+        "assessment": {
+          "version": "0.1.4",
+          "receipt": {
+            "root": "lab",
+            "path": "Jetson Orin Nano - AosEdge/results/aos-secondary/20261121T043318Z-166b709f/vision-ipopt30/prepared.json",
+            "bytes": 392,
+            "sha256": "9925b539bd06007fefc17e65e91d6dea8e3a9ba1da7f3b1a3234a898818dfc28"
+          },
+          "signedBundle": {
+            "root": "lab",
+            "path": "Jetson Orin Nano - AosEdge/results/aos-secondary/20261121T043318Z-166b709f/vision-ipopt30/bundle/batch.tar.gz",
+            "bytes": 20238247,
+            "sha256": "a6175fe14b338b8f9abcfd58e70b01b734eaef4bcbd8f8e461b2c9544f543781"
+          }
+        }
+      }
+    },
+    "carplay-pi-test-1.0.9": {
+      "pi": {
+        "carplay": {
+          "version": "1.0.9",
+          "bundle": {
+            "root": "lab",
+            "path": "demo-update-artifacts/carplay/carplay-1.0.9/carplay-1.0.9.batch.tar.gz",
+            "bytes": 12856907,
+            "sha256": "4f1379912df7bdd1dd863a656b31aca1983a67aa9e26814b4068530d1924e962"
+          },
+          "apk": {
+            "root": "lab",
+            "path": "demo-update-artifacts/carplay/carplay-1.0.9/receiver-30.apk",
+            "bytes": 39191519,
+            "sha256": "949170474cc5025ccda2a35daee26f93f306df0d78166754720f6d0a85c9181d"
+          }
+        },
+        "radio-service": {
+          "version": "APK 39",
+          "apk": {
+            "root": "lab",
+            "path": "demo-update-artifacts/carplay/carplay-1.0.9/SdvCarPlayRadio-39.apk",
+            "bytes": 24979,
+            "sha256": "3bb63bc04008d23bd48fc84e77e2e83a0fcc68e0c14947f48af9236b4ab341e2"
+          },
+          "sourceCommit": "2a47ad7c492ff2c0d34202b10e91df2f6385149e"
+        },
+        "driverui": {
+          "version": "0.0.15",
+          "bundle": {
+            "root": "lab",
+            "path": "demo-update-artifacts/vision-pilot/driverui-0.0.15/driverui-0.0.15.batch.tar.gz",
+            "bytes": 73568631,
+            "sha256": "70e957e9fe3fb3a25ee8728d00ea0c4a65c8ac34f342d52b72135a4d998711f1"
+          }
+        },
+        "har": {
+          "version": "18.0.0",
+          "bundle": {
+            "root": "lab",
+            "path": "demo-update-artifacts/vision-pilot/har-18.0.0/har-18.0.0.batch.tar.gz",
+            "bytes": 88721954,
+            "sha256": "ee27c2ace0567e9def6d22b55c019b5d354159f35d65c343acd29bbe63cb34fd"
+          }
+        },
+        "vehicle-data-provider": {
+          "version": "1.2.3",
+          "bundle": {
+            "root": "lab",
+            "path": "demo-update-artifacts/vehicle-data-provider/vdp-1.2.3/vdp-1.2.3.batch.tar.gz",
+            "bytes": 6619034,
+            "sha256": "1051d615d58f87166e772a644cca169692eea6ea719df3f34f51939d136b4b4a"
+          }
+        }
+      },
+      "signedPiFIT": {
+        "root": "lab",
+        "path": "sdv-carplay/.local/worktrees/pi5-nvme/.local/qualification-runs/20261125T034000Z-vsidlwake/evidence/domd-nvme/domd.itb",
+        "bytes": 34149645,
+        "sha256": "d3cba3d24758f7fac08222508b4d61cd83a7e4e24d8223eccefa476157d1173c"
+      },
+      "jetsonEvidence": "Inherited v0.11 base; the later tag qualifies the Pi component update."
+    }
+  },
+  "visionBootKit": {
+    "manifest": {
+      "root": "lab",
+      "path": "sdv-carplay/.local/worktrees/vision-rtsp-recovery/.local/qualification-runs/20261124T005000Z-ms2cbtdi/evidence/boot-kit/sha256.json",
+      "bytes": 2561,
+      "sha256": "8c402c869d27f38e08753194f9fae45637a4de47b1f68325903eb6d24e93cbbb"
+    },
+    "files": {
+      "jetson/usr/lib/systemd/system/sdv-vision-cluster.service": "9643683b33f187a037e243fc010abcbbca1f403fc32088062623eeb8550dcc3c",
+      "jetson/usr/libexec/sdv-vision-cluster/jetson_boot.py": "8d5daf721d00eef46268510ba8d4e6a390134988050f56789925312b3956130b",
+      "jetson/usr/libexec/sdv-vision-cluster/jetson_stage.py": "59c7e0b04dfe409780668eaac169c94e7bd9f49879a63bbc3f698183cd43af30",
+      "jetson/usr/libexec/sdv-vision-cluster/session.json": "009dd57c7a83000c9639458af2f9f0f7975c8772d91860e3691aacac2c05d971",
+      "jetson/usr/libexec/sdv-vision-cluster/sources/jetson_run.py": "77c7be6cbcd52ee4962118bea5d39e902855e33b34ac01730b475a1df53c142d",
+      "jetson/usr/libexec/sdv-vision-cluster/sources/publisher.py": "4bc70b4d79f7dc97e82b88a72f46a6c5b00f8ee469a1ad821ba0b1cb75e34441",
+      "jetson/usr/libexec/sdv-vision-cluster/sources/recovery.py": "f385d878dceb75e8d9a3764f9efc629ca0054dab48aedbe5c328f32d817a032a",
+      "jetson/usr/libexec/sdv-vision-cluster/sources/rtsp_rgb.py": "62cc7b30ea1a629430cb3c1949955b0173a2c44e757add8ea278f494772df8bc",
+      "jetson/usr/libexec/sdv-vision-cluster/sources/transport.py": "5c80c2e01f2f3c2acc7a6a69b180f98d7e3988221f3e552291d79ff0e274ac40",
+      "jetson/usr/libexec/sdv-vision-cluster/sources/vision_common/__init__.py": "b8f3c99f76967b933b7fa07c56d725f04cce1b25edf2e8b49ac866326dbd09c2",
+      "jetson/usr/libexec/sdv-vision-cluster/sources/vision_common/protocol.py": "09c88069b582bb7c458c9ffa1181626e6a40e759df69a9cf0c50fd946039425a",
+      "jetson/usr/libexec/sdv-vision-cluster/sources/visualization.py": "5d3a69f85d05cff703cd2023aedcb35fe542d4fefce15c0ddc1e40db57e89c63",
+      "jetson/usr/libexec/sdv-vision-cluster/sources/worker.py": "5b17d1a701ac8c10ae71156ecc5e92eda71882a8a9e19b0c66db5428098aa599",
+      "m4/io.sdvlab.vision-cluster-context.plist": "581135d7e82f5f46c5c46b0c9033f915fe2413536bcc241f1711a818b4105dbe",
+      "m4/observer/headless.py": "0573a066a1aefa02941d4bf811b6c268a2f796213cf90052a45b46c7548477f1",
+      "m4/observer/result_cursor.py": "68ad60ed438e1515b197ed756c7b7e14ea7ac4f0bd5ec61b8c842c37fb84a72f",
+      "m4/observer/rig_geometry.py": "ec740e474a965e048449eeedb05089103f010edf69b4161c75b8fe1b98c9bafc",
+      "m4/observer/source_context.py": "d5978228fba57fd95e9cc4ee7e85c046233ba0590cc590b48ea7f91e8f15d531",
+      "m4/observer/transport.py": "5c80c2e01f2f3c2acc7a6a69b180f98d7e3988221f3e552291d79ff0e274ac40"
+    },
+    "links": {
+      "jetson/etc/systemd/system/multi-user.target.wants/sdv-vision-cluster.service": "../../../../usr/lib/systemd/system/sdv-vision-cluster.service"
+    },
+    "verification": "Offline make_kit replay using the retained fixture, unit/calibration and M4 install path; 19 file digests and the enablement symlink match. No board startup.",
+    "localSourceInputs": [
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/m4_run.py",
+        "bytes": 8362,
+        "sha256": "250bae32d0bb3e5f8be411e67d38b194c9a8f1259c73aac53c7b0cffcec5bd0b"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/source_context.py",
+        "bytes": 3839,
+        "sha256": "d5978228fba57fd95e9cc4ee7e85c046233ba0590cc590b48ea7f91e8f15d531"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/transport.py",
+        "bytes": 1061,
+        "sha256": "5c80c2e01f2f3c2acc7a6a69b180f98d7e3988221f3e552291d79ff0e274ac40"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/worker.py",
+        "bytes": 5182,
+        "sha256": "5b17d1a701ac8c10ae71156ecc5e92eda71882a8a9e19b0c66db5428098aa599"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/jetson_run.py",
+        "bytes": 7808,
+        "sha256": "2d2be8e4843780374cc0137e2abfc53eef0b4d24cbeee863763fa937ea871539"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/jetson_stage.py",
+        "bytes": 6567,
+        "sha256": "605fcf225fa2ca228edf80517c8c353d8d7682b765625c436cf3e0c61daaf7b2"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/live-pilot/scenario.py",
+        "bytes": 9288,
+        "sha256": "f5ce6c219d7e7cf72ef919740be05a12813d2f17eeb03015cb351d8e32f7b546"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/rig_geometry.py",
+        "bytes": 1205,
+        "sha256": "ec740e474a965e048449eeedb05089103f010edf69b4161c75b8fe1b98c9bafc"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/rtsp_rgb.py",
+        "bytes": 14060,
+        "sha256": "62cc7b30ea1a629430cb3c1949955b0173a2c44e757add8ea278f494772df8bc"
+      },
+      {
+        "root": "dev",
+        "path": "worktrees/vision-camera-platform/camera-access/src/aos_vision_exchange/visualization.py",
+        "bytes": 3788,
+        "sha256": "5d3a69f85d05cff703cd2023aedcb35fe542d4fefce15c0ddc1e40db57e89c63"
+      },
+      {
+        "root": "dev",
+        "path": "worktrees/vision-pilot-services/common/vision_common/__init__.py",
+        "bytes": 161,
+        "sha256": "b8f3c99f76967b933b7fa07c56d725f04cce1b25edf2e8b49ac866326dbd09c2"
+      },
+      {
+        "root": "dev",
+        "path": "worktrees/vision-pilot-services/common/vision_common/protocol.py",
+        "bytes": 15557,
+        "sha256": "09c88069b582bb7c458c9ffa1181626e6a40e759df69a9cf0c50fd946039425a"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/capsule_probe.py",
+        "bytes": 5293,
+        "sha256": "7c4a76d95a23e3cbd03e3717059614e440686c4fdfbe91f2715510f8a40bf56d"
+      }
+    ],
+    "assemblySource": {
+      "repository": "sdv-carplay",
+      "commit": "5cd2ce475bac7d3031b26edcc3f0b795f3f9ab6b",
+      "blobs": [
+        {
+          "path": "tools/integration/vision-raw/qualify.py",
+          "blob": "b5d10ca1e44ca96b2ca5f20004183ddad6b9f9f9",
+          "sha256": "d92e78447caccef6cec194d876af33287f4fd8d6961585f5c30453e9888cf1dd"
+        },
+        {
+          "path": "tools/integration/vision-raw/publisher.py",
+          "blob": "157b44b484f22cd5bdf0a614b537af9c4045dc1d",
+          "sha256": "4bc70b4d79f7dc97e82b88a72f46a6c5b00f8ee469a1ad821ba0b1cb75e34441"
+        },
+        {
+          "path": "tools/integration/vision-raw/recovery.py",
+          "blob": "c97e0c471ee1922e6a00c7c3becb399f301721df",
+          "sha256": "f385d878dceb75e8d9a3764f9efc629ca0054dab48aedbe5c328f32d817a032a"
+        },
+        {
+          "path": "tools/integration/vision-raw/build_boot_profile.py",
+          "blob": "80495f15555e37487997b9022300bdee24459af9",
+          "sha256": "4a072f1e9f119154aca896dac961986346fff6aebeec2cbd50cf31343bf76261"
+        },
+        {
+          "path": "tools/integration/vision-raw/boot/jetson_boot.py",
+          "blob": "8da0f622b03897c0b58aebb627246fab10db2548",
+          "sha256": "8d5daf721d00eef46268510ba8d4e6a390134988050f56789925312b3956130b"
+        },
+        {
+          "path": "tools/integration/vision-raw/boot/result_cursor.py",
+          "blob": "e1709b1b78932a847d846e9ef83f04ce78361355",
+          "sha256": "68ad60ed438e1515b197ed756c7b7e14ea7ac4f0bd5ec61b8c842c37fb84a72f"
+        },
+        {
+          "path": "tools/integration/vision-raw/boot/sdv-vision-cluster.service",
+          "blob": "43563b2e3b143870cb830e39a620fdbb0c3ee0e5",
+          "sha256": "9643683b33f187a037e243fc010abcbbca1f403fc32088062623eeb8550dcc3c"
+        }
+      ]
+    }
+  },
+  "carlaRelease": {
+    "tag": "sdv-demo-2026-11-25",
+    "tagObject": "100c829d32bd6b4cf1f63b2e3601ed56ca381896",
+    "commit": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a"
+  },
+  "carlaWorkingSourceSnapshot": {
+    "tag": "pi-jetson-rtsp-source-snapshot-20261127",
+    "tagObject": "bb26274e0ff805a54e6dd0fdb67149a85027eb63",
+    "commit": "9b0bf63eacc5b9540ecdced566f02e2ae200ea53",
+    "prerequisite": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a",
+    "bundle": {
+      "root": "delivery",
+      "path": "carla-rtsp-source.bundle",
+      "bytes": 7260,
+      "sha256": "db30a93aa4fee578823e7c4c99a685254de866863b96229d5658bcf1f804d9eb"
+    },
+    "scope": "Independent RTSP bench example, not attestation of the M4 installed camera agent.",
+    "verification": "Four unit tests passed on files read back from the snapshot tag."
+  },
+  "m4CameraAgent": {
+    "scope": "Retained front-service source files; install receipt alone does not attest all deployed file digests.",
+    "receipt": {
+      "root": "lab",
+      "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/install-receipt.json",
+      "bytes": 185,
+      "sha256": "0fd3219366692ef968b37df72b2ad655ba6c73b0ceae6f53d4c2902b9f461905"
+    },
+    "files": [
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/front_camera.py",
+        "bytes": 9540,
+        "sha256": "e14d1291254ef83d75088662814ef2b6ff567889b5a9eb353125a4c463aa6a57"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/mediamtx.yml",
+        "bytes": 491,
+        "sha256": "dd9077c33c4fe98dde1a9a5e8456bbd36e692bd3e33a8a3fcadbf28f185d451a"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/rig_geometry.py",
+        "bytes": 1205,
+        "sha256": "ec740e474a965e048449eeedb05089103f010edf69b4161c75b8fe1b98c9bafc"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/rtsp_rgb.py",
+        "bytes": 11170,
+        "sha256": "b583fc362333a6a4173a4af443f333ad0f47e6cfb0636198e6098cbc656efb20"
+      },
+      {
+        "root": "lab",
+        "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/cutover/vision-rtsp-live/m4-front-service/test_rig_geometry.py",
+        "bytes": 1250,
+        "sha256": "ceab89a99466390cf50a7c50c6337d89626ece3e5fade446d7ae64e11fa00ad1"
+      }
+    ]
+  },
+  "jetsonG011BuildInputs": {
+    "scope": "Retained G011 engineering build inputs. Not proof these inputs alone built the active migrated NVMe image.",
+    "archive": {
+      "root": "lab",
+      "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/source-inputs/g011/source.tar.gz",
+      "bytes": 133909,
+      "sha256": "58d9395bd9de6aea765fba8c7462ac864443d1e305612d22dfa2da1e72fb7d72"
+    },
+    "receipt": {
+      "root": "lab",
+      "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/source-inputs/g011/manifest.json",
+      "bytes": 30649,
+      "sha256": "a30662af0544344de723c116402c7cb72a0a9a6ef1b568bae15c5c11616b0cdf"
+    },
+    "committedUpstreamRevisions": {
+      "meta-aos": {
+        "head": "176da6346b1199f854106dede4cc49604174619c",
+        "status": ""
+      },
+      "meta-openembedded": {
+        "head": "2db6aece32c7f8ebf6015b468e1b4e21de072e3b",
+        "status": ""
+      },
+      "meta-security": {
+        "head": "97e482b71688b62ac1109d16e89368122f039cbf",
+        "status": ""
+      },
+      "meta-selinux": {
+        "head": "536df5a4fbce3c9fd63f51580f43d248a0d1b0ef",
+        "status": ""
+      },
+      "meta-tegra": {
+        "head": "e7d217e24ca9943e959e80da78a6025fe1373908",
+        "status": ""
+      },
+      "meta-tegra-community": {
+        "head": "7bb9a44281367129a5c21e722f6fa1cf192b0827",
+        "status": ""
+      },
+      "meta-virtualization": {
+        "head": "6e8e75775f1c73c7d5e8ffa9b1eb6040f7d10819",
+        "status": ""
+      },
+      "poky": {
+        "head": "9517df0a9af21f1e0f9d6ba5a78c5ae1d7c83184",
+        "status": ""
+      }
+    },
+    "sourceFiles": [
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/conf/layer.conf",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/conf/layer.conf",
+        "sha256": "8ab35017dd9cde5697fdb9acf7b75c06aeb9194f32966a197f79fea60f7c85f4",
+        "bytes": 386,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-camera-access-platform/aos-camera-access-platform_0.1.0.bb",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-aos/aos-camera-access-platform/aos-camera-access-platform_0.1.0.bb",
+        "sha256": "c810e7326c2af31920af511f35090a5676c23c38fdd8d3dc9d0867ca1cf0562d",
+        "bytes": 609,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-deprov/aos-deprov.bbappend",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-aos/aos-deprov/aos-deprov.bbappend",
+        "sha256": "1093c23765b414665d50140bcc87cd646688a102e705e2dad5e65381ace0bd28",
+        "bytes": 135,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-deprov/files/clearhsm.sh",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-aos/aos-deprov/files/clearhsm.sh",
+        "sha256": "d8109c5b548761f61108fec355fe78953a050acb1387ce8c2ce96bed779c4f70",
+        "bytes": 430,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-iamanager/aos-iamanager_git.bbappend",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-aos/aos-iamanager/aos-iamanager_git.bbappend",
+        "sha256": "9d86fde191d1194d4da6bf3bd9330434cf7651e708c5bf197811ce7611a463e4",
+        "bytes": 960,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-servicemanager/aos-servicemanager_git.bbappend",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-aos/aos-servicemanager/aos-servicemanager_git.bbappend",
+        "sha256": "79fe912dc2d1b69b90648050b0f36527b2a7e416be349866b41003d2b67c48d0",
+        "bytes": 3631,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-servicemanager/files/0001-monitoring-request-verbose-quota-output.patch",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-aos/aos-servicemanager/files/0001-monitoring-request-verbose-quota-output.patch",
+        "sha256": "e8a988b7d4357cde077ceb71e908d9c362a1149b301fa21ec09af82710744d61",
+        "bytes": 1031,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-setupdisk/aos-setupdisk.bbappend",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-aos/aos-setupdisk/aos-setupdisk.bbappend",
+        "sha256": "1093c23765b414665d50140bcc87cd646688a102e705e2dad5e65381ace0bd28",
+        "bytes": 135,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-aos/aos-setupdisk/files/aosdisk_secondary.cfg",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-aos/aos-setupdisk/files/aosdisk_secondary.cfg",
+        "sha256": "321acf541232b0c65686353e1ea95f16e6dbf8dd718b57b8e266cf96fa380d29",
+        "bytes": 187,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/images/files/jetson-layout.py",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/images/files/jetson-layout.py",
+        "sha256": "b11887e4db3b80c32f396d35f5d1b78613c254d936db55edbe11ea2520a0141d",
+        "bytes": 1909,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/images/files/jetson-nvme-profile.py",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/images/files/jetson-nvme-profile.py",
+        "sha256": "e241576afa0f172999114c550ddf65a60f2272c499f6339ff2d1ec9f44d29ee5",
+        "bytes": 4930,
+        "ownerWorktreeComparison": "use retained archive; missing or different in compared tree"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/images/jetson-image-aos.bb",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/images/jetson-image-aos.bb",
+        "sha256": "39e9672af3d0818962e6c48b97cd5fa9e31b18a8a7ffb3823a2254bae745d7ec",
+        "bytes": 5777,
+        "ownerWorktreeComparison": "use retained archive; missing or different in compared tree"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/images/jetson-image-base.bb",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/images/jetson-image-base.bb",
+        "sha256": "b66be274996c41d46fd2e74b8b63b9f3e15a82e0b3ec56e44b60ae597907e2ad",
+        "bytes": 661,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/20-jetson-ethernet.network",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/20-jetson-ethernet.network",
+        "sha256": "d4578dad9b9cfc3133cb9ad7b2f59aeb095abf08f0d63997d22dda273aa0b62d",
+        "bytes": 207,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/20-jetson-nfs-network.conf",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/20-jetson-nfs-network.conf",
+        "sha256": "ee5829308a4ab0f878e2b58167b2e6d06178d1b996db52df8dee3ef179a39a15",
+        "bytes": 218,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/aos-storage.conf",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/aos-storage.conf",
+        "sha256": "2f384fc65e4ae4ec2557097665c8144aedcd26a3b76818aa9c21489e6af3e813",
+        "bytes": 267,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-label.service",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-label.service",
+        "sha256": "b3b8d1dbc1cde40b8da91105d94bc71a4e6f28f95ed641313a6037d1deb9a5c0",
+        "bytes": 507,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-open",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-open",
+        "sha256": "9360079c856b88e947b452ca36a18c544abcbd5da3393f8e522d3b8dd014e074",
+        "bytes": 450,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-open.service",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-open.service",
+        "sha256": "e3c7c9ee9683168285da5dc1bfecb0ed537e55bbfb4472cb7a929bff434a1ce7",
+        "bytes": 538,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-unlock",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-aos-unlock",
+        "sha256": "77dfc678b98aa10ab9d2d78b1f94f0feb02cefc4b4f647e4acf864094aa3d864",
+        "bytes": 450,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-camera-order.conf",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-camera-order.conf",
+        "sha256": "e69a775b0e8c0baf67f4dc6019e8502fca1c4c73878e9e3ac5424ecdec441a47",
+        "bytes": 168,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-retained-state-check",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-retained-state-check",
+        "sha256": "923797e41151045caf7387317926f0efb38bdb7acb5aec3b2a01ece248a85dcb",
+        "bytes": 419,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-retained-state.service",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-retained-state.service",
+        "sha256": "e8b7b8577afe17aef11023a578f33fb2d446bc0fa62acba552d7751648651a77",
+        "bytes": 504,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-volume-order.conf",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-volume-order.conf",
+        "sha256": "6b5c972f965cecf5a741240cbfed84fae93fbddc1bb130c53866e3642c568899",
+        "bytes": 158,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-volumes-label.service",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/jetson-volumes-label.service",
+        "sha256": "c46d4de3fce42261158f6da288ed0ebf6dd7f119fb6bb81a7369d0bde9ac906a",
+        "bytes": 536,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/softhsm2.conf",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/softhsm2.conf",
+        "sha256": "afc8e06ac74bee5057d63364310cd4d8b92d468c17dbc62b5661ab62b34d1824",
+        "bytes": 204,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/var-aos.mount",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/var-aos.mount",
+        "sha256": "2d53ee19d472690ccc8c8a096dc3d619e8e44128591010a56465aa9d6eed7cab",
+        "bytes": 338,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/var-lib-softhsm.mount",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/var-lib-softhsm.mount",
+        "sha256": "f6b43c564f33c704b32f7b9c0d117ef3ffb5b3e867787e7ff7283e1b4b14236a",
+        "bytes": 351,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/vision-resources.cfg",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/vision-resources.cfg",
+        "sha256": "71b1620115d3c27366585c5ab438c717e7e58981128acfcc40ec1a7faa4a0f42",
+        "bytes": 2504,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-node/jetson-node.bb",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/jetson-node.bb",
+        "sha256": "143ed1066e70970ee481c0bf0ad4e6a34416391fc59f92c548a3efa906cf91bc",
+        "bytes": 4316,
+        "ownerWorktreeComparison": "use retained archive; missing or different in compared tree"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-vision-platform/files/jetson_vision_consumer.cil",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-vision-platform/files/jetson_vision_consumer.cil",
+        "sha256": "41edb2dd774d9e546eb07d7e7e37a086e4cf1fa1c1dc90b08c055f99ba52a238",
+        "bytes": 680,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-core/jetson-vision-platform/jetson-vision-platform.bb",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-vision-platform/jetson-vision-platform.bb",
+        "sha256": "f76776bdafe03aadf856dbc0ff13a6be362661d4a80e4f821e0166b2d80d5c69",
+        "bytes": 1418,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-kernel/linux/files/aos-secondary.cfg",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-kernel/linux/files/aos-secondary.cfg",
+        "sha256": "d0557858a94d0752e2a946c4f725db8500d69b9d0abf9174482f5d4d749e8c3b",
+        "bytes": 1031,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-kernel/linux/linux-jammy-nvidia-tegra_%.bbappend",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-kernel/linux/linux-jammy-nvidia-tegra_%.bbappend",
+        "sha256": "a353d1cc9d67ecd4e932d28fb0527ff570387fc3f064726b6a00b632d067c862",
+        "bytes": 180,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-security/refpolicy/files/0001-mount-allow-configfs-directory-getattr.patch",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-security/refpolicy/files/0001-mount-allow-configfs-directory-getattr.patch",
+        "sha256": "32a67671396934526a29c1daf5eae8d603dd348a0a3474663640d578357b91de",
+        "bytes": 1194,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-security/refpolicy/refpolicy-aos_%.bbappend",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-security/refpolicy/refpolicy-aos_%.bbappend",
+        "sha256": "0cd3eaa2417e301cdaba74db8eb4f4d301a53a2302c53a099a7c3ffb1a1c9a09",
+        "bytes": 898,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "platform/jetson/meta-aos-jetson/recipes-support/vim/vim_%.bbappend",
+        "archivePath": "integration/platform/jetson/meta-aos-jetson/recipes-support/vim/vim_%.bbappend",
+        "sha256": "8b272c145cb07fdbcc2ee1b8a88d8c5e2477fda1a1cc9a3e2e2e4f60003b6024",
+        "bytes": 269,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/build/jetson_delivery.py",
+        "archivePath": "integration/tools/build/jetson_delivery.py",
+        "sha256": "f115b552b43add1fc3bb9dd775c9942ef5d039d82e393e9d93d81981fb949d32",
+        "bytes": 23712,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/build/jetson_nvme_candidate.py",
+        "archivePath": "integration/tools/build/jetson_nvme_candidate.py",
+        "sha256": "95f25625097f33030c5ccf03c310d956baa94b690776e7e5c163eb0891ff05bd",
+        "bytes": 12083,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/build/jetson_nvme_guest.py",
+        "archivePath": "integration/tools/build/jetson_nvme_guest.py",
+        "sha256": "ed1ba1950208a70ec45e02f9a637e76f7b4ab91feeec5cb5f016b65700adecc2",
+        "bytes": 13225,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/build/jetson_nvme_media.py",
+        "archivePath": "integration/tools/build/jetson_nvme_media.py",
+        "sha256": "22200383a490a186afa6b2db3a1296c104c889df93d5e3cfc6dd7ab610ab1a7b",
+        "bytes": 14195,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/integration/jetson-vision-perception/README.md",
+        "archivePath": "integration/tools/integration/jetson-vision-perception/README.md",
+        "sha256": "dad61e4a6d3c1af52abbd28c75a2ee64fa7c9057c59fc7187f370d00ac7265f4",
+        "bytes": 3922,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/integration/jetson-vision-perception/build-fp16-plans.py",
+        "archivePath": "integration/tools/integration/jetson-vision-perception/build-fp16-plans.py",
+        "sha256": "40de4505cae8bfe40fcc1796e10e19562886197c4bb2f65fa21be65e89000173",
+        "bytes": 4435,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/integration/jetson-vision-perception/engine.cpp",
+        "archivePath": "integration/tools/integration/jetson-vision-perception/engine.cpp",
+        "sha256": "7da2cd3a4508aea0deb9f91e3922f19fc339e5f00f831307b15da5b63431a505",
+        "bytes": 7473,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/integration/jetson-vision-perception/install-profile.sh",
+        "archivePath": "integration/tools/integration/jetson-vision-perception/install-profile.sh",
+        "sha256": "400f3452a5fa687e18b3730cc2ae8224c6ab10eeb830347f461d6598f3449ea8",
+        "bytes": 1551,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/integration/jetson-vision-perception/launcher.c",
+        "archivePath": "integration/tools/integration/jetson-vision-perception/launcher.c",
+        "sha256": "f89d2efd7b6580d99839691bf50f53ae9647b37186d492f8ea7250fd5ebf6704",
+        "bytes": 744,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/integration/jetson-vision-perception/policy.cil",
+        "archivePath": "integration/tools/integration/jetson-vision-perception/policy.cil",
+        "sha256": "871e8e0b074cd1652831e7f2cca08fdc5f685dc9bccfdc101834d3ba1131dc83",
+        "bytes": 4580,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/integration/jetson-vision-perception/runtime-tensorrt.patch",
+        "archivePath": "integration/tools/integration/jetson-vision-perception/runtime-tensorrt.patch",
+        "sha256": "512ffcba034b5dec1c217f5043c2e965e4cb241272d00feddfdab3814990cdf8",
+        "bytes": 4571,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/integration/jetson-vision-perception/tensorrt_backend.py",
+        "archivePath": "integration/tools/integration/jetson-vision-perception/tensorrt_backend.py",
+        "sha256": "fb877e157e1f37e6955a6a98d09ee31cb76c79a32ffbe8612ef48474a35d755e",
+        "bytes": 4593,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/lab/artifact_lifecycle.py",
+        "archivePath": "integration/tools/lab/artifact_lifecycle.py",
+        "sha256": "5c4e0454d2064e7feac0610a624bbd3d735d32ec304fc3eb02e6a29a178d31ee",
+        "bytes": 12723,
+        "matchingGitCommit": "f20c467a14715a142d856c9e0436c46538047bc3"
+      },
+      {
+        "owner": "sdv-carplay",
+        "path": "tools/lab/run_qualification.py",
+        "archivePath": "integration/tools/lab/run_qualification.py",
+        "sha256": "b1047439649e56d3244879fd0800a9d7e422130d20d00a7b28dbdfeee32827c8",
+        "bytes": 14214,
+        "matchingGitCommit": "f20c467a14715a142d856c9e0436c46538047bc3"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "contracts/camera-access/jetson-native-profile.json",
+        "archivePath": "platform/contracts/camera-access/jetson-native-profile.json",
+        "sha256": "6cf97cae5e7f9dd6e3abbf317bd7eda9a52ac6552619f7c4be5446be2d7e7a9c",
+        "bytes": 1006,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "contracts/camera-access/native-profile.json",
+        "archivePath": "platform/contracts/camera-access/native-profile.json",
+        "sha256": "dfcabe998035670d4d597bf6ce0acfc4abf2e28dcc02a38936992bde7f6dd03b",
+        "bytes": 2481,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "contracts/camera-access/native-services-profile.json",
+        "archivePath": "platform/contracts/camera-access/native-services-profile.json",
+        "sha256": "796bd127cc2354d569f85c8689f8f8f168ab817287bd3c2ac738d4d9780d58f2",
+        "bytes": 837,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "contracts/camera-access/profile.json",
+        "archivePath": "platform/contracts/camera-access/profile.json",
+        "sha256": "1de8e3a48e97a6aaf27cdfbb615527562736940c363687218e9560138a116bfe",
+        "bytes": 1866,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "contracts/camera-access/store.v1.json",
+        "archivePath": "platform/contracts/camera-access/store.v1.json",
+        "sha256": "441b043142c67ae70f7f88554e873964d3ea04d35734b2659b7cd7186cc76341",
+        "bytes": 1392,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "contracts/camera-access/vision-exchange-source.json",
+        "archivePath": "platform/contracts/camera-access/vision-exchange-source.json",
+        "sha256": "9bb6996438d1ef1095bb7426e9c3cfdd04cf3de4d6f48992ad25a4f4ddfc13e6",
+        "bytes": 837,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/aos-camera-access-platform_0.1.0.bb",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/aos-camera-access-platform_0.1.0.bb",
+        "sha256": "44e61c0351df7ef51b01eaf6ae1e45ae57f4560855efd8563233da627f1a285a",
+        "bytes": 6623,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/30-aos-camera-access.conf",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/30-aos-camera-access.conf",
+        "sha256": "234686b370744ecd4a7d4e18b7a3ccdfaac345e93bd1b0750032a1a0e7f7fd6b",
+        "bytes": 175,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/36-vision-image-storage.conf",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/36-vision-image-storage.conf",
+        "sha256": "84c4da4aa481b6b249b2612a5bb3e53d4c45777f9d889e4f5f6cdf44990c9583",
+        "bytes": 169,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-bootstrap.service",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-bootstrap.service",
+        "sha256": "8be2a104b88faf091110e6cf3250ffb829b1c1f7636c8418b5fe8ec6495af495",
+        "bytes": 534,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-health",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-health",
+        "sha256": "2679594da65d42b65dd5a6e369bc540c9f139ac44ec702246aa162f623565b9a",
+        "bytes": 1322,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-launcher.c",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-launcher.c",
+        "sha256": "e15903bfc61de9f17d43ec20788bef427a1cc7497cabcefd6ade6089f5245cbb",
+        "bytes": 2237,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-loop.c",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-loop.c",
+        "sha256": "5f7eb1ac8db4be77e726a59b49f5cf0c1a8cfa865691ed4aa059d5febe6faf0c",
+        "bytes": 8883,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-loop.conf",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-loop.conf",
+        "sha256": "49a26d6a06da29a8fabdafc3a80fe70c07820d336471cfc4c1d738c48f6e3399",
+        "bytes": 86,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-selftest@.service",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-selftest@.service",
+        "sha256": "097186e4ddfd79a2e99c6b0a7bf0bb05a1b84407eec5090808b2482abd349655",
+        "bytes": 493,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-attach.service",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-attach.service",
+        "sha256": "887ee5d017fb0fc55aeae6a3b04dbf5c79aad6ba25e0cb1d58cbdc16b45a7153",
+        "bytes": 1098,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-check",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-check",
+        "sha256": "11bdd38f34b1c3def15886ffdddb4464ddac89bcd1aa98a2545cd890a665c208",
+        "bytes": 5169,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-layout",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-layout",
+        "sha256": "b6ecab8cc1d882d393c7393542079fb94654b5ca28627665a7d4995b5bce60c3",
+        "bytes": 1701,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-layout.service",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-layout.service",
+        "sha256": "c6ae062d139c7b6c8c8cd2ebf960607c3e82a0699b2475910938b93a078bc1ec",
+        "bytes": 830,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-prepare",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-prepare",
+        "sha256": "85250546606afd232509dd7e3429249fed4bdf97d5d1146cf72bf39a5aafb712",
+        "bytes": 9006,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-prepare.service",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store-prepare.service",
+        "sha256": "26ff9d1515ab5177e6dd182870e097e1c2d6ccb69db81bf422fb7942d4411f01",
+        "bytes": 915,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store.mount",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access-store.mount",
+        "sha256": "2860b8b21b312e476bd46a2957530b9ebbbe3a3357dc9154a8aefe24e7a1c6a5",
+        "bytes": 589,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access.conf",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access.conf",
+        "sha256": "76668389cd70dc93df2beba348ae872bee56c9d2010c36da4378a06bf42c2e1c",
+        "bytes": 363,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access.service",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-access.service",
+        "sha256": "ae5feab9bdf80515256ffdff675850b742968c4453415c214fd6a3481f995e30",
+        "bytes": 1247,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-ingress-launcher.c",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-ingress-launcher.c",
+        "sha256": "b2963a415f7f6cc0d6c202dbe8db1b78b859e9f2b84ea5bced99936e46844977",
+        "bytes": 1564,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-ingress.service",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-camera-ingress.service",
+        "sha256": "ad476ea87eb1e2b65ff15e4e6a4184792e1c7fe417a962888f0ec761b5ce83a5",
+        "bytes": 1075,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-vision-exchange.conf",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/aos-vision-exchange.conf",
+        "sha256": "0f8efe5b6bf0f8d86e545a3ea6d5746c28c2eccbfa28b8a7b394726a831d2c5d",
+        "bytes": 578,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/camera-store.conf",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform/files/camera-store.conf",
+        "sha256": "53ef202ecbed735d67e4f9d4515884119a672e907995450184151628b31946f8",
+        "bytes": 581,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/aos-servicemanager_git.bbappend",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/aos-servicemanager_git.bbappend",
+        "sha256": "e591ffbabb282ec9cde1374ab4816710a2b9138480ff136390f54e5e910c2219",
+        "bytes": 4442,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0001-add-production-systemd-slot-component-runtime.patch",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0001-add-production-systemd-slot-component-runtime.patch",
+        "sha256": "3992f9a740eb084f46035d2de2d45b4943e2aecfdba4062414728a69e9798998",
+        "bytes": 4187,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0001-add-production-systemd-slot-component-runtime.patch.license",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0001-add-production-systemd-slot-component-runtime.patch.license",
+        "sha256": "204178a266d9c6f5e925d14f4d2cf5305c9cf8476ae30517e9abe2d824e4f747",
+        "bytes": 76,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0002-idempotent-service-container-teardown.patch",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0002-idempotent-service-container-teardown.patch",
+        "sha256": "807e11ca16f1eb93bd4a52933c1247a2da52782c6f716517ead4dd2b9601e6f9",
+        "bytes": 19947,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0002-idempotent-service-container-teardown.patch.license",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0002-idempotent-service-container-teardown.patch.license",
+        "sha256": "204178a266d9c6f5e925d14f4d2cf5305c9cf8476ae30517e9abe2d824e4f747",
+        "bytes": 76,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0003-mainline-service-replacement.patch",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0003-mainline-service-replacement.patch",
+        "sha256": "81d88ddfb19d534bb6ee3662019cd980ff0412ff8cfb86046cdfb85802c5d7cb",
+        "bytes": 16333,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0003-mainline-service-replacement.patch.license",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0003-mainline-service-replacement.patch.license",
+        "sha256": "204178a266d9c6f5e925d14f4d2cf5305c9cf8476ae30517e9abe2d824e4f747",
+        "bytes": 76,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0004-preserve-async-instance-status.patch",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0004-preserve-async-instance-status.patch",
+        "sha256": "5b76add0b6a99e3c41b727de0136faca34c7c1bd71f15d89997b35e31fbdb657",
+        "bytes": 15008,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0004-preserve-async-instance-status.patch.license",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/0004-preserve-async-instance-status.patch.license",
+        "sha256": "204178a266d9c6f5e925d14f4d2cf5305c9cf8476ae30517e9abe2d824e4f747",
+        "bytes": 76,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/40-aos-demo-service-inputs.conf",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/40-aos-demo-service-inputs.conf",
+        "sha256": "6faddb54c55541270fff3c275919b63db6888fa35f3c0b241e51c3be4409cb0a",
+        "bytes": 407,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/aos-demo-service-inputs.py",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/aos-demo-service-inputs.py",
+        "sha256": "13eaf424af56a2d172714c5aff7d1122b7e8824b755a634c1d3054d17a335203",
+        "bytes": 14489,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/resources-demo-services.cfg",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/resources-demo-services.cfg",
+        "sha256": "b42ad1dca1e9a79cecdcf39e548ba1f133a50bf2f37287022231d633e875b447",
+        "bytes": 699,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/resources.cfg",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/resources.cfg",
+        "sha256": "d8288ef393b57ff07af8f12e774879f13696b731b04f768087927ffb205b9735",
+        "bytes": 843,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/sm.cfg",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/sm.cfg",
+        "sha256": "6b1f378886d3c0780a0c02b95cf0ddf035a8c356847ffd3b047ee25464abc34a",
+        "bytes": 3458,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/CMakeLists.txt",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/CMakeLists.txt",
+        "sha256": "27b5ab171c25b648c36539a819f9b67787efa9095f740c9e50c7b3dbca38d1f2",
+        "bytes": 954,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/config.cpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/config.cpp",
+        "sha256": "328a99d338e6200da9a7dd15d9dea68fef2a80a1d41d76b8659d3271eabb66b1",
+        "bytes": 9346,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/config.hpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/config.hpp",
+        "sha256": "d20cec32647f16a86d0e912661ef5b733a6fffde040d41231baf91adec7503c2",
+        "bytes": 1368,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/pocovisstransport.cpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/pocovisstransport.cpp",
+        "sha256": "741cb189cfd07da6bc5f7ba0b60c2f9d786a9c27f3c8347f2c3dd7ae1f528635",
+        "bytes": 12269,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/providerarchive.hpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/providerarchive.hpp",
+        "sha256": "6bbed2b9381e4328871e61266bbf729dee9216109e64b979a156653561b16942",
+        "bytes": 11224,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/providerprofile.cpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/providerprofile.cpp",
+        "sha256": "e25844bc6ae2aec0b76dadc4dbf4a6c26364db7dd1d73139e0517e272c24c591",
+        "bytes": 1855,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/providerprofile.hpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/providerprofile.hpp",
+        "sha256": "c8227fbf942dc7d07915284a987d7fe0f825ee1558bd834cb5e1ecd717115da7",
+        "bytes": 1466,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/runtime.cpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/runtime.cpp",
+        "sha256": "086041dcc462ac51c81deb88076f30b8c52b6c0605b287779c46efd79133ae53",
+        "bytes": 81054,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/runtime.hpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/runtime.hpp",
+        "sha256": "6187c7a00ff3e63a5b5e6244569c1b2520e161a6bce5f6778affcf19d614a1ec",
+        "bytes": 7315,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/safestop.cpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/safestop.cpp",
+        "sha256": "14cd701d1067ba5a93aaeeee59eda6bc529b3c9b3dc84303837ab17829120455",
+        "bytes": 3769,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/safestop.hpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/safestop.hpp",
+        "sha256": "05cfdd96c7e2768b19ce2274390bde578b700d13109cba496275413f9ca1c131",
+        "bytes": 3638,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/CMakeLists.txt",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/CMakeLists.txt",
+        "sha256": "8c2c38988e77af8b7913128db55e85c6e6f325ce1182e33d62eb5948824371f5",
+        "bytes": 557,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/providerarchive.cpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/providerarchive.cpp",
+        "sha256": "f12547d6d7af0976ea1b41391ba54c3f1bc8d40804778103929e281256495e55",
+        "bytes": 8073,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/runtime.cpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/runtime.cpp",
+        "sha256": "cce7c2f54896d3283127e730840eb020326f8b1eadff21be26c2470c730c9dff",
+        "bytes": 78921,
+        "ownerWorktreeComparison": "matches local file, not in compared HEAD"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/safestop.cpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/safestop.cpp",
+        "sha256": "e72968dd748bc87b80904c549600c8e3003306f65a048122b9f57bdf202b500c",
+        "bytes": 8418,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/vissvehiclestate.cpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/tests/vissvehiclestate.cpp",
+        "sha256": "2ef9a98d2756ec46212f77cdd49c2d999e8b16f64f08a87833e42b8afe9880b9",
+        "bytes": 11044,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/vissvehiclestate.cpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/vissvehiclestate.cpp",
+        "sha256": "90d164e7bafc181333d8fa616f5d127babc9c49cee0fb22250daf9b8e132c368",
+        "bytes": 12428,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/vissvehiclestate.hpp",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/vissvehiclestate.hpp",
+        "sha256": "ca3bf4c495e4aa5d278d7e5c21399c65f96ded34c97f4a006d122f5556f8f7e1",
+        "bytes": 2921,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/0001-corenetwork-label-aos-kuksa-iam-port.patch",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/0001-corenetwork-label-aos-kuksa-iam-port.patch",
+        "sha256": "d3120a9458338df63402cde62c2f96e86bd8428576585dfb764c08586fef171c",
+        "bytes": 1307,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_auth_compat.fc",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_auth_compat.fc",
+        "sha256": "a6431e936cf8cce48658a481a0ad33bee78077ff94c2f75a63f59e5b9e7f80e0",
+        "bytes": 991,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_auth_compat.if",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_auth_compat.if",
+        "sha256": "836ebbd4b9662fbd1066eaf004644bd8ed5d4e353592c5d0c48810c1363904fa",
+        "bytes": 693,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_auth_compat.te",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_auth_compat.te",
+        "sha256": "46ffef7bd88644c79cd2b2aa919a9572e17456417e9bab30ae5e647c095e9cd0",
+        "bytes": 7186,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_factory_integration.fc",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_factory_integration.fc",
+        "sha256": "0d39e62199dc173a06953bca87f3225a4e82d42854460e6592b38c53fcad19ff",
+        "bytes": 527,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_factory_integration.if",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_factory_integration.if",
+        "sha256": "c171c23067e874690dad41c030c225ee0340a6a6a4bc0459615aa63f9d338ce4",
+        "bytes": 520,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_factory_integration.te",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/aos_kuksa_factory_integration.te",
+        "sha256": "302e03efeac90c32a61548be5fa19640457343f92031c968921468ccafe18fd1",
+        "bytes": 4314,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_access.fc",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_access.fc",
+        "sha256": "22bd3e9e58a8a089acfc3989aa8ad3b3bd865793c5b6c4960d2a584944caac38",
+        "bytes": 978,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_access.if",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_access.if",
+        "sha256": "9dc8d580b3a286caaac85c772b8907a762dbf0274dfca567df28f0e869062689",
+        "bytes": 149,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_access.te",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_access.te",
+        "sha256": "01a76017f3d77b06cb344ad9c7c743e5e91ddc00bd5e88dbc38e7e1977b5b572",
+        "bytes": 6268,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_ingress.fc",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_ingress.fc",
+        "sha256": "40d5329849bfe56a9fb68a64835b3a78c6ef5888393b3b6a692a286e3e9b39aa",
+        "bytes": 290,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_ingress.if",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_ingress.if",
+        "sha256": "97884b03871348a4f7e1725a55707839c381fa676bef88a8a41d0f013893f82c",
+        "bytes": 229,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_ingress.te",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/camera_ingress.te",
+        "sha256": "1748fb2a9d6c2b1ed41c628c1a93b394e6b81be61c5d6362e2150bf312e7c682",
+        "bytes": 2528,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/vehicle_data_provider.fc",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/vehicle_data_provider.fc",
+        "sha256": "cab740101e86c8ab15f935bc676742f01cb76832fb4c9751e5951dcb5bc43722",
+        "bytes": 806,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/vehicle_data_provider.if",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/vehicle_data_provider.if",
+        "sha256": "f732767e9f11cfbd630257c0b84b6bf8a8f55c78347bac9b2c4cdf2c04d26f3a",
+        "bytes": 735,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "meta-aos-vehicle-platform/recipes-security/refpolicy/files/vehicle_data_provider.te",
+        "archivePath": "platform/meta-aos-vehicle-platform/recipes-security/refpolicy/files/vehicle_data_provider.te",
+        "sha256": "91ca00da5fd7b95fe8f321f9ae0b1e95d2a60cd7f8430e60e31a4a627cd2d5f5",
+        "bytes": 6908,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "tests/fixtures/vision-native-exchange/aos-vision-exchange-launcher.c",
+        "archivePath": "platform/tests/fixtures/vision-native-exchange/aos-vision-exchange-launcher.c",
+        "sha256": "da2ab15ae53d5b8327d24be92faecd48645e4f7df82ba410e77779be126a03a7",
+        "bytes": 1797,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "tests/fixtures/vision-native-exchange/aos-vision-exchange.service",
+        "archivePath": "platform/tests/fixtures/vision-native-exchange/aos-vision-exchange.service",
+        "sha256": "5c655e7e40b9fa82be4ea6840e784bab85daff795acfe7417b18a947ce5ecabb",
+        "bytes": 1200,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "tests/fixtures/vision-native-exchange/vision_exchange.fc",
+        "archivePath": "platform/tests/fixtures/vision-native-exchange/vision_exchange.fc",
+        "sha256": "3ea355195cb26e3764dbc46a2560427b549ce14aab20ee218c1d5f8389a7f92d",
+        "bytes": 518,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "tests/fixtures/vision-native-exchange/vision_exchange.if",
+        "archivePath": "platform/tests/fixtures/vision-native-exchange/vision_exchange.if",
+        "sha256": "f2950b6d2aa93d34a0c1427f86ca3e7cc7c4372e581a86c0dc97d912741f4a55",
+        "bytes": 158,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "aos-vehicle-platform",
+        "path": "tests/fixtures/vision-native-exchange/vision_exchange.te",
+        "archivePath": "platform/tests/fixtures/vision-native-exchange/vision_exchange.te",
+        "sha256": "b2918249a6e4612458e69eae45c669d15143c734ca5ba2f5df18859c654ecef9",
+        "bytes": 2563,
+        "matchingGitCommit": "b4aaac446ff420a56c6111d23fb95719e20c804d"
+      },
+      {
+        "owner": "vision-pilot-services",
+        "path": "apps/common/launcher.c",
+        "archivePath": "vision/apps/common/launcher.c",
+        "sha256": "a5869f5fa00c40347288af6c70c100e2875071d7b70f7ee6388a84132aeaeed5",
+        "bytes": 2113,
+        "matchingGitCommit": "a10c6f354866e5d3e839ee59a18344bb7cad96df"
+      }
+    ],
+    "externalAccessInputs": 1,
+    "accessHandling": "Keep board access provisioning separate from source control.",
+    "ownerTreesCompared": {
+      "sdv-carplay": "f20c467a14715a142d856c9e0436c46538047bc3",
+      "aos-vehicle-platform": "b4aaac446ff420a56c6111d23fb95719e20c804d",
+      "vision-pilot-services": "a10c6f354866e5d3e839ee59a18344bb7cad96df"
+    }
+  },
+  "outstanding": [
+    "Import approved source-only files into their owning repositories and pin the new commits in a supplemental integration tag.",
+    "Bind the complete recipes, toolchain, model inputs, boot media and guest build inputs to their exact receipts; qualify clean builds of both boards.",
+    "Historic tag index verifies tag identities and manifest contents only. Historical reproducibility requires per-release closure and restoration checks.",
+    "Runtime credentials and board-specific persistent state are provisioned separately. Restricted SDKs, model artifacts and signed binaries need stable versioned external storage."
+  ],
+  "jetsonTensorRTIntegration": {
+    "scope": "Current first-party development sources in the hardware integration owner. Their direct build identity for the complete deployed Perception package is unproved.",
+    "owner": "sdv-carplay",
+    "files": [
+      {
+        "root": "lab",
+        "path": "sdv-carplay/tools/integration/jetson-vision-perception/README.md",
+        "sha256": "cadd1c1fb828c6affbb7c5cde679d83abacefaa808a8785b276dad5091e18763",
+        "bytes": 4800
+      },
+      {
+        "root": "lab",
+        "path": "sdv-carplay/tools/integration/jetson-vision-perception/build-fp16-plans.py",
+        "sha256": "40de4505cae8bfe40fcc1796e10e19562886197c4bb2f65fa21be65e89000173",
+        "bytes": 4435
+      },
+      {
+        "root": "lab",
+        "path": "sdv-carplay/tools/integration/jetson-vision-perception/engine.cpp",
+        "sha256": "7da2cd3a4508aea0deb9f91e3922f19fc339e5f00f831307b15da5b63431a505",
+        "bytes": 7473
+      },
+      {
+        "root": "lab",
+        "path": "sdv-carplay/tools/integration/jetson-vision-perception/install-profile.sh",
+        "sha256": "400f3452a5fa687e18b3730cc2ae8224c6ab10eeb830347f461d6598f3449ea8",
+        "bytes": 1551
+      },
+      {
+        "root": "lab",
+        "path": "sdv-carplay/tools/integration/jetson-vision-perception/launcher.c",
+        "sha256": "f89d2efd7b6580d99839691bf50f53ae9647b37186d492f8ea7250fd5ebf6704",
+        "bytes": 744
+      },
+      {
+        "root": "lab",
+        "path": "sdv-carplay/tools/integration/jetson-vision-perception/policy.cil",
+        "sha256": "871e8e0b074cd1652831e7f2cca08fdc5f685dc9bccfdc101834d3ba1131dc83",
+        "bytes": 4580
+      },
+      {
+        "root": "lab",
+        "path": "sdv-carplay/tools/integration/jetson-vision-perception/runtime-tensorrt.patch",
+        "sha256": "9271202d370f409c1a5b55d2e99ccae178214d9292030b4184e62abc571bb079",
+        "bytes": 9500
+      },
+      {
+        "root": "lab",
+        "path": "sdv-carplay/tools/integration/jetson-vision-perception/tensorrt_backend.py",
+        "sha256": "fb877e157e1f37e6955a6a98d09ee31cb76c79a32ffbe8612ef48474a35d755e",
+        "bytes": 4593
+      }
+    ]
+  }
+}
