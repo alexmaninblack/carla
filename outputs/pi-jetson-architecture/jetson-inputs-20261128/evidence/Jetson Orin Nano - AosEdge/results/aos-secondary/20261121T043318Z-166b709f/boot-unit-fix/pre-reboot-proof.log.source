@@ -1,0 +1,10 @@
+Unmanaged=yes
+ActiveState=inactive
+ConditionResult=no
+active
+active
+active
+2: enP8p1s0    inet 192.168.247.5/24 brd 192.168.247.255 scope global enP8p1s0\       valid_lft forever preferred_lft forever
+default via 192.168.247.254 dev enP8p1s0 
+192.168.247.1:/srv/sdv-netboot/jetson/aos-36.5.2/20261121T043318Z-166b709f/root nfs
+3ac66646-50fa-4dbb-9f56-a67400c40eaa

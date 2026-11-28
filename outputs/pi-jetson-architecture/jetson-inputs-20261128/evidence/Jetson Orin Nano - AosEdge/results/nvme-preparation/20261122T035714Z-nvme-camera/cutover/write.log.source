@@ -1,0 +1,11 @@
+Running as unit: jetson-nvme-write.service; invocation ID: a24f260af98e464faa4ed428f755bc0f
+{"erase": "PASS", "device": "/dev/nvme0n1"}
+{"seed": "PASS", "gpt": "PASS"}
+{"partition": "APP", "bytes_verified": 17179869184, "populated_bytes": 3449835520}
+{"partition": "aos-data", "bytes_verified": 1073741824, "populated_bytes": 11112448}
+{"partition": "aos-store", "bytes_verified": 68719476736, "populated_bytes": 3125542912}
+{"write": "PASS"}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 9min 45.324s
+CPU time consumed: 6min 20.431s

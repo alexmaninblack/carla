@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "Jetson direct NVMe boot and local service autostart",
+  "stage": "NVME_ACTIVE",
+  "first_boot_id": "875f2c1d-5e18-4362-aed0-55c0d27d83b6",
+  "verified_restart_boot_id": "e6d0a174-b625-4757-a276-3d07c8b71d4d",
+  "ssd_model": "KBG50ZNS256G KIOXIA",
+  "ssd_serial": "Z2NPG4SLQMYK",
+  "physical_media_written": true,
+  "migrated_bytes_verified": 86973087744,
+  "jetson_booted_from_nvme": true,
+  "nfs_mounts": [],
+  "selinux": "Enforcing",
+  "node_id": "4bbfbb0b4c2b443ead8e9089dd081e56",
+  "unit_id": "3d1cc8ac-791d-4465-ac5f-dad7aab13c78",
+  "unit_provisioning": "provisioned",
+  "unit_cloud_online_status": "Offline",
+  "main_service_connectivity": {
+    "8089": "timed out",
+    "8090": "[Errno 113] No route to host",
+    "8093": "timed out"
+  },
+  "vision": {
+    "Perception": {
+      "version": "0.2.5",
+      "inference": "TensorRT-10.3.0-FP32",
+      "pid": 1134
+    },
+    "Assessment": {
+      "version": "0.1.4",
+      "inference": null,
+      "pid": 1132
+    }
+  },
+  "firewall_boot_fix": "Wait for routable wired IPv4 before starting provisioning firewall",
+  "sd_fallback": "Independent SD primary, old NFS Aos entry no longer default",
+  "stand_main_changed": false,
+  "live_camera_rtsp_replay": "NOT_RUN"
+}

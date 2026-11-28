@@ -1,0 +1,121 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: MIT
+"""Stream approved public inputs; never build, mount, fetch or change owner Git."""
+import gzip
+import configparser
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+
+def emit(value):
+    print('INPUT-MEMBER ' + json.dumps(value), file=sys.stderr, flush=True)
+
+
+class Reader:
+    def __init__(self, stream):
+        self.stream = stream
+        self.digest = hashlib.sha256()
+
+    def read(self, size):
+        raw = self.stream.read(size)
+        self.digest.update(raw)
+        return raw
+
+
+def check(record):
+    path = Path(record['path'])
+    if not path.is_relative_to('/home/builder/jetson') or path.is_symlink():
+        raise ValueError('Unapproved or linked source path')
+    meta = path.stat()
+    if not stat.S_ISREG(meta.st_mode):
+        raise ValueError('Expected a regular input')
+    if (meta.st_ino, meta.st_size, meta.st_mtime_ns) != (
+            record['inode'], record['bytes'], record['mtimeNs']):
+        raise ValueError('Input identity changed since discovery: ' + str(path))
+    return path, meta
+
+
+def main():
+    if REQUEST['kind'] == 'source':
+        source = Path(REQUEST['path'])
+        if not source.is_relative_to('/home/builder/jetson'):
+            raise ValueError('Source repository outside retained Builder')
+        objects = source / 'objects' if (source / 'objects').is_dir() else source / '.git/objects'
+        with tempfile.TemporaryDirectory(prefix='jetson-source-export-') as temp:
+            repo = Path(temp)
+            subprocess.run(['git', 'init', '--bare', '--quiet', str(repo)], check=True)
+            (repo / 'objects/info/alternates').write_text(str(objects) + '\n')
+            (repo / 'info/attributes').write_text('* -export-ignore -export-subst\n')
+            def git(*args):
+                return subprocess.check_output(['git', '-c', 'gc.auto=0', '-C', str(repo), *args])
+            commit = git('cat-file', 'commit', REQUEST['head'])
+            if hashlib.sha1(b'commit ' + str(len(commit)).encode() + b'\0' + commit).hexdigest() != REQUEST['head']:
+                raise ValueError('Authentic source commit mismatch')
+            tree = git('rev-parse', REQUEST['head'] + '^{tree}').decode().strip()
+            modules = {}
+            spec = subprocess.run(['git', '-C', str(repo), 'show', REQUEST['head'] + ':.gitmodules'],
+                                  capture_output=True)
+            if spec.returncode == 0:
+                parser = configparser.ConfigParser()
+                parser.read_string(spec.stdout.decode())
+                modules = {parser[s].get('path'): parser[s].get('url') for s in parser.sections()}
+            links = []
+            for row in git('ls-tree', '-r', '-z', REQUEST['head']).split(b'\0'):
+                if not row:
+                    continue
+                meta, path = row.split(b'\t', 1)
+                mode, _, oid = meta.split()
+                if mode == b'160000':
+                    name = os.fsdecode(path)
+                    links.append(dict(path=name, commit=oid.decode(), url=modules.get(name)))
+            command = ['git', '-c', 'gc.auto=0', '-C', str(repo), 'archive', '--format=tar', REQUEST['head']]
+            with subprocess.Popen(command, stdout=subprocess.PIPE) as child:
+                with gzip.GzipFile(filename='', mode='wb', fileobj=sys.stdout.buffer, mtime=0, compresslevel=1) as out:
+                    while raw := child.stdout.read(4 * 1024**2):
+                        out.write(raw)
+                if child.wait():
+                    raise RuntimeError('Source archive failed')
+            emit(dict(path=str(source), head=REQUEST['head'], tree=tree,
+                      commitObject=commit.decode(), gitlinks=links))
+        return
+    records = REQUEST['files']
+    for record in records:
+        check(record)
+    if REQUEST['kind'] == 'file':
+        record = records[0]
+        path, before = check(record)
+        with path.open('rb') as stream:
+            reader = Reader(stream)
+            while raw := reader.read(4 * 1024**2):
+                sys.stdout.buffer.write(raw)
+        check(record)
+        emit(dict(path=str(path), sha256=reader.digest.hexdigest(), bytes=before.st_size))
+        return
+    compression = REQUEST.get('gzip', False)
+    stream = gzip.GzipFile(filename='', mode='wb', fileobj=sys.stdout.buffer, mtime=0, compresslevel=1) \
+        if compression else sys.stdout.buffer
+    with tarfile.open(fileobj=stream, mode='w|') as archive:
+        for record in records:
+            path, before = check(record)
+            name = str(path.relative_to(REQUEST['root']))
+            member = archive.gettarinfo(str(path), arcname=name)
+            member.uid = member.gid = 0
+            member.uname = member.gname = ''
+            with path.open('rb') as raw:
+                reader = Reader(raw)
+                archive.addfile(member, reader)
+            check(record)
+            emit(dict(path=name, sha256=reader.digest.hexdigest(), bytes=before.st_size,
+                      mode=oct(stat.S_IMODE(before.st_mode))))
+    if compression:
+        stream.close()
+
+
+main()

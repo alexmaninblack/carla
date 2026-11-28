@@ -1,0 +1,149 @@
+{
+  "partitiontable": {
+    "label": "gpt",
+    "id": "7A5292BC-20A1-45DB-B686-9DD81A7E12BA",
+    "device": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img",
+    "unit": "sectors",
+    "firstlba": 34,
+    "lastlba": 247499966,
+    "sectorsize": 512,
+    "partitions": [
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img1",
+        "start": 139372544,
+        "size": 108127423,
+        "type": "0FC63DAF-8483-4772-8E79-3D69D8477DE4",
+        "uuid": "F4B942DA-4616-4F76-A9B1-27DA45CE5EAB",
+        "name": "APP"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img2",
+        "start": 2048,
+        "size": 262144,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "D605C7CD-4D0F-4C0F-BB0D-3BF7D033F017",
+        "name": "A_kernel"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img3",
+        "start": 264192,
+        "size": 1536,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "2DF100E5-B8D3-45A5-AB68-C22074483BDE",
+        "name": "A_kernel-dtb"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img4",
+        "start": 266240,
+        "size": 64768,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "A854B358-0834-4685-BA14-72267D493BC0",
+        "name": "A_reserved_on_user"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img5",
+        "start": 331776,
+        "size": 262144,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "845BB3A1-E70C-48E5-8AB5-F4CABBFDF770",
+        "name": "B_kernel"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img6",
+        "start": 593920,
+        "size": 1536,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "AD8E0E27-B97E-47E1-AA0C-267C05539764",
+        "name": "B_kernel-dtb"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img7",
+        "start": 595968,
+        "size": 64768,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "7363D5E0-23E8-436F-BE85-47C3FA5DE765",
+        "name": "B_reserved_on_user"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img8",
+        "start": 661504,
+        "size": 163840,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "EE8BCECA-55ED-4207-883D-392629BC8238",
+        "name": "recovery"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img9",
+        "start": 825344,
+        "size": 1024,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "3677FC00-CCD2-4D8B-928E-98B0F9BA6295",
+        "name": "recovery-dtb"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img10",
+        "start": 827392,
+        "size": 131072,
+        "type": "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+        "uuid": "BDBCD782-E60F-4D56-84CB-995E2D700E2C",
+        "name": "esp"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img11",
+        "start": 958464,
+        "size": 163840,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "A21BFB61-F654-4478-8A56-926EC8FF1881",
+        "name": "recovery_alt"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img12",
+        "start": 1122304,
+        "size": 1024,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "EC74185E-0CE8-4EC8-9F83-8F36A42218B4",
+        "name": "recovery-dtb_alt"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img13",
+        "start": 1124352,
+        "size": 131072,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "78DE760F-7C93-4B60-A192-6CC7AA63FADB",
+        "name": "esp_alt"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img14",
+        "start": 1255424,
+        "size": 2097152,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "0FAFD42E-80DB-4C40-81BB-90535EF481D2",
+        "name": "aos-data"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img15",
+        "start": 3352576,
+        "size": 134217728,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "1F5D9172-0D7E-4AC4-8F18-AAA27E68AFDE",
+        "name": "aos-store"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img16",
+        "start": 137570304,
+        "size": 819200,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "032E0767-12A9-4B6A-92B2-A3E24F831BC1",
+        "name": "UDA"
+      },
+      {
+        "node": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/scratch/jetson-orin-nano-aoscore-nvme.img17",
+        "start": 138389504,
+        "size": 982016,
+        "type": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+        "uuid": "1234E878-0536-46B9-A58A-7FA98B047556",
+        "name": "reserved"
+      }
+    ]
+  }
+}

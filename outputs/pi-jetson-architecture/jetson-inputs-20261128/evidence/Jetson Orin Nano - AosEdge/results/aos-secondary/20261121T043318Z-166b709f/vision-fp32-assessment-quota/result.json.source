@@ -1,0 +1,95 @@
+{
+  "status": "EXCHANGE_ACCEPTED_AVAILABLE",
+  "recordingManifestSha256": "e61a0363326f19f4c5b8f4ea389a142644c632a2f8bc68ee7b99bcd2e5cd294b",
+  "perceptionVersion": "0.2.2",
+  "assessmentVersion": "0.1.3",
+  "assessmentDMIPS": 2000,
+  "cpuMax": "20000 100000",
+  "expiryMs": 1000,
+  "perceptionPairs": 8,
+  "observed": {
+    "WARMING": 2,
+    "AVAILABLE": 6
+  },
+  "accepted": {
+    "WARMING": 2,
+    "AVAILABLE": 6
+  },
+  "acceptedAvailable": [
+    {
+      "frame": 397,
+      "ageMs": 98.48067600250943,
+      "assessmentMs": 73.92599599552341,
+      "outputs": {
+        "lead": true,
+        "path": true,
+        "plan": false
+      }
+    },
+    {
+      "frame": 401,
+      "ageMs": 180.05140400055097,
+      "assessmentMs": 73.47683400439564,
+      "outputs": {
+        "lead": true,
+        "path": true,
+        "plan": false
+      }
+    },
+    {
+      "frame": 405,
+      "ageMs": 59.29053600266343,
+      "assessmentMs": 41.862814003252424,
+      "outputs": {
+        "lead": true,
+        "path": true,
+        "plan": false
+      }
+    },
+    {
+      "frame": 397,
+      "ageMs": 170.40563600312453,
+      "assessmentMs": 77.03852299891878,
+      "outputs": {
+        "lead": true,
+        "path": true,
+        "plan": true
+      }
+    },
+    {
+      "frame": 401,
+      "ageMs": 92.55160600150703,
+      "assessmentMs": 79.89984099549474,
+      "outputs": {
+        "lead": true,
+        "path": true,
+        "plan": false
+      }
+    },
+    {
+      "frame": 405,
+      "ageMs": 97.55211300216615,
+      "assessmentMs": 71.69672899908619,
+      "outputs": {
+        "lead": true,
+        "path": true,
+        "plan": false
+      }
+    }
+  ],
+  "previousFP32Assessment": {
+    "dmips": 250,
+    "availableAccepted": 0,
+    "medianAvailableAssessmentMs": 1301.4885480042722
+  },
+  "currentAssessmentMedianAvailableMs": 73.70141499995952,
+  "perceptionMedianMs": 561.1794554970402,
+  "assessmentCgroupDelta": {
+    "usage_usec": 6620074,
+    "user_usec": 4589081,
+    "system_usec": 2030993,
+    "nr_periods": 851,
+    "nr_throttled": 12,
+    "throttled_usec": 655987
+  }
+}

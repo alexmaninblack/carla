@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Make SD fallback boot the independent primary rather than stale Aos NFS."""
+import hashlib
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0,'/run/jetson-nvme-cutover')
+import runpy
+frozen=runpy.run_path('/run/jetson-nvme-cutover/jetson-cutover.py')['frozen']
+frozen()
+
+WORK=Path('/run/jetson-nvme-cutover')
+expected=Path('/sys/class/nvme/nvme0/serial').read_text().strip()
+assert expected=='Z2NPG4SLQMYK'
+efi=Path('/sys/firmware/efi/efivars')
+guid='-8be4df61-93ca-11d2-aa0d-00e098032b8c'
+raw=(efi/('BootOrder'+guid)).read_bytes()[4:]
+first=struct.unpack_from('<H',raw)[0]
+detail=(efi/(f'Boot{first:04X}'+guid)).read_bytes()[10:]
+assert 'Z2NPG4SLQMYK' in detail.decode('utf-16le',errors='replace').split(chr(0),1)[0]
+assert not (efi/('BootNext'+guid)).exists()
+mount=WORK/'sd'
+mount.mkdir(exist_ok=False)
+subprocess.run(['mount','/dev/mmcblk0p1',str(mount)],check=True,timeout=20)
+try:
+    cfg=mount/'boot/extlinux/extlinux.conf'
+    old=cfg.read_bytes()
+    oldhash=hashlib.sha256(old).hexdigest()
+    assert oldhash=='cea47f3e05954635d494bc77b583652926d390f124f5cb53021cf353a81ceff3'
+    updated,n=re.subn(rb'^DEFAULT jetson-aos$',b'DEFAULT primary',old,flags=re.M)
+    assert n==1
+    pending=cfg.with_name('extlinux.nvme-pending')
+    with pending.open('xb') as file:
+        file.write(updated)
+        mode=cfg.stat()
+        os.fchown(file.fileno(),mode.st_uid,mode.st_gid)
+        shutil.copystat(cfg,pending)
+        file.flush()
+        os.fsync(file.fileno())
+    pending.replace(cfg)
+    subprocess.run(['sync','-f',str(mount)],check=True,timeout=30)
+    print(json.dumps({'sd_fallback':'primary','original_config_sha256':oldhash,
+        'updated_config_sha256':hashlib.sha256(cfg.read_bytes()).hexdigest(),
+        'efi_first_option':f'{first:04X}'}),flush=True)
+finally:
+    subprocess.run(['umount',str(mount)],check=True,timeout=20)
+

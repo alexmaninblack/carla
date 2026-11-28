@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+directories.tokendir = /var/lib/softhsm/tokens
+objectstore.backend = file
+log.level = ERROR
+slots.removable = false

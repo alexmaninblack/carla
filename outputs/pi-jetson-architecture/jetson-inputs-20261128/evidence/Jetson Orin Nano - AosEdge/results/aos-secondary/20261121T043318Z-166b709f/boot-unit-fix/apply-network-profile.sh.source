@@ -1,0 +1,26 @@
+set -eu
+test "$(getenforce)" = Enforcing
+grep -qw 'boot=jetson-aos-nfs' /proc/cmdline
+grep -Fx 'Unmanaged=yes' /etc/systemd/network/20-jetson-ethernet.network
+test "$(findmnt -n -o FSTYPE --mountpoint /sys/kernel/config)" = configfs
+in=/home/developer/jetson-boot-unit-fix
+dir=/etc/systemd/system/systemd-network-generator.service.d
+cmp "$in/20-jetson-network-directory.conf" "$dir/20-jetson-network-directory.conf"
+cmp "$in/jetson-network-generator.conf" /etc/tmpfiles.d/jetson-network-generator.conf
+install -D -m 644 "$in/20-jetson-nfs-network.conf" "$dir/20-jetson-nfs-network.conf"
+restorecon -F "$dir/20-jetson-nfs-network.conf"
+rm -- "$dir/20-jetson-network-directory.conf" /etc/tmpfiles.d/jetson-network-generator.conf
+systemctl daemon-reload
+systemctl reset-failed systemd-network-generator.service
+systemctl start systemd-network-generator.service
+test "$(systemctl show systemd-network-generator.service -p ConditionResult --value)" = no
+test "$(systemctl show systemd-network-generator.service -p ActiveState --value)" = inactive
+systemctl show systemd-network-generator.service -p ConditionResult -p ActiveState
+systemctl is-active sys-kernel-config.mount aos-iam.service aos-sm.service
+failed=$(systemctl --failed --no-legend --plain)
+test -z "$failed" || printf '%s
+' "$failed"
+ip -4 -o addr show dev enP8p1s0
+ip -4 route show default
+findmnt -rn -o SOURCE,FSTYPE --mountpoint /run/jetson-nfs
+cat /proc/sys/kernel/random/boot_id

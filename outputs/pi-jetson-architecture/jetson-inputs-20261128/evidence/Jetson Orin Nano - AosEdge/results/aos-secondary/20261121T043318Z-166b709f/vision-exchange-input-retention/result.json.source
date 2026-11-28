@@ -1,0 +1,1787 @@
+{
+  "status": "CHECKED",
+  "recordingSha256": "a66ebce7df6901e621d3d17a206980a082c61620fb8ccbf07741863c70bbb18e",
+  "sourceSpanSeconds": 5.700000085,
+  "eligiblePairs": 45,
+  "perceptionVersion": "0.2.5",
+  "assessmentVersion": "0.1.4",
+  "perceptionDMIPS": 7000,
+  "assessmentDMIPS": 2000,
+  "ipoptCpuLimitMs": 30,
+  "exchangeExpiryMs": 1000,
+  "fp32EngineHashes": {
+    "autodrive": "16d0d4b5c60963f2f02f986aa4860cc0450c77969c1db2e36d9d7d0130c33b14",
+    "autosteer": "c02afc884daf8f0bbfc581ffbff9ba4bca99920553d6aa35776aa4fc9698f894",
+    "autospeed": "57fd990ce4d86e04d129e5482c72524e3395b31af7192129a4a3c9ec27609725"
+  },
+  "adapter": {
+    "coreSha256": "144c8a4bd968e9c1fcffc9832fa0a0411e8ca70bb821e92fa4ed6b697022b9fd",
+    "previousCoreSha256": "8bb6ee2f83a2e416424aee17dc893086e12235c3aac4fdf8feaceaa10fcec881",
+    "visualizationSha256": "e9636d728c7dc075c3565e9fe75dbd34d721249377ace9242c2c0426293d0a61",
+    "adapterSha256": "29cd57e9c776aa6a15aeae304b51a76848b8e0c54d3fea6bf01e86343b7f7d45"
+  },
+  "contractPath": "/Volumes/SDV-Dev/sdv/worktrees/vision-pilot-single-node/contracts/vision-vm/services.v1.json",
+  "contractSha256": "9a4b5f8cced0b31741c42fc4a0ebe9e702c1410aebe2a5f0361ddd142138df58",
+  "runs": [
+    {
+      "run": "replay-1",
+      "version": "0.2.5",
+      "running": {
+        "assessment": {
+          "process": 27933,
+          "version": "0.1.4",
+          "cpuMax": "20000 100000"
+        },
+        "perception": {
+          "process": 27930,
+          "version": "0.2.5",
+          "cpuMax": "70000 100000"
+        }
+      },
+      "frameAdmissions": 50,
+      "replayObservedSpanSeconds": 5.69996115,
+      "maxScheduleLatenessMs": 0.338938,
+      "perceptionPairs": 31,
+      "validPerceptionPairs": 31,
+      "missingPairs": 14,
+      "assessmentResults": 31,
+      "validPlansComputed": 30,
+      "validPlansAccepted": 30,
+      "assessmentStates": {
+        "WARMING": 1,
+        "AVAILABLE": 30
+      },
+      "assessmentRejectionReasons": {},
+      "rejections": [],
+      "deliveredPairs": 31,
+      "supersededInputs": [
+        {
+          "input": 21,
+          "frames": [
+            447,
+            449
+          ],
+          "latestInput": 22,
+          "latestFrames": [
+            451,
+            453
+          ],
+          "originalInputAgeMs": 189.1360950030503,
+          "validPlan": true,
+          "accepted": true
+        }
+      ],
+      "frameToExchangeLatency": {
+        "count": 31,
+        "medianMs": 300.866257,
+        "minMs": 204.760341,
+        "maxMs": 595.056874
+      },
+      "runtimeLatencies": {
+        "total": {
+          "count": 31,
+          "medianMs": 261.8486510036746,
+          "minMs": 173.27378899790347,
+          "maxMs": 516.4879730000393
+        },
+        "decode": {
+          "count": 31,
+          "medianMs": 66.07792899740161,
+          "minMs": 22.16646000306355,
+          "maxMs": 79.9948440035223
+        },
+        "preprocess": {
+          "count": 31,
+          "medianMs": 97.9483050032286,
+          "minMs": 49.73858800076414,
+          "maxMs": 196.0223109999788
+        },
+        "autodrive": {
+          "count": 31,
+          "medianMs": 91.94115199352382,
+          "minMs": 70.394259004388,
+          "maxMs": 334.09117800329113
+        },
+        "autosteer": {
+          "count": 31,
+          "medianMs": 84.93672499753302,
+          "minMs": 60.056823000195436,
+          "maxMs": 353.18767499848036
+        },
+        "autospeed": {
+          "count": 31,
+          "medianMs": 92.94300000328803,
+          "minMs": 71.68414600164397,
+          "maxMs": 364.1756549986894
+        }
+      },
+      "outputInterval": {
+        "count": 30,
+        "medianMs": 185.067,
+        "minMs": 99.998,
+        "maxMs": 398.621
+      },
+      "acceptedPlanInputAge": {
+        "count": 30,
+        "medianMs": 85.68434349945164,
+        "minMs": 25.41661899886094,
+        "maxMs": 189.1360950030503
+      },
+      "solverStatuses": {
+        "0": 30
+      },
+      "samples": [
+        {
+          "frames": [
+            367,
+            369
+          ],
+          "timingsMs": {
+            "decode": 51.393284004007,
+            "preprocess": 68.71018499805359,
+            "total": 516.4879730000393,
+            "autodrive": 334.09117800329113,
+            "autosteer": 353.18767499848036,
+            "autospeed": 364.1756549986894
+          },
+          "frameToExchangeMs": 559.787359
+        },
+        {
+          "frames": [
+            369,
+            371
+          ],
+          "timingsMs": {
+            "decode": 24.873533999198116,
+            "preprocess": 196.0223109999788,
+            "total": 489.67131999961566,
+            "autodrive": 124.61618700035615,
+            "autosteer": 101.36381300253561,
+            "autospeed": 127.08245599787915
+          },
+          "frameToExchangeMs": 595.056874
+        },
+        {
+          "frames": [
+            379,
+            381
+          ],
+          "timingsMs": {
+            "decode": 79.9948440035223,
+            "preprocess": 126.94824500067625,
+            "total": 364.4828940014122,
+            "autodrive": 101.87710499303648,
+            "autosteer": 95.39966799638933,
+            "autospeed": 155.28855100274086
+          },
+          "frameToExchangeMs": 389.844441
+        },
+        {
+          "frames": [
+            383,
+            385
+          ],
+          "timingsMs": {
+            "decode": 66.94313399930252,
+            "preprocess": 115.65452999639092,
+            "total": 294.90468699805206,
+            "autodrive": 108.81794599845307,
+            "autosteer": 102.80893700110028,
+            "autospeed": 110.64141500537517
+          },
+          "frameToExchangeMs": 342.792561
+        },
+        {
+          "frames": [
+            391,
+            393
+          ],
+          "timingsMs": {
+            "decode": 39.73079099523602,
+            "preprocess": 60.396448003302794,
+            "total": 258.5057850010344,
+            "autodrive": 99.05345299921464,
+            "autosteer": 93.1857260002289,
+            "autospeed": 156.38627400039695
+          },
+          "frameToExchangeMs": 291.203954
+        },
+        {
+          "frames": [
+            393,
+            395
+          ],
+          "timingsMs": {
+            "decode": 70.46146000357112,
+            "preprocess": 124.3164359984803,
+            "total": 345.5356490012491,
+            "autodrive": 148.33714900305495,
+            "autosteer": 133.3377759947325,
+            "autospeed": 149.4598319986835
+          },
+          "frameToExchangeMs": 391.670117
+        },
+        {
+          "frames": [
+            397,
+            399
+          ],
+          "timingsMs": {
+            "decode": 26.430851998156868,
+            "preprocess": 112.75564300012775,
+            "total": 225.42648400121834,
+            "autodrive": 83.5878279976896,
+            "autosteer": 79.47704000252998,
+            "autospeed": 84.86283500678837
+          },
+          "frameToExchangeMs": 316.871718
+        },
+        {
+          "frames": [
+            401,
+            403
+          ],
+          "timingsMs": {
+            "decode": 66.07792899740161,
+            "preprocess": 103.72883100353647,
+            "total": 257.3795170028461,
+            "autodrive": 84.96776600077283,
+            "autosteer": 78.73718199698487,
+            "autospeed": 86.03598299669102
+          },
+          "frameToExchangeMs": 299.029614
+        },
+        {
+          "frames": [
+            405,
+            407
+          ],
+          "timingsMs": {
+            "decode": 74.18439899629448,
+            "preprocess": 49.83433400047943,
+            "total": 275.01098699576687,
+            "autodrive": 147.99512500030687,
+            "autosteer": 126.85467399569461,
+            "autospeed": 149.73539100174094
+          },
+          "frameToExchangeMs": 296.462454
+        },
+        {
+          "frames": [
+            407,
+            409
+          ],
+          "timingsMs": {
+            "decode": 22.52592500008177,
+            "preprocess": 103.12430399790173,
+            "total": 225.66684099729173,
+            "autodrive": 96.36228299495997,
+            "autosteer": 88.13001900125528,
+            "autospeed": 98.73274099663831
+          },
+          "frameToExchangeMs": 320.440042
+        },
+        {
+          "frames": [
+            411,
+            413
+          ],
+          "timingsMs": {
+            "decode": 70.67112899676431,
+            "preprocess": 106.77920899615856,
+            "total": 262.68399799300823,
+            "autodrive": 79.14151199656771,
+            "autosteer": 72.19529400026659,
+            "autospeed": 84.00179099407978
+          },
+          "frameToExchangeMs": 294.718635
+        },
+        {
+          "frames": [
+            415,
+            417
+          ],
+          "timingsMs": {
+            "decode": 22.16646000306355,
+            "preprocess": 96.34241100138752,
+            "total": 269.9261910020141,
+            "autodrive": 150.80108099937206,
+            "autosteer": 127.42163200164214,
+            "autospeed": 148.42995199433062
+          },
+          "frameToExchangeMs": 291.729427
+        },
+        {
+          "frames": [
+            417,
+            419
+          ],
+          "timingsMs": {
+            "decode": 22.283998994680587,
+            "preprocess": 97.9483050032286,
+            "total": 217.24612399702892,
+            "autodrive": 93.11967699613888,
+            "autosteer": 84.93672499753302,
+            "autospeed": 95.77225300017744
+          },
+          "frameToExchangeMs": 313.056567
+        },
+        {
+          "frames": [
+            421,
+            423
+          ],
+          "timingsMs": {
+            "decode": 74.40088400471723,
+            "preprocess": 102.85396200197283,
+            "total": 271.2084300001152,
+            "autodrive": 87.98643099726178,
+            "autosteer": 78.57781799975783,
+            "autospeed": 92.16864500194788
+          },
+          "frameToExchangeMs": 297.579167
+        },
+        {
+          "frames": [
+            425,
+            427
+          ],
+          "timingsMs": {
+            "decode": 22.320992000459228,
+            "preprocess": 97.75783700024476,
+            "total": 287.05774399713846,
+            "autodrive": 162.6549700013129,
+            "autosteer": 119.03662800614256,
+            "autospeed": 165.7039089986938
+          },
+          "frameToExchangeMs": 300.758887
+        },
+        {
+          "frames": [
+            427,
+            429
+          ],
+          "timingsMs": {
+            "decode": 66.42517000000225,
+            "preprocess": 102.21586599800503,
+            "total": 260.9545800005435,
+            "autodrive": 89.29839999473188,
+            "autosteer": 84.02563099662075,
+            "autospeed": 90.98884099512361
+          },
+          "frameToExchangeMs": 303.238635
+        },
+        {
+          "frames": [
+            431,
+            433
+          ],
+          "timingsMs": {
+            "decode": 78.25012999819592,
+            "preprocess": 97.95390599902021,
+            "total": 263.8257229991723,
+            "autodrive": 84.61668599920813,
+            "autosteer": 78.87187299638754,
+            "autospeed": 86.0930089984322
+          },
+          "frameToExchangeMs": 288.850083
+        },
+        {
+          "frames": [
+            439,
+            441
+          ],
+          "timingsMs": {
+            "decode": 39.55193900037557,
+            "preprocess": 78.88838600047166,
+            "total": 212.61522699933266,
+            "autodrive": 91.94115199352382,
+            "autosteer": 85.5200669975602,
+            "autospeed": 92.94300000328803
+          },
+          "frameToExchangeMs": 287.468892
+        },
+        {
+          "frames": [
+            441,
+            443
+          ],
+          "timingsMs": {
+            "decode": 60.86199400306214,
+            "preprocess": 112.06721000053221,
+            "total": 245.86042100418126,
+            "autodrive": 70.394259004388,
+            "autosteer": 65.01643199590035,
+            "autospeed": 71.68414600164397
+          },
+          "frameToExchangeMs": 292.412855
+        },
+        {
+          "frames": [
+            445,
+            447
+          ],
+          "timingsMs": {
+            "decode": 70.33108999894466,
+            "preprocess": 51.95739299961133,
+            "total": 261.8486510036746,
+            "autodrive": 131.37481600278988,
+            "autosteer": 104.48868900130037,
+            "autospeed": 133.36763199913548
+          },
+          "frameToExchangeMs": 291.417487
+        },
+        {
+          "frames": [
+            447,
+            449
+          ],
+          "timingsMs": {
+            "decode": 22.39136100251926,
+            "preprocess": 102.14696799812373,
+            "total": 206.64778500213288,
+            "autodrive": 79.87167299870634,
+            "autosteer": 73.36905100237345,
+            "autospeed": 80.48842499556486
+          },
+          "frameToExchangeMs": 304.79894
+        },
+        {
+          "frames": [
+            451,
+            453
+          ],
+          "timingsMs": {
+            "decode": 72.93480099906446,
+            "preprocess": 95.13521299959393,
+            "total": 260.1064639966353,
+            "autodrive": 87.39038499334129,
+            "autosteer": 89.56759000284364,
+            "autospeed": 90.42540299560642
+          },
+          "frameToExchangeMs": 292.872212
+        },
+        {
+          "frames": [
+            453,
+            455
+          ],
+          "timingsMs": {
+            "decode": 78.52844099397771,
+            "preprocess": 50.68721900170203,
+            "total": 283.93466099805664,
+            "autodrive": 148.6606450052932,
+            "autosteer": 123.9887159972568,
+            "autospeed": 153.52703599637607
+          },
+          "frameToExchangeMs": 394.213736
+        },
+        {
+          "frames": [
+            455,
+            457
+          ],
+          "timingsMs": {
+            "decode": 22.344480006722733,
+            "preprocess": 93.99480199499521,
+            "total": 198.4339850023389,
+            "autodrive": 78.19966499664588,
+            "autosteer": 60.497793994727544,
+            "autospeed": 80.84036900254432
+          },
+          "frameToExchangeMs": 393.968942
+        },
+        {
+          "frames": [
+            463,
+            465
+          ],
+          "timingsMs": {
+            "decode": 36.076462994969916,
+            "preprocess": 55.24157000036212,
+            "total": 173.27378899790347,
+            "autodrive": 79.03898199583637,
+            "autosteer": 73.30136900418438,
+            "autospeed": 80.5632429983234
+          },
+          "frameToExchangeMs": 204.760341
+        },
+        {
+          "frames": [
+            465,
+            467
+          ],
+          "timingsMs": {
+            "decode": 75.78654999815626,
+            "preprocess": 97.0033869962208,
+            "total": 262.05454299633857,
+            "autodrive": 86.28402199974516,
+            "autosteer": 81.7175429983763,
+            "autospeed": 88.00086400151486
+          },
+          "frameToExchangeMs": 296.277401
+        },
+        {
+          "frames": [
+            469,
+            471
+          ],
+          "timingsMs": {
+            "decode": 74.66255400504451,
+            "preprocess": 49.73858800076414,
+            "total": 283.9566120019299,
+            "autodrive": 155.77064199896995,
+            "autosteer": 127.6883269965765,
+            "autospeed": 158.3404970006086
+          },
+          "frameToExchangeMs": 300.866257
+        },
+        {
+          "frames": [
+            471,
+            473
+          ],
+          "timingsMs": {
+            "decode": 22.2801259951666,
+            "preprocess": 106.16549800033681,
+            "total": 213.67605299747083,
+            "autodrive": 81.52169799723197,
+            "autosteer": 77.63520300068194,
+            "autospeed": 84.01900600438239
+          },
+          "frameToExchangeMs": 304.758653
+        },
+        {
+          "frames": [
+            475,
+            477
+          ],
+          "timingsMs": {
+            "decode": 76.3433630054351,
+            "preprocess": 94.27877699636156,
+            "total": 264.7995700026513,
+            "autodrive": 93.54493499995442,
+            "autosteer": 60.056823000195436,
+            "autospeed": 88.70536100585014
+          },
+          "frameToExchangeMs": 294.205181
+        },
+        {
+          "frames": [
+            477,
+            479
+          ],
+          "timingsMs": {
+            "decode": 22.285790997557342,
+            "preprocess": 94.09963600046467,
+            "total": 218.16285100067034,
+            "autodrive": 89.60051799658686,
+            "autosteer": 84.07203199749347,
+            "autospeed": 94.84643900213996
+          },
+          "frameToExchangeMs": 327.459073
+        },
+        {
+          "frames": [
+            479,
+            481
+          ],
+          "timingsMs": {
+            "decode": 74.44875699729891,
+            "preprocess": 102.75312700105133,
+            "total": 258.9601319996291,
+            "autodrive": 78.7167330054217,
+            "autosteer": 72.40304399601882,
+            "autospeed": 80.16358500026399
+          },
+          "frameToExchangeMs": 395.484693
+        }
+      ]
+    },
+    {
+      "run": "replay-2",
+      "version": "0.2.5",
+      "running": {
+        "assessment": {
+          "process": 27933,
+          "version": "0.1.4",
+          "cpuMax": "20000 100000"
+        },
+        "perception": {
+          "process": 27930,
+          "version": "0.2.5",
+          "cpuMax": "70000 100000"
+        }
+      },
+      "frameAdmissions": 50,
+      "replayObservedSpanSeconds": 5.69993545,
+      "maxScheduleLatenessMs": 0.217134,
+      "perceptionPairs": 32,
+      "validPerceptionPairs": 32,
+      "missingPairs": 13,
+      "assessmentResults": 32,
+      "validPlansComputed": 31,
+      "validPlansAccepted": 31,
+      "assessmentStates": {
+        "WARMING": 1,
+        "AVAILABLE": 31
+      },
+      "assessmentRejectionReasons": {},
+      "rejections": [],
+      "deliveredPairs": 32,
+      "supersededInputs": [],
+      "frameToExchangeLatency": {
+        "count": 32,
+        "medianMs": 346.358647,
+        "minMs": 250.066283,
+        "maxMs": 553.626708
+      },
+      "runtimeLatencies": {
+        "total": {
+          "count": 32,
+          "medianMs": 268.43276300132857,
+          "minMs": 202.537573997688,
+          "maxMs": 412.9450350010302
+        },
+        "decode": {
+          "count": 32,
+          "medianMs": 66.37510499786003,
+          "minMs": 22.100155001680832,
+          "maxMs": 99.62556300160941
+        },
+        "preprocess": {
+          "count": 32,
+          "medianMs": 99.11775799628231,
+          "minMs": 50.24596000293968,
+          "maxMs": 119.83456699817907
+        },
+        "autodrive": {
+          "count": 32,
+          "medianMs": 97.95105750163202,
+          "minMs": 75.42215700232191,
+          "maxMs": 245.37304899422452
+        },
+        "autosteer": {
+          "count": 32,
+          "medianMs": 89.2791189980926,
+          "minMs": 64.13535399769899,
+          "maxMs": 179.53390900220256
+        },
+        "autospeed": {
+          "count": 32,
+          "medianMs": 100.07566949934699,
+          "minMs": 76.90680200175848,
+          "maxMs": 248.83345399575774
+        }
+      },
+      "outputInterval": {
+        "count": 31,
+        "medianMs": 185.633,
+        "minMs": 100.052,
+        "maxMs": 407.5
+      },
+      "acceptedPlanInputAge": {
+        "count": 31,
+        "medianMs": 56.19816899707075,
+        "minMs": 21.445291000418365,
+        "maxMs": 128.13720099802595
+      },
+      "solverStatuses": {
+        "0": 31
+      },
+      "samples": [
+        {
+          "frames": [
+            367,
+            369
+          ],
+          "timingsMs": {
+            "decode": 42.214468005113304,
+            "preprocess": 119.83456699817907,
+            "total": 412.9450350010302,
+            "autodrive": 245.37304899422452,
+            "autosteer": 179.53390900220256,
+            "autospeed": 248.83345399575774
+          },
+          "frameToExchangeMs": 452.617675
+        },
+        {
+          "frames": [
+            369,
+            371
+          ],
+          "timingsMs": {
+            "decode": 99.62556300160941,
+            "preprocess": 117.77864499890711,
+            "total": 325.4626800044207,
+            "autodrive": 105.48935399856418,
+            "autosteer": 99.26894599630032,
+            "autospeed": 106.64070899656508
+          },
+          "frameToExchangeMs": 466.394438
+        },
+        {
+          "frames": [
+            371,
+            373
+          ],
+          "timingsMs": {
+            "decode": 78.28990699636051,
+            "preprocess": 102.85575300076744,
+            "total": 282.0530139943003,
+            "autodrive": 97.28643300331896,
+            "autosteer": 91.29860800021561,
+            "autospeed": 99.2404010030441
+          },
+          "frameToExchangeMs": 553.626708
+        },
+        {
+          "frames": [
+            379,
+            381
+          ],
+          "timingsMs": {
+            "decode": 79.36382199841319,
+            "preprocess": 50.71432299882872,
+            "total": 287.7890910021961,
+            "autodrive": 149.62562800064916,
+            "autosteer": 143.4679750018404,
+            "autospeed": 149.85734600486467
+          },
+          "frameToExchangeMs": 352.830038
+        },
+        {
+          "frames": [
+            383,
+            385
+          ],
+          "timingsMs": {
+            "decode": 22.940367001865525,
+            "preprocess": 103.24955499527277,
+            "total": 218.00159799749963,
+            "autodrive": 88.10265800275374,
+            "autosteer": 79.25172300019767,
+            "autospeed": 90.73827400425216
+          },
+          "frameToExchangeMs": 268.19563
+        },
+        {
+          "frames": [
+            391,
+            393
+          ],
+          "timingsMs": {
+            "decode": 39.7577999974601,
+            "preprocess": 106.3229740029783,
+            "total": 253.5728970033233,
+            "autodrive": 103.51752900169231,
+            "autosteer": 97.56935200130101,
+            "autospeed": 105.68823799985694
+          },
+          "frameToExchangeMs": 275.696062
+        },
+        {
+          "frames": [
+            393,
+            395
+          ],
+          "timingsMs": {
+            "decode": 74.93417699879501,
+            "preprocess": 104.94354799448047,
+            "total": 291.6391679973458,
+            "autodrive": 107.84598700411152,
+            "autosteer": 101.5969709987985,
+            "autospeed": 110.51491599937435
+          },
+          "frameToExchangeMs": 373.374426
+        },
+        {
+          "frames": [
+            397,
+            399
+          ],
+          "timingsMs": {
+            "decode": 70.27617599669611,
+            "preprocess": 50.24596000293968,
+            "total": 276.88748099899385,
+            "autodrive": 152.95178900123574,
+            "autosteer": 108.91954899852863,
+            "autospeed": 155.30874300020514
+          },
+          "frameToExchangeMs": 348.778347
+        },
+        {
+          "frames": [
+            401,
+            403
+          ],
+          "timingsMs": {
+            "decode": 22.196412995981518,
+            "preprocess": 94.30850500211818,
+            "total": 208.35611499933293,
+            "autodrive": 87.294158001896,
+            "autosteer": 78.46680800139438,
+            "autospeed": 85.31740599573823
+          },
+          "frameToExchangeMs": 258.351939
+        },
+        {
+          "frames": [
+            403,
+            405
+          ],
+          "timingsMs": {
+            "decode": 78.12321500387043,
+            "preprocess": 98.37932499794988,
+            "total": 267.7952920057578,
+            "autodrive": 87.77935399848502,
+            "autosteer": 72.72394699975848,
+            "autospeed": 89.4156499998644
+          },
+          "frameToExchangeMs": 342.363135
+        },
+        {
+          "frames": [
+            407,
+            409
+          ],
+          "timingsMs": {
+            "decode": 79.057124996325,
+            "preprocess": 51.40918899996905,
+            "total": 283.85497799899895,
+            "autodrive": 150.51061100530205,
+            "autosteer": 115.66566600231454,
+            "autospeed": 152.23791600146797
+          },
+          "frameToExchangeMs": 346.517575
+        },
+        {
+          "frames": [
+            409,
+            411
+          ],
+          "timingsMs": {
+            "decode": 22.21762900444446,
+            "preprocess": 99.61218599346466,
+            "total": 212.24360199994408,
+            "autodrive": 87.06013600021834,
+            "autosteer": 82.20747399900574,
+            "autospeed": 88.74824200029252
+          },
+          "frameToExchangeMs": 356.782908
+        },
+        {
+          "frames": [
+            413,
+            415
+          ],
+          "timingsMs": {
+            "decode": 74.20913600071799,
+            "preprocess": 103.12692799925571,
+            "total": 270.1310280026519,
+            "autodrive": 90.42520999355474,
+            "autosteer": 81.51312200061511,
+            "autospeed": 91.53250099916477
+          },
+          "frameToExchangeMs": 345.505284
+        },
+        {
+          "frames": [
+            417,
+            419
+          ],
+          "timingsMs": {
+            "decode": 22.100155001680832,
+            "preprocess": 97.95633800240466,
+            "total": 276.7108690022724,
+            "autodrive": 154.65874299843563,
+            "autosteer": 103.35832599957939,
+            "autospeed": 155.5136120005045
+          },
+          "frameToExchangeMs": 340.30054
+        },
+        {
+          "frames": [
+            419,
+            421
+          ],
+          "timingsMs": {
+            "decode": 66.14628399984213,
+            "preprocess": 98.4391969977878,
+            "total": 252.2709449985996,
+            "autodrive": 85.5046750002657,
+            "autosteer": 73.02933000028133,
+            "autospeed": 86.48357900528936
+          },
+          "frameToExchangeMs": 344.652792
+        },
+        {
+          "frames": [
+            423,
+            425
+          ],
+          "timingsMs": {
+            "decode": 82.40559199475683,
+            "preprocess": 89.62967100524111,
+            "total": 275.71445999637945,
+            "autodrive": 100.61169899563538,
+            "autosteer": 64.13535399769899,
+            "autospeed": 101.78916699805995
+          },
+          "frameToExchangeMs": 345.171736
+        },
+        {
+          "frames": [
+            427,
+            429
+          ],
+          "timingsMs": {
+            "decode": 22.4537309986772,
+            "preprocess": 105.9373960015364,
+            "total": 294.8354370018933,
+            "autodrive": 163.57640100613935,
+            "autosteer": 157.75302600377472,
+            "autospeed": 165.25503400043817
+          },
+          "frameToExchangeMs": 346.547377
+        },
+        {
+          "frames": [
+            429,
+            431
+          ],
+          "timingsMs": {
+            "decode": 66.31352000113111,
+            "preprocess": 98.62332999909995,
+            "total": 278.1621040048776,
+            "autodrive": 112.631448006141,
+            "autosteer": 82.5967640048475,
+            "autospeed": 101.689228999021
+          },
+          "frameToExchangeMs": 369.468101
+        },
+        {
+          "frames": [
+            431,
+            433
+          ],
+          "timingsMs": {
+            "decode": 78.32235599926207,
+            "preprocess": 50.55163100041682,
+            "total": 243.1698590007727,
+            "autodrive": 111.38716099958401,
+            "autosteer": 106.0685350021231,
+            "autospeed": 111.6104630054906
+          },
+          "frameToExchangeMs": 410.930745
+        },
+        {
+          "frames": [
+            439,
+            441
+          ],
+          "timingsMs": {
+            "decode": 38.1406730011804,
+            "preprocess": 104.19290600111708,
+            "total": 227.71175399975618,
+            "autodrive": 82.83238500007428,
+            "autosteer": 77.40470099815866,
+            "autospeed": 84.1518739980529
+          },
+          "frameToExchangeMs": 263.410242
+        },
+        {
+          "frames": [
+            441,
+            443
+          ],
+          "timingsMs": {
+            "decode": 63.38116000551963,
+            "preprocess": 98.4892470005434,
+            "total": 257.44332700560335,
+            "autodrive": 92.60631900542649,
+            "autosteer": 85.2946540035191,
+            "autospeed": 94.2704560002312
+          },
+          "frameToExchangeMs": 344.492325
+        },
+        {
+          "frames": [
+            445,
+            447
+          ],
+          "timingsMs": {
+            "decode": 22.34812800452346,
+            "preprocess": 102.79011999955401,
+            "total": 292.5946789982845,
+            "autodrive": 163.36074699938763,
+            "autosteer": 154.05520900094416,
+            "autospeed": 166.30472299584653
+          },
+          "frameToExchangeMs": 351.495413
+        },
+        {
+          "frames": [
+            447,
+            449
+          ],
+          "timingsMs": {
+            "decode": 66.43668999458896,
+            "preprocess": 102.30086000228766,
+            "total": 257.66592400032096,
+            "autodrive": 85.90749999711988,
+            "autosteer": 80.98334800160956,
+            "autospeed": 87.76818600017577
+          },
+          "frameToExchangeMs": 351.56629
+        },
+        {
+          "frames": [
+            451,
+            453
+          ],
+          "timingsMs": {
+            "decode": 78.77779100090265,
+            "preprocess": 94.7756199966534,
+            "total": 269.07023399689933,
+            "autodrive": 93.57085500232643,
+            "autosteer": 69.91523900069296,
+            "autospeed": 94.254039999214
+          },
+          "frameToExchangeMs": 342.584274
+        },
+        {
+          "frames": [
+            455,
+            457
+          ],
+          "timingsMs": {
+            "decode": 22.36902499862481,
+            "preprocess": 102.10607100452762,
+            "total": 202.537573997688,
+            "autodrive": 75.42215700232191,
+            "autosteer": 70.01325799501501,
+            "autospeed": 76.90680200175848
+          },
+          "frameToExchangeMs": 259.530635
+        },
+        {
+          "frames": [
+            463,
+            465
+          ],
+          "timingsMs": {
+            "decode": 39.02683899650583,
+            "preprocess": 80.70183700328926,
+            "total": 226.13689999707276,
+            "autodrive": 102.92701900471002,
+            "autosteer": 96.43770899856463,
+            "autospeed": 104.68264600058319
+          },
+          "frameToExchangeMs": 250.066283
+        },
+        {
+          "frames": [
+            465,
+            467
+          ],
+          "timingsMs": {
+            "decode": 22.34115199826192,
+            "preprocess": 106.0313190027955,
+            "total": 294.22633499780204,
+            "autodrive": 162.92505700403126,
+            "autosteer": 116.58252000052016,
+            "autospeed": 164.6319779974874
+          },
+          "frameToExchangeMs": 346.199719
+        },
+        {
+          "frames": [
+            467,
+            469
+          ],
+          "timingsMs": {
+            "decode": 66.71676200494403,
+            "preprocess": 98.37506799522089,
+            "total": 254.05998100177385,
+            "autodrive": 81.66285400511697,
+            "autosteer": 88.03164799610386,
+            "autospeed": 86.78918600344332
+          },
+          "frameToExchangeMs": 348.103668
+        },
+        {
+          "frames": [
+            471,
+            473
+          ],
+          "timingsMs": {
+            "decode": 78.97677200526232,
+            "preprocess": 96.62190599919995,
+            "total": 275.5258160032099,
+            "autodrive": 96.97871399839642,
+            "autosteer": 92.0504340028856,
+            "autospeed": 95.54248700442258
+          },
+          "frameToExchangeMs": 345.60862
+        },
+        {
+          "frames": [
+            475,
+            477
+          ],
+          "timingsMs": {
+            "decode": 22.42044999729842,
+            "preprocess": 101.6421239983174,
+            "total": 226.2113339966163,
+            "autodrive": 98.61568199994508,
+            "autosteer": 90.52659000008134,
+            "autospeed": 100.91093799564987
+          },
+          "frameToExchangeMs": 283.73254
+        },
+        {
+          "frames": [
+            477,
+            479
+          ],
+          "timingsMs": {
+            "decode": 70.4118590001599,
+            "preprocess": 104.10077599954093,
+            "total": 258.6019149966887,
+            "autodrive": 77.57401800336083,
+            "autosteer": 73.46831799804932,
+            "autospeed": 82.7452150042518
+          },
+          "frameToExchangeMs": 348.976408
+        },
+        {
+          "frames": [
+            479,
+            481
+          ],
+          "timingsMs": {
+            "decode": 75.20784799999092,
+            "preprocess": 89.58934999827761,
+            "total": 257.5946590004605,
+            "autodrive": 90.00337600446073,
+            "autosteer": 85.31868599675363,
+            "autospeed": 91.30215999903157
+          },
+          "frameToExchangeMs": 434.615069
+        }
+      ]
+    },
+    {
+      "run": "replay-3",
+      "version": "0.2.5",
+      "running": {
+        "assessment": {
+          "process": 27933,
+          "version": "0.1.4",
+          "cpuMax": "20000 100000"
+        },
+        "perception": {
+          "process": 27930,
+          "version": "0.2.5",
+          "cpuMax": "70000 100000"
+        }
+      },
+      "frameAdmissions": 50,
+      "replayObservedSpanSeconds": 5.699992441,
+      "maxScheduleLatenessMs": 0.129645,
+      "perceptionPairs": 31,
+      "validPerceptionPairs": 31,
+      "missingPairs": 14,
+      "assessmentResults": 31,
+      "validPlansComputed": 30,
+      "validPlansAccepted": 30,
+      "assessmentStates": {
+        "WARMING": 1,
+        "AVAILABLE": 30
+      },
+      "assessmentRejectionReasons": {},
+      "rejections": [],
+      "deliveredPairs": 31,
+      "supersededInputs": [],
+      "frameToExchangeLatency": {
+        "count": 31,
+        "medianMs": 334.61548,
+        "minMs": 247.305205,
+        "maxMs": 452.374719
+      },
+      "runtimeLatencies": {
+        "total": {
+          "count": 31,
+          "medianMs": 261.85645799705526,
+          "minMs": 203.272182996443,
+          "maxMs": 343.7445009985822
+        },
+        "decode": {
+          "count": 31,
+          "medianMs": 62.42135999491438,
+          "minMs": 22.001335004460998,
+          "maxMs": 79.04477400006726
+        },
+        "preprocess": {
+          "count": 31,
+          "medianMs": 102.21384999749716,
+          "minMs": 49.469109006167855,
+          "maxMs": 121.20775299990783
+        },
+        "autodrive": {
+          "count": 31,
+          "medianMs": 94.171541997639,
+          "minMs": 77.36194899916882,
+          "maxMs": 167.449871005374
+        },
+        "autosteer": {
+          "count": 31,
+          "medianMs": 84.2865009981324,
+          "minMs": 58.128135999140795,
+          "maxMs": 161.3806029999978
+        },
+        "autospeed": {
+          "count": 31,
+          "medianMs": 95.12673300196184,
+          "minMs": 79.64699599688174,
+          "maxMs": 169.22300200531026
+        }
+      },
+      "outputInterval": {
+        "count": 30,
+        "medianMs": 179.77249999999998,
+        "minMs": 108.464,
+        "maxMs": 476.72
+      },
+      "acceptedPlanInputAge": {
+        "count": 30,
+        "medianMs": 65.78126599924872,
+        "minMs": 22.425538001698442,
+        "maxMs": 189.84737699793186
+      },
+      "solverStatuses": {
+        "0": 30
+      },
+      "samples": [
+        {
+          "frames": [
+            367,
+            369
+          ],
+          "timingsMs": {
+            "decode": 42.36387999844737,
+            "preprocess": 121.20775299990783,
+            "total": 306.5655159953167,
+            "autodrive": 137.64501600235235,
+            "autosteer": 130.3475909953704,
+            "autospeed": 136.78003499808256
+          },
+          "frameToExchangeMs": 332.699742
+        },
+        {
+          "frames": [
+            371,
+            373
+          ],
+          "timingsMs": {
+            "decode": 23.06152199889766,
+            "preprocess": 102.92762699828018,
+            "total": 232.34578700066777,
+            "autodrive": 103.29006800020579,
+            "autosteer": 97.8050709964009,
+            "autospeed": 105.12012900289847
+          },
+          "frameToExchangeMs": 271.989606
+        },
+        {
+          "frames": [
+            379,
+            381
+          ],
+          "timingsMs": {
+            "decode": 39.95966100046644,
+            "preprocess": 104.62309200374875,
+            "total": 310.7630890008295,
+            "autodrive": 165.15199000423308,
+            "autosteer": 144.94775400089566,
+            "autospeed": 158.95049599930644
+          },
+          "frameToExchangeMs": 348.748663
+        },
+        {
+          "frames": [
+            381,
+            383
+          ],
+          "timingsMs": {
+            "decode": 60.85216999781551,
+            "preprocess": 112.04103400086751,
+            "total": 343.7445009985822,
+            "autodrive": 167.449871005374,
+            "autosteer": 161.3806029999978,
+            "autospeed": 169.22300200531026
+          },
+          "frameToExchangeMs": 437.207308
+        },
+        {
+          "frames": [
+            383,
+            385
+          ],
+          "timingsMs": {
+            "decode": 22.86724500299897,
+            "preprocess": 108.81112999777542,
+            "total": 222.60417399957078,
+            "autodrive": 87.77960999577772,
+            "autosteer": 82.34798900230089,
+            "autospeed": 89.49510799720883
+          },
+          "frameToExchangeMs": 452.374719
+        },
+        {
+          "frames": [
+            391,
+            393
+          ],
+          "timingsMs": {
+            "decode": 28.911968001921196,
+            "preprocess": 64.89783700089902,
+            "total": 203.272182996443,
+            "autodrive": 106.31318200466922,
+            "autosteer": 100.30810700118309,
+            "autospeed": 108.15562599600526
+          },
+          "frameToExchangeMs": 266.991256
+        },
+        {
+          "frames": [
+            393,
+            395
+          ],
+          "timingsMs": {
+            "decode": 74.16798299527727,
+            "preprocess": 94.58031900430797,
+            "total": 265.0580400004401,
+            "autodrive": 94.171541997639,
+            "autosteer": 82.35877400147729,
+            "autospeed": 94.85079099977156
+          },
+          "frameToExchangeMs": 331.142821
+        },
+        {
+          "frames": [
+            397,
+            399
+          ],
+          "timingsMs": {
+            "decode": 22.001335004460998,
+            "preprocess": 104.38119899481535,
+            "total": 221.185611000692,
+            "autodrive": 94.02766599669121,
+            "autosteer": 58.128135999140795,
+            "autospeed": 82.70451000134926
+          },
+          "frameToExchangeMs": 267.458101
+        },
+        {
+          "frames": [
+            399,
+            401
+          ],
+          "timingsMs": {
+            "decode": 66.17710000136867,
+            "preprocess": 102.85399400163442,
+            "total": 255.50222400488565,
+            "autodrive": 83.33866999601014,
+            "autosteer": 76.83416000509169,
+            "autospeed": 85.06655200471869
+          },
+          "frameToExchangeMs": 338.846969
+        },
+        {
+          "frames": [
+            403,
+            405
+          ],
+          "timingsMs": {
+            "decode": 79.04477400006726,
+            "preprocess": 91.22788599779597,
+            "total": 275.2949299974716,
+            "autodrive": 102.07019800145645,
+            "autosteer": 87.12993000517599,
+            "autospeed": 103.56444300123258
+          },
+          "frameToExchangeMs": 334.997353
+        },
+        {
+          "frames": [
+            407,
+            409
+          ],
+          "timingsMs": {
+            "decode": 22.169340001710225,
+            "preprocess": 102.21384999749716,
+            "total": 221.46027399867307,
+            "autodrive": 94.33231400180375,
+            "autosteer": 86.50997900258517,
+            "autospeed": 94.22306300257333
+          },
+          "frameToExchangeMs": 262.305178
+        },
+        {
+          "frames": [
+            409,
+            411
+          ],
+          "timingsMs": {
+            "decode": 74.2886570005794,
+            "preprocess": 102.15490400150884,
+            "total": 264.93131699680816,
+            "autodrive": 85.28659000148764,
+            "autosteer": 79.6145149943186,
+            "autospeed": 86.94448599999305
+          },
+          "frameToExchangeMs": 340.853134
+        },
+        {
+          "frames": [
+            413,
+            415
+          ],
+          "timingsMs": {
+            "decode": 70.30795200262219,
+            "preprocess": 94.95220099779544,
+            "total": 271.53845399880083,
+            "autodrive": 103.5438660037471,
+            "autosteer": 84.06393600307638,
+            "autospeed": 104.94831699907081
+          },
+          "frameToExchangeMs": 335.116294
+        },
+        {
+          "frames": [
+            417,
+            419
+          ],
+          "timingsMs": {
+            "decode": 22.097497996583115,
+            "preprocess": 102.22569000325166,
+            "total": 218.12352099368582,
+            "autodrive": 88.94642299856059,
+            "autosteer": 80.83643300051335,
+            "autospeed": 88.56423700490268
+          },
+          "frameToExchangeMs": 257.150199
+        },
+        {
+          "frames": [
+            419,
+            421
+          ],
+          "timingsMs": {
+            "decode": 74.32654700096464,
+            "preprocess": 104.44071999518201,
+            "total": 259.7617200008244,
+            "autodrive": 77.36194899916882,
+            "autosteer": 71.6947059991071,
+            "autospeed": 79.64699599688174
+          },
+          "frameToExchangeMs": 333.380147
+        },
+        {
+          "frames": [
+            423,
+            425
+          ],
+          "timingsMs": {
+            "decode": 72.59786399663426,
+            "preprocess": 49.57256800116738,
+            "total": 267.8814370010514,
+            "autodrive": 142.59688099991763,
+            "autosteer": 122.45917499967618,
+            "autospeed": 144.5702409982914
+          },
+          "frameToExchangeMs": 332.236347
+        },
+        {
+          "frames": [
+            425,
+            427
+          ],
+          "timingsMs": {
+            "decode": 22.348160004185047,
+            "preprocess": 108.67346300074132,
+            "total": 227.42317100346554,
+            "autodrive": 92.74590699351393,
+            "autosteer": 84.80827399762347,
+            "autospeed": 95.12673300196184
+          },
+          "frameToExchangeMs": 355.884575
+        },
+        {
+          "frames": [
+            429,
+            431
+          ],
+          "timingsMs": {
+            "decode": 70.41576300252927,
+            "preprocess": 106.09205599757843,
+            "total": 262.9055720026372,
+            "autodrive": 83.32958200480789,
+            "autosteer": 70.07121100468794,
+            "autospeed": 85.13602500170236
+          },
+          "frameToExchangeMs": 334.61548
+        },
+        {
+          "frames": [
+            431,
+            433
+          ],
+          "timingsMs": {
+            "decode": 74.39585999964038,
+            "preprocess": 50.851863001298625,
+            "total": 256.4887440021266,
+            "autodrive": 127.8037209995091,
+            "autosteer": 122.89086500095436,
+            "autospeed": 129.96118100272724
+          },
+          "frameToExchangeMs": 417.451924
+        },
+        {
+          "frames": [
+            439,
+            441
+          ],
+          "timingsMs": {
+            "decode": 36.814177001360804,
+            "preprocess": 97.4676219993853,
+            "total": 217.56251600163523,
+            "autodrive": 80.94011600041995,
+            "autosteer": 74.83708699874114,
+            "autospeed": 80.96238800499123
+          },
+          "frameToExchangeMs": 247.305205
+        },
+        {
+          "frames": [
+            441,
+            443
+          ],
+          "timingsMs": {
+            "decode": 66.38219299929915,
+            "preprocess": 98.35004300111905,
+            "total": 261.85645799705526,
+            "autodrive": 93.8356289989315,
+            "autosteer": 83.5923400009051,
+            "autospeed": 95.59960800106637
+          },
+          "frameToExchangeMs": 335.025713
+        },
+        {
+          "frames": [
+            445,
+            447
+          ],
+          "timingsMs": {
+            "decode": 22.314144000119995,
+            "preprocess": 102.8671129970462,
+            "total": 286.24953200051095,
+            "autodrive": 158.0250970000634,
+            "autosteer": 127.85485899803462,
+            "autospeed": 159.82632499799365
+          },
+          "frameToExchangeMs": 335.50705
+        },
+        {
+          "frames": [
+            447,
+            449
+          ],
+          "timingsMs": {
+            "decode": 62.42135999491438,
+            "preprocess": 108.26631700183498,
+            "total": 266.69868799945107,
+            "autodrive": 93.08463499473874,
+            "autosteer": 84.2865009981324,
+            "autospeed": 90.85670900094556
+          },
+          "frameToExchangeMs": 351.083406
+        },
+        {
+          "frames": [
+            451,
+            453
+          ],
+          "timingsMs": {
+            "decode": 74.35918699775357,
+            "preprocess": 101.99825999734458,
+            "total": 269.37097699556034,
+            "autodrive": 90.13208300166298,
+            "autosteer": 76.75194899638882,
+            "autospeed": 91.70892200199887
+          },
+          "frameToExchangeMs": 335.974374
+        },
+        {
+          "frames": [
+            455,
+            457
+          ],
+          "timingsMs": {
+            "decode": 78.58511399535928,
+            "preprocess": 51.73582000134047,
+            "total": 263.34433399460977,
+            "autodrive": 130.15638700017007,
+            "autosteer": 124.68114899820648,
+            "autospeed": 131.7563609991339
+          },
+          "frameToExchangeMs": 316.787782
+        },
+        {
+          "frames": [
+            463,
+            465
+          ],
+          "timingsMs": {
+            "decode": 39.73715999745764,
+            "preprocess": 95.81743799935794,
+            "total": 235.3888689976884,
+            "autodrive": 95.61295299499761,
+            "autosteer": 88.07737699680729,
+            "autospeed": 97.18844699818874
+          },
+          "frameToExchangeMs": 270.538368
+        },
+        {
+          "frames": [
+            465,
+            467
+          ],
+          "timingsMs": {
+            "decode": 62.710359001357574,
+            "preprocess": 104.77525600435911,
+            "total": 253.10181300301338,
+            "autodrive": 81.52582599723246,
+            "autosteer": 71.36535400059074,
+            "autospeed": 84.14860899938503
+          },
+          "frameToExchangeMs": 331.2907
+        },
+        {
+          "frames": [
+            469,
+            471
+          ],
+          "timingsMs": {
+            "decode": 75.86463199550053,
+            "preprocess": 49.469109006167855,
+            "total": 273.4638769979938,
+            "autodrive": 144.86304900492541,
+            "autosteer": 117.76626099890564,
+            "autospeed": 146.93039499979932
+          },
+          "frameToExchangeMs": 331.58062
+        },
+        {
+          "frames": [
+            471,
+            473
+          ],
+          "timingsMs": {
+            "decode": 22.26844699907815,
+            "preprocess": 104.21536999638192,
+            "total": 208.8074229977792,
+            "autodrive": 78.44411900441628,
+            "autosteer": 73.34789900050964,
+            "autospeed": 81.02472499740543
+          },
+          "frameToExchangeMs": 340.033736
+        },
+        {
+          "frames": [
+            475,
+            477
+          ],
+          "timingsMs": {
+            "decode": 74.53519200498704,
+            "preprocess": 93.44281999801751,
+            "total": 268.9396710047731,
+            "autodrive": 97.2814409979037,
+            "autosteer": 86.48917800019262,
+            "autospeed": 99.54972100240411
+          },
+          "frameToExchangeMs": 335.601856
+        },
+        {
+          "frames": [
+            479,
+            481
+          ],
+          "timingsMs": {
+            "decode": 22.336447997076903,
+            "preprocess": 97.93390599952545,
+            "total": 206.46250099525787,
+            "autodrive": 81.95780399546493,
+            "autosteer": 75.31188300345093,
+            "autospeed": 85.09989699814469
+          },
+          "frameToExchangeMs": 255.497049
+        }
+      ]
+    }
+  ],
+  "validSupersededPlansAccepted": [
+    {
+      "run": "replay-1",
+      "input": 21,
+      "frames": [
+        447,
+        449
+      ],
+      "latestInput": 22,
+      "latestFrames": [
+        451,
+        453
+      ],
+      "originalInputAgeMs": 189.1360950030503,
+      "validPlan": true,
+      "accepted": true
+    }
+  ],
+  "previousRejections": [
+    {
+      "input": 66,
+      "frame": 479,
+      "validPlan": true,
+      "reason": "ASSESSMENT_INPUT_UNAVAILABLE",
+      "elapsedSincePerceptionMs": 95.745,
+      "newerInput": 67,
+      "newerFrame": 481,
+      "newerResultPublishedBeforeMs": 1.457
+    }
+  ],
+  "comparison": {
+    "previousPairs": [
+      32,
+      35
+    ],
+    "previousPlans": [
+      31,
+      33
+    ],
+    "previousRejections": 1,
+    "currentPairs": [
+      31,
+      32,
+      31
+    ],
+    "currentPlans": [
+      30,
+      31,
+      30
+    ],
+    "currentRejections": 0
+  }
+}

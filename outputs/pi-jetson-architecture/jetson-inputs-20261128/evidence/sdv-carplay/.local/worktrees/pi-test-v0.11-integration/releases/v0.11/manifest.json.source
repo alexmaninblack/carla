@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "tag": "v0.11",
+  "date": "2026-11-25",
+  "profile": "Pi Test",
+  "previous_tag": {
+    "name": "v0.10",
+    "commit": "f20c467a14715a142d856c9e0436c46538047bc3"
+  },
+  "source_validation_commit": "a6e08e6cf9d30fa22769f0bf2f5890ca3da48ca2",
+  "pi": {
+    "verified_boot_manifest": "releases/qualifications/pi-test-20261125/manifest.json",
+    "stage": "f2026777cacb0fd75f7f0d265a29ce64",
+    "fit_directory": "sdv-carplay/.local/worktrees/pi5-nvme/.local/qualification-runs/20261125T034000Z-vsidlwake/evidence/domd-nvme",
+    "fit_sha256": "d3cba3d24758f7fac08222508b4d61cd83a7e4e24d8223eccefa476157d1173c",
+    "cloud_rootfs_version": "0.0.0-sdv-pi.20261112T200533Z",
+    "cloud_online": true,
+    "cloud_pending_updates": false,
+    "components": {
+      "carplay": {
+        "version": "1.0.7",
+        "bundle": "demo-update-artifacts/carplay/carplay-1.0.7/carplay-1.0.7.batch.tar.gz",
+        "bytes": 12851558,
+        "bundle_sha256": "fa4c723c94c01ee8489bdfafa05532bf42d305a4a424c8b1051dddb731d25e12",
+        "apk_version_code": 27,
+        "apk_sha256": "f94f0359dc4d371a840b4427ddb80fb7506fca1b7bd068797f610c4578f165c0",
+        "source_commit": "491db39535488d26bea65786c291e9b703f6db2a"
+      },
+      "har": {
+        "version": "18.0.0",
+        "bundle": "demo-update-artifacts/vision-pilot/har-18.0.0/har-18.0.0.batch.tar.gz",
+        "bytes": 88721954,
+        "bundle_sha256": "ee27c2ace0567e9def6d22b55c019b5d354159f35d65c343acd29bbe63cb34fd"
+      },
+      "driverui": {
+        "version": "0.0.14",
+        "bundle": "demo-update-artifacts/vision-pilot/driverui-0.0.14/driverui-0.0.14.batch.tar.gz",
+        "bytes": 73567036,
+        "bundle_sha256": "01d7870bc85bcb48e6b9318b28b997e67fe96016fb1aa93fab1a0ef54e3dbd95"
+      },
+      "vehicle-data-provider": {
+        "version": "1.2.3",
+        "bundle": "demo-update-artifacts/vehicle-data-provider/vdp-1.2.3/vdp-1.2.3.batch.tar.gz",
+        "bytes": 6619034,
+        "bundle_sha256": "1051d615d58f87166e772a644cca169692eea6ea719df3f34f51939d136b4b4a"
+      }
+    }
+  },
+  "jetson": {
+    "perception": "0.2.5",
+    "assessment": "0.1.4",
+    "boot_kit_manifest": "sdv-carplay/.local/worktrees/vision-rtsp-recovery/.local/qualification-runs/20261124T005000Z-ms2cbtdi/evidence/boot-kit/sha256.json",
+    "unit_sha256": "9643683b33f187a037e243fc010abcbbca1f403fc32088062623eeb8550dcc3c",
+    "launcher_sha256": "77c7be6cbcd52ee4962118bea5d39e902855e33b34ac01730b475a1df53c142d",
+    "raw_publisher_sha256": "4bc70b4d79f7dc97e82b88a72f46a6c5b00f8ee469a1ad821ba0b1cb75e34441"
+  },
+  "m4": {
+    "carla": {
+      "repository": "https://github.com/alexmaninblack/carla",
+      "tag": "sdv-demo-2026-11-25",
+      "public_main_commit": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a",
+      "build_source_commit": "8c2d2bd7e644b40ec7a8f03f600f6d65f7c4c1e4",
+      "replayable_patch": "platform/patches/carla/0001-preserve-rgb-capture-header.patch",
+      "release": "rgb-header-92185114b599a3a8",
+      "build_executable_sha256": "92185114b599a3a8f2886e601594e9f433eb51cd219e19c5f89025abc6b1b66d",
+      "installed_executable_sha256": "89d0195bfc03e00560614364eb8b943d1b63fd0b9be19a16c8cd02281f32ac4b"
+    },
+    "gateway": {
+      "repository": "https://github.com/alexmaninblack/carla-ego-runtime",
+      "main_commit": "19354402594ab2facf5f99f58bc3105740b4ad55",
+      "selector_patch": "platform/patches/carla-ego-runtime/0001-pi-cockpit-selector.patch",
+      "safe_stop_sources": "tools/integration/carla-viss-rotation/"
+    }
+  },
+  "qualification": {
+    "python_tests": {
+      "passed": 895,
+      "skipped": 21,
+      "failed": 0,
+      "report": "sdv-carplay/.local/worktrees/pi-test-v0.11-integration/.local/qualification-runs/20261125T090051Z-qiedsn1g/evidence/unittest.log",
+      "report_sha256": "43193d3ab1e523a36350d49365b571e2bc9b0acb784d8be732e6e413ef0e062a"
+    },
+    "carplay_ota_evidence": "sdv-carplay/.local/worktrees/carplay-fixed-ivi/.local/qualification-runs/20261125T080112Z-fb39iyk1/evidence/carplay-component",
+    "pi_signed_boot_evidence": "sdv-carplay/.local/worktrees/pi5-nvme/.local/qualification-runs/20261125T034000Z-vsidlwake/evidence"
+  }
+}

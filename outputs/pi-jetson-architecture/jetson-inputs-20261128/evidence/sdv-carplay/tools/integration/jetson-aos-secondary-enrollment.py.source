@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Observe or provision the one attested Jetson node in the active Pi Unit."""
+import argparse
+from datetime import datetime, timezone
+from importlib.resources import files
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import time
+from uuid import UUID
+
+import grpc
+from google.protobuf.empty_pb2 import Empty
+from aos_prov.communication.unit.v6.generated import iamanager_pb2 as msg
+from aos_prov.communication.unit.v6.generated import iamanager_pb2_grpc as iam
+from aos_prov.communication.unit.version.generated.version_pb2_grpc import IAMVersionServiceStub
+
+ORCHESTRATOR = '/Volumes/SDV-Dev/sdv/source/apps/demo-orchestrator/src'
+REPO = Path(__file__).resolve().parents[2]
+sys.path[:0] = [ORCHESTRATOR, str(REPO / 'tools/lab')]
+from aosedge_demo_orchestrator.unit_cloud import Cloud
+from artifact_lifecycle import atomic
+from client_common import rpc as lab_rpc, SOCKET
+
+UNIT = '3d1cc8ac-791d-4465-ac5f-dad7aab13c78'
+NODE_TYPE = 'jetson-orin-nano-secondary'
+
+
+def main_identity(node_id=None):
+    root = (files('aos_prov') / 'files/1rootCA.crt').read_bytes()
+    creds = grpc.ssl_channel_credentials(root_certificates=root)
+    with grpc.secure_channel('192.168.247.3:8090', creds,
+                             options=(('grpc.ssl_target_name_override', 'main'),)) as chan:
+        if IAMVersionServiceStub(chan).GetAPIVersion(Empty(), timeout=5).version != 6:
+            raise RuntimeError('Unexpected Main IAM API version')
+        system = iam.IAMPublicIdentityServiceStub(chan).GetSystemInfo(Empty(), timeout=5)
+        nodes = iam.IAMPublicNodesServiceStub(chan)
+        ids = nodes.GetAllNodeIDs(Empty(), timeout=5).ids
+        observed = [nodes.GetNodeInfo(msg.GetNodeInfoRequest(node_id=current), timeout=5)
+                    for current in ids]
+    primary = [node for node in observed if any(a.name == 'MainNode' for a in node.attrs)]
+    if len(primary) != 1 or (system.unit_model, system.version) != ('aos-unit', '1.0'):
+        raise RuntimeError('Main IAM identity differs from the Pi Unit')
+    secondary = [node for node in observed if node.node_id == node_id]
+    if secondary and (len(secondary) != 1 or secondary[0].node_type != NODE_TYPE
+                      or any(a.name == 'MainNode' for a in secondary[0].attrs)):
+        raise RuntimeError('Jetson identity differs from the staged Secondary')
+    return system.system_id, primary[0].node_id, bool(secondary)
+
+
+def read_cloud(cloud, system_uid, main_id, node_id):
+    if str(UUID(UNIT)) != UNIT:
+        raise RuntimeError('Invalid pinned Unit ID')
+    unit = cloud.unit(UNIT, nodes=False)
+    if not unit or (unit['system_uid'], unit['status'], unit['online_status']) != (system_uid, 'provisioned', 'Online'):
+        raise RuntimeError('AosCloud Unit differs from the active provisioned Pi')
+    nodes = cloud.pages(f'units/{UNIT}/nodes/')
+    main = [n for n in nodes if n.get('is_primary') is True]
+    if len(main) != 1 or main[0]['node_id'] != main_id or main[0]['status'] != 'provisioned':
+        raise RuntimeError('AosCloud primary node differs from the running Pi')
+    selected = [n for n in nodes if n['node_id'] == node_id]
+    if not selected:
+        return None
+    if len(selected) != 1 or selected[0].get('is_primary') is not False or selected[0]['node_type'] != NODE_TYPE:
+        raise RuntimeError('AosCloud Jetson node failed identity or role check')
+    return selected[0]
+
+
+def require_idle_main():
+    state = lab_rpc(SOCKET, {'operation': 'status'})
+    if state.get('operation') is not None or state.get('phase') != 'MEDIA_HAR_RUNNING':
+        raise RuntimeError('Wait for the active Pi operation to finish before provisioning')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('observe', 'provision'))
+    parser.add_argument('--work', type=Path, required=True)
+    args = parser.parse_args()
+    work = args.work.resolve(strict=True)
+    node_id = (work / 'outputs/node-id').read_text().strip()
+    if not re.fullmatch(r'[0-9a-f]{32}', node_id):
+        raise RuntimeError('Invalid staged Jetson node ID')
+    if args.action == 'provision':
+        require_idle_main()
+        proof = json.loads((work / 'hardware-aos-boot.json').read_text())
+        if proof.get('status') != 'PASS' or proof.get('node_id') != node_id:
+            raise RuntimeError('The exact AosCore hardware boot needs verification')
+    system_uid, main_id, registered = main_identity(node_id)
+    cloud = Cloud({'credential': str(Path.home() / '.aos/security/aos-user-oem.p12'),
+                   'cloudDomain': 'aoscloud.io'})
+    cloud.require('units_read', 'units_nodes_list', 'units_nodes_read')
+    node = read_cloud(cloud, system_uid, main_id, node_id)
+    result = {'unit_id': UNIT, 'main_node_id': main_id, 'node_id': node_id,
+              'iam_registered': registered, 'cloud_status': node['status'] if node else 'undiscovered'}
+    print(json.dumps(result), flush=True)
+    if args.action == 'observe':
+        return
+    if not registered or node is None:
+        raise RuntimeError('Jetson must register with Pi and be reported in AosCloud first')
+    if node['status'] != 'provisioned':
+        cloud.require('units_nodes_start_provisioning')
+        intent = work / 'cloud-provision-intent.json'
+        if not intent.exists():
+            if node['status'] != 'unprovisioned':
+                raise RuntimeError('Existing node transaction must be reconciled')
+            require_idle_main()
+            with intent.open('x') as stream:
+                json.dump(result | {'utc': datetime.now(timezone.utc).isoformat()}, stream)
+                stream.flush()
+                os.fsync(stream.fileno())
+            cloud.call(f'units/{UNIT}/nodes/{node_id}/start-provisioning/', method='PUT')
+        deadline = time.monotonic() + 180
+        while time.monotonic() < deadline:
+            node = read_cloud(cloud, system_uid, main_id, node_id)
+            if node and node['status'] == 'provisioned':
+                break
+            if node is None or node['status'] == 'error':
+                raise RuntimeError('Cloud provisioning needs reconciliation')
+            print('AosCloud node state:', node['status'], flush=True)
+            time.sleep(6)
+        else:
+            raise RuntimeError('Node did not report provisioned before the deadline')
+    atomic(work / 'cloud-provision-result.json',
+           result | {'status': 'PASS', 'cloud_status': node['status']})
+    print('Verified Secondary is provisioned in the existing Pi Unit', flush=True)
+
+
+if __name__ == '__main__':
+    main()

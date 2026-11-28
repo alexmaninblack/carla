@@ -1,0 +1,275 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Discover sealed outputs at the shared Builder, NFS worker and Mac."""
+import json
+import fcntl
+import os
+from pathlib import Path
+import re
+
+from artifact_lifecycle import collect, declare
+
+
+WORK_NAME = re.compile(r'[0-9]{8}T[0-9]{6}Z(?:-[a-zA-Z0-9]{8})?')
+
+
+def jetson(catalog, root, protected=(), *, dry_run=False):
+    """Collect declared Jetson attempts under the builder's exclusive lease.
+
+    Only per-attempt scratch and exported outputs are disposable. The VM disk,
+    source checkouts, downloads and shared-state caches are persistent inputs.
+    A failed attempt remains diagnostic until a newer success of the same
+    component exists. Missing or malformed receipts never authorize deletion.
+    """
+    root = Path(root)
+    if not root.exists():
+        return {'registered': 0, 'removed': [], 'retained': [], 'blocked': []}
+    if root.resolve() != root or root.is_symlink():
+        raise ValueError('Jetson data owner is symlinked')
+    lock = root / 'builds/build.lock'
+    if not lock.is_file() or lock.is_symlink():
+        raise ValueError('Jetson build lease is missing or symlinked')
+    with lock.open('r') as build:
+        try:
+            fcntl.flock(build, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return {'status': 'WAITING_FOR_BUILD_LEASE', 'registered': 0,
+                    'removed': [], 'retained': [], 'blocked': []}
+        registered = 0
+        incomplete = []
+        for work in sorted((root / 'results/attempts').glob('*')):
+            if not WORK_NAME.fullmatch(work.name) or work.is_symlink() or not work.is_dir():
+                continue
+            proof = work / 'result.json'
+            try:
+                if proof.is_symlink() or not proof.is_file():
+                    raise ValueError('Missing producer receipt')
+                value = json.loads(proof.read_text())
+                if (value.get('schema') != 1
+                        or value.get('component') not in (
+                            'jetson-bootstrap', 'jetson-base-image', 'jetson-aos-image')
+                        or value.get('status') not in ('RUNNING', 'PASS', 'FAILED', 'INTERRUPTED')):
+                    raise ValueError('Unknown producer receipt')
+                declare(catalog, work, value['component'],
+                        ('result.json', 'status', 'PASS'),
+                        temporary=('scratch',), outputs=('outputs',),
+                        inputs=(root / 'inputs', root / 'builds/vm'))
+                if value['component'] == 'jetson-aos-image' and value['status'] == 'PASS':
+                    # The Aos image requires the BSP baseline and supersedes its
+                    # failed/older exports without letting a later baseline
+                    # retire the current Aos image component.
+                    declare(catalog, work, 'jetson-base-image',
+                            ('result.json', 'status', 'PASS'),
+                            temporary=('scratch',), outputs=('outputs',),
+                            inputs=(root / 'inputs', root / 'builds/vm'))
+                registered += 1
+            except (OSError, ValueError, TypeError):
+                incomplete.append(str(work))
+        return {'registered': registered, 'incomplete_producers': incomplete,
+                **collect(catalog, protected, allow_superseded=True, dry_run=dry_run)}
+
+
+def sealed(path, field, expected):
+    if path.is_symlink() or not path.is_file():
+        return False
+    try:
+        return json.loads(path.read_text()).get(field) == expected
+    except (OSError, ValueError):
+        return False
+
+
+def pending(work, name):
+    """Record an unfinished legacy generation without manufacturing success."""
+    proof = work / name
+    if not proof.exists():
+        changed = work.stat().st_mtime_ns
+        proof.write_text(json.dumps({'state': 'INCOMPLETE'}) + '\n')
+        os.utime(proof, ns=(changed, changed))
+    return name, 'state', 'COMPLETE'
+
+
+def shared(catalog, protected, *, dry_run=False):
+    """Register legacy and new HAR outputs through the same success seals."""
+    registered = 0
+    incomplete = []
+    for family in ('har-update-client', 'har-regional'):
+        root = Path('/srv/sdv/workspaces') / family
+        if not root.is_dir():
+            continue
+        for work in sorted(root.iterdir()):
+            if not WORK_NAME.fullmatch(work.name) or not work.is_dir() or work.is_symlink():
+                continue
+            image = work / 'signed-image'
+            if sealed(image / 'receipt.json', 'status', 'PASS_SIGNED_HAR_CLIENT_DOMM_PARTITIONS'):
+                proof = json.loads((image / 'receipt.json').read_text())
+                seal = '/__sdv_artifact_seal__/' + proof['partitions']['super.raw']['sha256']
+                if seal in {str(p) for p in protected}:
+                    protected = [*protected, image / 'super.raw', image / 'vbmeta_system.img']
+                temporary = ['original-parts', 'system-tree', 'system.img', 'new-chain', 'base-chain',
+                             'signed-image/repacked', 'signed-image/product-root',
+                             'signed-image/client-apex-readback', 'signed-image/client-apex-payload.img']
+                # A verified replacement supersedes private failed packing attempts.
+                temporary += [p.name for p in work.iterdir()
+                              if p.name.startswith(('signed-image.pre-', 'signed-image.failed-'))
+                              and p.is_dir() and not p.is_symlink()]
+                declare(catalog, work, 'har-client-image',
+                        ('signed-image/receipt.json', 'status', 'PASS_SIGNED_HAR_CLIENT_DOMM_PARTITIONS'),
+                        temporary=temporary,
+                        outputs=('signed-image/super.raw', 'signed-image/vbmeta_system.img'),
+                        caches=('upper/out',))
+                registered += 1
+            elif family == 'har-update-client':
+                declare(catalog, work, 'har-client-image', pending(work, '.artifact-pending.json'),
+                        temporary=('original-parts', 'system-tree', 'system.img', 'new-chain',
+                                   'base-chain', 'signed-image/repacked'),
+                        outputs=('signed-image/super.raw', 'signed-image/vbmeta_system.img'))
+                registered += 1
+            phase = work / 'phase'
+            state = phase.read_text().strip() if phase.is_file() else ''
+            if family == 'har-update-client' and state.startswith('PASS_NATIVE_'):
+                proof = work / '.artifact-compile.json'
+                if not proof.exists() or json.loads(proof.read_text()).get('phase') != state:
+                    proof.write_text(json.dumps({'phase': state}) + '\n')
+                    os.utime(proof, ns=(phase.stat().st_atime_ns, phase.stat().st_mtime_ns))
+                inputs_file = work / '.artifact-inputs.json'
+                inputs = json.loads(inputs_file.read_text()).get('inputs', []) if inputs_file.is_file() else []
+                if not inputs_file.is_file():
+                    # Legacy warm builds did not record which upper was a lower
+                    # layer. Preserve their cache until the input chain is sealed.
+                    protected = [*protected, work / 'upper']
+                declare(catalog, work, 'har-client-build',
+                        ('.artifact-compile.json', 'phase', state),
+                        outputs=tuple(str(p.relative_to(work)) for p in (work / 'artifacts').glob('*')
+                                      if p.is_file() and not p.is_symlink()),
+                        caches=('upper/out',), inputs=inputs)
+                registered += 1
+            if family == 'har-regional' and state:
+                proof = work / '.artifact-phase.json'
+                # Preserve the producer's success time when importing old records.
+                if not proof.exists() or json.loads(proof.read_text()).get('phase') != state:
+                    proof.write_text(json.dumps({'phase': state}) + '\n')
+                    os.utime(proof, ns=(phase.stat().st_atime_ns, phase.stat().st_mtime_ns))
+                apex = (work / 'apply_har_apex_rollback_fix.py').is_file()
+                expected = 'PASS_HAR_PINNED_APEXD_BUILD' if apex else 'PASS_HAR_REGIONAL_SIGNED_APEX_PAIR'
+                outputs = ['apexd'] if apex else [p.name for p in work.glob('har-*.apex')]
+                declare(catalog, work, 'har-apexd' if apex else 'har-regional',
+                        ('.artifact-phase.json', 'phase', expected),
+                        temporary=('readback-us', 'readback-eu', 'payload-us.img', 'payload-eu.img'),
+                        outputs=outputs, caches=('upper/out',))
+                registered += 1
+            elif family == 'har-regional' and not state:
+                component = 'har-apexd' if (work / 'apply_har_apex_rollback_fix.py').exists() else 'har-regional'
+                declare(catalog, work, component, pending(work, '.artifact-pending.json'),
+                        caches=('upper/out',))
+                incomplete.append(str(work))
+    return {'registered': registered, 'incomplete_producers': incomplete,
+            **collect(catalog, protected, allow_superseded=True, dry_run=dry_run)}
+
+
+def nfs(catalog, protected, *, dry_run=False):
+    """Retire images only after sealed staging and a fresh consumer inventory."""
+    root = Path('/srv/sdv-netboot/rpi5-xen-aosedge-domd-platform')
+    registered = 0
+    incomplete = []
+    for work in sorted(root.glob('*/stage-*')):
+        if not re.fullmatch(r'stage-[a-f0-9]{32}', work.name) or work.is_symlink():
+            continue
+        stage = work.name.removeprefix('stage-')
+        success = sealed(work / 'aosedge.json', 'stage', stage)
+        if not success:
+            incomplete.append(str(work))
+        images = ['root/domd.ext4', 'guest-disks/doma.raw', 'guest-disks/domm.raw',
+                  'factory/identity.ext4', 'factory/payload.raw']
+        # Setup inputs remain available for the current selected installer.
+        images += ['root/root.verity']
+        images += [str(p.relative_to(work)) for p in (work / 'setup-inputs').glob('*/*')
+                   if p.suffix in ('.raw', '.img') and not p.is_symlink()]
+        proof = ('aosedge.json', 'stage', stage) if success else pending(work, '.artifact-pending.json')
+        declare(catalog, work, 'nfs-cockpit', proof, outputs=images)
+        registered += 1
+    # CarPlay and other finite native builds on this worker publish a scenario
+    # receipt alongside their generated compiler trees.
+    native_root = Path('/home/builder/sdv-carplay')
+    records = []
+    for proof in sorted(native_root.glob('*/*/scenario.json')):
+        if proof.parent.parent.name == 'qualification-runs' or proof.is_symlink():
+            continue
+        value = json.loads(proof.read_text())
+        status = value.get('status', '')
+        if not isinstance(status, str) or not status.startswith('PASS'):
+            continue
+        work = proof.parent
+        records.append((work, value))
+    for work, proof in records:
+        inputs = []
+        def external_paths(value):
+            if isinstance(value, str) and value.startswith('/home/builder/sdv-carplay/'):
+                path = Path(value)
+                if not path.is_relative_to(work) and path.resolve() == path:
+                    inputs.append(str(path))
+            elif isinstance(value, dict):
+                for item in value.values():
+                    external_paths(item)
+            elif isinstance(value, list):
+                for item in value:
+                    external_paths(item)
+        external_paths(proof)
+        for cache in work.glob('*/CMakeCache.txt'):
+            for line in cache.read_text(errors='replace').splitlines():
+                key, separator, value = line.partition('=')
+                if separator and not key.startswith(('#', '//')):
+                    external_paths(value)
+        caches = [name for name in ('build', 'out', 'native', 'android', 'classes')
+                  if (work / name).is_dir() and not (work / name).is_symlink()]
+        if caches:
+            declare(catalog, work, 'native-' + work.parent.name,
+                    ('scenario.json', 'status', proof['status']), caches=caches, inputs=inputs)
+            registered += 1
+    return {'registered': registered, 'incomplete_producers': incomplete,
+            **collect(catalog, protected, allow_superseded=True, dry_run=dry_run)}
+
+
+def host(catalog, repo, protected, *, dry_run=False):
+    """Track prepared native candidate images independently of proof scratch."""
+    root = repo / '.local/har-oem-pi-20261119'
+    registered = 0
+    incomplete = []
+    for work in sorted(root.iterdir()) if root.is_dir() else ():
+        if not work.is_dir() or work.is_symlink():
+            continue
+        receipt = work / 'qualification-receipt.json'
+        if sealed(receipt, 'status', 'PASS_SIGNED_HAR_CLIENT_DOMM_PARTITIONS'):
+            names = [p.name for p in work.iterdir()
+                     if p.is_file() and not p.is_symlink() and p.suffix in ('.raw', '.img')]
+            declare(catalog, work, 'har-host-candidate',
+                    ('qualification-receipt.json', 'status', 'PASS_SIGNED_HAR_CLIENT_DOMM_PARTITIONS'),
+                    outputs=names)
+            registered += 1
+        elif sealed(work / 'receipt.json', 'status', 'PASS_SIGNED_HAR_CLIENT_DOMM_PARTITIONS'):
+            names = [p.name for p in work.iterdir()
+                     if p.is_file() and not p.is_symlink() and p.suffix in ('.raw', '.img')]
+            declare(catalog, work, 'har-host-candidate',
+                    ('receipt.json', 'status', 'PASS_SIGNED_HAR_CLIENT_DOMM_PARTITIONS'), outputs=names)
+            registered += 1
+        elif any(work.glob('*.raw')):
+            incomplete.append(str(work))
+    if sealed(root / 'signed-receipt.json', 'status', 'PASS_SIGNED_HAR_CLIENT_DOMM_PARTITIONS'):
+        declare(catalog, root, 'har-host-candidate',
+                ('signed-receipt.json', 'status', 'PASS_SIGNED_HAR_CLIENT_DOMM_PARTITIONS'),
+                outputs=('domm-signed.raw',))
+        registered += 1
+    proof_root = repo / '.local/har-domd-attestation-20261118'
+    for work in sorted(proof_root.glob('*/qualified')):
+        manifest = work / 'boot-inputs.json'
+        if not manifest.is_file() or work.is_symlink():
+            continue
+        proof = json.loads(manifest.read_text())
+        if proof.get('validation', {}).get('target_arm64_matrix') is not True:
+            incomplete.append(str(work))
+            continue
+        outputs = [p.name for p in work.glob('*.itb') if p.is_file() and not p.is_symlink()]
+        declare(catalog, work, 'xen-verified-boot',
+                ('boot-inputs.json', 'validation.target_arm64_matrix', True), outputs=outputs)
+        registered += 1
+    return {'registered': registered, 'incomplete_producers': incomplete,
+            **collect(catalog, protected, allow_superseded=True, dry_run=dry_run)}

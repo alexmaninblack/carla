@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "scenario": "jetson-archival-input-quality",
+  "finishedAt": "2026-11-28T08:53:24.953269+00:00",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_jetson.py"
+      ],
+      "exitCode": 0,
+      "output": "test_existing_restore_destination_is_preserved (test_jetson.FetchArchiveTest) ... ok\ntest_restore_preserves_payload_and_permissions (test_jetson.FetchArchiveTest) ... ok\ntest_traversal_symlink_and_corruption_fail_before_restore (test_jetson.FetchArchiveTest) ... ok\ntest_file_directory_collision_is_rejected (test_jetson.GitTreeTest) ... ok\ntest_recursive_order_modes_and_gitlinks_match_git (test_jetson.GitTreeTest) ... ok\ntest_unsafe_archive_names_are_rejected (test_jetson.GitTreeTest) ... ok\ntest_changed_payload_does_not_pass_an_authentic_root (test_jetson.SourceArchiveTest) ... ok\ntest_git_checkout_crlf_conversion_is_reversed_and_root_verified (test_jetson.SourceArchiveTest) ... ok\ntest_plain_source_and_annotated_revision_are_verified (test_jetson.SourceArchiveTest) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.112s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/Users/alexagizim/.cache/uv/archive-v0/yYa-rJRH3k_tOGuM/ruff-0.16.10.data/scripts/ruff",
+        "check",
+        "--no-cache",
+        "--select",
+        "E,F",
+        "--line-length",
+        "120",
+        "capture_host.py",
+        "capture_vm.py",
+        "export_git_sources.py",
+        "export_vm.py",
+        "guest_jetson.py",
+        "test_jetson.py",
+        "verify_jetson.py",
+        "verify_lineage.py",
+        "guest_export.py.source"
+      ],
+      "exitCode": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "/Users/alexagizim/.cache/uv/archive-v0/PyJSMRrvIRqRM08o/bin/codespell",
+        "README.md",
+        "capture_host.py",
+        "capture_vm.py",
+        "export_git_sources.py",
+        "export_vm.py",
+        "guest_jetson.py",
+        "test_jetson.py",
+        "verify_jetson.py",
+        "verify_lineage.py",
+        "guest_export.py.source"
+      ],
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "unitTests": 9,
+  "guestSnapshotsVerified": [
+    "discovery-guest.py.source",
+    "export-inputs-guest.py.source",
+    "git-sources-guest.py.source",
+    "git-sources-resume-guest.py.source"
+  ],
+  "utf8TextFiles": 450,
+  "sensitivePayloadMatches": 0,
+  "compilationRun": false,
+  "standAccessed": false,
+  "stagedWhitespaceCheck": {
+    "authoredFiles": "PASS",
+    "archivedSourceDiagnostics": 406,
+    "scope": "Original source whitespace preserved verbatim"
+  },
+  "exactStagedSourceBytesVerified": true,
+  "capturedCrlfPreservedBy": "Scoped .gitattributes -text and renormalized archival staging"
+}

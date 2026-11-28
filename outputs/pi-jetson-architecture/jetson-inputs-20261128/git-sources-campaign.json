@@ -1,0 +1,691 @@
+{
+  "status": "FAILED",
+  "startedAt": "2026-11-28T08:31:29.264966+00:00",
+  "objects": [
+    {
+      "name": "git.savannah.gnu.org.git.config.git--948ae97ca570",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/92/9275b163f2b891df64ab7244bae4f8a4cdc02f6e84615ee476e2f8bff50f5ffa.source.tar.gz",
+        "bytes": 93218,
+        "sha256": "9275b163f2b891df64ab7244bae4f8a4cdc02f6e84615ee476e2f8bff50f5ffa"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/git.savannah.gnu.org.git.config.git",
+      "head": "948ae97ca5703224bd3eada06b7a69f40dd15a02",
+      "tree": "6e8a5e21260ff75d00b9082ae693408b67c18240",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.savannah.gnu.org.git.config.git",
+      "commitObject": "tree 6e8a5e21260ff75d00b9082ae693408b67c18240\nparent 471d8141d3a9fd845fe2ddd20b10569ab6437bc9\nauthor Dmitry V. Levin <ldv@altlinux.org> 1704139200 +0000\ncommitter Dmitry V. Levin <ldv@altlinux.org> 1704139200 +0000\n\nUpdate copyright years\n\n* config.guess: Update copyright years.\n* config.sub: Likewise.\n* testsuite/config-guess.sh: Likewise.\n* testsuite/config-sub.sh: Likewise.\n* doc/config.guess.1: Regenerate.\n* doc/config.sub.1: Likewise.\n",
+      "gitlinks": [],
+      "url": "https://git.savannah.gnu.org/git/config.git"
+    },
+    {
+      "name": "gitlab.freedesktop.org.pkg-config.pkg-config.git--d97db4fae4c1",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/79/79202c68a0138a942f98aaa09ee86b895fc104124c6fd3d413eae10c8a4bdac2.source.tar.gz",
+        "bytes": 1510981,
+        "sha256": "79202c68a0138a942f98aaa09ee86b895fc104124c6fd3d413eae10c8a4bdac2"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.pkg-config.pkg-config.git",
+      "head": "d97db4fae4c1cd099b506970b285dc2afd818ea2",
+      "tree": "5b66004a42e292a248991cc80bab6593588709ed",
+      "path": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.pkg-config.pkg-config.git",
+      "commitObject": "tree 5b66004a42e292a248991cc80bab6593588709ed\nparent eb866ade77d933c3237a5c9e2114ca65c3baa537\nauthor Tollef Fog Heen <tfheen@err.no> 1611517356 +0100\ncommitter Tollef Fog Heen <tfheen@err.no> 1611517356 +0100\n\nUpdate URL for bug reporting\n\nFixes: #64\n",
+      "gitlinks": [],
+      "url": "https://gitlab.freedesktop.org/pkg-config/pkg-config.git"
+    },
+    {
+      "name": "github.com.facebook.zstd.git--63779c798237",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f4/f48e8daac6a0313e77cd421dd32c29bb77c9d9e8abf4b5e6b056807c4b722f42.source.tar.gz",
+        "bytes": 2763636,
+        "sha256": "f48e8daac6a0313e77cd421dd32c29bb77c9d9e8abf4b5e6b056807c4b722f42"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.facebook.zstd.git",
+      "head": "63779c798237346c2b245c546c40b72a5a5913fe",
+      "tree": "3825b47ed661ad6cf931663a22fc37b7728c6354",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.facebook.zstd.git",
+      "commitObject": "tree 3825b47ed661ad6cf931663a22fc37b7728c6354\nparent d507e029401c0c51316cf1646e3390eb8362bad4\nparent d4871d5e6e6ed992f8f694ad53d3d06f5746be40\nauthor Yann Collet <Cyan4973@users.noreply.github.com> 1680639232 -0700\ncommitter GitHub <noreply@github.com> 1680639232 -0700\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsBcBAABCAAQBQJkLIUACRBK7hj4Ov3rIwAAi+0IAIsVUrl4upeJeLv1FJI7c5lI\n T8rfRGKayH69iUsxE2nu3nUJpyoJsuuKAF1rwoPKJjHW4+jghXYpSldK3aarjH9V\n 7fYUBbwBgMH41zk3apfcuRO/ZatWp2QU0XhA2QWZMVR1GbkPdn8QRt4DzzdxA+Gt\n mtmwPiC3TGhfm2jV6fTCNlbYeF2Le3uTutLLtpASM47DSSY80Xxh/8kg9u4uE03E\n OgN/QUTeQbhnzXhtl+LrTkCFIC/OZy5XpZXMxL4kNcEcEZllWI9BmagPO541DLjo\n n7u4ZN+Bdd4T+hvSJ3OOX5SICU4PMTMsvZ0Ysnm8TvoPQ3wDHidbUEn/DwgQuj4=\n =016W\n -----END PGP SIGNATURE-----\n \n\nMerge pull request #3595 from facebook/dev\n\nv1.5.5 last changes",
+      "gitlinks": [],
+      "url": "https://github.com/facebook/zstd.git"
+    },
+    {
+      "name": "sourceware.org.git.bzip2-tests.git--f9061c030a25",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f9/f9dde480059d224d549dc71bbcc186e192a37b9b4ee3f5fa39613ecf1341631d.source.tar.gz",
+        "bytes": 3771074,
+        "sha256": "f9dde480059d224d549dc71bbcc186e192a37b9b4ee3f5fa39613ecf1341631d"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/sourceware.org.git.bzip2-tests.git",
+      "head": "f9061c030a25de5b6829e1abf373057309c734c0",
+      "tree": "c0bf3c5a65262db5affdc623bc32a32e59fe7010",
+      "path": "/home/builder/jetson/cache/downloads/git2/sourceware.org.git.bzip2-tests.git",
+      "commitObject": "tree c0bf3c5a65262db5affdc623bc32a32e59fe7010\nparent 8b0198efda1603cf81fa2c7a9bb673dd22ae1661\nauthor Rahul Kumar <rahulk@mvista.com> 1587406389 +0530\ncommitter Mark Wielaard <mark@klomp.org> 1589726104 +0200\n\nbzip2: modify run-tests script to PASS/FAIL\n\n1) modify run-tests script to write PASS/FAIL as expected by the ptest\n   infrastructure\n\n2) Since the discrete md5sum does not have a short form of\n   --status.And minimal base images does not support commands with\n   long form arguments so dropping this argument\n\nSigned-off-by: Rahul Kumar <rahulk@mvista.com>\n",
+      "gitlinks": [],
+      "url": "https://sourceware.org/git/bzip2-tests.git"
+    },
+    {
+      "name": "github.com.thomasdickey.ncurses-snapshots.git--1003914e200f",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/96/96aa04b18259355dfbf691fceb897db1908c408e4ed6416db2e031c15677f6ee.source.tar.gz",
+        "bytes": 4411669,
+        "sha256": "96aa04b18259355dfbf691fceb897db1908c408e4ed6416db2e031c15677f6ee"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.ThomasDickey.ncurses-snapshots.git",
+      "head": "1003914e200fd622a27237abca155ce6bf2e6030",
+      "tree": "3800a99e8c38b58c621e19d21813e4a0eebc2758",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.ThomasDickey.ncurses-snapshots.git",
+      "commitObject": "tree 3800a99e8c38b58c621e19d21813e4a0eebc2758\nparent 315c266015bb7bb7448067636d77ff440c0ef026\nauthor Thomas E. Dickey <dickey@invisible-island.net> 1672519401 +0000\ncommitter Thomas E. Dickey <dickey@invisible-island.net> 1672531355 +0000\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n iQGzBAABCgAdFiEEGYgtkt2kxADCLA1WzCr0RyFnvgMFAmOwzZsACgkQzCr0RyFn\n vgPZwwv+N4FRkHIl1+2tDC/vCtAHSoWckinvr0Eo9D+j40vYNfvh4ZjrBvuI5a3a\n 7iyH2pBaw5SaxywsVhhiYXyIHYkAyR9BnSvQE1VGyjFHGUAQtp+wujzqZN3A64g1\n eTKRH2hB5mpjSo4Av797MPVwQteGA2vwfmTccAHrfhgnaG96wr778HmfIct6iKLQ\n VlUrQ6b1/mYYxLHW8ML+rKxrrKQzxe++fYUGeetqps4cfhLgE6p816dwrCob/FsN\n uCNcYDm285aEqHXLq3YtFM0zTU8qO+DmgKmmH7F1pFtcTe2/LEHwF6FxxieDlCRf\n 9YnRwROUHvzoIhusChLo7MsjMYU/azPBqZDVs+QLBuCneIe4RZLO0fC9Q2QTf5z9\n F6RsLlV2ayrflMQ9Pzawr3hDzvC7llxmja2vh1t6x4DnPAQyb+rQsObIqsQ/sDvE\n tgatBAoiOzd1rROJVwZxBz5p9qvS+JGgVgfarq7gAOjVZ9t64IQQJ8kvRcPP6Nhy\n F3Eql/Qn\n =goru\n -----END PGP SIGNATURE-----\n\nsnapshot of project \"ncurses\", label v6_4\n",
+      "gitlinks": [],
+      "url": "https://github.com/ThomasDickey/ncurses-snapshots.git"
+    },
+    {
+      "name": "github.com.ninja-build.ninja.git--a524bf3f6bac",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/04/048c43b2f3664d8b19933d80f4735225b0a07e6b6f04f8cb38924349d590846d.source.tar.gz",
+        "bytes": 284165,
+        "sha256": "048c43b2f3664d8b19933d80f4735225b0a07e6b6f04f8cb38924349d590846d"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.ninja-build.ninja.git",
+      "head": "a524bf3f6bacd1b4ad85d719eed2737d8562f27a",
+      "tree": "94da8634ce8bc550c1c3fb988fa8e9ebd6df31aa",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.ninja-build.ninja.git",
+      "commitObject": "tree 94da8634ce8bc550c1c3fb988fa8e9ebd6df31aa\nparent d502d19378a40a77a8d66f55c35d8c50c99a2423\nauthor Jan Niklas Hasse <jhasse@bixense.com> 1661888822 +0200\ncommitter Jan Niklas Hasse <jhasse@bixense.com> 1661888822 +0200\n\nv1.11.1\n",
+      "gitlinks": [],
+      "url": "https://github.com/ninja-build/ninja.git"
+    },
+    {
+      "name": "git.netfilter.org.libnftnl--83dd4dc316b4",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/c8/c89e575f7778a6b11453ad6c594684d294ea53bb92c06924dd8cd91917855d8e.source.tar.gz",
+        "bytes": 177079,
+        "sha256": "c89e575f7778a6b11453ad6c594684d294ea53bb92c06924dd8cd91917855d8e"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/git.netfilter.org.libnftnl",
+      "head": "83dd4dc316b4189d16ead54cd30bfc89e5160cfd",
+      "tree": "8d79d3a84c0746c00747a5f4e41c418082eb9930",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.netfilter.org.libnftnl",
+      "commitObject": "tree 8d79d3a84c0746c00747a5f4e41c418082eb9930\nparent 53ccf6e7a50d33ec6da5501bf75a1a621459f7aa\nauthor Pablo Neira Ayuso <pablo@netfilter.org> 1689092911 +0200\ncommitter Pablo Neira Ayuso <pablo@netfilter.org> 1689092911 +0200\n\nbuild: libnftnl 1.2.6 release\n\nSigned-off-by: Pablo Neira Ayuso <pablo@netfilter.org>\n",
+      "gitlinks": [],
+      "url": "git://git.netfilter.org/libnftnl"
+    },
+    {
+      "name": "git.yoctoproject.org.opkg-utils--589880d01969",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/cf/cfc3e14db0bfef035f066eb2815c04aa1b225e5973e7b2e7f8e276c15c846ada.source.tar.gz",
+        "bytes": 43380,
+        "sha256": "cfc3e14db0bfef035f066eb2815c04aa1b225e5973e7b2e7f8e276c15c846ada"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.opkg-utils",
+      "head": "589880d01969eb9af1e66120e731d43193504718",
+      "tree": "24c274f120e27692690b187b81614c9030ebea45",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.opkg-utils",
+      "commitObject": "tree 24c274f120e27692690b187b81614c9030ebea45\nparent 527c9763dc77481edc8d04e12a4638bfa41ae5f9\nauthor Alex Stewart <alex.stewart@ni.com> 1701381119 -0500\ncommitter Alex Stewart <alex.stewart@ni.com> 1701458319 -0500\n\nCONTRIBUTING: refresh document\n\nRefresh the CONTRIBUTING document with a more modern style and use it as\nthe single source of truth for how to contribute to the project.\n\nRemove the AUTHORS file, as that file isn't contemporarily used and\nits information is redundant.\n\nSigned-off-by: Alex Stewart <alex.stewart@ni.com>\n",
+      "gitlinks": [],
+      "url": "https://git.yoctoproject.org/opkg-utils"
+    },
+    {
+      "name": "github.com.thkukuk.libnsl--d4b22e54b5e6",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/2d/2d3e8404f02048b0b91d267de4e16047f002b095640ed0d11c1c6f96c492c62a.source.tar.gz",
+        "bytes": 56521,
+        "sha256": "2d3e8404f02048b0b91d267de4e16047f002b095640ed0d11c1c6f96c492c62a"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.thkukuk.libnsl",
+      "head": "d4b22e54b5e6637a69b26eab5faad2a326c9b182",
+      "tree": "cc4bf5299a47fd9c91a514e9357657c08450924c",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.thkukuk.libnsl",
+      "commitObject": "tree cc4bf5299a47fd9c91a514e9357657c08450924c\nparent 9346c533e6de7ddf7c1afd5c9dd5ac9e935af8a8\nauthor Thorsten Kukuk <kukuk@suse.com> 1697187570 +0200\ncommitter Thorsten Kukuk <kukuk@suse.com> 1697187570 +0200\n\nRelease version 2.0.1\n",
+      "gitlinks": [],
+      "url": "https://github.com/thkukuk/libnsl"
+    },
+    {
+      "name": "github.com.besser82.libxcrypt.git--f531a36aa916",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/29/29465adb98f0e89db6523d38526b47637935b03c555f92120c76429097b14bb4.source.tar.gz",
+        "bytes": 618891,
+        "sha256": "29465adb98f0e89db6523d38526b47637935b03c555f92120c76429097b14bb4"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.besser82.libxcrypt.git",
+      "head": "f531a36aa916a22ef2ce7d270ba381e264250cbf",
+      "tree": "4e472744cc67ddf69567e98e04efcfee441830d7",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.besser82.libxcrypt.git",
+      "commitObject": "tree 4e472744cc67ddf69567e98e04efcfee441830d7\nparent 95d6e03ae37f4ec948474d111105bbdd2938aba2\nauthor Bj\u00f6rn Esser <besser82@fedoraproject.org> 1688579802 +0200\ncommitter Bj\u00f6rn Esser <besser82@fedoraproject.org> 1688579802 +0200\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n iQIzBAABCAAdFiEEZ4zj/uQwMRWW24wW9S6YAHWUwh0FAmSlrtoACgkQ9S6YAHWU\n wh3IVw//WY/QXvRgP2IVe4SeDfFpD8JUZEVMwAD6U5/Gmj7/4a3a1THpS/ixLpqd\n GWzx67wewd/GG6MS1P3dZxNykyR8JRGUAEZHT9kjbSQ8yu41ftwtSgISJF4nFOtJ\n F5NCA3gThAH9gLqj70B+DMQRYrFiAb6OFGlgkMFAk4esc4N/oXVzDUFH2jUdIbLY\n 0Xk5kSxJqWFvdXaDjgGP/XW3+DQOyOMmqySEzYrFBpFzC5TQmBXNxUl4wcNPDTN/\n BU1wGdeSsA8F+Vqiuj9m3raW2glSvvsC24IwcXTWzUtm/uOdSmMMnNhvqV4vmNUB\n VP3YXKaTdUuxIaAeyBeHSJV92sBHTzqQVYy/hP3019E6RLAwuPhTL9iRsELl0Q+o\n oaXpHwQDe5g5n0ZVXBNDdzt432PNuDZP+B2cO1faTN/uNBsMlfDoMkrJ0iizWKi9\n wP7ZRgoWM7dZwqroJGouUKsGax981Y3juDJHoQ2R+7+EvxuxKuAQl7VKYIZK97DL\n 4sAuhu58x/kCQCV7PHkjIrdYexv1Mk39PKHjWYLmDgR/DQaVDKR/fCfYILDj3pGU\n LkFVxlEYFI3bjXAHsQ1wqL4ocEJ03C0bkDQgfdR5KqvChGFQF4LzC2TyYgBoixfW\n QpfPuawjxoswqHX2sMojPxv5LawHvMpo8F0vpfOnIjR9mTi9idw=\n =VjYn\n -----END PGP SIGNATURE-----\n\nUpdate NEWS.\n",
+      "gitlinks": [],
+      "url": "https://github.com/besser82/libxcrypt.git"
+    },
+    {
+      "name": "github.com.aosedge.aos_core_cpp.git--9eecb80c4994",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/c3/c37acaae64b720c418511b70bcbee64394fc5d5a7f6350012b40751fae161896.source.tar.gz",
+        "bytes": 757728,
+        "sha256": "c37acaae64b720c418511b70bcbee64394fc5d5a7f6350012b40751fae161896"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.aosedge.aos_core_cpp.git",
+      "head": "9eecb80c4994937b5c8cbe0464970f81e8ad4c2d",
+      "tree": "a6a182e93888ba24764bc2b9cb8a113f5d7d1349",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.aosedge.aos_core_cpp.git",
+      "commitObject": "tree a6a182e93888ba24764bc2b9cb8a113f5d7d1349\nparent 4475d18f9e5e311b9b7e003a34c5ba8907ce596e\nauthor Oleksandr Grytsov <oleksandr_grytsov@epam.com> 1780862894 +0300\ncommitter Oleksandr Grytsov <al1img@users.noreply.github.com> 1780862931 +0300\n\nBump v9.1.0\n\nSigned-off-by: Oleksandr Grytsov <oleksandr_grytsov@epam.com>\n",
+      "gitlinks": [],
+      "url": "https://github.com/aosedge/aos_core_cpp.git"
+    },
+    {
+      "name": "github.com.grpc.grpc.git--e5ae3b6b44bf",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/58/585fa5748fbeb52b943312bc5f6a7ec030b887bf60f29c56ff56421e08a8ea2a.source.tar.gz",
+        "bytes": 22119363,
+        "sha256": "585fa5748fbeb52b943312bc5f6a7ec030b887bf60f29c56ff56421e08a8ea2a"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.grpc.grpc.git",
+      "head": "e5ae3b6b44bf3b64d24bfb4b4f82556239b986db",
+      "tree": "63bddef9fdd174747485801546f92ab4e09c4f5a",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.grpc.grpc.git",
+      "commitObject": "tree 63bddef9fdd174747485801546f92ab4e09c4f5a\nparent 06037ca850cd6adbdf33ef453a04b94f8389a20d\nauthor Xuan Wang <xuanwn@google.com> 1706135550 -0800\ncommitter GitHub <noreply@github.com> 1706135550 -0800\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsFcBAABCAAQBQJlsY/+CRC1aQ7uu5UhlAAAIw4QAEy9aGsthE/rEaJNi1Pnma4M\n HILsz5uT4YOF7/iz348CzmAGVGffZTXkJ9bbLxKqvYrp6GBQjNKV+NzzqNXEYx3o\n cJjGRBv66VgoeLDMux14DzB6wUMS921RKDpITTYl4hM1RtEPPPFT53iriaPCw/3R\n OFp+lCvIoz53yt2BQq2c6HLW+n5EqYgyGDU3BuHYhe4g3pF9L7GCcLQawiLLtF0a\n 680dCqE0rqUyLL+HVyIk9tsmXIxVXGPUxswbryVhXr2zJfzkSb+4LIslszzrqw72\n Dvhvx/QOqtVNwSoLHusLO6rywmEfmg2PysbZOm5L13EUnH0fzHV0fdksA9BrsDd3\n usIIsV1pl1Hi11S0QKPnhpv+kYQt4chXMktdidlu451jcZ+TMd4SkfrW1oWEP4iN\n T7b7XETuq58EI6ZzTEOrL/mSf4xriX3rAvxPB9BUcPd9RQn6Iv/egIp7YxOGkXF9\n PA2RY1cQwN0mlh0/jrL71STsfqQqNYgz3Xu9O1vggXtvnM1l4tnW6xqES8TE/kID\n XKEz2YG4gL6HSdJvItCD+D/o7Uw1ib7mYxLaQgfG+UBz1zj1SeXv1D9TsQTki2m6\n 4GsXrDPKfVpgZbHCZ4PKhlIUx6qfow/iK2bwvRgRCc28glxy5RLDobvbopMv/CI/\n CmahRCIc8ygdo0ahfr0y\n =6mRS\n -----END PGP SIGNATURE-----\n \n\n[Release] Bump version to 1.60.1 (on v1.60.x branch) (#35636)\n\nChange was created by the release automation script. See go/grpc-release",
+      "gitlinks": [
+        {
+          "path": "third_party/abseil-cpp",
+          "commit": "29bf8085f3bf17b84d30e34b3d7ff8248fda404e",
+          "url": "https://github.com/abseil/abseil-cpp.git"
+        },
+        {
+          "path": "third_party/benchmark",
+          "commit": "015d1a091af6937488242b70121858bce8fd40e9",
+          "url": "https://github.com/google/benchmark"
+        },
+        {
+          "path": "third_party/bloaty",
+          "commit": "60209eb1ccc34d5deefb002d1b7f37545204f7f2",
+          "url": "https://github.com/google/bloaty.git"
+        },
+        {
+          "path": "third_party/boringssl-with-bazel",
+          "commit": "2ff4b968a7e0cfee66d9f151cb95635b43dc1d5b",
+          "url": "https://github.com/google/boringssl.git"
+        },
+        {
+          "path": "third_party/cares/cares",
+          "commit": "6360e96b5cf8e5980c887ce58ef727e53d77243a",
+          "url": "https://github.com/c-ares/c-ares.git"
+        },
+        {
+          "path": "third_party/envoy-api",
+          "commit": "9d6ffa70677c4dbf23f6ed569676206c4e2edff4",
+          "url": "https://github.com/envoyproxy/data-plane-api.git"
+        },
+        {
+          "path": "third_party/googleapis",
+          "commit": "2f9af297c84c55c8b871ba4495e01ade42476c92",
+          "url": "https://github.com/googleapis/googleapis.git"
+        },
+        {
+          "path": "third_party/googletest",
+          "commit": "2dd1c131950043a8ad5ab0d2dda0e0970596586a",
+          "url": "https://github.com/google/googletest.git"
+        },
+        {
+          "path": "third_party/opencensus-proto",
+          "commit": "4aa53e15cbf1a47bc9087e6cfdca214c1eea4e89",
+          "url": "https://github.com/census-instrumentation/opencensus-proto.git"
+        },
+        {
+          "path": "third_party/opentelemetry",
+          "commit": "60fa8754d890b5c55949a8c68dcfd7ab5c2395df",
+          "url": "https://github.com/open-telemetry/opentelemetry-proto.git"
+        },
+        {
+          "path": "third_party/protobuf",
+          "commit": "6b5d8db01fe47478e8d400f550e797e6230d464e",
+          "url": "https://github.com/protocolbuffers/protobuf.git"
+        },
+        {
+          "path": "third_party/protoc-gen-validate",
+          "commit": "fab737efbb4b4d03e7c771393708f75594b121e4",
+          "url": "https://github.com/envoyproxy/protoc-gen-validate.git"
+        },
+        {
+          "path": "third_party/re2",
+          "commit": "0c5616df9c0aaa44c9440d87422012423d91c7d1",
+          "url": "https://github.com/google/re2.git"
+        },
+        {
+          "path": "third_party/xds",
+          "commit": "e9ce68804cb4e64cab5a52e3c8baf840d4ff87b7",
+          "url": "https://github.com/cncf/xds.git"
+        },
+        {
+          "path": "third_party/zlib",
+          "commit": "04f42ceca40f73e2978b50e93806c2a18c1281fc",
+          "url": "https://github.com/madler/zlib"
+        }
+      ],
+      "url": "https://github.com/grpc/grpc.git"
+    },
+    {
+      "name": "github.com.abseil.abseil-cpp--54fac219c4ef",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/05/05b49e244f1e26773daf771119cfaee92d06fd3e3c68e71be20ca5dc60fefe5d.source.tar.gz",
+        "bytes": 2664034,
+        "sha256": "05b49e244f1e26773daf771119cfaee92d06fd3e3c68e71be20ca5dc60fefe5d"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.abseil.abseil-cpp",
+      "head": "54fac219c4ef0bc379dfffb0b8098725d77ac81b",
+      "tree": "78fbfaf2992016f42178c53af2a825ef4189114f",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.abseil.abseil-cpp",
+      "commitObject": "tree 78fbfaf2992016f42178c53af2a825ef4189114f\nparent d7aaad83b488fd62bd51c81ecf16cd938532cc0a\nauthor Derek Mauro <761129+derekmauro@users.noreply.github.com> 1737643882 -0500\ncommitter GitHub <noreply@github.com> 1737643882 -0500\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsFcBAABCAAQBQJnkldqCRC1aQ7uu5UhlAAAvGEQAJ6jXENdaNkysaQ/w/2GM0Rr\n 1Fvy4XB3/XoIevYvsANwxRZHBz52OpsGYvQVKFXzGcdCSgvXLolGfHp7N1HIQPwB\n xFBArHfWoac3MWIsNw2aaB4/dil8wgOpCdTfF1gaC9l1bsD7a0zqYYiOxLcl0IRc\n CVnJuVHSjbeT4nkYgg4SwtBpry7BsE3qqMONOfNyHspPyJpI3tLW3un7XnkZUJir\n JgpmsIh4gPBEBmvcOrZek+cTQYWHDh8wOzvxWIJW9J+fU5e/lvpNA+LQYTW+WoMm\n Ha9ytc9MXDq6BqJlnaitCww7Twa42AXJUJCSAni5NUr9sTVWOeDvtUTxCnI4iefJ\n uxGLn1c5TGF63bQQK1UFhurFmF8SS024dG2Jz70XD+rQA8Hq9n/RwGE9ow5zDUoY\n KceJMj3R/GkSg50A1VzasiZQwdJ8ecVXL5vL8qVxA6fpSXI4ZfT1x6GXC8/AOdav\n zyHX7ABGflW9blJLju8qPB/YVvKPoz3pqRMNmlewMlUmxRmQh0yNFXHRJpeso37m\n 9FsFPVKFYM2uL+rZyDw8XILR6/WyH4+v91GfSYdWLJL3xN2pww83NoUqBGdgjEY8\n VHcSGZ3FbuEDtPlt/Fgako/Eq440nxsp7He9kSLBpZdJ0YS5siQV6eiLnb/U7YYG\n xq7PuLfTzJr0yTbCMtot\n =B9+t\n -----END PGP SIGNATURE-----\n \n\nFix potential integer overflow in hash container create/resize (#1812)\n\nThe sized constructors, reserve(), and rehash() methods of\r\nabsl::{flat,node}_hash_{set,map} did not impose an upper bound on\r\ntheir size argument. As a result, it was possible for a caller to pass\r\na very large size that would cause an integer overflow when computing\r\nthe size of the container's backing store. Subsequent accesses to the\r\ncontainer might then access out-of-bounds memory.\r\n\r\nThe fix is in two parts:\r\n\r\n1) Update max_size() to return the maximum number of items that can be\r\nstored in the container\r\n\r\n2) Validate the size arguments to the constructors, reserve(), and\r\nrehash() methods, and abort the program when the argument is invalid\r\n\r\nWe've looked at uses of these containers in Google codebases like\r\nChrome, and determined this vulnerability is likely to be difficult to\r\nexploit. This is primarily because container sizes are rarely\r\nattacker-controlled.\r\n\r\nThe bug was discovered by Dmitry Vyukov <dvyukov@google.com>.",
+      "gitlinks": [],
+      "url": "https://github.com/abseil/abseil-cpp"
+    },
+    {
+      "name": "github.com.google.googletest.git--f8d7d77c0693",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/eb/eb0b6922de127863668dc147276a70439c95ca321ef0c8ee5e5f63ed44ab4f9f.source.tar.gz",
+        "bytes": 1080540,
+        "sha256": "eb0b6922de127863668dc147276a70439c95ca321ef0c8ee5e5f63ed44ab4f9f"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.google.googletest.git",
+      "head": "f8d7d77c06936315286eb55f8de22cd23c188571",
+      "tree": "747143d14ebee24861e6ec39ac58b482cc5523fd",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.googletest.git",
+      "commitObject": "tree 747143d14ebee24861e6ec39ac58b482cc5523fd\nparent 96683ee6680e433a53e7deda976640ae3268012d\nauthor Derek Mauro <dmauro@google.com> 1690989853 -0700\ncommitter Copybara-Service <copybara-worker@google.com> 1690989893 -0700\n\nBump version to v1.14 in preparation for release\n\nPiperOrigin-RevId: 553152072\nChange-Id: I0bfbb2da6b3902fc3e41a8e1c4aacb291ffdd098\n",
+      "gitlinks": [],
+      "url": "https://github.com/google/googletest.git"
+    },
+    {
+      "name": "github.com.protocolbuffers.protobuf.git--a4cbdd3ed004",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/c0/c00d61aae522d8c4dfaee1375112bb5c08c1ac78760dcadc8fca6acfdd4deddb.source.tar.gz",
+        "bytes": 7659260,
+        "sha256": "c00d61aae522d8c4dfaee1375112bb5c08c1ac78760dcadc8fca6acfdd4deddb"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.protocolbuffers.protobuf.git",
+      "head": "a4cbdd3ed0042e8f9b9c30e8b0634096d9532809",
+      "tree": "19faa155234e9df02e8b60c5c685b9270813e155",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.protocolbuffers.protobuf.git",
+      "commitObject": "tree 19faa155234e9df02e8b60c5c685b9270813e155\nparent 29445be43d3235115f1f60c874a04c2147ea0488\nauthor Protobuf Team Bot <protobuf-team-bot@google.com> 1748372245 -0700\ncommitter Protobuf Team Bot <protobuf-team-bot@google.com> 1748372245 -0700\n\nUpdating version.json and repo version numbers to: 25.8\n",
+      "gitlinks": [
+        {
+          "path": "third_party/abseil-cpp",
+          "commit": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+          "url": "https://github.com/abseil/abseil-cpp.git"
+        },
+        {
+          "path": "third_party/googletest",
+          "commit": "4c9a3bb62bf3ba1f1010bf96f9c8ed767b363774",
+          "url": "https://github.com/google/googletest.git"
+        },
+        {
+          "path": "third_party/jsoncpp",
+          "commit": "9059f5cad030ba11d37818847443a53918c327b1",
+          "url": "https://github.com/open-source-parsers/jsoncpp.git"
+        }
+      ],
+      "url": "https://github.com/protocolbuffers/protobuf.git"
+    },
+    {
+      "name": "github.com.google.re2.git--2d866a3d0753",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/94/94034c07932558d7b8a86abdaf4bb4b59063ea7f780e143cd139b5285d985ca7.source.tar.gz",
+        "bytes": 478217,
+        "sha256": "94034c07932558d7b8a86abdaf4bb4b59063ea7f780e143cd139b5285d985ca7"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.google.re2.git",
+      "head": "2d866a3d0753f4f4fce93cccc6c59c4b052d7db4",
+      "tree": "c9ace2dc1bdbaeb357b4eb26e3d24dd5653e04d1",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.re2.git",
+      "commitObject": "tree c9ace2dc1bdbaeb357b4eb26e3d24dd5653e04d1\nparent f9550c3f7207f946a45bbccd1814b12b136aae72\nauthor Paul Wankadia <junyer@google.com> 1709196215 +0000\ncommitter Paul Wankadia <junyer@google.com> 1709204353 +0000\n\nPrepare to tag release `2024-03-01`.\n\nChange-Id: I6adb5dcd1c0b3d3551c04867d9e3390b22694b86\nReviewed-on: https://code-review.googlesource.com/c/re2/+/62750\nReviewed-by: Perry Lorier <perryl@google.com>\nReviewed-by: Paul Wankadia <junyer@google.com>\n",
+      "gitlinks": [],
+      "url": "https://github.com/google/re2.git"
+    },
+    {
+      "name": "github.com.google.benchmark.git--344117638c8f",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/95/95624ae1b4b35eef6d7ba9a45f543d30f711d7d1869ad647f31fd40f02fd7a0f.source.tar.gz",
+        "bytes": 296228,
+        "sha256": "95624ae1b4b35eef6d7ba9a45f543d30f711d7d1869ad647f31fd40f02fd7a0f"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.google.benchmark.git",
+      "head": "344117638c8ff7e239044fd0fa7085839fc03021",
+      "tree": "e89016ef2ca4c37f9a8b2d9a079eea61790efca7",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.benchmark.git",
+      "commitObject": "tree e89016ef2ca4c37f9a8b2d9a079eea61790efca7\nparent db3e000c1e6675f70ae41895ca1e25b274e52554\nauthor Dominic Hamon <dominic+github@google.com> 1693484210 +0100\ncommitter Dominic Hamon <dominic+github@google.com> 1693484210 +0100\n\nbump version to 1.8.3\n",
+      "gitlinks": [],
+      "url": "https://github.com/google/benchmark.git"
+    },
+    {
+      "name": "github.com.pocoproject.poco.git--1d6fb3e1383e",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/94/94488101eca1a3639651312fd211aa913f95d53001fb98b9c71df090c0da5427.source.tar.gz",
+        "bytes": 13970695,
+        "sha256": "94488101eca1a3639651312fd211aa913f95d53001fb98b9c71df090c0da5427"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.pocoproject.poco.git",
+      "head": "1d6fb3e1383e559cacbada5e3f861c0dafaf5d30",
+      "tree": "51821bd2be4cd485af50c6cc3c2481dbc5c16fd4",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.pocoproject.poco.git",
+      "commitObject": "tree 51821bd2be4cd485af50c6cc3c2481dbc5c16fd4\nparent 62f875dfe1298041289f926a6a1a39cb765b13ee\nauthor G\u00fcnter Obiltschnig <guenter.obiltschnig@appinf.com> 1701699906 +0100\ncommitter G\u00fcnter Obiltschnig <guenter.obiltschnig@appinf.com> 1701699906 +0100\n\nbump version, update changelog\n",
+      "gitlinks": [],
+      "url": "https://github.com/pocoproject/poco.git"
+    },
+    {
+      "name": "github.com.pcre2project.pcre2--50b3c0d7ceaf",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/70/705a8d61d05b3263213138d31945a6ae9524b5c595adb4c08294e3bb2864465e.source.tar.gz",
+        "bytes": 3594361,
+        "sha256": "705a8d61d05b3263213138d31945a6ae9524b5c595adb4c08294e3bb2864465e"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.PCRE2Project.pcre2",
+      "head": "50b3c0d7ceaf23578d04e644c02781c322ef6cb0",
+      "tree": "954fe0cf26aaefb6e59a2cf54f5aeb71c27466bb",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.PCRE2Project.pcre2",
+      "commitObject": "tree 954fe0cf26aaefb6e59a2cf54f5aeb71c27466bb\nparent b7d3ffd402ae7ac7981377067f4b39a1596a8456\nauthor Zoltan Herczeg <zherczeg@inf.u-szeged.hu> 1789976773 +0000\ncommitter Nicholas Wilson <nicholas@nicholaswilson.me.uk> 1790449812 +0100\n\nBackport of pcre2-10.49-Fix-large-stack-allocation.patch\n\nCherry-pick of 2b4038298072684b0fae29b15bedfb1a75bda46d\n\nFix large JIT stack allocation\n\n(GHSA-r9hj-j2rw-4q3m) Security fix to prevent an out of bounds write with\narbitrary data. Applications are only affected if using the\npcre2_jit_stack_assign() API to create a growable JIT stack, and then matching\nagainst a pattern with an extremely JIT stack usage, such as a large number of\ncapturing groups.\n\nThe implications of an out of bounds write could include arbitrary code\nexecution.\n\nThe issue is not a regression and affects releases 10.48 and earlier.\n",
+      "gitlinks": [],
+      "url": "https://github.com/PCRE2Project/pcre2"
+    },
+    {
+      "name": "github.com.systemd.systemd-stable.git--356c54394add",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/32/3282d12ade55dfbd25d8c1b3d7c9a96f1fdb0b930cfa7b45288d72b19a9983f4.source.tar.gz",
+        "bytes": 18444519,
+        "sha256": "3282d12ade55dfbd25d8c1b3d7c9a96f1fdb0b930cfa7b45288d72b19a9983f4"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.systemd.systemd-stable.git",
+      "head": "356c54394add8c6a1d52773852c23656590dc33b",
+      "tree": "d3fbf7549f2675d13353914b1dc2c486f1681bc5",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.systemd.systemd-stable.git",
+      "commitObject": "tree d3fbf7549f2675d13353914b1dc2c486f1681bc5\nparent 359fed1c063b1c0bb2ecf3e68d81e9b83b6f4682\nauthor Luca Boccassi <luca.boccassi@gmail.com> 1750857265 +0100\ncommitter Luca Boccassi <luca.boccassi@gmail.com> 1750927453 +0100\n\nhwdb: update to v257-stable@{2025-06-25}\n\ngit restore -s origin/v257-stable hwdb.d/ test/hwdb.d\n\n(cherry picked from commit 244de7aee3181de8be64c1501eef0081d498f21c)\n",
+      "gitlinks": [],
+      "url": "https://github.com/systemd/systemd-stable.git"
+    },
+    {
+      "name": "github.com.linux-audit.audit-userspace.git--4e6deae41d46",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/7a/7aec363c7475fc9aec67f03de3ed417761926f9ed74056490fd7c1af25a69dce.source.tar.gz",
+        "bytes": 738061,
+        "sha256": "7aec363c7475fc9aec67f03de3ed417761926f9ed74056490fd7c1af25a69dce"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.linux-audit.audit-userspace.git",
+      "head": "4e6deae41d4646d28bb3ba9524a8a227a38ccd0b",
+      "tree": "bd1b079a2d40f832b9dd9fd1b690855ea2cb3892",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.linux-audit.audit-userspace.git",
+      "commitObject": "tree bd1b079a2d40f832b9dd9fd1b690855ea2cb3892\nparent 8e5b6dacfba960200dc53f15881d33c7636e0fe5\nauthor Steve Grubb <ausearch.1@gmail.com> 1723138903 -0400\ncommitter Steve Grubb <ausearch.1@gmail.com> 1723138903 -0400\n\nFinalize audit-4.0.2 release\n",
+      "gitlinks": [],
+      "url": "https://github.com/linux-audit/audit-userspace.git"
+    },
+    {
+      "name": "github.com.stevegrubb.libcap-ng.git--f5d397026222",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/56/56278531f9c1ae0047232f4887391348e2ff33ee33dd3b2bce6fe259d3b08732.source.tar.gz",
+        "bytes": 72436,
+        "sha256": "56278531f9c1ae0047232f4887391348e2ff33ee33dd3b2bce6fe259d3b08732"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.stevegrubb.libcap-ng.git",
+      "head": "f5d39702622208b3ada064d7b2eaeaf1454c9bd3",
+      "tree": "80ef64b1faf16c80da8395c7b5946f2963435194",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.stevegrubb.libcap-ng.git",
+      "commitObject": "tree 80ef64b1faf16c80da8395c7b5946f2963435194\nparent bd4cfe68828af170febfc67bb1b85118fcff9a89\nauthor Steve Grubb <ausearch.1@gmail.com> 1712697073 -0400\ncommitter Steve Grubb <ausearch.1@gmail.com> 1712697073 -0400\n\nFinalize libcap-ng-0.8.5 release\n",
+      "gitlinks": [],
+      "url": "https://github.com/stevegrubb/libcap-ng.git"
+    },
+    {
+      "name": "github.com.selinuxproject.selinux.git--2eb286bc0841",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/b8/b883da0c87f35164fc37a064a117bbef6da2b3f3a5c4dc1da57806d894f6add2.source.tar.gz",
+        "bytes": 7198580,
+        "sha256": "b883da0c87f35164fc37a064a117bbef6da2b3f3a5c4dc1da57806d894f6add2"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git",
+      "head": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "tree": "c7118118da21c2bafca1dfcd13941cadbdb83717",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git",
+      "commitObject": "tree c7118118da21c2bafca1dfcd13941cadbdb83717\nparent 589e2dba72f43714f4f216aa1683803684b66f1e\nauthor Petr Lautrbach <lautrbach@redhat.com> 1719415841 +0200\ncommitter Petr Lautrbach <lautrbach@redhat.com> 1719415841 +0200\n\nRelease 3.7\n\nSigned-off-by: Petr Lautrbach <lautrbach@redhat.com>\n",
+      "gitlinks": [],
+      "url": "https://github.com/SELinuxProject/selinux.git"
+    },
+    {
+      "name": "git.kernel.org.pub.scm.utils.kernel.kmod.kmod.git--aff617ea871d",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/42/423eb79673902cc560c508a6dd4b97206ae85e74b901a07299bf3228c1ba2426.source.tar.gz",
+        "bytes": 717603,
+        "sha256": "423eb79673902cc560c508a6dd4b97206ae85e74b901a07299bf3228c1ba2426"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.utils.kernel.kmod.kmod.git",
+      "head": "aff617ea871d0568cc491bd116c0be1e857463bb",
+      "tree": "dcc117c0d0623918b3e401a711e17071adfd79c5",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.utils.kernel.kmod.kmod.git",
+      "commitObject": "tree dcc117c0d0623918b3e401a711e17071adfd79c5\nparent 0140db94c0f8a8ddec98080c62bd6c8823b3ff9a\nauthor Lucas De Marchi <lucas.de.marchi@gmail.com> 1695997117 -0500\ncommitter Lucas De Marchi <lucas.de.marchi@gmail.com> 1695997117 -0500\n\nkmod 31\n",
+      "gitlinks": [],
+      "url": "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git"
+    },
+    {
+      "name": "github.com.seccomp.libseccomp.git--f0b04ab0b4fc",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/67/67619346044f3e76caece635dd4df2cdc2a7b70b13103475960566172c6bd7b4.source.tar.gz",
+        "bytes": 243168,
+        "sha256": "67619346044f3e76caece635dd4df2cdc2a7b70b13103475960566172c6bd7b4"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.seccomp.libseccomp.git",
+      "head": "f0b04ab0b4fc0bc2cde6da1f407b4a487fe6d78f",
+      "tree": "00a9517c7c3a55c51d76e9d39871ec026dee10a7",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.seccomp.libseccomp.git",
+      "commitObject": "tree 00a9517c7c3a55c51d76e9d39871ec026dee10a7\nparent 930fe5275a4f0428ce91ff64c675b47e7a87cdbf\nauthor Tom Hromatka <tom.hromatka@oracle.com> 1701470612 -0700\ncommitter Tom Hromatka <tom.hromatka@oracle.com> 1701470612 -0700\n\nall: release v2.5.5\n\nSigned-off-by: Tom Hromatka <tom.hromatka@oracle.com>\n",
+      "gitlinks": [],
+      "url": "https://github.com/seccomp/libseccomp.git"
+    },
+    {
+      "name": "github.com.p11-glue.p11-kit--917e02a3211d",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/68/680c38c3bd8a649b07f18a59955a8d909aa4ed14f022cd55934e26e3fe4f7e7d.source.tar.gz",
+        "bytes": 1143761,
+        "sha256": "680c38c3bd8a649b07f18a59955a8d909aa4ed14f022cd55934e26e3fe4f7e7d"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.p11-glue.p11-kit",
+      "head": "917e02a3211dabbdea4b079cb598581dce84fda1",
+      "tree": "c34dcb0bef23525078d5839ec9628f53fea88bd1",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.p11-glue.p11-kit",
+      "commitObject": "tree c34dcb0bef23525078d5839ec9628f53fea88bd1\nparent b7589ec79305f68b552ebb5cf2e4c6c3aa0703fa\nauthor Zoltan Fridrich <zfridric@redhat.com> 1700046195 +0100\ncommitter Zolt\u00e1n Fridrich <zfridric@redhat.com> 1700051809 +0100\n\nRelease 0.25.3\n\nSigned-off-by: Zoltan Fridrich <zfridric@redhat.com>\n",
+      "gitlinks": [
+        {
+          "path": "subprojects/pkcs11-json",
+          "commit": "f973d0f6acebbe7ab2f4ab027b5adb32b97a758a",
+          "url": "https://github.com/p11-glue/pkcs11-json.git"
+        }
+      ],
+      "url": "https://github.com/p11-glue/p11-kit"
+    },
+    {
+      "name": "github.com.containers.crun.git--89d44467e3b4",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/ea/ea00ba9257b914aafee347696ad97e47534fdeee6957493d5669f95ca9cd572b.source.tar.gz",
+        "bytes": 443423,
+        "sha256": "ea00ba9257b914aafee347696ad97e47534fdeee6957493d5669f95ca9cd572b"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.containers.crun.git",
+      "head": "89d44467e3b410b73f2065756a12789be45b855b",
+      "tree": "5c572a37e999614a40e5aac3422df676348af8b6",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.containers.crun.git",
+      "commitObject": "tree 5c572a37e999614a40e5aac3422df676348af8b6\nparent 3a07f6e6ee8b7585cbe06e13549d8dca8d4de96e\nparent 5884fd4b52aac49ed3982bb6d3c2012c84200ec4\nauthor Daniel J Walsh <dwalsh@redhat.com> 1708952935 -0500\ncommitter GitHub <noreply@github.com> 1708952935 -0500\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsFcBAABCAAQBQJl3I1nCRC1aQ7uu5UhlAAAuI4QAJPZNEsyaX+oI9P3CcOlUSnD\n 5u7gyWt2s4kOzhYABG6Ws9LXCp7N0xexSF2NHu2z6atEfr4LKRvF19wbpb4JU3Wa\n 1Eh5cBmpuk3Y4L1Rgsh8AeFdDce9eEwHxkF24rMV6VsQxg9f5qFjqlpGMc+mhxQ2\n 3/9DiOrAAdYkAQuEBC8ID7cBG2OsplXHLj8ye6V0aUUSwHlxALu0EYm0wrD6jkhh\n cxQCEBU3Wdsw3GMpXY8gzDLQ8A0ostuSSx85rObJTyUbW9HGfyhKIj+M1E6ViO3v\n /yglYVkgjhDqdlYUUmUfjz3LKm/3bdTNytuwru2Gr913B+NLn4Mw2zZ1EXdh3gvh\n 3K3EyRYzaSE1Qkv5gka2MT/2w1yfarLKyuza+fugu9OhK94qWfW9pMETXC8bF6Yy\n 5x7bVucYBNSZmXxjF+vfstA8wj/uMDP/6dav+Fs4uHFir3dFSTzuU35gJElZ1jSk\n JBKWdWUDZCZSHwSK7gHhSfq7JcNRUKYyCfXrK/s0t9JmE0cc9WOzAxrH/z6YVe3O\n 7CvPrq+cO2phbEeGK95zjFg7eO0gg1HI0c04Er904qU8gaFcSLJXjFgujp9QsU5U\n hxnLwwbXaA31IdBt6zVbrBz5KIzbpTezRlEVydgRiZj1ABHdZPYOLHKJdEO2Y7eX\n gA1yzkBncinDDP6I14Hk\n =s0l1\n -----END PGP SIGNATURE-----\n \n\nMerge pull request #1422 from giuseppe/find-rro-bind-mount-from-file\n\nlinux: fix mount of file with recursive flags",
+      "gitlinks": [
+        {
+          "path": "libocispec",
+          "commit": "19c05670c37a42c217caa7b141bcaada7867cc15",
+          "url": "https://github.com/containers/libocispec.git"
+        }
+      ],
+      "url": "https://github.com/containers/crun.git"
+    },
+    {
+      "name": "github.com.containers.libocispec.git--19c05670c37a",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/5c/5c96d81b7ecc6db59088160211e35aa68e9c5ccd450c89c97e52a70382843e00.source.tar.gz",
+        "bytes": 113700,
+        "sha256": "5c96d81b7ecc6db59088160211e35aa68e9c5ccd450c89c97e52a70382843e00"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.containers.libocispec.git",
+      "head": "19c05670c37a42c217caa7b141bcaada7867cc15",
+      "tree": "984af80e4950717e90975e6968b5045ace25852d",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.containers.libocispec.git",
+      "commitObject": "tree 984af80e4950717e90975e6968b5045ace25852d\nparent d47bdc09dfe1f4c16ac876632c26486e7de631da\nparent b0858398e9716770a6941a640159bee0503aed14\nauthor Giuseppe Scrivano <gscrivan@redhat.com> 1684761232 +0200\ncommitter GitHub <noreply@github.com> 1684761232 +0200\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsBcBAABCAAQBQJka2qQCRBK7hj4Ov3rIwAAOOQIAJBZ1LShTDAEDOWu6ksTCOyY\n T+lMoxT+gplp7Zuoxs88G054d1ij/lCr1G82pnhc+YV4+iTfWCHwyDEd+yiusDC7\n ajzjV6FDxW2WyVdes9sXFaN41VGsM+Zb6hDaEBfyHU7CjfuKwXiEWV0ETYL9Yt0N\n HFsq4gSvlfCQtH03eM4sQrQ7up5cOdxOCVQSwCBoK1xd2g+fnUcFr/wXYTaMWSlo\n 4IbZdV2a7Ej5oI+INNfjSwqJaFns0X4ThLe9TkePylaQUWl31f6V64nqQWMnSwi5\n CDoYaqYssfjGD9dbqfDd9UcYzJ/03K0wZfQX08bw5Q8ufD+t9XFYfaoCpM5VrAg=\n =QILq\n -----END PGP SIGNATURE-----\n \n\nMerge pull request #129 from giuseppe/fix-definition-io-priority-2\n\nruntime-spec: update",
+      "gitlinks": [
+        {
+          "path": "image-spec",
+          "commit": "0b40f0f367c396cc5a7d6a2e8c8842271d3d3844",
+          "url": "https://github.com/opencontainers/image-spec"
+        },
+        {
+          "path": "runtime-spec",
+          "commit": "55ae2744e3a034668fa2c40687251095a69ed63e",
+          "url": "https://github.com/opencontainers/runtime-spec"
+        },
+        {
+          "path": "yajl",
+          "commit": "49923ccb2143e36850bcdeb781e2bcdf5ce22f15",
+          "url": "https://github.com/containers/yajl.git"
+        }
+      ],
+      "url": "https://github.com/containers/libocispec.git"
+    },
+    {
+      "name": "github.com.opencontainers.runtime-spec.git--720792f25ae6",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e9/e937e66ea98d79dee4cd8d134f3fea2ef621d7b99fd513ea9c8ef95ef2a953a5.source.tar.gz",
+        "bytes": 106194,
+        "sha256": "e937e66ea98d79dee4cd8d134f3fea2ef621d7b99fd513ea9c8ef95ef2a953a5"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.opencontainers.runtime-spec.git",
+      "head": "720792f25ae6e9ee6b1332db698f37659e69ce8d",
+      "tree": "0c24f3fe13a766a37a3252c28b1ec03b02c43045",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.opencontainers.runtime-spec.git",
+      "commitObject": "tree 0c24f3fe13a766a37a3252c28b1ec03b02c43045\nparent 55ae2744e3a034668fa2c40687251095a69ed63e\nparent 1beaf684cbdea0c939872826fb89f251b208e789\nauthor Akihiro Suda <akihiro.suda.cz@hco.ntt.co.jp> 1684762990 +0900\ncommitter GitHub <noreply@github.com> 1684762990 +0900\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsBcBAABCAAQBQJka3FuCRBK7hj4Ov3rIwAA7PIIAB+p/deMx1rI0sIkj7wxT+xI\n dhDNlT6Jbe3rxwSYminmKluZuz2qgsLO3cojlGILpd1ecniYM6mgGsX6g1ea1d+W\n Gmuxw3TfUZHSI+mlPCh25mqFawVIUI44eOLL554zQKR7YY46gtQTlQ2tWN/jz1HN\n hpAHWrZkPzC0w1mJ1jDTbBsBFh1SqYISECHDdekOrC6NtYl0bkUZj+cRimJjCcEC\n nHCWd10xSkAJfViFPpVtbG4mh8AJ4xx9y7HvnyGZt8oR2rYI21Eq0FzkN/8wKgUA\n x9B0DJZi4crU+1MyoE/ldWR0l430xG2cXerghb3L4XMRcenjomLD6QRSlml+PPw=\n =FPC/\n -----END PGP SIGNATURE-----\n \n\nMerge pull request #1207 from utam0k/codeowner-utam0k\n\nCODEOWNER: Add Toru Komatsu(@utam0) to sync with MAINTAINERS",
+      "gitlinks": [],
+      "url": "https://github.com/opencontainers/runtime-spec.git"
+    },
+    {
+      "name": "github.com.opencontainers.image-spec.git--9615142d0168",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/67/67a6151b947b7dfdd0e46251bce2c239489bb10226428c4bef523c5b160d241a.source.tar.gz",
+        "bytes": 168930,
+        "sha256": "67a6151b947b7dfdd0e46251bce2c239489bb10226428c4bef523c5b160d241a"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.opencontainers.image-spec.git",
+      "head": "9615142d016838b5dfe7453f80af0be74feb5c7c",
+      "tree": "36e1cf90a10e51361384097fcde41fa25cf4bfc4",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.opencontainers.image-spec.git",
+      "commitObject": "tree 36e1cf90a10e51361384097fcde41fa25cf4bfc4\nparent 807e852e0afaae2b21089fea96a9fa75bf10cee5\nparent 32036d81312c8def33d674ae9e2b102d9b1edb07\nauthor Brandon Mitchell <git@bmitch.net> 1684949806 -0400\ncommitter GitHub <noreply@github.com> 1684949806 -0400\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsBcBAABCAAQBQJkbksuCRBK7hj4Ov3rIwAAiBYIAIeUMclabIk7VNUEeoUPbGdu\n K4Ii4st0tAy1HiJ493zVFCJ3pp+3gmalBnkGjmNTlaNrgndrJPmlmZiBDJKUtK5S\n ekhuaJ7Ya8dO8YLEed0qtFCm7OQsJ7xP1mBmd1CYLYTuuduEBdBRwbkyqJtac73m\n HTOXvXAQ+JDL7m1L/y9q5QRANNsGnCvrFrsUqodLXapC3c8TvgYcX/kJaQm8R+AD\n erROSZryhXCi+Rt+vf25CTArxv+izisb67QJRI6riwz6KXAi0fG32P7PXryNHlVU\n pvxG/aahvV1eVapaVAs9TZSVhUH+wRvYuTsive0pd0ZdJ2lR5hVDHxex6MZkm+k=\n =MbMB\n -----END PGP SIGNATURE-----\n \n\nMerge pull request #1065 from sudo-bmitch/pr-release-dev-suffix\n\nApply version change from #1050",
+      "gitlinks": [],
+      "url": "https://github.com/opencontainers/image-spec.git"
+    },
+    {
+      "name": "github.com.containers.yajl.git--f344d21280c3",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/88/882414b7ec21f632af08dce42b929aaeaf0bd5952e5adf5e83931fc2975692a6.source.tar.gz",
+        "bytes": 103000,
+        "sha256": "882414b7ec21f632af08dce42b929aaeaf0bd5952e5adf5e83931fc2975692a6"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.containers.yajl.git",
+      "head": "f344d21280c3e4094919fd318bc5ce75da91fc06",
+      "tree": "a9c925c58eb4409d2f03218e5b42738419990eaa",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.containers.yajl.git",
+      "commitObject": "tree a9c925c58eb4409d2f03218e5b42738419990eaa\nparent 02f6df4f5ad190195f80884022ad206270a5515b\nauthor Giuseppe Scrivano <gscrivan@redhat.com> 1618244130 +0200\ncommitter Giuseppe Scrivano <gscrivan@redhat.com> 1618244130 +0200\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n iQEzBAABCAAdFiEEAn871YWUyhgbtexQ5HMPl/YChu0FAmB0ciIACgkQ5HMPl/YC\n hu11Pgf/XtQkJhloceSluTAwSnjMX2Z5bee/q8I+0iLuQ5vkmZGIcubxKSXwRp1h\n f+/bBOPl5ywTHIf2h8OOh+PadH+WCLu4mUQCmOYyCGoOXdK6po+yXPwORz4pUVZ/\n KU+zRFUpLTL9gaFvYe7YCLa0Z4ct4HknHenaajMqHLlKFj7PSI5VXQFBd1QEPrr2\n wP7vvSdY/4VLLJFcCMBF5G/uCn/EdUnr6MioeKvFKBjE51Sh+zw2Mx0X8IeTMms1\n 8jJ3lmUcLzOLV/zyIRW3JztYEUICYC+U+yjBUnjD1i/sw5uuednl40YynOIIR+PF\n uKHa8Rj0/ywh4odKRH10DhtzFmHERw==\n =919L\n -----END PGP SIGNATURE-----\n\n.gitignore: update\n\nSigned-off-by: Giuseppe Scrivano <gscrivan@redhat.com>\n",
+      "gitlinks": [],
+      "url": "https://github.com/containers/yajl.git"
+    },
+    {
+      "name": "github.com.cpuguy83.go-md2man.git--f79a8a8ca69d",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/a5/a553341e3fd8151ab67b71af6446383c1aa95d85bce4dbe2e58dedd145bc4075.source.tar.gz",
+        "bytes": 62131,
+        "sha256": "a553341e3fd8151ab67b71af6446383c1aa95d85bce4dbe2e58dedd145bc4075"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.cpuguy83.go-md2man.git",
+      "head": "f79a8a8ca69da163eee19ab442bedad7a35bba5a",
+      "tree": "5ea8eea73d968c6706e8034068833b47588f4469",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.cpuguy83.go-md2man.git",
+      "commitObject": "tree 5ea8eea73d968c6706e8034068833b47588f4469\nparent 6571bef3ec82fa4aa9984b2dfdbd7ac14bd5fc75\nauthor Brian Goff <cpuguy83@gmail.com> 1552606215 -0700\ncommitter Brian Goff <cpuguy83@gmail.com> 1552606215 -0700\n\nPsych, we only support go.11 and higher\n\nSigned-off-by: Brian Goff <cpuguy83@gmail.com>\n",
+      "gitlinks": [],
+      "url": "https://github.com/cpuguy83/go-md2man.git"
+    },
+    {
+      "name": "github.com.lloyd.yajl--a0ecdde0c042",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f8/f8301b7b821c452bc78d0453d98d135786f9432af16c82e9f2a3a1d37be692e9.source.tar.gz",
+        "bytes": 101048,
+        "sha256": "f8301b7b821c452bc78d0453d98d135786f9432af16c82e9f2a3a1d37be692e9"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.lloyd.yajl",
+      "head": "a0ecdde0c042b9256170f2f8890dd9451a4240aa",
+      "tree": "ae1927b1e53496017cfb5704841d809f09d486ce",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.lloyd.yajl",
+      "commitObject": "tree ae1927b1e53496017cfb5704841d809f09d486ce\nparent 99d4ca4c07dafd971b8482ca25fef8a631c0bb8a\nauthor Lloyd Hilaiel <me@lloyd.io> 1395205109 -0700\ncommitter Lloyd Hilaiel <me@lloyd.io> 1395205109 -0700\n\nchanges in 2.1.0\n",
+      "gitlinks": [],
+      "url": "https://github.com/lloyd/yajl"
+    },
+    {
+      "name": "github.com.rhinstaller.efivar.git--c47820c37ac2",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/8d/8d737128f787c3b16479f8677f0d06948daf7ef95051e2985e01b40d7596ed2c.source.tar.gz",
+        "bytes": 554927,
+        "sha256": "8d737128f787c3b16479f8677f0d06948daf7ef95051e2985e01b40d7596ed2c"
+      },
+      "source": "/home/builder/jetson/cache/downloads/git2/github.com.rhinstaller.efivar.git",
+      "head": "c47820c37ac26286559ec004de07d48d05f3308c",
+      "tree": "eddba631cc1a187da26f20303f57fd75204acfcc",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.rhinstaller.efivar.git",
+      "commitObject": "tree eddba631cc1a187da26f20303f57fd75204acfcc\nparent fd3b299c77a1232e2ddd2bbe74b71eba4f1696f2\nauthor Peter Jones <pjones@redhat.com> 1706727893 -0500\ncommitter Peter Jones <pjones@redhat.com> 1706731726 -0500\n\nUpdate version to efivar 39\n\nThis updates the version number in the makefile and also updates the\nabixml files with the current exposed ABI.\n\nSigned-off-by: Peter Jones <pjones@redhat.com>\n",
+      "gitlinks": [],
+      "url": "https://github.com/rhinstaller/efivar.git"
+    }
+  ],
+  "unresolvedSubmodules": [
+    {
+      "parent": "github.com.containers.libocispec.git--19c05670c37a",
+      "path": "image-spec",
+      "commit": "0b40f0f367c396cc5a7d6a2e8c8842271d3d3844",
+      "url": "https://github.com/opencontainers/image-spec"
+    },
+    {
+      "parent": "github.com.containers.libocispec.git--19c05670c37a",
+      "path": "runtime-spec",
+      "commit": "55ae2744e3a034668fa2c40687251095a69ed63e",
+      "url": "https://github.com/opencontainers/runtime-spec"
+    }
+  ],
+  "buildsRun": false,
+  "standAccessed": false,
+  "guestScriptSha256": "46196f2d0ccf3fd24df0aa5996920777243d591eef7d0bf20bf11d150a5b273c",
+  "error": "Command '['ssh', '-p', '10029', '-i', '/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/builds/vm/local/id_ed25519', '-o', 'IdentitiesOnly=yes', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'UserKnownHostsFile=\"/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/builds/vm/local/known_hosts\"', '-o', 'ConnectTimeout=5', 'builder@127.0.0.1', 'python3 -B -']' returned non-zero exit status 1.",
+  "diagnostic": "Traceback (most recent call last):\n  File \"<stdin>\", line 122, in <module>\n  File \"<stdin>\", line 61, in main\nValueError: Authentic source commit mismatch\n",
+  "stoppedAt": "2026-11-28T08:31:56.829873+00:00",
+  "sshListenersClosed": true
+}

@@ -1,0 +1,28 @@
+{
+  "machine_id": "4bbfbb0b4c2b443ead8e9089dd081e56",
+  "kernel": "5.15.199-l4t-r36.5-1050.50+ge6b364044e43",
+  "selinux": "Enforcing",
+  "services": [
+    {
+      "version": "0.1.4"
+    },
+    {
+      "version": "0.2.5",
+      "inferenceBackend": "TensorRT-10.3.0-FP32"
+    }
+  ],
+  "target_changed": false,
+  "units": [
+    "Id=aos-sm.service",
+    "ActiveState=active",
+    "SubState=running",
+    "",
+    "Id=aos-iam.service",
+    "ActiveState=active",
+    "SubState=running",
+    "",
+    "Id=aos-camera-access.service",
+    "ActiveState=active",
+    "SubState=running"
+  ]
+}

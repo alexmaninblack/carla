@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "finishedAt": "2026-11-28T08:45:29.317728+00:00",
+  "elapsedSeconds": 5.77,
+  "sourceBuild": "20261121T001342Z-7328f0ad",
+  "deliveryRun": "20261121T001913Z-6f3d0e70",
+  "secondaryRun": "20261121T043318Z-166b709f",
+  "sourceLayersMatched": 8,
+  "tegraflashRootfsLink": {
+    "member": "jetson-image-aos.ext4",
+    "bytes": 2590867456,
+    "sha256": "821a7f3fc97fabec84963f725094bb356632398a3c033f2fb5f5f942c68dc0a2"
+  },
+  "tegraflashBootLinks": [
+    {
+      "member": "tegra234-p3768-0000+p3767-0005-nv-super.dtb",
+      "retainedFile": "tegra234-p3768-0000+p3767-0005-nv-super.dtb",
+      "bytes": 249899,
+      "sha256": "60d07abb4642e14006faae30125737939b463e17bbae2d4129239778cc37866f"
+    }
+  ],
+  "retainedNvmeBootFiles": 7,
+  "nvmePublicSegments": [
+    {
+      "file": "boot-partitions.gz",
+      "bytes": 642777088,
+      "sha256": "79bedbbdd0bcb63609feef8186c709601136a975c1f0efd2099a41396d441ed1"
+    },
+    {
+      "file": "reserved-tail.gz",
+      "bytes": 922746880,
+      "sha256": "1a5bf7aa114cd751840e58627cf1eb348692ff4bed3a92d7f8edbd740ad7fd43"
+    },
+    {
+      "file": "gpt-backup.gz",
+      "bytes": 1048576,
+      "sha256": "66bb3933aa59f366a2fcec3021717d62173f139a1e8b105ba092c93205e20cf1"
+    }
+  ],
+  "recordedMigratedBytes": 86973087744,
+  "services": [
+    {
+      "stage": "vision-double-buffer-cloud",
+      "version": "0.2.5",
+      "members": {
+        "autodrive": "16d0d4b5c60963f2f02f986aa4860cc0450c77969c1db2e36d9d7d0130c33b14",
+        "autospeed": "57fd990ce4d86e04d129e5482c72524e3395b31af7192129a4a3c9ec27609725",
+        "autosteer": "c02afc884daf8f0bbfc581ffbff9ba4bca99920553d6aa35776aa4fc9698f894"
+      },
+      "signedBundleSha256": "2d0a372ae94379135ed9361d7dc68df554bf8e5227bdbfeb56b2a8dc64b00a96"
+    },
+    {
+      "stage": "vision-ipopt30",
+      "version": "0.1.4",
+      "members": {
+        "nativeAssessment": "51be95bb9ea68f8f4f8ed494e156b844c2b954092f9cb7f8c44a8507a3c56d66"
+      },
+      "signedBundleSha256": "a6175fe14b338b8f9abcfd58e70b01b734eaef4bcbd8f8e461b2c9544f543781"
+    }
+  ],
+  "assessmentSourceArchiveVerified": true,
+  "privateStateReadOrCopied": false,
+  "installedStateScope": "Retained acceptance records only; no current physical-device read",
+  "compilationRun": false,
+  "standAccessed": false
+}

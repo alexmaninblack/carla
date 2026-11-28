@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "finishedAt": "2026-11-28T08:51:46.970769+00:00",
+  "elapsedSeconds": 24.461,
+  "externalObjects": 128,
+  "sourceTrees": 96,
+  "sourceTreeEntries": 169451,
+  "fetchFiles": 619,
+  "archiveCheckoutConversions": [
+    {
+      "source": "github.com.facebook.zstd.git--63779c798237",
+      "checkoutConversionsReversed": [
+        "build/VS2008/fullbench/fullbench.vcproj",
+        "build/VS2008/fuzzer/fuzzer.vcproj",
+        "build/VS2008/zstd.sln",
+        "build/VS2008/zstd/zstd.vcproj",
+        "build/VS2008/zstdlib/zstdlib.vcproj",
+        "build/VS2010/datagen/datagen.vcxproj",
+        "build/VS2010/fullbench-dll/fullbench-dll.vcxproj",
+        "build/VS2010/fullbench/fullbench.vcxproj",
+        "build/VS2010/fuzzer/fuzzer.vcxproj",
+        "build/VS2010/libzstd-dll/libzstd-dll.rc",
+        "build/VS2010/libzstd-dll/libzstd-dll.vcxproj",
+        "build/VS2010/libzstd/libzstd.vcxproj",
+        "build/VS2010/zstd.sln",
+        "build/VS2010/zstd/zstd.rc",
+        "build/VS2010/zstd/zstd.vcxproj",
+        "build/VS_scripts/build.VS2010.cmd",
+        "build/VS_scripts/build.VS2012.cmd",
+        "build/VS_scripts/build.VS2013.cmd",
+        "build/VS_scripts/build.VS2015.cmd",
+        "build/VS_scripts/build.VS2017.cmd",
+        "build/VS_scripts/build.VS2017Community.cmd",
+        "build/VS_scripts/build.VS2017Enterprise.cmd",
+        "build/VS_scripts/build.VS2017Professional.cmd",
+        "build/VS_scripts/build.generic.cmd",
+        "contrib/VS2005/fullbench/fullbench.vcproj",
+        "contrib/VS2005/fuzzer/fuzzer.vcproj",
+        "contrib/VS2005/zstd.sln",
+        "contrib/VS2005/zstd/zstd.vcproj",
+        "contrib/VS2005/zstdlib/zstdlib.vcproj",
+        "lib/dll/example/build_package.bat",
+        "lib/dll/example/fullbench-dll.sln",
+        "lib/dll/example/fullbench-dll.vcxproj",
+        "programs/windres/zstd.rc"
+      ]
+    },
+    {
+      "source": "github.com.opencontainers.runtime-spec.git--720792f25ae6",
+      "checkoutConversionsReversed": [
+        "meeting.ics"
+      ]
+    },
+    {
+      "source": "github.com.open-source-parsers.jsoncpp.git--9059f5cad030",
+      "checkoutConversionsReversed": [
+        "devtools/agent_vmw7.json",
+        "devtools/agent_vmxp.json"
+      ]
+    },
+    {
+      "source": "github.com.opencontainers.runtime-spec--55ae2744e3a0",
+      "checkoutConversionsReversed": [
+        "meeting.ics"
+      ]
+    }
+  ],
+  "recipeSources": 372,
+  "httpSha256Matches": 283,
+  "shallowSources": [
+    {
+      "archive": "gitshallow_sourceware.org.git.binutils-gdb.git_f9488b0-1_binutils-2_42-branch.tar.gz",
+      "commit": "f9488b0d92b591bdf3ff8cce485cb0e1b3727cc0",
+      "tree": "1fd460bde882119705764c6dd10a3f37b23119d1"
+    },
+    {
+      "archive": "gitshallow_sourceware.org.git.glibc.git_b7a0de2-1_release.2.39.master.tar.gz",
+      "commit": "b7a0de2c8f68722cfdfc735b8358a3a6559ec0eb",
+      "tree": "0c7b2af9092515e783ac5d416f0310b6ca9b137c"
+    }
+  ],
+  "fetchRestoreVerified": true,
+  "ownedRestoreScratchRemoved": true,
+  "optionalUncachedSubmodules": [
+    {
+      "parent": "gitlab.freedesktop.org.xdg.shared-mime-info.git--9a6d6b8e9639",
+      "path": "xdgmime",
+      "commit": "179296748e92bd91bf531656632a1056307fb7b7",
+      "url": "https://gitlab.freedesktop.org/xdg/xdgmime.git"
+    }
+  ],
+  "compilationRun": false,
+  "vmStarted": false,
+  "standAccessed": false
+}

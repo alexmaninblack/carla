@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+BBPATH .= ":${LAYERDIR}"
+BBFILES += "${LAYERDIR}/recipes-*/*/*.bb ${LAYERDIR}/recipes-*/*/*.bbappend"
+BBFILE_COLLECTIONS += "aos-jetson"
+BBFILE_PATTERN_aos-jetson = "^${LAYERDIR}/"
+BBFILE_PRIORITY_aos-jetson = "20"
+LAYERSERIES_COMPAT_aos-jetson = "scarthgap"
+LAYERDEPENDS_aos-jetson = "core tegra"

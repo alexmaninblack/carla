@@ -1,0 +1,221 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# Install the reviewed Jetson reference NFS boot without administrator SSH access.
+set -Eeuo pipefail
+BASE=/root/jetson-nfs-setup
+STATE=/var/lib/jetson-nfs-setup
+MOUNT=/mnt/jetson-nfs-root
+TRANSPORT=/mnt/jetson-nfs-export
+PROFILE=a0c0dd3b-98ed-341f-b56b-a4f47eb15408
+EXPORT=192.168.247.1:/srv/sdv-netboot/jetson/ubuntu-36.4.4/root
+OPTIONS=vers=3,proto=tcp,port=22049,mountport=23049,nolock,hard,mountproto=tcp,mountvers=3,retry=0
+
+if [ "$(id -u)" != 0 ]; then
+    echo 'Run this installer with sudo on the Jetson console.' >&2
+    exit 1
+fi
+if [ "${1:-}" != --worker ]; then
+    test "$(findmnt -n -o SOURCE /)" = /dev/mmcblk0p1
+    src=$(cd -- "$(dirname -- "$0")" && pwd)
+    install -d -m 700 "$BASE"
+    for name in setup.sh original-extlinux.conf nfs-extlinux.conf nfs-mount-helper nfs-mount-wrapper.sh nfs-root-script; do
+        install -m 600 "$src/$name" "$BASE/$name"
+    done
+    chmod 700 "$BASE/setup.sh"
+    systemd-run --unit=jetson-nfs-setup --property=Type=exec \
+        "$BASE/setup.sh" --worker
+    echo 'Setup is running independently of the desktop. It will reboot when ready.'
+    echo 'Progress: journalctl -fu jetson-nfs-setup'
+    exit 0
+fi
+
+install -d -m 700 "$STATE"
+exec > >(tee -a "$STATE/setup.log") 2>&1
+exec 9>"$STATE/setup.lock"
+flock -n 9
+phase=preflight
+changed=no
+mounted=no
+transport_mounted=no
+root_loop=
+success=no
+report() {
+    printf '{"schema":1,"phase":"%s","status":"%s"}\n' "$phase" "$1" > "$STATE/result.json.pending"
+    mv "$STATE/result.json.pending" "$STATE/result.json"
+}
+finish() {
+    rc=$?
+    trap - EXIT
+    # Never detach an image's backing NFS after an uncertain ext4 unmount.
+    if [ "$mounted" = yes ]; then
+        if umount "$MOUNT"; then mounted=no; else exit "$rc"; fi
+    fi
+    if [ -n "$root_loop" ]; then
+        if losetup -d "$root_loop"; then root_loop=; else exit "$rc"; fi
+    fi
+    if [ "$transport_mounted" = yes ]; then umount "$TRANSPORT" || true; fi
+    if [ "$success" != yes ]; then
+        report FAILED
+        if [ "$changed" = yes ]; then
+            nmcli connection modify "$PROFILE" ipv4.method auto \
+                ipv4.addresses '' ipv4.gateway '' ipv4.dns '' || true
+            nmcli connection up "$PROFILE" || true
+        fi
+        echo "Setup stopped in phase $phase (code $rc). Local SD boot remains available."
+    fi
+    exit "$rc"
+}
+trap finish EXIT
+report RUNNING
+
+test "$(findmnt -n -o SOURCE /)" = /dev/mmcblk0p1
+test "$(uname -r)" = 5.15.148-tegra
+test "$(cat /sys/class/net/enP8p1s0/address)" = ac:3a:e2:ab:f8:45
+if mountpoint -q "$MOUNT" || mountpoint -q "$TRANSPORT"; then
+    echo 'A previous client mount needs reconciliation; preserving its backing store.'
+    exit 1
+fi
+cmp "$BASE/original-extlinux.conf" /boot/extlinux/extlinux.conf
+if [ -e "$STATE/original-extlinux.conf" ]; then
+    cmp "$BASE/original-extlinux.conf" "$STATE/original-extlinux.conf"
+else
+    cp -a /boot/extlinux/extlinux.conf "$STATE/original-extlinux.conf"
+    cp -a /etc/fstab "$STATE/original-fstab"
+fi
+
+phase=packages
+report RUNNING
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+apt-get install -y --no-install-recommends --no-upgrade nfs-common iputils-arping rsync
+# Duplicate address detection must succeed before changing the configured address.
+arping -D -I enP8p1s0 -c 3 -w 5 192.168.247.5
+
+phase=static-address
+report RUNNING
+changed=yes
+nmcli connection modify "$PROFILE" ipv4.method manual \
+    ipv4.addresses 192.168.247.5/24 ipv4.gateway 192.168.247.254 \
+    ipv4.dns 192.168.247.254 ipv4.ignore-auto-dns yes \
+    connection.autoconnect yes
+nmcli connection up "$PROFILE"
+ip -4 -o address show dev enP8p1s0 | grep -F '192.168.247.5/24'
+
+phase=nfs-mount
+report RUNNING
+mkdir -p "$MOUNT" "$TRANSPORT"
+mount -t nfs -o "$OPTIONS" "$EXPORT" "$TRANSPORT"
+transport_mounted=yes
+python3 - "$TRANSPORT/.jetson-nfs-owner.json" <<'PY'
+import json, sys
+expected = {'schema': 1, 'owner': 'jetson-orin-nano', 'client': '192.168.247.5',
+            'mac': 'ac:3a:e2:ab:f8:45', 'base': '36.4.4'}
+assert json.load(open(sys.argv[1])) == expected, 'Wrong export owner'
+PY
+test -f "$TRANSPORT/rootfs.ext4"
+test "$(blkid -p -s LABEL -o value "$TRANSPORT/rootfs.ext4")" = jetson-nfs-root
+test -z "$(losetup -j "$TRANSPORT/rootfs.ext4")"
+root_loop=$(losetup --find --show --nooverlap "$TRANSPORT/rootfs.ext4")
+mount -t ext4 "$root_loop" "$MOUNT"
+mounted=yes
+printf 'Jetson NFS write proof\n' > "$MOUNT/.jetson-write-proof"
+sync "$MOUNT/.jetson-write-proof"
+test "$(stat -c %u "$MOUNT/.jetson-write-proof")" = 0
+
+phase=headless
+report RUNNING
+systemctl set-default multi-user.target
+if systemctl --quiet is-active display-manager.service; then
+    systemctl stop display-manager.service
+fi
+# Refuse any package plan that would remove NVIDIA/CUDA or another subsystem.
+apt-get -s --no-upgrade --no-install-recommends purge \
+    ubuntu-desktop ubuntu-desktop-minimal gdm3 gnome-shell > "$STATE/gui-removal-plan.log"
+python3 - "$STATE/gui-removal-plan.log" <<'PY'
+import sys
+allowed = {'ubuntu-desktop', 'ubuntu-desktop-minimal', 'gdm3', 'gnome-shell',
+           'gnome-shell-extension-ubuntu-dock', 'gnome-shell-extension-desktop-icons-ng',
+           'gnome-shell-extension-appindicator', 'ubuntu-session'}
+for line in open(sys.argv[1]):
+    if line.startswith(('Remv ', 'Purg ')):
+        assert line.split()[1].split(':')[0] in allowed, 'Unexpected removal: ' + line.split()[1]
+PY
+apt-get purge -y --no-upgrade --no-install-recommends \
+    ubuntu-desktop ubuntu-desktop-minimal gdm3 gnome-shell
+
+phase=nfs-initramfs
+report RUNNING
+config=$(mktemp -d "$STATE/initramfs.XXXXXX")
+cp -a /etc/initramfs-tools/. "$config/"
+printf 'BOOT=jetson-nfs\nMODULES=netboot\n' > "$config/conf.d/jetson-nfs"
+printf '\nr8168\n' >> "$config/modules"
+mkdir -p "$config/hooks" "$config/scripts"
+install -m 755 "$BASE/nfs-mount-helper" "$config/hooks/jetson-nfs"
+cp -a /usr/share/initramfs-tools/scripts/nfs "$config/scripts/nfs"
+cat "$BASE/nfs-mount-wrapper.sh" >> "$config/scripts/nfs"
+install -m 755 "$BASE/nfs-root-script" "$config/scripts/jetson-nfs"
+mkinitramfs -d "$config" -o /boot/initrd-jetson-nfs "$(uname -r)"
+lsinitramfs /boot/initrd-jetson-nfs > "$STATE/initramfs-files.log"
+grep -Fx scripts/nfs "$STATE/initramfs-files.log"
+grep -Fx scripts/jetson-nfs "$STATE/initramfs-files.log"
+grep -Fx etc/protocols "$STATE/initramfs-files.log"
+grep -E '(^|/)sbin/mount[.]nfs$' "$STATE/initramfs-files.log"
+grep -E '/r8168[.]ko([.]|$)' "$STATE/initramfs-files.log"
+
+phase=rootfs-copy
+report RUNNING
+# Keep virtual filesystems and the NFS destination out of the live SD copy.
+set +e
+rsync -aHAXx --numeric-ids --stats \
+    --exclude='/dev/*' --exclude='/proc/*' --exclude='/sys/*' \
+    --exclude='/run/*' --exclude='/tmp/*' --exclude='/mnt/*' \
+    --exclude='/media/*' --exclude='/lost+found' --exclude='/swapfile' \
+    --exclude='/var/lib/jetson-nfs-setup/initramfs.*' \
+    / "$MOUNT/"
+copy_rc=$?
+set -e
+if [ "$copy_rc" != 0 ] && [ "$copy_rc" != 24 ]; then exit "$copy_rc"; fi
+mkdir -p "$MOUNT"/{dev,proc,sys,run,tmp,mnt,media}
+chmod 1777 "$MOUNT/tmp"
+cat > "$MOUNT/etc/fstab" <<EOF
+# Jetson NFS development root. Kernel/initramfs are loaded from the microSD.
+LABEL=jetson-nfs-root / ext4 defaults 0 0
+/dev/mmcblk0p1 /mnt/jetson-sd ext4 noauto 0 0
+UUID=4EA2-9257 /boot/efi vfat noauto,nofail 0 0
+EOF
+mkdir -p "$MOUNT/mnt/jetson-sd" "$MOUNT/etc/NetworkManager/conf.d" \
+    "$MOUNT/etc/systemd/resolved.conf.d"
+cat > "$MOUNT/etc/NetworkManager/conf.d/90-jetson-nfs.conf" <<'EOF'
+[keyfile]
+# The initramfs owns the root-NFS link; never cycle it during NM startup.
+unmanaged-devices=interface-name:enP8p1s0
+EOF
+cat > "$MOUNT/etc/systemd/resolved.conf.d/90-jetson-lab.conf" <<'EOF'
+[Resolve]
+DNS=192.168.247.254
+Domains=~.
+EOF
+systemctl --root="$MOUNT" set-default multi-user.target
+# Unattended kernel changes cannot update the SD boot files from an NFS root.
+systemctl --root="$MOUNT" mask apt-daily.timer apt-daily-upgrade.timer
+
+phase=select-nfs-boot
+report RUNNING
+# Publish the NFS default only after a real mount/write and the complete copy.
+cmp "$BASE/original-extlinux.conf" /boot/extlinux/extlinux.conf
+install -m 644 "$BASE/nfs-extlinux.conf" /boot/extlinux/extlinux.conf
+cp /boot/extlinux/extlinux.conf "$MOUNT/boot/extlinux/extlinux.conf"
+phase=ready-to-reboot
+success=yes
+report READY_TO_REBOOT
+cp "$STATE/result.json" "$MOUNT/var/lib/jetson-nfs-setup/result.json"
+sync
+umount "$MOUNT"
+mounted=no
+losetup -d "$root_loop"
+root_loop=
+umount "$TRANSPORT"
+transport_mounted=no
+echo 'Jetson NFS root is prepared. Rebooting into 192.168.247.5 without a desktop.'
+systemctl reboot

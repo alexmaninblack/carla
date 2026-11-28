@@ -1,0 +1,53 @@
+{
+  "files": [
+    {
+      "path": "/Volumes/SDV-Dev/sdv/build/vision-services/native-06/campaign.json",
+      "retainedPath": "evidence/native-assessment/campaign.json.source",
+      "sha256": "14913925dacf7491808cc16dd8ce85a3509eeabdb54f70beb8bc800656a89e94",
+      "bytes": 4469
+    },
+    {
+      "path": "/Volumes/SDV-Dev/sdv/build/vision-services/native-06/result.json",
+      "retainedPath": "evidence/native-assessment/result.json.source",
+      "sha256": "e6b682d0acd5308215a20d0dc0b07f3bae56c51408419d5cc7020eddcb31638e",
+      "bytes": 2194
+    },
+    {
+      "path": "/Volumes/SDV-Dev/sdv/build/vision-services/native-06/runtime-input-inventory.json",
+      "retainedPath": "evidence/native-assessment/runtime-input-inventory.json.source",
+      "sha256": "9cc23132753ac812ef108ce81b2ffddf5367e2e2d6783a14b625adda137ffe7c",
+      "bytes": 1898
+    },
+    {
+      "path": "/Volumes/SDV-Dev/sdv/build/vision-services/native-06/compile-0.log",
+      "retainedPath": "evidence/native-assessment/compile-0.log.source",
+      "sha256": "ba35df9fdec3ecca9e8c5a329b061544afb56844ffbab3d062194f1f62160e03",
+      "bytes": 567
+    },
+    {
+      "path": "/Volumes/SDV-Dev/sdv/build/vision-services/native-06/compile-1.log",
+      "retainedPath": "evidence/native-assessment/compile-1.log.source",
+      "sha256": "c3a0874aa92a27782b3476cea22fe27acd59fa7e7d702c6e63d78d1ad486ac92",
+      "bytes": 2222
+    }
+  ],
+  "objects": [
+    {
+      "role": "native-assessment-source-archive",
+      "source": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/assessment-source-recovered.tar",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/3d/3d3903c3d9ebc11faa22d11be77400f5e5b7884b3f48929b2926179418f7cc46.assessment-source-recovered.tar",
+        "bytes": 307200,
+        "sha256": "3d3903c3d9ebc11faa22d11be77400f5e5b7884b3f48929b2926179418f7cc46"
+      },
+      "mode": "0o644",
+      "recordedSha256": "3d3903c3d9ebc11faa22d11be77400f5e5b7884b3f48929b2926179418f7cc46",
+      "matchesRecorded": true
+    }
+  ],
+  "revision": "cd924e2120dcd3578274829f68995366a7e042d1",
+  "commitObject": "tree f736c726fb5a66b2a82f717bb288cd16342fcf1b\nparent 761b2eb5f6fcbd6e0a41f486542648a331a8571d\nauthor alexmaninblack <alex_agizim@epam.com> 1793564767 +0100\ncommitter alexmaninblack <alex_agizim@epam.com> 1793564767 +0100\ngpgsig -----BEGIN SSH SIGNATURE-----\n U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAguCAF/pijT9go54vMnZ1zU4xd7G\n ZoM5O/Qm/lfS/qi9wAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\n AAAAQEXniGRSjv1s0cnlk8Eg7v9nDPi72RrlPC/yQ+vhUdw6+palHYjaHLnLO5tYRuWVLS\n iRxZCiP6IWK+L33HZ/kAM=\n -----END SSH SIGNATURE-----\n\nPreserve raw upstream AutoSteer masks and complete native dependency notices\n",
+  "sourceArchiveSha256": "3d3903c3d9ebc11faa22d11be77400f5e5b7884b3f48929b2926179418f7cc46",
+  "librarySha256": "51be95bb9ea68f8f4f8ed494e156b844c2b954092f9cb7f8c44a8507a3c56d66",
+  "scope": "Exact recorded source archive regenerated from Git; no compilation"
+}

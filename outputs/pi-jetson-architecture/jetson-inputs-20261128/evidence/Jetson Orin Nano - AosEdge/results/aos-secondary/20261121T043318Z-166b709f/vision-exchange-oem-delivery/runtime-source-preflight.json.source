@@ -1,0 +1,44 @@
+{
+  "status": "BLOCKED_BEFORE_PUBLICATION",
+  "observationUTC": "2026-11-22T05:38:32.896531+00:00",
+  "unit": "3d1cc8ac-791d-4465-ac5f-dad7aab13c78",
+  "online": "Offline",
+  "hardwareNode": "4bbfbb0b4c2b443ead8e9089dd081e56",
+  "registered": false,
+  "sendRequestPresent": false,
+  "native": {
+    "camera": "0.1.2",
+    "selinux": "Enforcing",
+    "runtimeTypes": [
+      "crun"
+    ],
+    "workdirsMountOptions": [
+      "rw",
+      "relatime",
+      "seclabel"
+    ],
+    "defaultLosetup": "BusyBox",
+    "storeBootstrapError": "Camera Access store preparation failed: full util-linux losetup is required before preparation",
+    "storeCreated": false,
+    "gateway": "ConnectionRefusedError",
+    "safeStopCredentialsPresent": false,
+    "services": {
+      "assessment": {
+        "version": "0.1.4",
+        "cpuMax": "20000 100000",
+        "ipoptMaxCpuSeconds": 0.03
+      },
+      "perception": {
+        "version": "0.2.5",
+        "cpuMax": "70000 100000",
+        "precision": "TensorRT-10.3.0-FP32"
+      }
+    }
+  },
+  "sourceProfileRejection": "VISION_SOURCE_PROFILE_REQUIRED",
+  "sourceAdmission": "Existing Gateway assignment uses one Unit/node for both roles",
+  "bundleSha256": "f8b599e448bd30f7584e545b233026f96f9cea2917945e922e2dcf130dcc2395",
+  "uploaded": false,
+  "installed": false,
+  "replayRun": false
+}

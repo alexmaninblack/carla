@@ -1,0 +1,290 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Explicit artifact ownership, dependencies and post-success retirement."""
+from contextlib import contextmanager
+import argparse
+from datetime import datetime, timezone
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import tempfile
+import sys
+
+from run_qualification import available, retire
+
+
+SCHEMA = 1
+
+
+def field_value(value, field):
+    for part in field.split('.'):
+        if not isinstance(value, dict):
+            return None
+        value = value.get(part)
+    return value
+
+
+def atomic(path, value):
+    """Publish a complete record without exposing partial JSON."""
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    fd, pending = tempfile.mkstemp(dir=path.parent)
+    try:
+        with os.fdopen(fd, 'w') as stream:
+            json.dump(value, stream, indent=2)
+            stream.write('\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(pending, path)
+    finally:
+        Path(pending).unlink(missing_ok=True)
+
+
+def canonical(path):
+    path = Path(path)
+    if not path.is_absolute() or path.resolve() != path:
+        raise ValueError('Artifact ownership path is relative or symlinked')
+    return path
+
+
+@contextmanager
+def lease(path):
+    """Serialize collection and declaration without waiting behind a build."""
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with path.open('a') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def overlaps(first, second):
+    return first.is_relative_to(second) or second.is_relative_to(first)
+
+
+def mounted_inputs():
+    """Include other Linux namespaces before inspecting an artifact."""
+    if os.uname().sysname != 'Linux':
+        return set()
+    roots = set()
+    namespaces = set()
+    for process in Path('/proc').iterdir():
+        if not process.name.isdigit():
+            continue
+        try:
+            identity = os.readlink(process / 'ns/mnt')
+            if identity in namespaces:
+                continue
+            text = (process / 'mountinfo').read_text()
+        except FileNotFoundError:
+            continue
+        namespaces.add(identity)
+        for line in text.splitlines():
+            fields = line.replace(r'\040', ' ').split()
+            for value in fields[3:5]:
+                path = Path(value)
+                # Service sandboxes remount /home or /srv as a whole. Those
+                # administrative mounts do not identify a particular artifact.
+                owners = (('/home/builder/sdv-carplay', 2),
+                          ('/srv/sdv/workspaces', 2),
+                          ('/srv/sdv-netboot', 3))
+                if any(path.is_relative_to(base)
+                       and len(path.relative_to(base).parts) >= depth
+                       for base, depth in owners):
+                    roots.add(path)
+            for group in line.split():
+                for option in group.split(','):
+                    key, separator, value = option.partition('=')
+                    if separator and key in ('lowerdir', 'upperdir', 'workdir'):
+                        roots.update(Path(p.replace(r'\040', ' ')) for p in value.split(':'))
+    return roots
+
+
+def declare(catalog, work, component, proof, *, temporary=(), outputs=(), caches=(), inputs=()):
+    """Declare owned output paths and the exact JSON success predicate.
+
+    Paths in the three output roles are relative to work. Inputs are absolute.
+    Logs, sources and receipts stay with work. A newer successful component
+    supersedes outputs and caches only after dependency and live-pin checks.
+    """
+    catalog, work = canonical(catalog), canonical(work)
+    if not component or not isinstance(component, str):
+        raise ValueError('Artifact component is required')
+    roles = {}
+    seen = set()
+    for role, names in (('temporary', temporary), ('outputs', outputs), ('caches', caches)):
+        roles[role] = []
+        for name in names:
+            rel = Path(name)
+            path = work / rel
+            if rel.is_absolute() or '..' in rel.parts or not rel.parts or path in seen:
+                raise ValueError('Artifact output escapes or repeats its owner')
+            if path.exists() and path.resolve() != path:
+                raise ValueError('Artifact output is symlinked')
+            seen.add(path)
+            roles[role].append(str(rel))
+    proof_file, field, expected = proof
+    proof_file = Path(proof_file)
+    if proof_file.is_absolute() or '..' in proof_file.parts or not proof_file.parts:
+        raise ValueError('Success receipt escapes its owner')
+    record = {'schema': SCHEMA, 'work': str(work), 'component': component,
+              'proof': {'file': str(proof_file), 'field': field, 'value': expected},
+              'roles': roles, 'inputs': [str(canonical(p)) for p in inputs]}
+    name = hashlib.sha256((str(work) + '\0' + component).encode()).hexdigest()
+    path = catalog / (name + '.json')
+    with lease(catalog / '.lock'):
+        if path.exists():
+            old = json.loads(path.read_text())
+            if old['work'] != record['work'] or old['component'] != record['component']:
+                raise ValueError('Artifact owner or component changed')
+            for role in roles:
+                record['roles'][role] = sorted(set(old['roles'][role]) | set(record['roles'][role]))
+            record['inputs'] = sorted(set(old['inputs']) | set(record['inputs']))
+        atomic(path, record)
+    return path
+
+
+def remove(path, evidence):
+    """Retire an idle private file or tree and retain a per-path receipt."""
+    path = canonical(path)
+    if any(overlaps(path, root) for root in mounted_inputs()):
+        raise RuntimeError('Artifact belongs to a mounted build or NFS namespace')
+    entry = path.lstat()
+    intent = evidence.with_name(evidence.stem + '-intent.json')
+    def record_intent(plan):
+        atomic(intent, {'result': 'RETIRING', **plan})
+    if stat.S_ISDIR(entry.st_mode):
+        result = retire(path, measure=True, plan_callback=record_intent)
+    elif stat.S_ISREG(entry.st_mode) and entry.st_nlink == 1:
+        lsof = '/usr/bin/lsof' if os.uname().sysname == 'Linux' else '/usr/sbin/lsof'
+        usage = subprocess.run([lsof, '-nP', '--', str(path)], capture_output=True, timeout=30)
+        if usage.returncode != 1 or usage.stdout or usage.stderr:
+            raise RuntimeError('Artifact still has an owner')
+        before = available(path.parent)
+        # Refuse a replacement between the ownership scan and unlink.
+        after = path.lstat()
+        if (entry.st_dev, entry.st_ino, entry.st_size, entry.st_mtime_ns) != (
+                after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):
+            raise RuntimeError('Artifact changed during retirement')
+        record_intent({'path': str(path), 'inode': entry.st_ino,
+                       'allocated_bytes': entry.st_blocks * 512,
+                       'filesystem_free_before': before})
+        path.unlink()
+        result = {'removed': [{'path': path.name, 'allocated_bytes': entry.st_blocks * 512}],
+                  'allocated_bytes': entry.st_blocks * 512,
+                  'filesystem_free_before': before,
+                  'filesystem_free_after': available(path.parent)}
+    else:
+        raise RuntimeError('Artifact is shared or is not regular storage')
+    atomic(evidence, {'result': 'REMOVED', 'path': str(path), **result})
+    return result
+
+
+def collect(catalog, protected=(), *, allow_superseded=False, dry_run=False):
+    """Collect declarations using current runtime pins and dependency closure."""
+    catalog = canonical(catalog)
+    catalog.mkdir(mode=0o700, parents=True, exist_ok=True)
+    report = {'schema': SCHEMA, 'checked_utc': datetime.now(timezone.utc).isoformat(),
+              'removed': [], 'retained': [], 'blocked': []}
+    pins = {canonical(p) for p in protected}
+    with lease(catalog / '.lock'):
+        records = []
+        latest = {}
+        for path in sorted(catalog.glob('*.json')):
+            if path.name == 'latest.json':
+                continue
+            if path.is_symlink() or path.stat().st_uid != os.getuid():
+                raise ValueError('Artifact declaration has the wrong owner')
+            record = json.loads(path.read_text())
+            if record.get('schema') != SCHEMA:
+                raise ValueError('Artifact declaration schema differs')
+            work = canonical(record['work'])
+            if not work.is_dir():
+                continue
+            proof = record['proof']
+            seal = work / proof['file']
+            if seal.is_symlink() or not seal.is_file():
+                report['retained'].append({'work': str(work), 'reason': 'no successful seal'})
+                pins.add(work)
+                continue
+            try:
+                value = json.loads(seal.read_text())
+            except (OSError, ValueError):
+                report['retained'].append({'work': str(work), 'reason': 'unreadable seal'})
+                pins.add(work)
+                continue
+            if field_value(value, proof['field']) != proof['value']:
+                record['_failed'] = True
+            record['_record'] = path
+            record['_time'] = seal.stat().st_mtime_ns
+            records.append(record)
+            if not record.get('_failed'):
+                previous = latest.get(record['component'])
+                if previous is None or record['_time'] > previous['_time']:
+                    latest[record['component']] = record
+
+        for record in records:
+            if record.get('_failed'):
+                replacement = latest.get(record['component'])
+                if replacement is None or replacement['_time'] <= record['_time']:
+                    pins.add(Path(record['work']))
+                    report['retained'].append({'work': record['work'], 'reason': 'active diagnosis'})
+
+        selected = {r['work'] for r in latest.values()}
+        changed = True
+        while changed:
+            changed = False
+            for record in records:
+                work = Path(record['work'])
+                if record['work'] in selected or any(overlaps(work, p) for p in pins):
+                    for name in record['inputs']:
+                        pin = canonical(name)
+                        if pin not in pins:
+                            pins.add(pin)
+                            changed = True
+
+        for record in records:
+            work = Path(record['work'])
+            for role, names in record['roles'].items():
+                for name in names:
+                    rel = Path(name)
+                    if rel.is_absolute() or '..' in rel.parts or not rel.parts:
+                        raise ValueError('Artifact output escapes its owner')
+                    path = work / name
+                    if not os.path.lexists(path):
+                        continue
+                    if (any(overlaps(path, p) for p in pins)
+                            or (role != 'temporary' and not allow_superseded)
+                            or (role != 'temporary' and record['work'] in selected)):
+                        report['retained'].append({'path': str(path), 'reason': 'current output, cache or dependency'})
+                        continue
+                    try:
+                        key = hashlib.sha256(str(path).encode()).hexdigest()
+                        receipt = catalog / 'receipts' / (key + '.json')
+                        if dry_run:
+                            report['removed'].append({'path': str(path), 'result': 'CANDIDATE'})
+                            continue
+                        result = remove(path, receipt)
+                        report['removed'].append({'path': str(path), **result})
+                    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+                        report['blocked'].append({'path': str(path), 'reason': str(error)})
+        atomic(catalog / 'latest.json', report)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--catalog', required=True, type=Path)
+    parser.add_argument('--collect', action='store_true')
+    args = parser.parse_args()
+    if not args.collect:
+        parser.error('--collect is required')
+    report = collect(args.catalog)
+    print(json.dumps({'removed_paths': len(report['removed']),
+                      'blocked_paths': len(report['blocked']),
+                      'allocated_bytes': sum(r['allocated_bytes'] for r in report['removed'])}))
+
+
+if __name__ == '__main__':
+    main()

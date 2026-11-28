@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "sha256": "30ba9fbef0f3ce6c4d6da0a9c0fcf08a408b88c7e45a1af894868cfdda4477df",
+  "vermagic": "5.15.199-l4t-r36.5-1050.50+ge6b364044e43 SMP preempt mod_unload modversions aarch64",
+  "nft_transaction_check": "PASS",
+  "aos_sm_restart": "REQUESTED"
+}

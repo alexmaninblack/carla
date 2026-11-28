@@ -1,0 +1,128 @@
+{
+  "autodrive": {
+    "modelSha256": "196a82289ba7d96f574cc4dfa8815dadb9f104397c7c2bec7c98333e5ee8762d",
+    "planSha256": "16d0d4b5c60963f2f02f986aa4860cc0450c77969c1db2e36d9d7d0130c33b14",
+    "bytes": 51760612,
+    "inputs": [
+      {
+        "name": "image_prev",
+        "shape": [
+          "batch_size",
+          3,
+          512,
+          1024
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "image_curr",
+        "shape": [
+          "batch_size",
+          3,
+          512,
+          1024
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "distance",
+        "shape": [
+          "batch_size",
+          1
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "curvature",
+        "shape": [
+          "batch_size",
+          1
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "flag_logit",
+        "shape": [
+          "batch_size",
+          1
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "precision": "FP32",
+    "tf32": false
+  },
+  "autosteer": {
+    "modelSha256": "770d26f431467bbcc7fe3e794411cac36d8dfbd1658e4eb4a37d48342db7cbf6",
+    "planSha256": "c02afc884daf8f0bbfc581ffbff9ba4bca99920553d6aa35776aa4fc9698f894",
+    "bytes": 38321732,
+    "inputs": [
+      {
+        "name": "input",
+        "shape": [
+          "batch_size",
+          3,
+          512,
+          1024
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "lane_value",
+        "shape": [
+          "batch_size",
+          1,
+          64,
+          1
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "height",
+        "shape": [
+          "batch_size",
+          1,
+          64,
+          1
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "precision": "FP32",
+    "tf32": false
+  },
+  "autospeed": {
+    "modelSha256": "adff7dd9fa9c2d306d9228a87edcf2ae256edbdc9e4b9541fd471880aa5c1451",
+    "planSha256": "57fd990ce4d86e04d129e5482c72524e3395b31af7192129a4a3c9ec27609725",
+    "bytes": 45007084,
+    "inputs": [
+      {
+        "name": "input",
+        "shape": [
+          "batch_size",
+          3,
+          512,
+          1024
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output",
+        "shape": [
+          "batch_size",
+          8,
+          10752
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "precision": "FP32",
+    "tf32": false
+  }
+}

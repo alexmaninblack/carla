@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# Attach Aos identity and payload partitions before early systemd mounts.
+. /scripts/jetson-nfs
+
+mountroot()
+{
+    jetson_mount_nfs_root
+    test -f /run/jetson-nfs/aos-state.img || panic 'Aos NFS state image is unavailable'
+    state=$(/sbin/losetup --find --show --partscan /run/jetson-nfs/aos-state.img) || panic 'Aos storage loop failed'
+    for attempt in 1 2 3 4 5 6 7 8 9 10; do
+        if [ -b "${state}p1" ] && [ -b "${state}p2" ]; then return 0; fi
+        sleep 1
+    done
+    panic 'Aos storage partitions are unavailable'
+}

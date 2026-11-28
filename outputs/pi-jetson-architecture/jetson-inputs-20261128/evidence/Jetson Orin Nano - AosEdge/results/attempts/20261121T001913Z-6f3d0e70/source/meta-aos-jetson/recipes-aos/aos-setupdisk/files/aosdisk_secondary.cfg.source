@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# name      size    enable quota
+workdirs    70%VG   0
+storages    20%VG   1
+states      10%VG   1

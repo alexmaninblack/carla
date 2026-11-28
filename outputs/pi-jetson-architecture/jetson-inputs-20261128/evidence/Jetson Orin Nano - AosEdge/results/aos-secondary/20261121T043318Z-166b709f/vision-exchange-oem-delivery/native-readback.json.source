@@ -1,0 +1,16 @@
+{
+  "services": {
+    "aos-sm": "active",
+    "aos-camera-access": "active"
+  },
+  "cameraVersion": "0.1.2",
+  "currentSlot": "slots/a",
+  "runtimes": [
+    "crun"
+  ],
+  "gateway": "ConnectionRefusedError",
+  "gatewayAddress": "192.168.247.1:6443",
+  "rootDevice": "/dev/loop0",
+  "security": "Enforcing",
+  "safeStopCredentialDirectory": false
+}

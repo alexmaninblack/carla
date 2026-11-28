@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "role": "secondary-nfs-boot-repair",
+      "source": "/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/results/aos-secondary/20261121T043318Z-166b709f/outputs/initrd",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/65/65ad48170ce27424c1a00b9b288574b1d1b443c8a325d1143c4af7cefec2e464.initrd",
+        "bytes": 24758266,
+        "sha256": "65ad48170ce27424c1a00b9b288574b1d1b443c8a325d1143c4af7cefec2e464"
+      },
+      "mode": "0o644",
+      "recordedSha256": null,
+      "matchesRecorded": null
+    },
+    {
+      "role": "secondary-nfs-boot-repair",
+      "source": "/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/results/aos-secondary/20261121T043318Z-166b709f/outputs/nft_counter.ko",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/30/30ba9fbef0f3ce6c4d6da0a9c0fcf08a408b88c7e45a1af894868cfdda4477df.nft_counter.ko",
+        "bytes": 72272,
+        "sha256": "30ba9fbef0f3ce6c4d6da0a9c0fcf08a408b88c7e45a1af894868cfdda4477df"
+      },
+      "mode": "0o644",
+      "recordedSha256": null,
+      "matchesRecorded": null
+    }
+  ],
+  "scope": "Immutable public NFS boot and kernel-module repair artifacts"
+}

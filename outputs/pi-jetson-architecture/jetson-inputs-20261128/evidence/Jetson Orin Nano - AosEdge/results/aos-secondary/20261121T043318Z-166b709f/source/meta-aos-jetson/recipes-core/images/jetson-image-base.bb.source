@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+require recipes-core/images/core-image-minimal.bb
+
+SUMMARY = "Headless Tegra bring-up image for the Orin Nano NVMe builder"
+DESCRIPTION = "Build-only BSP baseline before AosCore and GPU qualification"
+LICENSE = "MIT"
+
+IMAGE_INSTALL:append = " kernel-modules openssh tegra-tools tegra-nvpmodel tegra-nvfancontrol"
+IMAGE_INSTALL:append = " ${MACHINE_EXTRA_RDEPENDS} nv-tegra-release tegra-libraries-core"
+# The NVIDIA out-of-tree module uses a different package prefix from the
+# in-tree modules in MACHINE_EXTRA_RRECOMMENDS.
+IMAGE_INSTALL:append = " nv-kernel-module-r8168"

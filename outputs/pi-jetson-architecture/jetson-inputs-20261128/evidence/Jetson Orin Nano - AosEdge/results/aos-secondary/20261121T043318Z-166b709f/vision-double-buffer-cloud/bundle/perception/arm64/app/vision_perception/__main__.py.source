@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 maninblack
+# SPDX-License-Identifier: Apache-2.0
+"""Native Perception resource loop; fixed paths, bounded diagnostics, no actuation."""
+import json
+import os
+from pathlib import Path
+import signal
+import sys
+from threading import Event
+
+from vision_common import protocol as p
+from .pipeline import run_pipeline
+from .runtime import Runtime
+
+
+def main():
+    p.require(sys.platform == 'linux' and os.uname().machine == 'aarch64' and os.getuid() > 0,
+              'NATIVE_NONROOT_LINUX_ARM64_REQUIRED')
+    root = Path('/app')
+    manifest = json.loads((root / 'service-manifest.json').read_bytes())
+    version = p.version(manifest['version'])
+    stop = Event()
+    for name in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(name, lambda *_: stop.set())
+    runtime = Runtime(root)
+    try:
+        run_pipeline(runtime, stop, version)
+        return 0
+    finally:
+        runtime.close()
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

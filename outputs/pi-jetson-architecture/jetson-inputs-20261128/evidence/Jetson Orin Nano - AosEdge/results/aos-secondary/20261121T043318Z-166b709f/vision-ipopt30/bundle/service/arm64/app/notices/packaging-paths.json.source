@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "case-portable-license-paths",
+  "files": [
+    {
+      "original": "app/notices/yocto/bzip2/LICENSE.txt",
+      "packaged": "app/notices/yocto/bzip2/LICENSE.txt.path-93b7834ecbe7",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "original": "app/notices/yocto/bzip2/License.txt",
+      "packaged": "app/notices/yocto/bzip2/License.txt.path-d4afe97f8332",
+      "sha256": "1e8e6e07465e31e7b97860f141da262f503c41c79d3b76be080660d5823295ca",
+      "bytes": 2706
+    }
+  ]
+}

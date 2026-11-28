@@ -1,0 +1,1262 @@
+{
+  "schema": 1,
+  "externalRoot": "/Volumes/SDV-Releases/pi-jetson-inputs",
+  "externalObjects": {
+    "06c710f0ba226ecf93e977e02d7397dfc26503d3f3bceaae1d447a7cd98d1864": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/06/06c710f0ba226ecf93e977e02d7397dfc26503d3f3bceaae1d447a7cd98d1864.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.spdx.tar.zst",
+      "relativePath": "sha256/06/06c710f0ba226ecf93e977e02d7397dfc26503d3f3bceaae1d447a7cd98d1864.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.spdx.tar.zst",
+      "bytes": 2637727,
+      "sha256": "06c710f0ba226ecf93e977e02d7397dfc26503d3f3bceaae1d447a7cd98d1864",
+      "roles": [
+        "jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.spdx.tar.zst"
+      ]
+    },
+    "39fce3666271a1e531bce02fcdf5b2b914c327b8d55e4ba9b362e5c73639317d": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/39/39fce3666271a1e531bce02fcdf5b2b914c327b8d55e4ba9b362e5c73639317d.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.manifest",
+      "relativePath": "sha256/39/39fce3666271a1e531bce02fcdf5b2b914c327b8d55e4ba9b362e5c73639317d.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.manifest",
+      "bytes": 137182,
+      "sha256": "39fce3666271a1e531bce02fcdf5b2b914c327b8d55e4ba9b362e5c73639317d",
+      "roles": [
+        "jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.manifest"
+      ]
+    },
+    "6c349b704085b94c8a27a92e554688d30cc68fff8ef180491c8c834164c04c2e": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/6c/6c349b704085b94c8a27a92e554688d30cc68fff8ef180491c8c834164c04c2e.jetson-kernel.config",
+      "relativePath": "sha256/6c/6c349b704085b94c8a27a92e554688d30cc68fff8ef180491c8c834164c04c2e.jetson-kernel.config",
+      "bytes": 263058,
+      "sha256": "6c349b704085b94c8a27a92e554688d30cc68fff8ef180491c8c834164c04c2e",
+      "roles": [
+        "jetson-kernel.config"
+      ]
+    },
+    "dcbf82337efe1564614e3e20819101a67323561693c322cc1e0af13032906de0": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/dc/dcbf82337efe1564614e3e20819101a67323561693c322cc1e0af13032906de0.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.testdata.json",
+      "relativePath": "sha256/dc/dcbf82337efe1564614e3e20819101a67323561693c322cc1e0af13032906de0.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.testdata.json",
+      "bytes": 454546,
+      "sha256": "dcbf82337efe1564614e3e20819101a67323561693c322cc1e0af13032906de0",
+      "roles": [
+        "jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.testdata.json"
+      ]
+    },
+    "3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/3e/3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.tegraflash.tar.gz",
+      "relativePath": "sha256/3e/3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.tegraflash.tar.gz",
+      "bytes": 1131002240,
+      "sha256": "3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6",
+      "roles": [
+        "jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.tegraflash.tar.gz"
+      ]
+    },
+    "821a7f3fc97fabec84963f725094bb356632398a3c033f2fb5f5f942c68dc0a2": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/82/821a7f3fc97fabec84963f725094bb356632398a3c033f2fb5f5f942c68dc0a2.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.ext4",
+      "relativePath": "sha256/82/821a7f3fc97fabec84963f725094bb356632398a3c033f2fb5f5f942c68dc0a2.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.ext4",
+      "bytes": 2590867456,
+      "sha256": "821a7f3fc97fabec84963f725094bb356632398a3c033f2fb5f5f942c68dc0a2",
+      "roles": [
+        "jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.ext4"
+      ]
+    },
+    "a97661fb6b762ccb95ce85da4d01264119ac612c8ea38e30c4e61d992b6ba7ca": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/a9/a97661fb6b762ccb95ce85da4d01264119ac612c8ea38e30c4e61d992b6ba7ca.fetch-inputs.tar",
+      "relativePath": "sha256/a9/a97661fb6b762ccb95ce85da4d01264119ac612c8ea38e30c4e61d992b6ba7ca.fetch-inputs.tar",
+      "bytes": 5844162560,
+      "sha256": "a97661fb6b762ccb95ce85da4d01264119ac612c8ea38e30c4e61d992b6ba7ca",
+      "roles": [
+        "fetch-files"
+      ]
+    },
+    "9fa1a903d89d9f21ae31f0b91b0c76fab18e1c85fefed671373136955a6788a5": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/9f/9fa1a903d89d9f21ae31f0b91b0c76fab18e1c85fefed671373136955a6788a5.source.tar.gz",
+      "relativePath": "sha256/9f/9fa1a903d89d9f21ae31f0b91b0c76fab18e1c85fefed671373136955a6788a5.source.tar.gz",
+      "bytes": 98876,
+      "sha256": "9fa1a903d89d9f21ae31f0b91b0c76fab18e1c85fefed671373136955a6788a5",
+      "roles": [
+        "meta-aos",
+        "layer-meta-aos"
+      ]
+    },
+    "f87f202778e70a66dd9f22a3f21e40ed9adf047a4d633788dc7a31dd6547e29f": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f8/f87f202778e70a66dd9f22a3f21e40ed9adf047a4d633788dc7a31dd6547e29f.source.tar.gz",
+      "relativePath": "sha256/f8/f87f202778e70a66dd9f22a3f21e40ed9adf047a4d633788dc7a31dd6547e29f.source.tar.gz",
+      "bytes": 6253771,
+      "sha256": "f87f202778e70a66dd9f22a3f21e40ed9adf047a4d633788dc7a31dd6547e29f",
+      "roles": [
+        "meta-openembedded",
+        "layer-meta-openembedded"
+      ]
+    },
+    "836718ffe341dcd8f9bb96f091e5e3ed4188ba2c3ef6a6af94be7b17df969f71": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/83/836718ffe341dcd8f9bb96f091e5e3ed4188ba2c3ef6a6af94be7b17df969f71.source.tar.gz",
+      "relativePath": "sha256/83/836718ffe341dcd8f9bb96f091e5e3ed4188ba2c3ef6a6af94be7b17df969f71.source.tar.gz",
+      "bytes": 439452,
+      "sha256": "836718ffe341dcd8f9bb96f091e5e3ed4188ba2c3ef6a6af94be7b17df969f71",
+      "roles": [
+        "meta-security",
+        "layer-meta-security"
+      ]
+    },
+    "7f611bdafeb7bbedb7419d90c4ed052626d52d50a654fa8cdc0d087880f330f9": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/7f/7f611bdafeb7bbedb7419d90c4ed052626d52d50a654fa8cdc0d087880f330f9.source.tar.gz",
+      "relativePath": "sha256/7f/7f611bdafeb7bbedb7419d90c4ed052626d52d50a654fa8cdc0d087880f330f9.source.tar.gz",
+      "bytes": 86924,
+      "sha256": "7f611bdafeb7bbedb7419d90c4ed052626d52d50a654fa8cdc0d087880f330f9",
+      "roles": [
+        "meta-selinux",
+        "layer-meta-selinux"
+      ]
+    },
+    "fcb7a9beb625eed1c0ea04b5183e3bebb2498e9ee2f5e9fa0c9293b6c2b67ce8": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/fc/fcb7a9beb625eed1c0ea04b5183e3bebb2498e9ee2f5e9fa0c9293b6c2b67ce8.source.tar.gz",
+      "relativePath": "sha256/fc/fcb7a9beb625eed1c0ea04b5183e3bebb2498e9ee2f5e9fa0c9293b6c2b67ce8.source.tar.gz",
+      "bytes": 569817,
+      "sha256": "fcb7a9beb625eed1c0ea04b5183e3bebb2498e9ee2f5e9fa0c9293b6c2b67ce8",
+      "roles": [
+        "meta-tegra",
+        "layer-meta-tegra"
+      ]
+    },
+    "2128dfb1fe5a58fc500205a34f46497f4855e83734c2d693b8a4eaf16b3c8857": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/21/2128dfb1fe5a58fc500205a34f46497f4855e83734c2d693b8a4eaf16b3c8857.source.tar.gz",
+      "relativePath": "sha256/21/2128dfb1fe5a58fc500205a34f46497f4855e83734c2d693b8a4eaf16b3c8857.source.tar.gz",
+      "bytes": 54084,
+      "sha256": "2128dfb1fe5a58fc500205a34f46497f4855e83734c2d693b8a4eaf16b3c8857",
+      "roles": [
+        "meta-tegra-community",
+        "layer-meta-tegra-community"
+      ]
+    },
+    "4dbf8b95112a4898f3f064ac006f66644eb91b32f7b5440153d64a233f74d69e": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/4d/4dbf8b95112a4898f3f064ac006f66644eb91b32f7b5440153d64a233f74d69e.source.tar.gz",
+      "relativePath": "sha256/4d/4dbf8b95112a4898f3f064ac006f66644eb91b32f7b5440153d64a233f74d69e.source.tar.gz",
+      "bytes": 501714,
+      "sha256": "4dbf8b95112a4898f3f064ac006f66644eb91b32f7b5440153d64a233f74d69e",
+      "roles": [
+        "meta-virtualization",
+        "layer-meta-virtualization"
+      ]
+    },
+    "d393576684dc93f6f91d68eeccc24aa8b25a27473697e3235fa2d92f68fad67d": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/d3/d393576684dc93f6f91d68eeccc24aa8b25a27473697e3235fa2d92f68fad67d.source.tar.gz",
+      "relativePath": "sha256/d3/d393576684dc93f6f91d68eeccc24aa8b25a27473697e3235fa2d92f68fad67d.source.tar.gz",
+      "bytes": 19670953,
+      "sha256": "d393576684dc93f6f91d68eeccc24aa8b25a27473697e3235fa2d92f68fad67d",
+      "roles": [
+        "poky",
+        "layer-poky"
+      ]
+    },
+    "9275b163f2b891df64ab7244bae4f8a4cdc02f6e84615ee476e2f8bff50f5ffa": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/92/9275b163f2b891df64ab7244bae4f8a4cdc02f6e84615ee476e2f8bff50f5ffa.source.tar.gz",
+      "relativePath": "sha256/92/9275b163f2b891df64ab7244bae4f8a4cdc02f6e84615ee476e2f8bff50f5ffa.source.tar.gz",
+      "bytes": 93218,
+      "sha256": "9275b163f2b891df64ab7244bae4f8a4cdc02f6e84615ee476e2f8bff50f5ffa",
+      "roles": [
+        "git.savannah.gnu.org.git.config.git--948ae97ca570"
+      ]
+    },
+    "79202c68a0138a942f98aaa09ee86b895fc104124c6fd3d413eae10c8a4bdac2": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/79/79202c68a0138a942f98aaa09ee86b895fc104124c6fd3d413eae10c8a4bdac2.source.tar.gz",
+      "relativePath": "sha256/79/79202c68a0138a942f98aaa09ee86b895fc104124c6fd3d413eae10c8a4bdac2.source.tar.gz",
+      "bytes": 1510981,
+      "sha256": "79202c68a0138a942f98aaa09ee86b895fc104124c6fd3d413eae10c8a4bdac2",
+      "roles": [
+        "gitlab.freedesktop.org.pkg-config.pkg-config.git--d97db4fae4c1"
+      ]
+    },
+    "f48e8daac6a0313e77cd421dd32c29bb77c9d9e8abf4b5e6b056807c4b722f42": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f4/f48e8daac6a0313e77cd421dd32c29bb77c9d9e8abf4b5e6b056807c4b722f42.source.tar.gz",
+      "relativePath": "sha256/f4/f48e8daac6a0313e77cd421dd32c29bb77c9d9e8abf4b5e6b056807c4b722f42.source.tar.gz",
+      "bytes": 2763636,
+      "sha256": "f48e8daac6a0313e77cd421dd32c29bb77c9d9e8abf4b5e6b056807c4b722f42",
+      "roles": [
+        "github.com.facebook.zstd.git--63779c798237"
+      ]
+    },
+    "f9dde480059d224d549dc71bbcc186e192a37b9b4ee3f5fa39613ecf1341631d": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f9/f9dde480059d224d549dc71bbcc186e192a37b9b4ee3f5fa39613ecf1341631d.source.tar.gz",
+      "relativePath": "sha256/f9/f9dde480059d224d549dc71bbcc186e192a37b9b4ee3f5fa39613ecf1341631d.source.tar.gz",
+      "bytes": 3771074,
+      "sha256": "f9dde480059d224d549dc71bbcc186e192a37b9b4ee3f5fa39613ecf1341631d",
+      "roles": [
+        "sourceware.org.git.bzip2-tests.git--f9061c030a25"
+      ]
+    },
+    "96aa04b18259355dfbf691fceb897db1908c408e4ed6416db2e031c15677f6ee": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/96/96aa04b18259355dfbf691fceb897db1908c408e4ed6416db2e031c15677f6ee.source.tar.gz",
+      "relativePath": "sha256/96/96aa04b18259355dfbf691fceb897db1908c408e4ed6416db2e031c15677f6ee.source.tar.gz",
+      "bytes": 4411669,
+      "sha256": "96aa04b18259355dfbf691fceb897db1908c408e4ed6416db2e031c15677f6ee",
+      "roles": [
+        "github.com.thomasdickey.ncurses-snapshots.git--1003914e200f"
+      ]
+    },
+    "048c43b2f3664d8b19933d80f4735225b0a07e6b6f04f8cb38924349d590846d": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/04/048c43b2f3664d8b19933d80f4735225b0a07e6b6f04f8cb38924349d590846d.source.tar.gz",
+      "relativePath": "sha256/04/048c43b2f3664d8b19933d80f4735225b0a07e6b6f04f8cb38924349d590846d.source.tar.gz",
+      "bytes": 284165,
+      "sha256": "048c43b2f3664d8b19933d80f4735225b0a07e6b6f04f8cb38924349d590846d",
+      "roles": [
+        "github.com.ninja-build.ninja.git--a524bf3f6bac"
+      ]
+    },
+    "c89e575f7778a6b11453ad6c594684d294ea53bb92c06924dd8cd91917855d8e": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/c8/c89e575f7778a6b11453ad6c594684d294ea53bb92c06924dd8cd91917855d8e.source.tar.gz",
+      "relativePath": "sha256/c8/c89e575f7778a6b11453ad6c594684d294ea53bb92c06924dd8cd91917855d8e.source.tar.gz",
+      "bytes": 177079,
+      "sha256": "c89e575f7778a6b11453ad6c594684d294ea53bb92c06924dd8cd91917855d8e",
+      "roles": [
+        "git.netfilter.org.libnftnl--83dd4dc316b4"
+      ]
+    },
+    "cfc3e14db0bfef035f066eb2815c04aa1b225e5973e7b2e7f8e276c15c846ada": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/cf/cfc3e14db0bfef035f066eb2815c04aa1b225e5973e7b2e7f8e276c15c846ada.source.tar.gz",
+      "relativePath": "sha256/cf/cfc3e14db0bfef035f066eb2815c04aa1b225e5973e7b2e7f8e276c15c846ada.source.tar.gz",
+      "bytes": 43380,
+      "sha256": "cfc3e14db0bfef035f066eb2815c04aa1b225e5973e7b2e7f8e276c15c846ada",
+      "roles": [
+        "git.yoctoproject.org.opkg-utils--589880d01969"
+      ]
+    },
+    "2d3e8404f02048b0b91d267de4e16047f002b095640ed0d11c1c6f96c492c62a": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/2d/2d3e8404f02048b0b91d267de4e16047f002b095640ed0d11c1c6f96c492c62a.source.tar.gz",
+      "relativePath": "sha256/2d/2d3e8404f02048b0b91d267de4e16047f002b095640ed0d11c1c6f96c492c62a.source.tar.gz",
+      "bytes": 56521,
+      "sha256": "2d3e8404f02048b0b91d267de4e16047f002b095640ed0d11c1c6f96c492c62a",
+      "roles": [
+        "github.com.thkukuk.libnsl--d4b22e54b5e6"
+      ]
+    },
+    "29465adb98f0e89db6523d38526b47637935b03c555f92120c76429097b14bb4": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/29/29465adb98f0e89db6523d38526b47637935b03c555f92120c76429097b14bb4.source.tar.gz",
+      "relativePath": "sha256/29/29465adb98f0e89db6523d38526b47637935b03c555f92120c76429097b14bb4.source.tar.gz",
+      "bytes": 618891,
+      "sha256": "29465adb98f0e89db6523d38526b47637935b03c555f92120c76429097b14bb4",
+      "roles": [
+        "github.com.besser82.libxcrypt.git--f531a36aa916"
+      ]
+    },
+    "c37acaae64b720c418511b70bcbee64394fc5d5a7f6350012b40751fae161896": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/c3/c37acaae64b720c418511b70bcbee64394fc5d5a7f6350012b40751fae161896.source.tar.gz",
+      "relativePath": "sha256/c3/c37acaae64b720c418511b70bcbee64394fc5d5a7f6350012b40751fae161896.source.tar.gz",
+      "bytes": 757728,
+      "sha256": "c37acaae64b720c418511b70bcbee64394fc5d5a7f6350012b40751fae161896",
+      "roles": [
+        "github.com.aosedge.aos_core_cpp.git--9eecb80c4994"
+      ]
+    },
+    "585fa5748fbeb52b943312bc5f6a7ec030b887bf60f29c56ff56421e08a8ea2a": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/58/585fa5748fbeb52b943312bc5f6a7ec030b887bf60f29c56ff56421e08a8ea2a.source.tar.gz",
+      "relativePath": "sha256/58/585fa5748fbeb52b943312bc5f6a7ec030b887bf60f29c56ff56421e08a8ea2a.source.tar.gz",
+      "bytes": 22119363,
+      "sha256": "585fa5748fbeb52b943312bc5f6a7ec030b887bf60f29c56ff56421e08a8ea2a",
+      "roles": [
+        "github.com.grpc.grpc.git--e5ae3b6b44bf"
+      ]
+    },
+    "05b49e244f1e26773daf771119cfaee92d06fd3e3c68e71be20ca5dc60fefe5d": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/05/05b49e244f1e26773daf771119cfaee92d06fd3e3c68e71be20ca5dc60fefe5d.source.tar.gz",
+      "relativePath": "sha256/05/05b49e244f1e26773daf771119cfaee92d06fd3e3c68e71be20ca5dc60fefe5d.source.tar.gz",
+      "bytes": 2664034,
+      "sha256": "05b49e244f1e26773daf771119cfaee92d06fd3e3c68e71be20ca5dc60fefe5d",
+      "roles": [
+        "github.com.abseil.abseil-cpp--54fac219c4ef"
+      ]
+    },
+    "eb0b6922de127863668dc147276a70439c95ca321ef0c8ee5e5f63ed44ab4f9f": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/eb/eb0b6922de127863668dc147276a70439c95ca321ef0c8ee5e5f63ed44ab4f9f.source.tar.gz",
+      "relativePath": "sha256/eb/eb0b6922de127863668dc147276a70439c95ca321ef0c8ee5e5f63ed44ab4f9f.source.tar.gz",
+      "bytes": 1080540,
+      "sha256": "eb0b6922de127863668dc147276a70439c95ca321ef0c8ee5e5f63ed44ab4f9f",
+      "roles": [
+        "github.com.google.googletest.git--f8d7d77c0693"
+      ]
+    },
+    "c00d61aae522d8c4dfaee1375112bb5c08c1ac78760dcadc8fca6acfdd4deddb": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/c0/c00d61aae522d8c4dfaee1375112bb5c08c1ac78760dcadc8fca6acfdd4deddb.source.tar.gz",
+      "relativePath": "sha256/c0/c00d61aae522d8c4dfaee1375112bb5c08c1ac78760dcadc8fca6acfdd4deddb.source.tar.gz",
+      "bytes": 7659260,
+      "sha256": "c00d61aae522d8c4dfaee1375112bb5c08c1ac78760dcadc8fca6acfdd4deddb",
+      "roles": [
+        "github.com.protocolbuffers.protobuf.git--a4cbdd3ed004"
+      ]
+    },
+    "94034c07932558d7b8a86abdaf4bb4b59063ea7f780e143cd139b5285d985ca7": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/94/94034c07932558d7b8a86abdaf4bb4b59063ea7f780e143cd139b5285d985ca7.source.tar.gz",
+      "relativePath": "sha256/94/94034c07932558d7b8a86abdaf4bb4b59063ea7f780e143cd139b5285d985ca7.source.tar.gz",
+      "bytes": 478217,
+      "sha256": "94034c07932558d7b8a86abdaf4bb4b59063ea7f780e143cd139b5285d985ca7",
+      "roles": [
+        "github.com.google.re2.git--2d866a3d0753"
+      ]
+    },
+    "95624ae1b4b35eef6d7ba9a45f543d30f711d7d1869ad647f31fd40f02fd7a0f": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/95/95624ae1b4b35eef6d7ba9a45f543d30f711d7d1869ad647f31fd40f02fd7a0f.source.tar.gz",
+      "relativePath": "sha256/95/95624ae1b4b35eef6d7ba9a45f543d30f711d7d1869ad647f31fd40f02fd7a0f.source.tar.gz",
+      "bytes": 296228,
+      "sha256": "95624ae1b4b35eef6d7ba9a45f543d30f711d7d1869ad647f31fd40f02fd7a0f",
+      "roles": [
+        "github.com.google.benchmark.git--344117638c8f"
+      ]
+    },
+    "94488101eca1a3639651312fd211aa913f95d53001fb98b9c71df090c0da5427": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/94/94488101eca1a3639651312fd211aa913f95d53001fb98b9c71df090c0da5427.source.tar.gz",
+      "relativePath": "sha256/94/94488101eca1a3639651312fd211aa913f95d53001fb98b9c71df090c0da5427.source.tar.gz",
+      "bytes": 13970695,
+      "sha256": "94488101eca1a3639651312fd211aa913f95d53001fb98b9c71df090c0da5427",
+      "roles": [
+        "github.com.pocoproject.poco.git--1d6fb3e1383e"
+      ]
+    },
+    "705a8d61d05b3263213138d31945a6ae9524b5c595adb4c08294e3bb2864465e": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/70/705a8d61d05b3263213138d31945a6ae9524b5c595adb4c08294e3bb2864465e.source.tar.gz",
+      "relativePath": "sha256/70/705a8d61d05b3263213138d31945a6ae9524b5c595adb4c08294e3bb2864465e.source.tar.gz",
+      "bytes": 3594361,
+      "sha256": "705a8d61d05b3263213138d31945a6ae9524b5c595adb4c08294e3bb2864465e",
+      "roles": [
+        "github.com.pcre2project.pcre2--50b3c0d7ceaf"
+      ]
+    },
+    "3282d12ade55dfbd25d8c1b3d7c9a96f1fdb0b930cfa7b45288d72b19a9983f4": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/32/3282d12ade55dfbd25d8c1b3d7c9a96f1fdb0b930cfa7b45288d72b19a9983f4.source.tar.gz",
+      "relativePath": "sha256/32/3282d12ade55dfbd25d8c1b3d7c9a96f1fdb0b930cfa7b45288d72b19a9983f4.source.tar.gz",
+      "bytes": 18444519,
+      "sha256": "3282d12ade55dfbd25d8c1b3d7c9a96f1fdb0b930cfa7b45288d72b19a9983f4",
+      "roles": [
+        "github.com.systemd.systemd-stable.git--356c54394add"
+      ]
+    },
+    "7aec363c7475fc9aec67f03de3ed417761926f9ed74056490fd7c1af25a69dce": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/7a/7aec363c7475fc9aec67f03de3ed417761926f9ed74056490fd7c1af25a69dce.source.tar.gz",
+      "relativePath": "sha256/7a/7aec363c7475fc9aec67f03de3ed417761926f9ed74056490fd7c1af25a69dce.source.tar.gz",
+      "bytes": 738061,
+      "sha256": "7aec363c7475fc9aec67f03de3ed417761926f9ed74056490fd7c1af25a69dce",
+      "roles": [
+        "github.com.linux-audit.audit-userspace.git--4e6deae41d46"
+      ]
+    },
+    "56278531f9c1ae0047232f4887391348e2ff33ee33dd3b2bce6fe259d3b08732": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/56/56278531f9c1ae0047232f4887391348e2ff33ee33dd3b2bce6fe259d3b08732.source.tar.gz",
+      "relativePath": "sha256/56/56278531f9c1ae0047232f4887391348e2ff33ee33dd3b2bce6fe259d3b08732.source.tar.gz",
+      "bytes": 72436,
+      "sha256": "56278531f9c1ae0047232f4887391348e2ff33ee33dd3b2bce6fe259d3b08732",
+      "roles": [
+        "github.com.stevegrubb.libcap-ng.git--f5d397026222"
+      ]
+    },
+    "b883da0c87f35164fc37a064a117bbef6da2b3f3a5c4dc1da57806d894f6add2": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/b8/b883da0c87f35164fc37a064a117bbef6da2b3f3a5c4dc1da57806d894f6add2.source.tar.gz",
+      "relativePath": "sha256/b8/b883da0c87f35164fc37a064a117bbef6da2b3f3a5c4dc1da57806d894f6add2.source.tar.gz",
+      "bytes": 7198580,
+      "sha256": "b883da0c87f35164fc37a064a117bbef6da2b3f3a5c4dc1da57806d894f6add2",
+      "roles": [
+        "github.com.selinuxproject.selinux.git--2eb286bc0841"
+      ]
+    },
+    "423eb79673902cc560c508a6dd4b97206ae85e74b901a07299bf3228c1ba2426": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/42/423eb79673902cc560c508a6dd4b97206ae85e74b901a07299bf3228c1ba2426.source.tar.gz",
+      "relativePath": "sha256/42/423eb79673902cc560c508a6dd4b97206ae85e74b901a07299bf3228c1ba2426.source.tar.gz",
+      "bytes": 717603,
+      "sha256": "423eb79673902cc560c508a6dd4b97206ae85e74b901a07299bf3228c1ba2426",
+      "roles": [
+        "git.kernel.org.pub.scm.utils.kernel.kmod.kmod.git--aff617ea871d"
+      ]
+    },
+    "67619346044f3e76caece635dd4df2cdc2a7b70b13103475960566172c6bd7b4": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/67/67619346044f3e76caece635dd4df2cdc2a7b70b13103475960566172c6bd7b4.source.tar.gz",
+      "relativePath": "sha256/67/67619346044f3e76caece635dd4df2cdc2a7b70b13103475960566172c6bd7b4.source.tar.gz",
+      "bytes": 243168,
+      "sha256": "67619346044f3e76caece635dd4df2cdc2a7b70b13103475960566172c6bd7b4",
+      "roles": [
+        "github.com.seccomp.libseccomp.git--f0b04ab0b4fc"
+      ]
+    },
+    "680c38c3bd8a649b07f18a59955a8d909aa4ed14f022cd55934e26e3fe4f7e7d": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/68/680c38c3bd8a649b07f18a59955a8d909aa4ed14f022cd55934e26e3fe4f7e7d.source.tar.gz",
+      "relativePath": "sha256/68/680c38c3bd8a649b07f18a59955a8d909aa4ed14f022cd55934e26e3fe4f7e7d.source.tar.gz",
+      "bytes": 1143761,
+      "sha256": "680c38c3bd8a649b07f18a59955a8d909aa4ed14f022cd55934e26e3fe4f7e7d",
+      "roles": [
+        "github.com.p11-glue.p11-kit--917e02a3211d"
+      ]
+    },
+    "ea00ba9257b914aafee347696ad97e47534fdeee6957493d5669f95ca9cd572b": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/ea/ea00ba9257b914aafee347696ad97e47534fdeee6957493d5669f95ca9cd572b.source.tar.gz",
+      "relativePath": "sha256/ea/ea00ba9257b914aafee347696ad97e47534fdeee6957493d5669f95ca9cd572b.source.tar.gz",
+      "bytes": 443423,
+      "sha256": "ea00ba9257b914aafee347696ad97e47534fdeee6957493d5669f95ca9cd572b",
+      "roles": [
+        "github.com.containers.crun.git--89d44467e3b4"
+      ]
+    },
+    "5c96d81b7ecc6db59088160211e35aa68e9c5ccd450c89c97e52a70382843e00": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/5c/5c96d81b7ecc6db59088160211e35aa68e9c5ccd450c89c97e52a70382843e00.source.tar.gz",
+      "relativePath": "sha256/5c/5c96d81b7ecc6db59088160211e35aa68e9c5ccd450c89c97e52a70382843e00.source.tar.gz",
+      "bytes": 113700,
+      "sha256": "5c96d81b7ecc6db59088160211e35aa68e9c5ccd450c89c97e52a70382843e00",
+      "roles": [
+        "github.com.containers.libocispec.git--19c05670c37a"
+      ]
+    },
+    "e937e66ea98d79dee4cd8d134f3fea2ef621d7b99fd513ea9c8ef95ef2a953a5": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e9/e937e66ea98d79dee4cd8d134f3fea2ef621d7b99fd513ea9c8ef95ef2a953a5.source.tar.gz",
+      "relativePath": "sha256/e9/e937e66ea98d79dee4cd8d134f3fea2ef621d7b99fd513ea9c8ef95ef2a953a5.source.tar.gz",
+      "bytes": 106194,
+      "sha256": "e937e66ea98d79dee4cd8d134f3fea2ef621d7b99fd513ea9c8ef95ef2a953a5",
+      "roles": [
+        "github.com.opencontainers.runtime-spec.git--720792f25ae6"
+      ]
+    },
+    "67a6151b947b7dfdd0e46251bce2c239489bb10226428c4bef523c5b160d241a": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/67/67a6151b947b7dfdd0e46251bce2c239489bb10226428c4bef523c5b160d241a.source.tar.gz",
+      "relativePath": "sha256/67/67a6151b947b7dfdd0e46251bce2c239489bb10226428c4bef523c5b160d241a.source.tar.gz",
+      "bytes": 168930,
+      "sha256": "67a6151b947b7dfdd0e46251bce2c239489bb10226428c4bef523c5b160d241a",
+      "roles": [
+        "github.com.opencontainers.image-spec.git--9615142d0168"
+      ]
+    },
+    "882414b7ec21f632af08dce42b929aaeaf0bd5952e5adf5e83931fc2975692a6": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/88/882414b7ec21f632af08dce42b929aaeaf0bd5952e5adf5e83931fc2975692a6.source.tar.gz",
+      "relativePath": "sha256/88/882414b7ec21f632af08dce42b929aaeaf0bd5952e5adf5e83931fc2975692a6.source.tar.gz",
+      "bytes": 103000,
+      "sha256": "882414b7ec21f632af08dce42b929aaeaf0bd5952e5adf5e83931fc2975692a6",
+      "roles": [
+        "github.com.containers.yajl.git--f344d21280c3"
+      ]
+    },
+    "a553341e3fd8151ab67b71af6446383c1aa95d85bce4dbe2e58dedd145bc4075": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/a5/a553341e3fd8151ab67b71af6446383c1aa95d85bce4dbe2e58dedd145bc4075.source.tar.gz",
+      "relativePath": "sha256/a5/a553341e3fd8151ab67b71af6446383c1aa95d85bce4dbe2e58dedd145bc4075.source.tar.gz",
+      "bytes": 62131,
+      "sha256": "a553341e3fd8151ab67b71af6446383c1aa95d85bce4dbe2e58dedd145bc4075",
+      "roles": [
+        "github.com.cpuguy83.go-md2man.git--f79a8a8ca69d"
+      ]
+    },
+    "f8301b7b821c452bc78d0453d98d135786f9432af16c82e9f2a3a1d37be692e9": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f8/f8301b7b821c452bc78d0453d98d135786f9432af16c82e9f2a3a1d37be692e9.source.tar.gz",
+      "relativePath": "sha256/f8/f8301b7b821c452bc78d0453d98d135786f9432af16c82e9f2a3a1d37be692e9.source.tar.gz",
+      "bytes": 101048,
+      "sha256": "f8301b7b821c452bc78d0453d98d135786f9432af16c82e9f2a3a1d37be692e9",
+      "roles": [
+        "github.com.lloyd.yajl--a0ecdde0c042"
+      ]
+    },
+    "8d737128f787c3b16479f8677f0d06948daf7ef95051e2985e01b40d7596ed2c": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/8d/8d737128f787c3b16479f8677f0d06948daf7ef95051e2985e01b40d7596ed2c.source.tar.gz",
+      "relativePath": "sha256/8d/8d737128f787c3b16479f8677f0d06948daf7ef95051e2985e01b40d7596ed2c.source.tar.gz",
+      "bytes": 554927,
+      "sha256": "8d737128f787c3b16479f8677f0d06948daf7ef95051e2985e01b40d7596ed2c",
+      "roles": [
+        "github.com.rhinstaller.efivar.git--c47820c37ac2"
+      ]
+    },
+    "cd7d51a52c6679cc1cf888397269dcbc8c29e6a6df3284abb643bde9777b0ace": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/cd/cd7d51a52c6679cc1cf888397269dcbc8c29e6a6df3284abb643bde9777b0ace.source.tar.gz",
+      "relativePath": "sha256/cd/cd7d51a52c6679cc1cf888397269dcbc8c29e6a6df3284abb643bde9777b0ace.source.tar.gz",
+      "bytes": 10702016,
+      "sha256": "cd7d51a52c6679cc1cf888397269dcbc8c29e6a6df3284abb643bde9777b0ace",
+      "roles": [
+        "git.kernel.org.pub.scm.fs.ext2.e2fsprogs.git--f4c9cc4bedac"
+      ]
+    },
+    "44e2cc9e1ae10dee7fdddebd20f4a06687c399c29492b856f5e1b76d589d75e6": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/44/44e2cc9e1ae10dee7fdddebd20f4a06687c399c29492b856f5e1b76d589d75e6.source.tar.gz",
+      "relativePath": "sha256/44/44e2cc9e1ae10dee7fdddebd20f4a06687c399c29492b856f5e1b76d589d75e6.source.tar.gz",
+      "bytes": 3480393,
+      "sha256": "44e2cc9e1ae10dee7fdddebd20f4a06687c399c29492b856f5e1b76d589d75e6",
+      "roles": [
+        "sourceware.org.git.lvm2.git--016e469caf85"
+      ]
+    },
+    "985ae2deedccfee4ba39be539de2ac008587a537f4df161844968a7e3b8cb5c6": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/98/985ae2deedccfee4ba39be539de2ac008587a537f4df161844968a7e3b8cb5c6.source.tar.gz",
+      "relativePath": "sha256/98/985ae2deedccfee4ba39be539de2ac008587a537f4df161844968a7e3b8cb5c6.source.tar.gz",
+      "bytes": 59954,
+      "sha256": "985ae2deedccfee4ba39be539de2ac008587a537f4df161844968a7e3b8cb5c6",
+      "roles": [
+        "codeberg.org.jmoyer.libaio.git--1b18bfafc6a2"
+      ]
+    },
+    "8865ccdf46e93b6654ff4210e7f6514b64e8a7d8ef89d64636e587db7428e907": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/88/8865ccdf46e93b6654ff4210e7f6514b64e8a7d8ef89d64636e587db7428e907.source.tar.gz",
+      "relativePath": "sha256/88/8865ccdf46e93b6654ff4210e7f6514b64e8a7d8ef89d64636e587db7428e907.source.tar.gz",
+      "bytes": 1016504,
+      "sha256": "8865ccdf46e93b6654ff4210e7f6514b64e8a7d8ef89d64636e587db7428e907",
+      "roles": [
+        "github.com.file.file.git--4cbd5c8f0851"
+      ]
+    },
+    "7ae8bcc06deced9c7b00931e657500d4d4145ecea94b12f4263b948e60ddeaab": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/7a/7ae8bcc06deced9c7b00931e657500d4d4145ecea94b12f4263b948e60ddeaab.source.tar.gz",
+      "relativePath": "sha256/7a/7ae8bcc06deced9c7b00931e657500d4d4145ecea94b12f4263b948e60ddeaab.source.tar.gz",
+      "bytes": 304323,
+      "sha256": "7ae8bcc06deced9c7b00931e657500d4d4145ecea94b12f4263b948e60ddeaab",
+      "roles": [
+        "git.yoctoproject.org.yocto-kernel-tools.git--7160ebe8b865"
+      ]
+    },
+    "74a4f884a4ce87879b5b93bec90699cd0fa678254178d7fa85517b3ce2d867e2": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/74/74a4f884a4ce87879b5b93bec90699cd0fa678254178d7fa85517b3ce2d867e2.source.tar.gz",
+      "relativePath": "sha256/74/74a4f884a4ce87879b5b93bec90699cd0fa678254178d7fa85517b3ce2d867e2.source.tar.gz",
+      "bytes": 44958,
+      "sha256": "74a4f884a4ce87879b5b93bec90699cd0fa678254178d7fa85517b3ce2d867e2",
+      "roles": [
+        "github.com.libusb.libusb-compat-0.1.git--c497eff1ae8c"
+      ]
+    },
+    "1a617a527185a2218cdf7ddf66fe330ba33ce9ced304a243fe597efd9c9cb302": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/1a/1a617a527185a2218cdf7ddf66fe330ba33ce9ced304a243fe597efd9c9cb302.source.tar.gz",
+      "relativePath": "sha256/1a/1a617a527185a2218cdf7ddf66fe330ba33ce9ced304a243fe597efd9c9cb302.source.tar.gz",
+      "bytes": 1021654,
+      "sha256": "1a617a527185a2218cdf7ddf66fe330ba33ce9ced304a243fe597efd9c9cb302",
+      "roles": [
+        "git.libssh.org.projects.libssh.git--10e09e273f69"
+      ]
+    },
+    "4aa938a1063a566a2d35f0c8e60a2a6b4eb23789c6de9c1bd993466eecbceace": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/4a/4aa938a1063a566a2d35f0c8e60a2a6b4eb23789c6de9c1bd993466eecbceace.source.tar.gz",
+      "relativePath": "sha256/4a/4aa938a1063a566a2d35f0c8e60a2a6b4eb23789c6de9c1bd993466eecbceace.source.tar.gz",
+      "bytes": 116790,
+      "sha256": "4aa938a1063a566a2d35f0c8e60a2a6b4eb23789c6de9c1bd993466eecbceace",
+      "roles": [
+        "git.cryptomilk.org.projects.cmocka.git--a01cc69ee953"
+      ]
+    },
+    "e19a66838427207145944fec18635250a10b399aee216de81d22d7b78b08bdc0": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e1/e19a66838427207145944fec18635250a10b399aee216de81d22d7b78b08bdc0.source.tar.gz",
+      "relativePath": "sha256/e1/e19a66838427207145944fec18635250a10b399aee216de81d22d7b78b08bdc0.source.tar.gz",
+      "bytes": 2473590,
+      "sha256": "e19a66838427207145944fec18635250a10b399aee216de81d22d7b78b08bdc0",
+      "roles": [
+        "github.com.opensc.opensc--0a4b772d6fda"
+      ]
+    },
+    "f05eeb59282ab8c9c5d9f4c9edbed35609b5de597e079a0b1654e747ced8f04e": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f0/f05eeb59282ab8c9c5d9f4c9edbed35609b5de597e079a0b1654e747ced8f04e.source.tar.gz",
+      "relativePath": "sha256/f0/f05eeb59282ab8c9c5d9f4c9edbed35609b5de597e079a0b1654e747ced8f04e.source.tar.gz",
+      "bytes": 3225,
+      "sha256": "f05eeb59282ab8c9c5d9f4c9edbed35609b5de597e079a0b1654e747ced8f04e",
+      "roles": [
+        "git.yoctoproject.org.update-rc.d--b8f950105010"
+      ]
+    },
+    "fda0c4dac8ed7430c4f95db05c6e961de6e4d86d85f5cdddbb3d5b49e3845472": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/fd/fda0c4dac8ed7430c4f95db05c6e961de6e4d86d85f5cdddbb3d5b49e3845472.source.tar.gz",
+      "relativePath": "sha256/fd/fda0c4dac8ed7430c4f95db05c6e961de6e4d86d85f5cdddbb3d5b49e3845472.source.tar.gz",
+      "bytes": 257856337,
+      "sha256": "fda0c4dac8ed7430c4f95db05c6e961de6e4d86d85f5cdddbb3d5b49e3845472",
+      "roles": [
+        "gitlab.com.nvidia.nv-tegra.3rdparty.canonical.linux-jammy.git--e6b364044e43"
+      ]
+    },
+    "c17dadbdbd9c79e0992a569d567cbfa09af804dba58f7d257db793945982c0f6": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/c1/c17dadbdbd9c79e0992a569d567cbfa09af804dba58f7d257db793945982c0f6.source.tar.gz",
+      "relativePath": "sha256/c1/c17dadbdbd9c79e0992a569d567cbfa09af804dba58f7d257db793945982c0f6.source.tar.gz",
+      "bytes": 260408,
+      "sha256": "c17dadbdbd9c79e0992a569d567cbfa09af804dba58f7d257db793945982c0f6",
+      "roles": [
+        "git.kernel.org.pub.scm.utils.dtc.dtc.git--039a99414e77"
+      ]
+    },
+    "d3d2d3cf3ec7595e0dedd9b00876a0441f6c8ba655d74d09cbc936c49eb6805f": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/d3/d3d2d3cf3ec7595e0dedd9b00876a0441f6c8ba655d74d09cbc936c49eb6805f.source.tar.gz",
+      "relativePath": "sha256/d3/d3d2d3cf3ec7595e0dedd9b00876a0441f6c8ba655d74d09cbc936c49eb6805f.source.tar.gz",
+      "bytes": 265471,
+      "sha256": "d3d2d3cf3ec7595e0dedd9b00876a0441f6c8ba655d74d09cbc936c49eb6805f",
+      "roles": [
+        "github.com.latchset.pkcs11-provider.git--8f6b94409d48"
+      ]
+    },
+    "b05f8970d97c288974c5386593357b425117534fd92994e7d13a3d23f880048d": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/b0/b05f8970d97c288974c5386593357b425117534fd92994e7d13a3d23f880048d.source.tar.gz",
+      "relativePath": "sha256/b0/b05f8970d97c288974c5386593357b425117534fd92994e7d13a3d23f880048d.source.tar.gz",
+      "bytes": 1134940,
+      "sha256": "b05f8970d97c288974c5386593357b425117534fd92994e7d13a3d23f880048d",
+      "roles": [
+        "github.com.aosedge.refpolicy.git--c8be82c7e62f"
+      ]
+    },
+    "43a5a2309c859a79cf4109135353abe34b2563ce6d04de52cdf24df596bc66d5": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/43/43a5a2309c859a79cf4109135353abe34b2563ce6d04de52cdf24df596bc66d5.source.tar.gz",
+      "relativePath": "sha256/43/43a5a2309c859a79cf4109135353abe34b2563ce6d04de52cdf24df596bc66d5.source.tar.gz",
+      "bytes": 477133,
+      "sha256": "43a5a2309c859a79cf4109135353abe34b2563ce6d04de52cdf24df596bc66d5",
+      "roles": [
+        "github.com.selinuxproject.setools.git--659ec47aba01"
+      ]
+    },
+    "a1983aa7c16325b4123e8af15c23852b271a71decbf367f3f425f0a014f9b2ac": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/a1/a1983aa7c16325b4123e8af15c23852b271a71decbf367f3f425f0a014f9b2ac.source.tar.gz",
+      "relativePath": "sha256/a1/a1983aa7c16325b4123e8af15c23852b271a71decbf367f3f425f0a014f9b2ac.source.tar.gz",
+      "bytes": 22498211,
+      "sha256": "a1983aa7c16325b4123e8af15c23852b271a71decbf367f3f425f0a014f9b2ac",
+      "roles": [
+        "github.com.vim.vim.git--b922b30cfe4c"
+      ]
+    },
+    "5fd9a71922c08fe0f82cb4c5c1f8895f218d2fc34ead5f60aad73a790ceee0f9": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/5f/5fd9a71922c08fe0f82cb4c5c1f8895f218d2fc34ead5f60aad73a790ceee0f9.source.tar.gz",
+      "relativePath": "sha256/5f/5fd9a71922c08fe0f82cb4c5c1f8895f218d2fc34ead5f60aad73a790ceee0f9.source.tar.gz",
+      "bytes": 8202550,
+      "sha256": "5fd9a71922c08fe0f82cb4c5c1f8895f218d2fc34ead5f60aad73a790ceee0f9",
+      "roles": [
+        "gitlab.freedesktop.org.xdg.shared-mime-info.git--9a6d6b8e9639"
+      ]
+    },
+    "6cdf9877b4dacfb377740c209fcacb2fe23239153448fb94fac1196efc6528c7": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/6c/6cdf9877b4dacfb377740c209fcacb2fe23239153448fb94fac1196efc6528c7.source.tar.gz",
+      "relativePath": "sha256/6c/6cdf9877b4dacfb377740c209fcacb2fe23239153448fb94fac1196efc6528c7.source.tar.gz",
+      "bytes": 76608,
+      "sha256": "6cdf9877b4dacfb377740c209fcacb2fe23239153448fb94fac1196efc6528c7",
+      "roles": [
+        "codeberg.org.xmlto.xmlto.git--6fa6a0e07644"
+      ]
+    },
+    "924a97e028f955881db860f366625cb5b12412d99912cc94f049321f6dea52dc": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/92/924a97e028f955881db860f366625cb5b12412d99912cc94f049321f6dea52dc.source.tar.gz",
+      "relativePath": "sha256/92/924a97e028f955881db860f366625cb5b12412d99912cc94f049321f6dea52dc.source.tar.gz",
+      "bytes": 418006,
+      "sha256": "924a97e028f955881db860f366625cb5b12412d99912cc94f049321f6dea52dc",
+      "roles": [
+        "github.com.anholt.libepoxy--c84bc9459357"
+      ]
+    },
+    "a0084d624b20f91bd3215d4f4fb502c7cc968df656ca953ee7736518f9ccf2b3": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/a0/a0084d624b20f91bd3215d4f4fb502c7cc968df656ca953ee7736518f9ccf2b3.source.tar.gz",
+      "relativePath": "sha256/a0/a0084d624b20f91bd3215d4f4fb502c7cc968df656ca953ee7736518f9ccf2b3.source.tar.gz",
+      "bytes": 1072372,
+      "sha256": "a0084d624b20f91bd3215d4f4fb502c7cc968df656ca953ee7736518f9ccf2b3",
+      "roles": [
+        "gitlab.freedesktop.org.glvnd.libglvnd.git--faa23f21fc67"
+      ]
+    },
+    "9db4fcd6aa23d79a307f71a4a9ce21841b7efd913195365dff39573e72a3379f": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/9d/9db4fcd6aa23d79a307f71a4a9ce21841b7efd913195365dff39573e72a3379f.source.tar.gz",
+      "relativePath": "sha256/9d/9db4fcd6aa23d79a307f71a4a9ce21841b7efd913195365dff39573e72a3379f.source.tar.gz",
+      "bytes": 2672258,
+      "sha256": "9db4fcd6aa23d79a307f71a4a9ce21841b7efd913195365dff39573e72a3379f",
+      "roles": [
+        "github.com.abseil.abseil-cpp.git--29bf8085f3bf"
+      ]
+    },
+    "a747f204954c66f71c775ff5fe01f3becc419325d633ab8299b1da8434b45210": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/a7/a747f204954c66f71c775ff5fe01f3becc419325d633ab8299b1da8434b45210.source.tar.gz",
+      "relativePath": "sha256/a7/a747f204954c66f71c775ff5fe01f3becc419325d633ab8299b1da8434b45210.source.tar.gz",
+      "bytes": 250670,
+      "sha256": "a747f204954c66f71c775ff5fe01f3becc419325d633ab8299b1da8434b45210",
+      "roles": [
+        "github.com.google.benchmark--015d1a091af6"
+      ]
+    },
+    "d159ac304a0d0f63c0e5d7b0fc0e015d1da50f2b050d56f646515e3d213b38e4": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/d1/d159ac304a0d0f63c0e5d7b0fc0e015d1da50f2b050d56f646515e3d213b38e4.source.tar.gz",
+      "relativePath": "sha256/d1/d159ac304a0d0f63c0e5d7b0fc0e015d1da50f2b050d56f646515e3d213b38e4.source.tar.gz",
+      "bytes": 4366424,
+      "sha256": "d159ac304a0d0f63c0e5d7b0fc0e015d1da50f2b050d56f646515e3d213b38e4",
+      "roles": [
+        "github.com.google.bloaty.git--60209eb1ccc3"
+      ]
+    },
+    "e579c34cc317163e96226f1b29ed015d75286a8e8a4809d3612d2a913d6cc128": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e5/e579c34cc317163e96226f1b29ed015d75286a8e8a4809d3612d2a913d6cc128.source.tar.gz",
+      "relativePath": "sha256/e5/e579c34cc317163e96226f1b29ed015d75286a8e8a4809d3612d2a913d6cc128.source.tar.gz",
+      "bytes": 52780184,
+      "sha256": "e579c34cc317163e96226f1b29ed015d75286a8e8a4809d3612d2a913d6cc128",
+      "roles": [
+        "github.com.google.boringssl.git--2ff4b968a7e0"
+      ]
+    },
+    "b0259626350cd1c436085396a299231274a4b44239e4d36c268fbef17afe48af": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/b0/b0259626350cd1c436085396a299231274a4b44239e4d36c268fbef17afe48af.source.tar.gz",
+      "relativePath": "sha256/b0/b0259626350cd1c436085396a299231274a4b44239e4d36c268fbef17afe48af.source.tar.gz",
+      "bytes": 958521,
+      "sha256": "b0259626350cd1c436085396a299231274a4b44239e4d36c268fbef17afe48af",
+      "roles": [
+        "github.com.c-ares.c-ares.git--6360e96b5cf8"
+      ]
+    },
+    "656cb47f213865ac9cf6df869104ac3545518b446516484c01eecacc32e95508": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/65/656cb47f213865ac9cf6df869104ac3545518b446516484c01eecacc32e95508.source.tar.gz",
+      "relativePath": "sha256/65/656cb47f213865ac9cf6df869104ac3545518b446516484c01eecacc32e95508.source.tar.gz",
+      "bytes": 788228,
+      "sha256": "656cb47f213865ac9cf6df869104ac3545518b446516484c01eecacc32e95508",
+      "roles": [
+        "github.com.envoyproxy.data-plane-api.git--9d6ffa70677c"
+      ]
+    },
+    "055471d197de69158389123b284ac8b85192728f3a092c7cf69544c8a2ae4ad5": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/05/055471d197de69158389123b284ac8b85192728f3a092c7cf69544c8a2ae4ad5.source.tar.gz",
+      "relativePath": "sha256/05/055471d197de69158389123b284ac8b85192728f3a092c7cf69544c8a2ae4ad5.source.tar.gz",
+      "bytes": 5717886,
+      "sha256": "055471d197de69158389123b284ac8b85192728f3a092c7cf69544c8a2ae4ad5",
+      "roles": [
+        "github.com.googleapis.googleapis.git--2f9af297c84c"
+      ]
+    },
+    "b95ed483f01609d5885353c4bd815efe06431930232172be0cad45ddd21e8e4b": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/b9/b95ed483f01609d5885353c4bd815efe06431930232172be0cad45ddd21e8e4b.source.tar.gz",
+      "relativePath": "sha256/b9/b95ed483f01609d5885353c4bd815efe06431930232172be0cad45ddd21e8e4b.source.tar.gz",
+      "bytes": 1080900,
+      "sha256": "b95ed483f01609d5885353c4bd815efe06431930232172be0cad45ddd21e8e4b",
+      "roles": [
+        "github.com.google.googletest.git--2dd1c1319500"
+      ]
+    },
+    "8ba0e629c3603f5aa4ec3551d196dbcefd72478542398c8c816012fe7193b2ae": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/8b/8ba0e629c3603f5aa4ec3551d196dbcefd72478542398c8c816012fe7193b2ae.source.tar.gz",
+      "relativePath": "sha256/8b/8ba0e629c3603f5aa4ec3551d196dbcefd72478542398c8c816012fe7193b2ae.source.tar.gz",
+      "bytes": 193800,
+      "sha256": "8ba0e629c3603f5aa4ec3551d196dbcefd72478542398c8c816012fe7193b2ae",
+      "roles": [
+        "github.com.census-instrumentation.opencensus-proto.git--4aa53e15cbf1"
+      ]
+    },
+    "00b4decc61979b5e0b3ef2b99ad49655b76971fcb4a42787d27fad844ad8913e": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/00/00b4decc61979b5e0b3ef2b99ad49655b76971fcb4a42787d27fad844ad8913e.source.tar.gz",
+      "relativePath": "sha256/00/00b4decc61979b5e0b3ef2b99ad49655b76971fcb4a42787d27fad844ad8913e.source.tar.gz",
+      "bytes": 30735,
+      "sha256": "00b4decc61979b5e0b3ef2b99ad49655b76971fcb4a42787d27fad844ad8913e",
+      "roles": [
+        "github.com.open-telemetry.opentelemetry-proto.git--60fa8754d890"
+      ]
+    },
+    "3b7d3e3ab5a7b1849ece36a66ed1fac8720ca3e71677ce798b099d91d3973c6f": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/3b/3b7d3e3ab5a7b1849ece36a66ed1fac8720ca3e71677ce798b099d91d3973c6f.source.tar.gz",
+      "relativePath": "sha256/3b/3b7d3e3ab5a7b1849ece36a66ed1fac8720ca3e71677ce798b099d91d3973c6f.source.tar.gz",
+      "bytes": 7645517,
+      "sha256": "3b7d3e3ab5a7b1849ece36a66ed1fac8720ca3e71677ce798b099d91d3973c6f",
+      "roles": [
+        "github.com.protocolbuffers.protobuf.git--6b5d8db01fe4"
+      ]
+    },
+    "65838f6b73a86c66c3d635cc610028fae51e16e411629c905b6ebdcb6825c64c": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/65/65838f6b73a86c66c3d635cc610028fae51e16e411629c905b6ebdcb6825c64c.source.tar.gz",
+      "relativePath": "sha256/65/65838f6b73a86c66c3d635cc610028fae51e16e411629c905b6ebdcb6825c64c.source.tar.gz",
+      "bytes": 211199,
+      "sha256": "65838f6b73a86c66c3d635cc610028fae51e16e411629c905b6ebdcb6825c64c",
+      "roles": [
+        "github.com.envoyproxy.protoc-gen-validate.git--fab737efbb4b"
+      ]
+    },
+    "03415c7ca325abbe4067f4cdd13c54121687a696ee435011426d6a346e29e02a": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/03/03415c7ca325abbe4067f4cdd13c54121687a696ee435011426d6a346e29e02a.source.tar.gz",
+      "relativePath": "sha256/03/03415c7ca325abbe4067f4cdd13c54121687a696ee435011426d6a346e29e02a.source.tar.gz",
+      "bytes": 468105,
+      "sha256": "03415c7ca325abbe4067f4cdd13c54121687a696ee435011426d6a346e29e02a",
+      "roles": [
+        "github.com.google.re2.git--0c5616df9c0a"
+      ]
+    },
+    "0f9b23281ae05e5ff94d84a13867e398d9ec49f408e7360692fab50800ff4d55": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/0f/0f9b23281ae05e5ff94d84a13867e398d9ec49f408e7360692fab50800ff4d55.source.tar.gz",
+      "relativePath": "sha256/0f/0f9b23281ae05e5ff94d84a13867e398d9ec49f408e7360692fab50800ff4d55.source.tar.gz",
+      "bytes": 144461,
+      "sha256": "0f9b23281ae05e5ff94d84a13867e398d9ec49f408e7360692fab50800ff4d55",
+      "roles": [
+        "github.com.cncf.xds.git--e9ce68804cb4"
+      ]
+    },
+    "7c562a8e26c552074016e3b7fc2381655227861684a53e69de2f33ab381f73f0": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/7c/7c562a8e26c552074016e3b7fc2381655227861684a53e69de2f33ab381f73f0.source.tar.gz",
+      "relativePath": "sha256/7c/7c562a8e26c552074016e3b7fc2381655227861684a53e69de2f33ab381f73f0.source.tar.gz",
+      "bytes": 1715633,
+      "sha256": "7c562a8e26c552074016e3b7fc2381655227861684a53e69de2f33ab381f73f0",
+      "roles": [
+        "github.com.madler.zlib--04f42ceca40f"
+      ]
+    },
+    "f4352c8ac7e616d88786eedc4f992ba3bafac5c28eca5ee329dee30a76d3c3c6": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f4/f4352c8ac7e616d88786eedc4f992ba3bafac5c28eca5ee329dee30a76d3c3c6.source.tar.gz",
+      "relativePath": "sha256/f4/f4352c8ac7e616d88786eedc4f992ba3bafac5c28eca5ee329dee30a76d3c3c6.source.tar.gz",
+      "bytes": 2672554,
+      "sha256": "f4352c8ac7e616d88786eedc4f992ba3bafac5c28eca5ee329dee30a76d3c3c6",
+      "roles": [
+        "github.com.abseil.abseil-cpp.git--fb3621f4f897"
+      ]
+    },
+    "763e39b2ec2b9557ee93de257e805c484a16717a5f6506851676c2d66fdc0332": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/76/763e39b2ec2b9557ee93de257e805c484a16717a5f6506851676c2d66fdc0332.source.tar.gz",
+      "relativePath": "sha256/76/763e39b2ec2b9557ee93de257e805c484a16717a5f6506851676c2d66fdc0332.source.tar.gz",
+      "bytes": 1065005,
+      "sha256": "763e39b2ec2b9557ee93de257e805c484a16717a5f6506851676c2d66fdc0332",
+      "roles": [
+        "github.com.google.googletest.git--4c9a3bb62bf3"
+      ]
+    },
+    "48edb7045cdd8fd9a19a5a0b64f9f5b2e3870ca5fa0cbf9cb6e52ddcf60a7471": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/48/48edb7045cdd8fd9a19a5a0b64f9f5b2e3870ca5fa0cbf9cb6e52ddcf60a7471.source.tar.gz",
+      "relativePath": "sha256/48/48edb7045cdd8fd9a19a5a0b64f9f5b2e3870ca5fa0cbf9cb6e52ddcf60a7471.source.tar.gz",
+      "bytes": 250104,
+      "sha256": "48edb7045cdd8fd9a19a5a0b64f9f5b2e3870ca5fa0cbf9cb6e52ddcf60a7471",
+      "roles": [
+        "github.com.open-source-parsers.jsoncpp.git--9059f5cad030"
+      ]
+    },
+    "d94fe0c2c5f9fe57fa764240d0cff52454353fbadec79cb35cf782f61b53d672": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/d9/d94fe0c2c5f9fe57fa764240d0cff52454353fbadec79cb35cf782f61b53d672.source.tar.gz",
+      "relativePath": "sha256/d9/d94fe0c2c5f9fe57fa764240d0cff52454353fbadec79cb35cf782f61b53d672.source.tar.gz",
+      "bytes": 14919,
+      "sha256": "d94fe0c2c5f9fe57fa764240d0cff52454353fbadec79cb35cf782f61b53d672",
+      "roles": [
+        "github.com.p11-glue.pkcs11-json.git--f973d0f6aceb"
+      ]
+    },
+    "5217e54b13504cb1c0d6d2afe1c53866884e81bbdcbaa0c968540715d921166f": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/52/5217e54b13504cb1c0d6d2afe1c53866884e81bbdcbaa0c968540715d921166f.source.tar.gz",
+      "relativePath": "sha256/52/5217e54b13504cb1c0d6d2afe1c53866884e81bbdcbaa0c968540715d921166f.source.tar.gz",
+      "bytes": 168866,
+      "sha256": "5217e54b13504cb1c0d6d2afe1c53866884e81bbdcbaa0c968540715d921166f",
+      "roles": [
+        "github.com.opencontainers.image-spec--0b40f0f367c3"
+      ]
+    },
+    "c9633495ebe726b376e10a51cddc896204ffddf486a1448989b3a93107df2d8c": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/c9/c9633495ebe726b376e10a51cddc896204ffddf486a1448989b3a93107df2d8c.source.tar.gz",
+      "relativePath": "sha256/c9/c9633495ebe726b376e10a51cddc896204ffddf486a1448989b3a93107df2d8c.source.tar.gz",
+      "bytes": 106183,
+      "sha256": "c9633495ebe726b376e10a51cddc896204ffddf486a1448989b3a93107df2d8c",
+      "roles": [
+        "github.com.opencontainers.runtime-spec--55ae2744e3a0"
+      ]
+    },
+    "66623b8df53c208696e5f0b9b2b8f4310acd1cadb35da6479d60a9f9be939939": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/66/66623b8df53c208696e5f0b9b2b8f4310acd1cadb35da6479d60a9f9be939939.source.tar.gz",
+      "relativePath": "sha256/66/66623b8df53c208696e5f0b9b2b8f4310acd1cadb35da6479d60a9f9be939939.source.tar.gz",
+      "bytes": 103141,
+      "sha256": "66623b8df53c208696e5f0b9b2b8f4310acd1cadb35da6479d60a9f9be939939",
+      "roles": [
+        "github.com.containers.yajl.git--49923ccb2143"
+      ]
+    },
+    "89caaa78133a4085cd08c9fc052c27ee06818cf9774c758aef4a445806c086ce": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/89/89caaa78133a4085cd08c9fc052c27ee06818cf9774c758aef4a445806c086ce.source.tar.gz",
+      "relativePath": "sha256/89/89caaa78133a4085cd08c9fc052c27ee06818cf9774c758aef4a445806c086ce.source.tar.gz",
+      "bytes": 229527,
+      "sha256": "89caaa78133a4085cd08c9fc052c27ee06818cf9774c758aef4a445806c086ce",
+      "roles": [
+        "github.com.tlsfuzzer.python-ecdsa.git--ea9666903c10"
+      ]
+    },
+    "3f43b7fd9aeeff9b7d89db657a66216e484cc0e4b31600fcd25b7b335cc23e06": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/3f/3f43b7fd9aeeff9b7d89db657a66216e484cc0e4b31600fcd25b7b335cc23e06.source.tar.gz",
+      "relativePath": "sha256/3f/3f43b7fd9aeeff9b7d89db657a66216e484cc0e4b31600fcd25b7b335cc23e06.source.tar.gz",
+      "bytes": 6011499,
+      "sha256": "3f43b7fd9aeeff9b7d89db657a66216e484cc0e4b31600fcd25b7b335cc23e06",
+      "roles": [
+        "github.com.tlsfuzzer.tlsfuzzer.git--32fcb0d8e78f"
+      ]
+    },
+    "b2975b535b121b9a502109751406110f8dee6ef5d19c52d8647c44531e52ec7c": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/b2/b2975b535b121b9a502109751406110f8dee6ef5d19c52d8647c44531e52ec7c.source.tar.gz",
+      "relativePath": "sha256/b2/b2975b535b121b9a502109751406110f8dee6ef5d19c52d8647c44531e52ec7c.source.tar.gz",
+      "bytes": 740461,
+      "sha256": "b2975b535b121b9a502109751406110f8dee6ef5d19c52d8647c44531e52ec7c",
+      "roles": [
+        "github.com.tlsfuzzer.tlslite-ng.git--4e16574d7c52"
+      ]
+    },
+    "50e5fe73a7971b2a7cc4d599a73fff37267e11ca8631b99fa474f4bfcc37c723": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/50/50e5fe73a7971b2a7cc4d599a73fff37267e11ca8631b99fa474f4bfcc37c723.source.tar.gz",
+      "relativePath": "sha256/50/50e5fe73a7971b2a7cc4d599a73fff37267e11ca8631b99fa474f4bfcc37c723.source.tar.gz",
+      "bytes": 2225085,
+      "sha256": "50e5fe73a7971b2a7cc4d599a73fff37267e11ca8631b99fa474f4bfcc37c723",
+      "roles": [
+        "github.com.abseil.abseil-cpp.git--5dd240724366"
+      ]
+    },
+    "96162688f4755695112dc16621f4013a20e8f46174956ffb5a4e260cf8fb4027": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/96/96162688f4755695112dc16621f4013a20e8f46174956ffb5a4e260cf8fb4027.source.tar.gz",
+      "relativePath": "sha256/96/96162688f4755695112dc16621f4013a20e8f46174956ffb5a4e260cf8fb4027.source.tar.gz",
+      "bytes": 4436510,
+      "sha256": "96162688f4755695112dc16621f4013a20e8f46174956ffb5a4e260cf8fb4027",
+      "roles": [
+        "github.com.aquynh.capstone.git--852f46a467cb"
+      ]
+    },
+    "48bb4b3b6111fd4bc184fb53dda158acf45432b705fed3563042906dab5513c5": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/48/48bb4b3b6111fd4bc184fb53dda158acf45432b705fed3563042906dab5513c5.source.tar.gz",
+      "relativePath": "sha256/48/48bb4b3b6111fd4bc184fb53dda158acf45432b705fed3563042906dab5513c5.source.tar.gz",
+      "bytes": 63388,
+      "sha256": "48bb4b3b6111fd4bc184fb53dda158acf45432b705fed3563042906dab5513c5",
+      "roles": [
+        "github.com.nico.demumble.git--01098eab821b"
+      ]
+    },
+    "95d3981756c0f9597f3ee89587c7e87acd1499b2baea826607bce96614b0d5c2": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/95/95d3981756c0f9597f3ee89587c7e87acd1499b2baea826607bce96614b0d5c2.source.tar.gz",
+      "relativePath": "sha256/95/95d3981756c0f9597f3ee89587c7e87acd1499b2baea826607bce96614b0d5c2.source.tar.gz",
+      "bytes": 1123533,
+      "sha256": "95d3981756c0f9597f3ee89587c7e87acd1499b2baea826607bce96614b0d5c2",
+      "roles": [
+        "github.com.google.googletest.git--565f1b848215"
+      ]
+    },
+    "cd02aab3436da2b66b523b0af7bb51122582ca7626535e607e5df1e9c27bf964": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/cd/cd02aab3436da2b66b523b0af7bb51122582ca7626535e607e5df1e9c27bf964.source.tar.gz",
+      "relativePath": "sha256/cd/cd02aab3436da2b66b523b0af7bb51122582ca7626535e607e5df1e9c27bf964.source.tar.gz",
+      "bytes": 6394162,
+      "sha256": "cd02aab3436da2b66b523b0af7bb51122582ca7626535e607e5df1e9c27bf964",
+      "roles": [
+        "github.com.protocolbuffers.protobuf.git--bc1773c42c9c"
+      ]
+    },
+    "90dc31a35c6a2b0bf4709e4d03233941201c714c801e83867ae7540b470c48c0": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/90/90dc31a35c6a2b0bf4709e4d03233941201c714c801e83867ae7540b470c48c0.source.tar.gz",
+      "relativePath": "sha256/90/90dc31a35c6a2b0bf4709e4d03233941201c714c801e83867ae7540b470c48c0.source.tar.gz",
+      "bytes": 473498,
+      "sha256": "90dc31a35c6a2b0bf4709e4d03233941201c714c801e83867ae7540b470c48c0",
+      "roles": [
+        "github.com.google.re2--5bd613749fd5"
+      ]
+    },
+    "111c98baed7174d65a368a749fcafdf95a52e32e10a8aefcb4622cddbe97ae5c": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/11/111c98baed7174d65a368a749fcafdf95a52e32e10a8aefcb4622cddbe97ae5c.source.tar.gz",
+      "relativePath": "sha256/11/111c98baed7174d65a368a749fcafdf95a52e32e10a8aefcb4622cddbe97ae5c.source.tar.gz",
+      "bytes": 784941,
+      "sha256": "111c98baed7174d65a368a749fcafdf95a52e32e10a8aefcb4622cddbe97ae5c",
+      "roles": [
+        "github.com.madler.zlib--cacf7f1d4e3d"
+      ]
+    },
+    "8d311895fe8e748d70258d07b7dc945f2d3e140bc62d990e0c689b7c6bacadb1": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/8d/8d311895fe8e748d70258d07b7dc945f2d3e140bc62d990e0c689b7c6bacadb1.source.tar.gz",
+      "relativePath": "sha256/8d/8d311895fe8e748d70258d07b7dc945f2d3e140bc62d990e0c689b7c6bacadb1.source.tar.gz",
+      "bytes": 123128,
+      "sha256": "8d311895fe8e748d70258d07b7dc945f2d3e140bc62d990e0c689b7c6bacadb1",
+      "roles": [
+        "github.com.google.benchmark.git--5b7683f49e1e"
+      ]
+    },
+    "a6629c168f453aae935996c45b8d4ceb2319431c079604fc2f8f99509d6baebe": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/a6/a6629c168f453aae935996c45b8d4ceb2319431c079604fc2f8f99509d6baebe.source.tar.gz",
+      "relativePath": "sha256/a6/a6629c168f453aae935996c45b8d4ceb2319431c079604fc2f8f99509d6baebe.source.tar.gz",
+      "bytes": 1198257,
+      "sha256": "a6629c168f453aae935996c45b8d4ceb2319431c079604fc2f8f99509d6baebe",
+      "roles": [
+        "github.com.google.googletest.git--5ec7f0c4a113"
+      ]
+    },
+    "33d90aea8673f7822a8ccff7ceb28d73229cc6543c693ceeb0f807f9d6a0e450": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/33/33d90aea8673f7822a8ccff7ceb28d73229cc6543c693ceeb0f807f9d6a0e450.jetson-orin-nano-aoscore-nvme.img.zst",
+      "relativePath": "sha256/33/33d90aea8673f7822a8ccff7ceb28d73229cc6543c693ceeb0f807f9d6a0e450.jetson-orin-nano-aoscore-nvme.img.zst",
+      "bytes": 898901256,
+      "sha256": "33d90aea8673f7822a8ccff7ceb28d73229cc6543c693ceeb0f807f9d6a0e450",
+      "roles": [
+        "original-delivery-disk"
+      ]
+    },
+    "b5d2828182fd0c9622ec8dd836507f3573c5847b4439c1eca7a97a1ba1c94c9a": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/b5/b5d2828182fd0c9622ec8dd836507f3573c5847b4439c1eca7a97a1ba1c94c9a.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121001413.spdx.tar.zst",
+      "relativePath": "sha256/b5/b5d2828182fd0c9622ec8dd836507f3573c5847b4439c1eca7a97a1ba1c94c9a.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121001413.spdx.tar.zst",
+      "bytes": 2636046,
+      "sha256": "b5d2828182fd0c9622ec8dd836507f3573c5847b4439c1eca7a97a1ba1c94c9a",
+      "roles": [
+        "original-delivery-sbom"
+      ]
+    },
+    "e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "relativePath": "sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "bytes": 700955648,
+      "sha256": "e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed",
+      "roles": [
+        "builder-base"
+      ]
+    },
+    "36bd3b636c6275ead5f09ea72f2de9244a613d8f3aff9d5f89712f3ba75e433d": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/36/36bd3b636c6275ead5f09ea72f2de9244a613d8f3aff9d5f89712f3ba75e433d.20-jetson-ethernet.network",
+      "relativePath": "sha256/36/36bd3b636c6275ead5f09ea72f2de9244a613d8f3aff9d5f89712f3ba75e433d.20-jetson-ethernet.network",
+      "bytes": 117,
+      "sha256": "36bd3b636c6275ead5f09ea72f2de9244a613d8f3aff9d5f89712f3ba75e433d",
+      "roles": [
+        "retained-nvme-boot"
+      ]
+    },
+    "c0e234e26dc8e1b2512df233620a0a5cb077a926ef9734cbcba008027f43d3ef": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/c0/c0e234e26dc8e1b2512df233620a0a5cb077a926ef9734cbcba008027f43d3ef.Image",
+      "relativePath": "sha256/c0/c0e234e26dc8e1b2512df233620a0a5cb077a926ef9734cbcba008027f43d3ef.Image",
+      "bytes": 42719744,
+      "sha256": "c0e234e26dc8e1b2512df233620a0a5cb077a926ef9734cbcba008027f43d3ef",
+      "roles": [
+        "retained-nvme-boot"
+      ]
+    },
+    "12d2e31cf6ec5d7b8962a1454ef413760c7c48a87904222670a377cee73cd7c8": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/12/12d2e31cf6ec5d7b8962a1454ef413760c7c48a87904222670a377cee73cd7c8.README.md",
+      "relativePath": "sha256/12/12d2e31cf6ec5d7b8962a1454ef413760c7c48a87904222670a377cee73cd7c8.README.md",
+      "bytes": 2570,
+      "sha256": "12d2e31cf6ec5d7b8962a1454ef413760c7c48a87904222670a377cee73cd7c8",
+      "roles": [
+        "retained-nvme-boot"
+      ]
+    },
+    "fed5767b03a89f521ea4e09b880f7a868f9a36f60512864188a3fb9417cdc40b": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/fe/fed5767b03a89f521ea4e09b880f7a868f9a36f60512864188a3fb9417cdc40b.extlinux.conf",
+      "relativePath": "sha256/fe/fed5767b03a89f521ea4e09b880f7a868f9a36f60512864188a3fb9417cdc40b.extlinux.conf",
+      "bytes": 509,
+      "sha256": "fed5767b03a89f521ea4e09b880f7a868f9a36f60512864188a3fb9417cdc40b",
+      "roles": [
+        "retained-nvme-boot"
+      ]
+    },
+    "590f0332b1d9236b9f974c94e7e6a53f2e339783340b984c84271563c7254f96": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/59/590f0332b1d9236b9f974c94e7e6a53f2e339783340b984c84271563c7254f96.fstab-root.entry",
+      "relativePath": "sha256/59/590f0332b1d9236b9f974c94e7e6a53f2e339783340b984c84271563c7254f96.fstab-root.entry",
+      "bytes": 66,
+      "sha256": "590f0332b1d9236b9f974c94e7e6a53f2e339783340b984c84271563c7254f96",
+      "roles": [
+        "retained-nvme-boot"
+      ]
+    },
+    "4a9e4dc1cbba927d56a4346e5816af7c7a5441f992ea668d73dfc21cd622700c": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/4a/4a9e4dc1cbba927d56a4346e5816af7c7a5441f992ea668d73dfc21cd622700c.initrd",
+      "relativePath": "sha256/4a/4a9e4dc1cbba927d56a4346e5816af7c7a5441f992ea668d73dfc21cd622700c.initrd",
+      "bytes": 5445973,
+      "sha256": "4a9e4dc1cbba927d56a4346e5816af7c7a5441f992ea668d73dfc21cd622700c",
+      "roles": [
+        "retained-nvme-boot"
+      ]
+    },
+    "60d07abb4642e14006faae30125737939b463e17bbae2d4129239778cc37866f": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/60/60d07abb4642e14006faae30125737939b463e17bbae2d4129239778cc37866f.tegra234-p3768-0000+p3767-0005-nv-super.dtb",
+      "relativePath": "sha256/60/60d07abb4642e14006faae30125737939b463e17bbae2d4129239778cc37866f.tegra234-p3768-0000+p3767-0005-nv-super.dtb",
+      "bytes": 249899,
+      "sha256": "60d07abb4642e14006faae30125737939b463e17bbae2d4129239778cc37866f",
+      "roles": [
+        "retained-nvme-boot"
+      ]
+    },
+    "9fec2cae02759f5cd287cf0d82b2bd8845df2e7aaa5a2c827dab3ff343b590a9": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/9f/9fec2cae02759f5cd287cf0d82b2bd8845df2e7aaa5a2c827dab3ff343b590a9.boot-partitions.gz",
+      "relativePath": "sha256/9f/9fec2cae02759f5cd287cf0d82b2bd8845df2e7aaa5a2c827dab3ff343b590a9.boot-partitions.gz",
+      "bytes": 44493964,
+      "sha256": "9fec2cae02759f5cd287cf0d82b2bd8845df2e7aaa5a2c827dab3ff343b590a9",
+      "roles": [
+        "nvme-public-boot-segment"
+      ]
+    },
+    "0f19d77475a8208abdd34215defeb9dbb4fbe6f6f21e435d4d161173b2687028": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/0f/0f19d77475a8208abdd34215defeb9dbb4fbe6f6f21e435d4d161173b2687028.reserved-tail.gz",
+      "relativePath": "sha256/0f/0f19d77475a8208abdd34215defeb9dbb4fbe6f6f21e435d4d161173b2687028.reserved-tail.gz",
+      "bytes": 4026598,
+      "sha256": "0f19d77475a8208abdd34215defeb9dbb4fbe6f6f21e435d4d161173b2687028",
+      "roles": [
+        "nvme-public-boot-segment"
+      ]
+    },
+    "c2f9e610d7c01a2e8a84983cef47c1e2206ee30cb1f7dbf317a4405f4b5ca51f": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/c2/c2f9e610d7c01a2e8a84983cef47c1e2206ee30cb1f7dbf317a4405f4b5ca51f.gpt-backup.gz",
+      "relativePath": "sha256/c2/c2f9e610d7c01a2e8a84983cef47c1e2206ee30cb1f7dbf317a4405f4b5ca51f.gpt-backup.gz",
+      "bytes": 5467,
+      "sha256": "c2f9e610d7c01a2e8a84983cef47c1e2206ee30cb1f7dbf317a4405f4b5ca51f",
+      "roles": [
+        "nvme-public-boot-segment"
+      ]
+    },
+    "2d0a372ae94379135ed9361d7dc68df554bf8e5227bdbfeb56b2a8dc64b00a96": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/2d/2d0a372ae94379135ed9361d7dc68df554bf8e5227bdbfeb56b2a8dc64b00a96.batch.tar.gz",
+      "relativePath": "sha256/2d/2d0a372ae94379135ed9361d7dc68df554bf8e5227bdbfeb56b2a8dc64b00a96.batch.tar.gz",
+      "bytes": 147190321,
+      "sha256": "2d0a372ae94379135ed9361d7dc68df554bf8e5227bdbfeb56b2a8dc64b00a96",
+      "roles": [
+        "vision-service-bundle"
+      ]
+    },
+    "a6175fe14b338b8f9abcfd58e70b01b734eaef4bcbd8f8e461b2c9544f543781": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/a6/a6175fe14b338b8f9abcfd58e70b01b734eaef4bcbd8f8e461b2c9544f543781.batch.tar.gz",
+      "relativePath": "sha256/a6/a6175fe14b338b8f9abcfd58e70b01b734eaef4bcbd8f8e461b2c9544f543781.batch.tar.gz",
+      "bytes": 20238247,
+      "sha256": "a6175fe14b338b8f9abcfd58e70b01b734eaef4bcbd8f8e461b2c9544f543781",
+      "roles": [
+        "vision-service-bundle"
+      ]
+    },
+    "16d0d4b5c60963f2f02f986aa4860cc0450c77969c1db2e36d9d7d0130c33b14": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/16/16d0d4b5c60963f2f02f986aa4860cc0450c77969c1db2e36d9d7d0130c33b14.autodrive.plan",
+      "relativePath": "sha256/16/16d0d4b5c60963f2f02f986aa4860cc0450c77969c1db2e36d9d7d0130c33b14.autodrive.plan",
+      "bytes": 51760612,
+      "sha256": "16d0d4b5c60963f2f02f986aa4860cc0450c77969c1db2e36d9d7d0130c33b14",
+      "roles": [
+        "fp32-tensorrt-plan"
+      ]
+    },
+    "196a82289ba7d96f574cc4dfa8815dadb9f104397c7c2bec7c98333e5ee8762d": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/19/196a82289ba7d96f574cc4dfa8815dadb9f104397c7c2bec7c98333e5ee8762d.autodrive_fp32.onnx",
+      "relativePath": "sha256/19/196a82289ba7d96f574cc4dfa8815dadb9f104397c7c2bec7c98333e5ee8762d.autodrive_fp32.onnx",
+      "bytes": 43015192,
+      "sha256": "196a82289ba7d96f574cc4dfa8815dadb9f104397c7c2bec7c98333e5ee8762d",
+      "roles": [
+        "fp32-onnx-source"
+      ]
+    },
+    "c02afc884daf8f0bbfc581ffbff9ba4bca99920553d6aa35776aa4fc9698f894": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/c0/c02afc884daf8f0bbfc581ffbff9ba4bca99920553d6aa35776aa4fc9698f894.autosteer.plan",
+      "relativePath": "sha256/c0/c02afc884daf8f0bbfc581ffbff9ba4bca99920553d6aa35776aa4fc9698f894.autosteer.plan",
+      "bytes": 38321732,
+      "sha256": "c02afc884daf8f0bbfc581ffbff9ba4bca99920553d6aa35776aa4fc9698f894",
+      "roles": [
+        "fp32-tensorrt-plan"
+      ]
+    },
+    "770d26f431467bbcc7fe3e794411cac36d8dfbd1658e4eb4a37d48342db7cbf6": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/77/770d26f431467bbcc7fe3e794411cac36d8dfbd1658e4eb4a37d48342db7cbf6.autosteer_fp32.onnx",
+      "relativePath": "sha256/77/770d26f431467bbcc7fe3e794411cac36d8dfbd1658e4eb4a37d48342db7cbf6.autosteer_fp32.onnx",
+      "bytes": 33266514,
+      "sha256": "770d26f431467bbcc7fe3e794411cac36d8dfbd1658e4eb4a37d48342db7cbf6",
+      "roles": [
+        "fp32-onnx-source"
+      ]
+    },
+    "57fd990ce4d86e04d129e5482c72524e3395b31af7192129a4a3c9ec27609725": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/57/57fd990ce4d86e04d129e5482c72524e3395b31af7192129a4a3c9ec27609725.autospeed.plan",
+      "relativePath": "sha256/57/57fd990ce4d86e04d129e5482c72524e3395b31af7192129a4a3c9ec27609725.autospeed.plan",
+      "bytes": 45007084,
+      "sha256": "57fd990ce4d86e04d129e5482c72524e3395b31af7192129a4a3c9ec27609725",
+      "roles": [
+        "fp32-tensorrt-plan"
+      ]
+    },
+    "adff7dd9fa9c2d306d9228a87edcf2ae256edbdc9e4b9541fd471880aa5c1451": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/ad/adff7dd9fa9c2d306d9228a87edcf2ae256edbdc9e4b9541fd471880aa5c1451.autospeed_fp32.onnx",
+      "relativePath": "sha256/ad/adff7dd9fa9c2d306d9228a87edcf2ae256edbdc9e4b9541fd471880aa5c1451.autospeed_fp32.onnx",
+      "bytes": 38015647,
+      "sha256": "adff7dd9fa9c2d306d9228a87edcf2ae256edbdc9e4b9541fd471880aa5c1451",
+      "roles": [
+        "fp32-onnx-source"
+      ]
+    },
+    "96de1b49b4efb1e733f30fcde65d7e22d3848a3895ef3662e04dc2af35d193f0": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/96/96de1b49b4efb1e733f30fcde65d7e22d3848a3895ef3662e04dc2af35d193f0.vision-pilot-cpu-fp32.tar.gz",
+      "relativePath": "sha256/96/96de1b49b4efb1e733f30fcde65d7e22d3848a3895ef3662e04dc2af35d193f0.vision-pilot-cpu-fp32.tar.gz",
+      "bytes": 145774349,
+      "sha256": "96de1b49b4efb1e733f30fcde65d7e22d3848a3895ef3662e04dc2af35d193f0",
+      "roles": [
+        "upstream-model-runtime-input"
+      ]
+    },
+    "3d3903c3d9ebc11faa22d11be77400f5e5b7884b3f48929b2926179418f7cc46": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/3d/3d3903c3d9ebc11faa22d11be77400f5e5b7884b3f48929b2926179418f7cc46.assessment-source-recovered.tar",
+      "relativePath": "sha256/3d/3d3903c3d9ebc11faa22d11be77400f5e5b7884b3f48929b2926179418f7cc46.assessment-source-recovered.tar",
+      "bytes": 307200,
+      "sha256": "3d3903c3d9ebc11faa22d11be77400f5e5b7884b3f48929b2926179418f7cc46",
+      "roles": [
+        "native-assessment-source-archive"
+      ]
+    },
+    "65ad48170ce27424c1a00b9b288574b1d1b443c8a325d1143c4af7cefec2e464": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/65/65ad48170ce27424c1a00b9b288574b1d1b443c8a325d1143c4af7cefec2e464.initrd",
+      "relativePath": "sha256/65/65ad48170ce27424c1a00b9b288574b1d1b443c8a325d1143c4af7cefec2e464.initrd",
+      "bytes": 24758266,
+      "sha256": "65ad48170ce27424c1a00b9b288574b1d1b443c8a325d1143c4af7cefec2e464",
+      "roles": [
+        "secondary-nfs-boot-repair"
+      ]
+    },
+    "30ba9fbef0f3ce6c4d6da0a9c0fcf08a408b88c7e45a1af894868cfdda4477df": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/30/30ba9fbef0f3ce6c4d6da0a9c0fcf08a408b88c7e45a1af894868cfdda4477df.nft_counter.ko",
+      "relativePath": "sha256/30/30ba9fbef0f3ce6c4d6da0a9c0fcf08a408b88c7e45a1af894868cfdda4477df.nft_counter.ko",
+      "bytes": 72272,
+      "sha256": "30ba9fbef0f3ce6c4d6da0a9c0fcf08a408b88c7e45a1af894868cfdda4477df",
+      "roles": [
+        "secondary-nfs-boot-repair"
+      ]
+    }
+  },
+  "reports": {
+    "source-fetch-lock.json": "7f254b0ef1b5fca368797872e9be42890b4f65aac9cd31808d9b0eda17cd5533",
+    "offline-input-verification.json": "3bb1181cf085375bb2a0e2e6d4426f3c8ba7058e1920d1ade9dc682a4f01560b",
+    "lineage-verification.json": "84a2bbea674d24cb3473ca98d8a154867858198485be48439b8322679c04f6fa",
+    "host-capture.json": "5593f153eda039272169c60f53e985661f66822c1eed5fed7b8555c81b974b2f",
+    "supplemental-source-capture.json": "8b4d1829b3abb2be35343ea1620c561d6a1994b5fc001eab1ea98cf13d4b15fb",
+    "host-firmware-reference.json": "bae6bb3fb8c0a25aa0c32b99aca4360e8ec8cf797c7af471e7380c5916032aca",
+    "native-assessment-binding.json": "d9d4899fd18ac91a395eaa7a08fb592d0ec03f168faa15264d7a4399d9c44391",
+    "offline-sealed-verification.json": "5c6e61478bd306c59bd65705812b43c5c8bd8c41f8d062e3e11c4b44b2f91ca8"
+  },
+  "sourceCoverage": {
+    "recipeSources": 372,
+    "sha256VerifiedHttpSources": 283,
+    "gitSourceArchives": 96,
+    "sourceTreeEntries": 169451,
+    "downloadFiles": 619,
+    "shallowGitInputs": 2,
+    "optionalMissing": "shared-mime-info/xdgmime: optional test helper; plain git fetch recipe and required:false Meson probes"
+  },
+  "chain": [
+    {
+      "id": "original-aos-build",
+      "run": "20261121T001342Z-7328f0ad",
+      "status": "PASS",
+      "source": "Captured original source snapshot and eight authenticated Yocto layer trees"
+    },
+    {
+      "id": "original-delivery",
+      "run": "20261121T001913Z-6f3d0e70",
+      "fromStage": "original-aos-build",
+      "artifactSha256": "33d90aea8673f7822a8ccff7ceb28d73229cc6543c693ceeb0f807f9d6a0e450",
+      "role": "Tegra partition/boot seed; original APP later superseded"
+    },
+    {
+      "id": "secondary-build",
+      "run": "20261121T043318Z-166b709f",
+      "archiveSha256": "3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6",
+      "rootfsSha256": "821a7f3fc97fabec84963f725094bb356632398a3c033f2fb5f5f942c68dc0a2",
+      "source": "Original source snapshot, SBOM, recipe fetch closure"
+    },
+    {
+      "id": "composed-nfs-root",
+      "fromStage": "secondary-build",
+      "scope": "16 GiB ext4 image; boot/network/storage/nft repairs; separately provisioned private state",
+      "source": "Four historical composition calls plus retained preparation scripts and repair receipts",
+      "byteProof": "No private root/state image copied or hashed"
+    },
+    {
+      "id": "vision-service-overlays",
+      "fromStage": "composed-nfs-root",
+      "perception": "0.2.5",
+      "assessment": "0.1.4",
+      "artifacts": "Exact signed service bundles, ONNX input archive, FP32 plans and source/config evidence",
+      "nativeAssessmentSource": "cd924e2120dcd3578274829f68995366a7e042d1"
+    },
+    {
+      "id": "nvme-cutover",
+      "run": "20261122T035714Z-nvme-camera",
+      "fromStage": "vision-service-overlays",
+      "migratedBytesVerifiedInReceipt": 86973087744,
+      "artifacts": "Three public GPT/boot segments and seven retained boot files",
+      "byteProof": "Historical source-to-device readback; no present physical read"
+    },
+    {
+      "id": "persistent-boot-kit",
+      "fromStage": "nvme-cutover",
+      "profile": "sdv-carplay/v0.11",
+      "sourceCommit": "5cd2ce475bac7d3031b26edcc3f0b795f3f9ab6b",
+      "sourceCatalog": "../reproducibility/pi-test-release-lock.json",
+      "scope": "Nineteen file digests and enablement symlink independently replayed in the preceding checkpoint"
+    }
+  ],
+  "excludedBranches": [
+    {
+      "name": "G011",
+      "status": "FAILED_IMAGE",
+      "reason": "Not the source build of installed NVMe APP"
+    },
+    {
+      "name": "Camera Access 0.1.3 candidate",
+      "status": "BLOCKED_BEFORE_PUBLICATION",
+      "reason": "Candidate existence is not installed-state evidence"
+    }
+  ],
+  "remainingLimits": [
+    "Installed state is reconstructed from retained acceptance records; no fresh physical-stand observation",
+    "Provisioned 16 GiB root/private identity/encrypted store are not copied; no complete current APP byte image is asserted",
+    "QSPI 36.4.7 is a recorded hardware precondition without a byte-level backup; optional vendor SD 36.4.4 ZIP is absent",
+    "Source archives pin authentic commit/tree contents, not complete Git ancestry; drop-in BitBake cache restoration is not qualified",
+    "Compiler/host package versions are recorded; a portable byte-complete evolved compiler environment remains unqualified",
+    "TensorRT adapter build commands and retained source are documentary provenance; its build receipt lacks an exact source archive digest",
+    "No image rebuild, GPU engine regeneration, signature requalification or deployment was run"
+  ],
+  "buildsRun": false,
+  "standAccessed": false,
+  "privateStateCopied": false
+}

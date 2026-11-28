@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Provision the Jetson-only NFS service in its dedicated ARM64 builder."""
+import json
+from pathlib import Path
+import subprocess
+
+ROOT = Path('/srv/sdv-netboot/jetson/ubuntu-36.4.4/root')
+MARKER = {'schema': 1, 'owner': 'jetson-orin-nano', 'client': '192.168.247.5',
+          'mac': 'ac:3a:e2:ab:f8:45', 'base': '36.4.4'}
+
+
+def run(*args, **kwargs):
+    return subprocess.run(args, check=True, **kwargs)
+
+
+def main():
+    assert subprocess.check_output(['uname', '-m'], text=True).strip() == 'aarch64'
+    assert Path('/etc/hostname').read_text().strip() == 'jetson-builder'
+    marker = ROOT / '.jetson-nfs-owner.json'
+    if ROOT.exists() and any(ROOT.iterdir()) and not marker.is_file():
+        raise RuntimeError('Nonempty export has no owner; preserve it')
+    if marker.exists() and json.loads(marker.read_text()) != MARKER:
+        raise RuntimeError('Export identity mismatch')
+    if not Path('/usr/sbin/rpc.nfsd').exists():
+        policy = Path('/usr/sbin/policy-rc.d')
+        if policy.exists():
+            raise RuntimeError('An existing package service policy needs review')
+        policy.write_text('#!/bin/sh\nexit 101\n')
+        policy.chmod(0o755)
+        try:
+            run('apt-get', 'update', '-qq')
+            run('apt-get', 'install', '-y', '--no-install-recommends', 'nfs-kernel-server')
+        finally:
+            policy.unlink()
+    ROOT.mkdir(parents=True, mode=0o700, exist_ok=True)
+    marker.write_text(json.dumps(MARKER) + '\n')
+    marker.chmod(0o600)
+    image = ROOT / 'rootfs.ext4'
+    if not image.exists():
+        with image.open('xb') as stream:
+            stream.truncate(64 * 1024**3)
+        image.chmod(0o600)
+        run('mkfs.ext4', '-F', '-L', 'jetson-nfs-root', str(image))
+    else:
+        label = subprocess.check_output(['blkid', '-p', '-s', 'LABEL', '-o', 'value', str(image)], text=True)
+        if label.strip() != 'jetson-nfs-root':
+            raise RuntimeError('Existing NFS root image identity mismatch')
+    exports = Path('/etc/exports.d/jetson.exports')
+    exports.parent.mkdir(exist_ok=True)
+    exports.write_text(str(ROOT) + ' 192.168.247.5/32(rw,sync,secure,no_subtree_check,no_root_squash,no_all_squash,fsid=1705)\n')
+    # This VM and its standard NFS unit are dedicated to Jetson. No Pi owner,
+    # namespace, export, forwarding rule or service is modified.
+    conf = Path('/etc/nfs.conf.d/jetson.conf')
+    conf.parent.mkdir(exist_ok=True)
+    conf.write_text('[nfsd]\nhost=10.0.2.15\nvers3=y\nvers4=n\nudp=n\ntcp=y\nthreads=4\n'
+                    '[mountd]\nport=3049\nmanage-gids=y\n')
+    run('systemctl', 'enable', '--now', 'nfs-server')
+    run('exportfs', '-ra')
+    print(json.dumps({'status': 'READY', 'root': str(ROOT), 'client': MARKER['client']}))
+    run('exportfs', '-v')
+    run('ss', '-lnt', 'sport = :2049 or sport = :3049')
+
+
+if __name__ == '__main__':
+    main()

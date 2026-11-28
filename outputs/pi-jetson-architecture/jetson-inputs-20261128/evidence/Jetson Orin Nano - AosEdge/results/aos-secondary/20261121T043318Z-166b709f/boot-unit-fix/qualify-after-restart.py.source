@@ -1,0 +1,117 @@
+import importlib.util
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+import subprocess
+import time
+
+spec = importlib.util.spec_from_file_location('target', '/tmp/sdv-jetson-aos-ssh.py')
+target = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(target)
+from artifact_lifecycle import atomic
+
+work = target.out / 'boot-unit-fix'
+baseline = json.loads((work / 'pre-reboot.json').read_text())
+assert baseline['status'] == 'PASS'
+cloud_cli = Path.home() / '.aos/venv/bin/python'
+observer = [str(cloud_cli), '-B', 'tools/integration/jetson-aos-secondary-enrollment.py',
+            'observe', '--work', str(target.out)]
+before = json.loads(subprocess.check_output(observer, text=True, timeout=25))
+assert before['iam_registered'] and before['cloud_status'] == 'provisioned'
+assert before['node_id'] == baseline['node_id']
+script = r"""
+set -eu
+printf 'boot_id=%s\n' "$(cat /proc/sys/kernel/random/boot_id)"
+printf 'node_id=%s\n' "$(cat /etc/machine-id)"
+printf 'selinux=%s\n' "$(getenforce)"
+printf 'root=%s\n' "$(findmnt -n -o SOURCE,FSTYPE / | xargs)"
+printf 'transport=%s\n' "$(findmnt -n -o SOURCE,FSTYPE --mountpoint /run/jetson-nfs | xargs)"
+printf 'address=%s\n' "$(ip -4 -o address show dev enP8p1s0)"
+printf 'route=%s\n' "$(ip -4 route show default)"
+printf 'target=%s\n' "$(systemctl get-default)"
+printf 'configfs=%s\n' "$(findmnt -n -o SOURCE,FSTYPE,OPTIONS --mountpoint /sys/kernel/config | xargs)"
+printf 'mount_unit=%s\n' "$(systemctl show sys-kernel-config.mount -p ActiveState --value)"
+printf 'generator=%s\n' "$(systemctl show systemd-network-generator.service -p ActiveState --value)"
+printf 'generator_condition=%s\n' "$(systemctl show systemd-network-generator.service -p ConditionResult --value)"
+printf 'generator_evaluated=%s\n' "$(systemctl show systemd-network-generator.service -p ConditionTimestampMonotonic --value)"
+printf 'iam=%s\n' "$(systemctl show aos-iam.service -p ActiveState --value)"
+printf 'sm=%s\n' "$(systemctl show aos-sm.service -p ActiveState --value)"
+printf 'failed_count=%s\n' "$(systemctl --failed --plain --no-legend | wc -l | xargs)"
+printf 'targeted_denials=%s\n' "$(journalctl -b --no-pager -o cat | grep -Ec 'avc:.*(mount.*configfs|systemd-network.*init_runtime_t)' || true)"
+if test -s /var/aos/.provisionstate && cryptsetup isLuks /dev/disk/by-partlabel/aos-store; then
+    printf 'provisioned_storage=yes\n'
+fi
+for volume in workdirs storages states; do
+    printf '%s=%s\n' "$volume" "$(findmnt -n -o SOURCE,FSTYPE --mountpoint "/var/aos/$volume" | xargs)"
+done
+if journalctl -b -u aos-sm.service --no-pager | grep -q 'SM connected to CM'; then
+    printf 'cm_connected=yes\n'
+fi
+"""
+
+def probe():
+    attempt = subprocess.run(target.ssh + ['sudo -n sh -s'], input=script,
+                             text=True, capture_output=True, timeout=15)
+    if attempt.returncode:
+        return {}
+    return dict(line.split('=', 1) for line in attempt.stdout.splitlines())
+
+current = probe()
+assert current['boot_id'] == baseline['boot_id']
+assert current['node_id'] == before['node_id'] and current['failed_count'] == '0'
+assert current['mount_unit'] == 'active' and current['generator_condition'] == 'no'
+atomic(work / 'restart-intent.json', {
+    'status': 'RESTART_REQUESTED', 'request_utc': datetime.now(timezone.utc).isoformat(),
+    'before': current, 'unit': before,
+})
+reboot = subprocess.run(target.ssh + ['sudo -n systemctl reboot'],
+                        text=True, capture_output=True, timeout=15)
+assert reboot.returncode in (0, 255), reboot.stderr
+print('SSH reboot requested', flush=True)
+
+started = time.monotonic()
+last_log = 0
+while time.monotonic() - started < 285:
+    try:
+        current = probe()
+    except (ValueError, subprocess.TimeoutExpired):
+        current = {}
+    if current and current['boot_id'] != baseline['boot_id']:
+        cfg = current.get('configfs', '').split()
+        required_opts = {'nosuid', 'nodev', 'noexec'}
+        checks = {
+            'new_boot': current['boot_id'] != baseline['boot_id'],
+            'same_identity': current['node_id'] == before['node_id'],
+            'selinux_enforcing': current['selinux'] == 'Enforcing',
+            'headless_nfs_root': current['target'] == 'multi-user.target' and current['root'] == '/dev/loop0 ext4'
+            and current['transport'] == '192.168.247.1:' + target.stage['guest_stage'] + '/root nfs',
+            'static_network': '192.168.247.5/24' in current['address'] and 'valid_lft forever' in current['address']
+            and current['route'].startswith('default via 192.168.247.254 dev enP8p1s0'),
+            'configfs': current['mount_unit'] == 'active' and len(cfg) == 3 and cfg[:2] == ['configfs', 'configfs']
+            and required_opts <= set(cfg[2].split(',')),
+            'network_generator_skipped': current['generator'] == 'inactive' and current['generator_condition'] == 'no'
+            and int(current['generator_evaluated']) > 0,
+            'no_failed_units': current['failed_count'] == '0',
+            'no_fresh_targeted_selinux_denials': current['targeted_denials'] == '0',
+            'aos_runtime': current['iam'] == current['sm'] == 'active' and current.get('cm_connected') == 'yes',
+            'persistent_storage': current.get('provisioned_storage') == 'yes'
+            and all(current.get(v) == f'/dev/mapper/aosvg-{v} ext4' for v in ('workdirs', 'storages', 'states')),
+        }
+        atomic(work / 'post-reboot-observation.json', {'checks': checks, 'target': current})
+        if all(checks.values()):
+            try:
+                after = json.loads(subprocess.check_output(observer, text=True, timeout=25))
+            except (subprocess.SubprocessError, ValueError):
+                after = {}
+            if after == before:
+                result = {'status': 'PASS', 'checked_utc': datetime.now(timezone.utc).isoformat(),
+                          'boot_id': current['boot_id'], 'checks': checks, 'unit': after}
+                atomic(work / 'result.json', result)
+                print(json.dumps(result), flush=True)
+                break
+    if time.monotonic() - last_log > 25:
+        print('Awaiting verified reboot and Secondary registration', flush=True)
+        last_log = time.monotonic()
+    time.sleep(6)
+else:
+    raise SystemExit('Reboot verification is incomplete. Inspect the runtime observation.')

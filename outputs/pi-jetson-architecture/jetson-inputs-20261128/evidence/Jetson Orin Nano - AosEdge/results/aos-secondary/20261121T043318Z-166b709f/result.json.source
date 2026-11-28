@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "attempt": "20261121T043318Z-166b709f",
+  "guest_stage": "/srv/sdv-netboot/jetson/aos-36.5.2/20261121T043318Z-166b709f",
+  "verified_utc": "2026-11-21T05:11:09.637421+00:00",
+  "address": "192.168.247.5",
+  "node": {
+    "unit_id": "3d1cc8ac-791d-4465-ac5f-dad7aab13c78",
+    "main_node_id": "2a404071f9274b14aa3f2b1d416a1478",
+    "node_id": "4bbfbb0b4c2b443ead8e9089dd081e56",
+    "iam_registered": true,
+    "cloud_status": "provisioned"
+  },
+  "headless_cold_boot": {
+    "status": "PASS",
+    "checked_utc": "2026-11-21T05:10:09.449815+00:00",
+    "boot_id": "3ac66646-50fa-4dbb-9f56-a67400c40eaa",
+    "node_id": "4bbfbb0b4c2b443ead8e9089dd081e56",
+    "gates": {
+      "same_identity": true,
+      "selinux_enforcing": true,
+      "nfs_root": true,
+      "static_ssh": true,
+      "headless": true,
+      "iam_sm": true,
+      "encrypted_volumes": true,
+      "nft_counter": true
+    }
+  },
+  "clock_delta_seconds": 2,
+  "ancillary_failed_units": [
+    "sys-kernel-config.mount",
+    "systemd-network-generator.service"
+  ],
+  "source_validation": {
+    "focused_tests": 17,
+    "shell_syntax": "PASS",
+    "full_image_rebuild_after_live_repairs": false
+  }
+}

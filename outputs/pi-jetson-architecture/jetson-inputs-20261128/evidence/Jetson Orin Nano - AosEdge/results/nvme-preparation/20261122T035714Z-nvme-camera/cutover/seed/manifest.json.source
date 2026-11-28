@@ -1,0 +1,151 @@
+{
+  "media_bytes": 256060514304,
+  "serial": "Z2NPG4SLQMYK",
+  "model": "KBG50ZNS256G KIOXIA",
+  "kernel": "c0e234e26dc8e1b2512df233620a0a5cb077a926ef9734cbcba008027f43d3ef",
+  "app_partuuid": "f4b942da-4616-4f76-a9b1-27da45ce5eab",
+  "segments": [
+    {
+      "file": "boot-partitions.gz",
+      "offset": 0,
+      "bytes": 642777088,
+      "sha256": "79bedbbdd0bcb63609feef8186c709601136a975c1f0efd2099a41396d441ed1",
+      "transfer_sha256": "9fec2cae02759f5cd287cf0d82b2bd8845df2e7aaa5a2c827dab3ff343b590a9"
+    },
+    {
+      "file": "reserved-tail.gz",
+      "offset": 70435995648,
+      "bytes": 922746880,
+      "sha256": "1a5bf7aa114cd751840e58627cf1eb348692ff4bed3a92d7f8edbd740ad7fd43",
+      "transfer_sha256": "0f19d77475a8208abdd34215defeb9dbb4fbe6f6f21e435d4d161173b2687028"
+    },
+    {
+      "file": "gpt-backup.gz",
+      "offset": 256059465728,
+      "bytes": 1048576,
+      "sha256": "66bb3933aa59f366a2fcec3021717d62173f139a1e8b105ba092c93205e20cf1",
+      "transfer_sha256": "c2f9e610d7c01a2e8a84983cef47c1e2206ee30cb1f7dbf317a4405f4b5ca51f"
+    }
+  ],
+  "partitions": [
+    {
+      "number": 1,
+      "name": "APP",
+      "first_lba": 139372544,
+      "last_lba": 247499966,
+      "bytes": 55361240576
+    },
+    {
+      "number": 2,
+      "name": "A_kernel",
+      "first_lba": 2048,
+      "last_lba": 264191,
+      "bytes": 134217728
+    },
+    {
+      "number": 3,
+      "name": "A_kernel-dtb",
+      "first_lba": 264192,
+      "last_lba": 265727,
+      "bytes": 786432
+    },
+    {
+      "number": 4,
+      "name": "A_reserved_on_user",
+      "first_lba": 266240,
+      "last_lba": 331007,
+      "bytes": 33161216
+    },
+    {
+      "number": 5,
+      "name": "B_kernel",
+      "first_lba": 331776,
+      "last_lba": 593919,
+      "bytes": 134217728
+    },
+    {
+      "number": 6,
+      "name": "B_kernel-dtb",
+      "first_lba": 593920,
+      "last_lba": 595455,
+      "bytes": 786432
+    },
+    {
+      "number": 7,
+      "name": "B_reserved_on_user",
+      "first_lba": 595968,
+      "last_lba": 660735,
+      "bytes": 33161216
+    },
+    {
+      "number": 8,
+      "name": "recovery",
+      "first_lba": 661504,
+      "last_lba": 825343,
+      "bytes": 83886080
+    },
+    {
+      "number": 9,
+      "name": "recovery-dtb",
+      "first_lba": 825344,
+      "last_lba": 826367,
+      "bytes": 524288
+    },
+    {
+      "number": 10,
+      "name": "esp",
+      "first_lba": 827392,
+      "last_lba": 958463,
+      "bytes": 67108864
+    },
+    {
+      "number": 11,
+      "name": "recovery_alt",
+      "first_lba": 958464,
+      "last_lba": 1122303,
+      "bytes": 83886080
+    },
+    {
+      "number": 12,
+      "name": "recovery-dtb_alt",
+      "first_lba": 1122304,
+      "last_lba": 1123327,
+      "bytes": 524288
+    },
+    {
+      "number": 13,
+      "name": "esp_alt",
+      "first_lba": 1124352,
+      "last_lba": 1255423,
+      "bytes": 67108864
+    },
+    {
+      "number": 14,
+      "name": "aos-data",
+      "first_lba": 1255424,
+      "last_lba": 3352575,
+      "bytes": 1073741824
+    },
+    {
+      "number": 15,
+      "name": "aos-store",
+      "first_lba": 3352576,
+      "last_lba": 137570303,
+      "bytes": 68719476736
+    },
+    {
+      "number": 16,
+      "name": "UDA",
+      "first_lba": 137570304,
+      "last_lba": 138389503,
+      "bytes": 419430400
+    },
+    {
+      "number": 17,
+      "name": "reserved",
+      "first_lba": 138389504,
+      "last_lba": 139371519,
+      "bytes": 502792192
+    }
+  ]
+}

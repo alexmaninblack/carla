@@ -1,0 +1,97 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# Compose an offline NFS root candidate in the Jetson ARM64 builder.
+set -Eeuo pipefail
+test "$(uname -m)" = aarch64
+test "$(hostname)" = jetson-builder
+test "$EUID" = 0
+candidate=$(realpath -e "$1")
+base=$(realpath -e "$2")
+expected=$3
+[[ "$candidate" =~ ^/home/builder/jetson/attempts/vision-cpu-replay-[0-9]{8}T[0-9]{6}Z$ ]]
+[[ "$base" =~ ^/home/builder/jetson/attempts/[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}/outputs/[^/]+\.ext4$ ]]
+[[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+test ! -e "$candidate/rootfs.ext4"
+printf '%s  %s\n' "$expected" "$base" | sha256sum -c -
+cd "$candidate"
+sha256sum -c inputs.sha256
+
+umask 077
+work=$(mktemp -d /tmp/jetson-vision-root.XXXXXXXX)
+root=$work/root
+cleanup() {
+    if mountpoint -q "$root"; then umount "$root" || return 1; fi
+    rm -rf -- "$work"
+}
+trap cleanup EXIT
+mkdir "$root"
+cp --sparse=always "$base" "$work/rootfs.ext4"
+native=/home/builder/jetson/build/tmp/work/jetson_orin_nano_devkit_nvme-poky-linux/jetson-image-aos/1.0/recipe-sysroot-native
+"$native/sbin/tune2fs" -O ^orphan_file "$work/rootfs.ext4"
+e2label "$work/rootfs.ext4" jetson-aos-root
+mount -o loop "$work/rootfs.ext4" "$root"
+test ! -s "$root/etc/machine-id"
+test ! -e "$root/var/aos/.provisionstate"
+grep -q '^SELINUX=enforcing' "$root/etc/selinux/config"
+
+install -m 0755 inputs/aos_sm_app "$root/usr/bin/aos_sm_app"
+install -m 0644 inputs/resources.cfg "$root/etc/aos/resources.cfg"
+slot=$root/usr/lib/aos-jetson-camera/slots/a
+install -d -m 0755 "$slot"/{bin,config}
+install -m 0755 inputs/camera-access "$slot/bin/camera-access"
+install -m 0644 inputs/camera.json "$slot/config/camera.json"
+install -m 0644 inputs/component.json "$slot/component.json"
+ln -s slots/a "$root/usr/lib/aos-jetson-camera/active"
+for name in aos-camera-access aos-vision-exchange; do
+    install -m 0755 "inputs/$name-launcher" "$root/usr/libexec/$name-launcher"
+    install -m 0644 "inputs/$name.service" "$root/usr/lib/systemd/system/$name.service"
+    install -D -m 0644 "inputs/$name.conf" "$root/usr/lib/tmpfiles.d/$name.conf"
+done
+install -d -m 0755 "$root/etc/systemd/system/multi-user.target.wants"
+ln -s /usr/lib/systemd/system/aos-camera-access.service \
+    "$root/etc/systemd/system/multi-user.target.wants/aos-camera-access.service"
+
+for account in aos-camera-read:990 aos-vision-exchange:989 aos-vision-perc-pub:988 \
+    aos-vision-perc-read:987 aos-vision-context-read:986 aos-vision-assess-pub:985; do
+    chroot "$root" /usr/sbin/groupadd --system --gid "${account#*:}" "${account%:*}"
+done
+chroot "$root" /usr/sbin/useradd --system --uid 992 --home-dir /nonexistent --no-create-home \
+    --shell /bin/false --gid aos-camera-read aos-camera-access
+chroot "$root" /usr/sbin/useradd --system --uid 989 --home-dir /nonexistent --no-create-home \
+    --shell /bin/false --gid aos-vision-exchange aos-vision-exchange
+
+# Import only the extension from the matching Python package. Extracting
+# directly into the image would also apply the package's directory metadata.
+dpkg-deb --extract inputs/python3-fcntl.ipk "$work/python-fcntl"
+fcntl=("$work"/python-fcntl/usr/lib/python3.12/lib-dynload/fcntl.cpython-*.so)
+test "${#fcntl[@]}" -eq 1 && test -f "${fcntl[0]}" && test ! -L "${fcntl[0]}"
+install -o root -g root -m 0755 "${fcntl[0]}" "$root/usr/lib/python3.12/lib-dynload/"
+test "$(stat -c %u:%g:%a "$root")" = 0:0:755
+install -m 0644 inputs/{camera_access.pp,vision_exchange.pp,jetson_vision_consumer.cil} "$root/tmp/"
+chroot "$root" /usr/sbin/semodule -n -X 300 -i /tmp/camera_access.pp /tmp/vision_exchange.pp /tmp/jetson_vision_consumer.cil
+rm "$root/tmp/"{camera_access.pp,vision_exchange.pp,jetson_vision_consumer.cil}
+chroot "$root" /usr/sbin/semanage fcontext -a -t camera_access_store_t '/usr/lib/aos-jetson-camera(/.*)?'
+chroot "$root" /usr/sbin/semanage fcontext -a -t vision_exchange_exec_t /usr/libexec/aos-vision-exchange-launcher
+chroot "$root" /usr/sbin/semanage fcontext -a -t vision_exchange_runtime_t /run/aos-vision-exchange
+chroot "$root" /usr/sbin/semanage fcontext -a -t vision_exchange_socket_t \
+    '/run/aos-vision-exchange/(perception-publish|perception-read|context-read|assessment-publish)(/.*)?'
+context=/etc/selinux/aos/contexts/files/file_contexts
+chroot "$root" /usr/sbin/setfiles "$context" /usr/bin/aos_sm_app /etc/aos/resources.cfg \
+    /usr/lib/aos-jetson-camera /usr/libexec/aos-camera-access-launcher /usr/libexec/aos-vision-exchange-launcher \
+    /usr/lib/systemd/system/aos-camera-access.service /usr/lib/systemd/system/aos-vision-exchange.service \
+    /usr/lib/tmpfiles.d/aos-camera-access.conf /usr/lib/tmpfiles.d/aos-vision-exchange.conf
+chroot "$root" /usr/bin/python3 -B -c 'import fcntl, ssl, ctypes, socket'
+chroot --userspec=992:990 "$root" /usr/libexec/aos-camera-access-launcher --self-test a
+
+# Personalization and NFS export are handled by the activation workflow.
+sed -i 's|^/dev/root[[:space:]].*|LABEL=jetson-aos-root / ext4 defaults 0 0|' "$root/etc/fstab"
+install -m 0644 inputs/20-jetson-ethernet.network "$root/etc/systemd/network/20-jetson-ethernet.network"
+install -D -m 0644 inputs/90-jetson-lab.conf "$root/etc/systemd/resolved.conf.d/90-jetson-lab.conf"
+rm -f "$root/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service"
+chroot "$root" /usr/sbin/setfiles "$context" /etc/fstab /etc/systemd/network /etc/systemd/resolved.conf.d
+sync -f "$root"
+umount "$root"
+e2fsck -fn "$work/rootfs.ext4"
+mv "$work/rootfs.ext4" "$candidate/rootfs.ext4"
+sha256sum "$candidate/rootfs.ext4"

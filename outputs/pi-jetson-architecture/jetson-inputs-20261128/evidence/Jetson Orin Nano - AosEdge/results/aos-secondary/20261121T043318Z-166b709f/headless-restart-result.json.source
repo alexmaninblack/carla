@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-11-21T05:10:09.449815+00:00",
+  "boot_id": "3ac66646-50fa-4dbb-9f56-a67400c40eaa",
+  "node_id": "4bbfbb0b4c2b443ead8e9089dd081e56",
+  "gates": {
+    "same_identity": true,
+    "selinux_enforcing": true,
+    "nfs_root": true,
+    "static_ssh": true,
+    "headless": true,
+    "iam_sm": true,
+    "encrypted_volumes": true,
+    "nft_counter": true
+  }
+}

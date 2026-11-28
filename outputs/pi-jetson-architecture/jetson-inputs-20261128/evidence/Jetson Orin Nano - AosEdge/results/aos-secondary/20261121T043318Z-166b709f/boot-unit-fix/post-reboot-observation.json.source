@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "new_boot": true,
+    "same_identity": true,
+    "selinux_enforcing": true,
+    "headless_nfs_root": true,
+    "static_network": true,
+    "configfs": true,
+    "network_generator_skipped": true,
+    "no_failed_units": true,
+    "no_fresh_targeted_selinux_denials": true,
+    "aos_runtime": true,
+    "persistent_storage": true
+  },
+  "target": {
+    "boot_id": "5b8387fe-a2e9-4da1-9674-64ba52f3422a",
+    "node_id": "4bbfbb0b4c2b443ead8e9089dd081e56",
+    "selinux": "Enforcing",
+    "root": "/dev/loop0 ext4",
+    "transport": "192.168.247.1:/srv/sdv-netboot/jetson/aos-36.5.2/20261121T043318Z-166b709f/root nfs",
+    "address": "2: enP8p1s0    inet 192.168.247.5/24 brd 192.168.247.255 scope global enP8p1s0\\       valid_lft forever preferred_lft forever",
+    "route": "default via 192.168.247.254 dev enP8p1s0 ",
+    "target": "multi-user.target",
+    "configfs": "configfs configfs rw,nosuid,nodev,noexec,relatime",
+    "mount_unit": "active",
+    "generator": "inactive",
+    "generator_condition": "no",
+    "generator_evaluated": "31372726",
+    "iam": "active",
+    "sm": "active",
+    "failed_count": "0",
+    "targeted_denials": "0",
+    "provisioned_storage": "yes",
+    "workdirs": "/dev/mapper/aosvg-workdirs ext4",
+    "storages": "/dev/mapper/aosvg-storages ext4",
+    "states": "/dev/mapper/aosvg-states ext4",
+    "cm_connected": "yes"
+  }
+}

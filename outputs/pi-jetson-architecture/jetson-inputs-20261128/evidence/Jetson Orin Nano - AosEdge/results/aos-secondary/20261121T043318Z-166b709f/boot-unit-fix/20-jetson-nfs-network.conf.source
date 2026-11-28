@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+[Unit]
+# The Aos NFS initramfs configures and retains the network used by rootfs.
+ConditionKernelCommandLine=!boot=jetson-aos-nfs

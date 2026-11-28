@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+SUMMARY = "Jetson AosCore Secondary storage, networking and development access"
+LICENSE = "Apache-2.0"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7cacdbeed46a0096b10"
+
+SRC_URI = "file://var-aos.mount file://jetson-aos-open.service file://jetson-aos-open \
+    file://var-lib-softhsm.mount file://jetson-aos-label.service \
+    file://aos-storage.conf file://softhsm2.conf file://20-jetson-ethernet.network \
+    file://authorized_keys"
+S = "${WORKDIR}"
+
+inherit systemd useradd
+SYSTEMD_SERVICE:${PN} = "var-aos.mount var-lib-softhsm.mount jetson-aos-label.service"
+USERADD_PACKAGES = "${PN}"
+USERADD_PARAM:${PN} = "-m -d /home/developer -s /bin/sh -p '*' developer"
+RDEPENDS:${PN} = "sudo diskencryption lvm2 softhsm util-linux-blkid"
+FILES:${PN} += "/home/developer ${systemd_system_unitdir} ${sysconfdir}"
+
+do_install() {
+    install -d ${D}${systemd_system_unitdir}
+    install -m 0644 ${WORKDIR}/var-aos.mount ${WORKDIR}/var-lib-softhsm.mount \
+        ${WORKDIR}/jetson-aos-label.service ${WORKDIR}/jetson-aos-open.service ${D}${systemd_system_unitdir}/
+    install -d ${D}${sbindir}
+    install -m 0755 ${WORKDIR}/jetson-aos-open ${D}${sbindir}/
+    install -d ${D}${sysconfdir}/jetson ${D}${sysconfdir}/systemd/network
+    install -m 0644 ${WORKDIR}/softhsm2.conf ${D}${sysconfdir}/jetson/
+    install -m 0644 ${WORKDIR}/20-jetson-ethernet.network ${D}${sysconfdir}/systemd/network/
+    for service in aos-iam aos-iam-prov aos-sm; do
+        install -d ${D}${systemd_system_unitdir}/$service.service.d
+        install -m 0644 ${WORKDIR}/aos-storage.conf ${D}${systemd_system_unitdir}/$service.service.d/30-jetson-storage.conf
+    done
+    install -d ${D}${sysconfdir}/aos ${D}${sysconfdir}/sudoers.d
+    printf '%s\n' '${AOS_UNIT_MODEL};${AOS_UNIT_VERSION}' > ${D}${sysconfdir}/aos/unit_model
+    printf '%s\n' 'jetson-orin-nano' > ${D}${sysconfdir}/aos/subjects
+    printf '[]\n' > ${D}${sysconfdir}/aos/resources.cfg
+    install -d ${D}${sysconfdir}/sysctl.d
+    printf 'net.ipv4.ip_forward=1\n' > ${D}${sysconfdir}/sysctl.d/30-jetson-containers.conf
+    printf '%s\n' 'developer ALL=(ALL) NOPASSWD:ALL' > ${D}${sysconfdir}/sudoers.d/jetson-developer
+    chmod 0440 ${D}${sysconfdir}/sudoers.d/jetson-developer
+    install -d -m 0700 ${D}/home/developer/.ssh
+    install -m 0600 ${WORKDIR}/authorized_keys ${D}/home/developer/.ssh/authorized_keys
+    chown -R developer:developer ${D}/home/developer
+    install -d ${D}${sysconfdir}/systemd/journald.conf.d
+    printf '[Journal]\nSystemMaxUse=128M\nRuntimeMaxUse=32M\n' > ${D}${sysconfdir}/systemd/journald.conf.d/30-jetson.conf
+    install -d ${D}/var/aos
+    install -d ${D}${systemd_system_unitdir}/aos-sm.service.d
+    printf '[Service]\nExecStartPre=/usr/sbin/jetson-aos-open\nExecStartPre=/sbin/restorecon -RF /var/aos/workdirs /var/aos/storages /var/aos/states\n' \
+        > ${D}${systemd_system_unitdir}/aos-sm.service.d/40-jetson-storage-labels.conf
+}

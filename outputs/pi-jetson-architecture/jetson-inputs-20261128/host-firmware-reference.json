@@ -1,0 +1,25 @@
+{
+  "status": "METADATA_ONLY",
+  "files": [
+    {
+      "path": "/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/results/reference-sd/20261121T022915Z-c7a650e1/outputs/provenance.json",
+      "retainedPath": "evidence/Jetson Orin Nano - AosEdge/results/reference-sd/20261121T022915Z-c7a650e1/outputs/provenance.json.source",
+      "bytes": 1057,
+      "mode": "0o600",
+      "sha256": "8afa42458526a3b37d9ae50e0d4ee1e0a4d9e1924e0fbc5ea50c50f5ea48c363"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/baseline-hardware.json",
+      "retainedPath": "evidence/Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/baseline-hardware.json.source",
+      "bytes": 785,
+      "mode": "0o600",
+      "sha256": "f9e43afd6f7672e46bfbcf819f5d9506590350f3702812aead9c6ba7481c51ba"
+    }
+  ],
+  "objects": [],
+  "referencePath": "/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/results/reference-sd/20261121T022915Z-c7a650e1/outputs/jetson-orin-nano-devkit-super-SD-image_JP6.2.1.zip",
+  "referenceExists": false,
+  "recordedSha256": "3cfaa8346b96aa82529cdb72faf4550cbb43ecee1efc6f1b616d52dfe199916d",
+  "sourceUrl": "https://developer.download.nvidia.com/embedded/L4T/r36_Release_v4.4/jetson-orin-nano-devkit-super-SD-image_JP6.2.1.zip",
+  "scope": "Vendor SD fallback is absent; installed QSPI 36.4.7 is a recorded hardware precondition, not byte-attested"
+}

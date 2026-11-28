@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 maninblack
+# SPDX-License-Identifier: Apache-2.0
+import sys
+sys.path[:0]=['/app/common','/app','/app/libraries']
+from vision_assessment.__main__ import main
+raise SystemExit(main())

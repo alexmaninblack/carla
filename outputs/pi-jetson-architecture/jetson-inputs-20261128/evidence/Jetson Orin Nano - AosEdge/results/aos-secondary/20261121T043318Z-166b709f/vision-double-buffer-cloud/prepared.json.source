@@ -1,0 +1,18 @@
+{
+  "status": "SIGNED",
+  "previousVersion": "0.2.4",
+  "version": "0.2.5",
+  "quotaDMIPS": 7000,
+  "fp32Engines": {
+    "autodrive": "16d0d4b5c60963f2f02f986aa4860cc0450c77969c1db2e36d9d7d0130c33b14",
+    "autosteer": "c02afc884daf8f0bbfc581ffbff9ba4bca99920553d6aa35776aa4fc9698f894",
+    "autospeed": "57fd990ce4d86e04d129e5482c72524e3395b31af7192129a4a3c9ec27609725"
+  },
+  "preprocessingSha256": "42d16a15a0d1458a49f642f0949fe8496f6069e8fbb62fcf8f61eb029131c1a9",
+  "runtimeSha256": "dc963ccdba65b2682a8e91c4cf41c7fe6441b9ebe7a9164535d099241f0122fc",
+  "outputsSha256": "ac42e489789973b2a8956b4cdf260c0f84ef5318ac36b715b29dd3dcf34760a7",
+  "mainSha256": "9415ddef9610e821df25025413b389ff458ece9770c2cfe659b20c593132521d",
+  "pipelineSha256": "18fec397b307f91488c69511b61c4c98a0072a58c087056bf2fefa5a34c6633e",
+  "identicalPayloadEntries": 1235,
+  "bundleSha256": "2d0a372ae94379135ed9361d7dc68df554bf8e5227bdbfeb56b2a8dc64b00a96"
+}

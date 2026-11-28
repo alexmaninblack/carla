@@ -1,0 +1,26 @@
+{
+  "files": {
+    "jetson/usr/lib/systemd/system/sdv-vision-cluster.service": "9643683b33f187a037e243fc010abcbbca1f403fc32088062623eeb8550dcc3c",
+    "jetson/usr/libexec/sdv-vision-cluster/jetson_boot.py": "8d5daf721d00eef46268510ba8d4e6a390134988050f56789925312b3956130b",
+    "jetson/usr/libexec/sdv-vision-cluster/jetson_stage.py": "59c7e0b04dfe409780668eaac169c94e7bd9f49879a63bbc3f698183cd43af30",
+    "jetson/usr/libexec/sdv-vision-cluster/session.json": "009dd57c7a83000c9639458af2f9f0f7975c8772d91860e3691aacac2c05d971",
+    "jetson/usr/libexec/sdv-vision-cluster/sources/jetson_run.py": "77c7be6cbcd52ee4962118bea5d39e902855e33b34ac01730b475a1df53c142d",
+    "jetson/usr/libexec/sdv-vision-cluster/sources/publisher.py": "4bc70b4d79f7dc97e82b88a72f46a6c5b00f8ee469a1ad821ba0b1cb75e34441",
+    "jetson/usr/libexec/sdv-vision-cluster/sources/recovery.py": "f385d878dceb75e8d9a3764f9efc629ca0054dab48aedbe5c328f32d817a032a",
+    "jetson/usr/libexec/sdv-vision-cluster/sources/rtsp_rgb.py": "62cc7b30ea1a629430cb3c1949955b0173a2c44e757add8ea278f494772df8bc",
+    "jetson/usr/libexec/sdv-vision-cluster/sources/transport.py": "5c80c2e01f2f3c2acc7a6a69b180f98d7e3988221f3e552291d79ff0e274ac40",
+    "jetson/usr/libexec/sdv-vision-cluster/sources/vision_common/__init__.py": "b8f3c99f76967b933b7fa07c56d725f04cce1b25edf2e8b49ac866326dbd09c2",
+    "jetson/usr/libexec/sdv-vision-cluster/sources/vision_common/protocol.py": "09c88069b582bb7c458c9ffa1181626e6a40e759df69a9cf0c50fd946039425a",
+    "jetson/usr/libexec/sdv-vision-cluster/sources/visualization.py": "5d3a69f85d05cff703cd2023aedcb35fe542d4fefce15c0ddc1e40db57e89c63",
+    "jetson/usr/libexec/sdv-vision-cluster/sources/worker.py": "5b17d1a701ac8c10ae71156ecc5e92eda71882a8a9e19b0c66db5428098aa599",
+    "m4/io.sdvlab.vision-cluster-context.plist": "581135d7e82f5f46c5c46b0c9033f915fe2413536bcc241f1711a818b4105dbe",
+    "m4/observer/headless.py": "0573a066a1aefa02941d4bf811b6c268a2f796213cf90052a45b46c7548477f1",
+    "m4/observer/result_cursor.py": "68ad60ed438e1515b197ed756c7b7e14ea7ac4f0bd5ec61b8c842c37fb84a72f",
+    "m4/observer/rig_geometry.py": "ec740e474a965e048449eeedb05089103f010edf69b4161c75b8fe1b98c9bafc",
+    "m4/observer/source_context.py": "d5978228fba57fd95e9cc4ee7e85c046233ba0590cc590b48ea7f91e8f15d531",
+    "m4/observer/transport.py": "5c80c2e01f2f3c2acc7a6a69b180f98d7e3988221f3e552291d79ff0e274ac40"
+  },
+  "links": {
+    "jetson/etc/systemd/system/multi-user.target.wants/sdv-vision-cluster.service": "../../../../usr/lib/systemd/system/sdv-vision-cluster.service"
+  }
+}
