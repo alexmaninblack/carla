@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "startedAt": "2026-11-28T05:01:23.352863+00:00",
+  "status": "PASS",
+  "authorization": "Sequential VM startup for read-only input inventory. No builds or stand changes.",
+  "builders": [
+    {
+      "id": "jetson-arm64",
+      "startedAt": "2026-11-28T05:01:23.354144+00:00",
+      "status": "PASS",
+      "controller": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson_builder.py",
+      "inventory": "jetson-arm64.json",
+      "repositories": 8,
+      "androidWorkspaces": 0,
+      "metadataFiles": 8,
+      "stoppedAt": "2026-11-28T05:01:39.762014+00:00",
+      "sshListenersClosed": true
+    },
+    {
+      "id": "aaos-arm64",
+      "startedAt": "2026-11-28T05:01:39.763221+00:00",
+      "status": "PASS",
+      "controller": "/Volumes/SDV-Lab/sdv-carplay/tools/backend/scripts/rpi5_builder.py",
+      "inventory": "aaos-arm64.json",
+      "repositories": 0,
+      "androidWorkspaces": 1,
+      "metadataFiles": 31,
+      "stoppedAt": "2026-11-28T05:02:01.829064+00:00",
+      "sshListenersClosed": true
+    },
+    {
+      "id": "sdv-arm64",
+      "startedAt": "2026-11-28T05:02:01.830017+00:00",
+      "status": "PASS",
+      "controller": "/Volumes/SDV-Lab/Xen - Renesas Gen5/tools/arm64_builder.py",
+      "inventory": "sdv-arm64.json",
+      "repositories": 38,
+      "androidWorkspaces": 6,
+      "metadataFiles": 301,
+      "stoppedAt": "2026-11-28T05:02:36.016751+00:00",
+      "sshListenersClosed": true
+    }
+  ],
+  "guestScriptSha256": "cbd2dda656e96990537d78674cf9605b7a19c47b0e29b46c7207c8d15d7c02b3",
+  "finishedAt": "2026-11-28T05:02:36.017550+00:00"
+}

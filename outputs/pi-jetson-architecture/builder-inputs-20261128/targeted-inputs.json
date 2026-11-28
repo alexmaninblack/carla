@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "startedAt": "2026-11-28T05:04:47.407824+00:00",
+  "status": "PASS",
+  "authorization": "Sequential VM startup for read-only input inventory. No builds or stand changes.",
+  "builders": [
+    {
+      "id": "jetson-arm64",
+      "startedAt": "2026-11-28T05:04:47.409216+00:00",
+      "status": "PASS",
+      "controller": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson_builder.py",
+      "inventory": "jetson-arm64-inputs.json",
+      "repositories": 0,
+      "androidWorkspaces": 0,
+      "metadataFiles": 0,
+      "stoppedAt": "2026-11-28T05:05:07.559694+00:00",
+      "sshListenersClosed": true
+    },
+    {
+      "id": "aaos-arm64",
+      "startedAt": "2026-11-28T05:05:07.560935+00:00",
+      "status": "PASS",
+      "controller": "/Volumes/SDV-Lab/sdv-carplay/tools/backend/scripts/rpi5_builder.py",
+      "inventory": "aaos-arm64-inputs.json",
+      "repositories": 0,
+      "androidWorkspaces": 0,
+      "metadataFiles": 0,
+      "stoppedAt": "2026-11-28T05:05:27.935632+00:00",
+      "sshListenersClosed": true
+    },
+    {
+      "id": "aos-yocto",
+      "startedAt": "2026-11-28T05:05:27.937237+00:00",
+      "status": "PASS",
+      "controller": "/Volumes/SDV-Dev/sdv/workspace/aosedge-sdv-demo/scripts/r6-1-builder",
+      "retainedDiskCapacityGiB": 320,
+      "capacityAdmission": "Existing expanded disk; controller default 220 GiB overridden only in this inventory process.",
+      "inventory": "aos-yocto-inputs.json",
+      "repositories": 0,
+      "androidWorkspaces": 0,
+      "metadataFiles": 0,
+      "stoppedAt": "2026-11-28T05:05:47.872933+00:00",
+      "sshListenersClosed": true
+    },
+    {
+      "id": "sdv-arm64",
+      "startedAt": "2026-11-28T05:05:47.875261+00:00",
+      "status": "PASS",
+      "controller": "/Volumes/SDV-Lab/Xen - Renesas Gen5/tools/arm64_builder.py",
+      "inventory": "sdv-arm64-inputs.json",
+      "repositories": 0,
+      "androidWorkspaces": 0,
+      "metadataFiles": 0,
+      "stoppedAt": "2026-11-28T05:06:07.527654+00:00",
+      "sshListenersClosed": true
+    }
+  ],
+  "guestScriptSha256": "0ab7013c72a2e5fcc570a428843b5ca55611d4dc8922cd0b5cf60cc82b3ec149",
+  "finishedAt": "2026-11-28T05:06:07.528273+00:00"
+}

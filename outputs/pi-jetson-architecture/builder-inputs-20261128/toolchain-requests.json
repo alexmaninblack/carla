@@ -1,0 +1,29 @@
+{
+  "aaos-arm64": {
+    "roots": [
+      "/home/builder/aaos-rpi5/tools",
+      "/home/builder/.local/pipx/venvs",
+      "/home/builder/.local/share/pipx/venvs"
+    ],
+    "expectedFiles": [
+      "/home/builder/aaos-rpi5/tools/rust-musl-1.93.1/bin/rustc"
+    ],
+    "metadataPaths": [
+      "/usr/lib/jvm/java-17-openjdk-arm64/release"
+    ]
+  },
+  "aos-yocto": {
+    "roots": [
+      "/home/yocto/.local/pipx/venvs",
+      "/home/yocto/.local/share/pipx/venvs",
+      "/home/yocto/r61-work/moulin"
+    ],
+    "expectedFiles": [
+      "/home/yocto/.local/bin/cmake",
+      "/home/yocto/.local/bin/conan",
+      "/home/yocto/.local/bin/moulin",
+      "/home/yocto/.local/bin/rouge"
+    ],
+    "metadataPaths": []
+  }
+}

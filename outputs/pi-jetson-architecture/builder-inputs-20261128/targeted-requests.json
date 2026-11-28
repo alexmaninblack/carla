@@ -1,0 +1,79 @@
+{
+  "jetson-arm64": {
+    "roots": [],
+    "expectedFiles": [],
+    "cachePaths": [
+      "/home/builder/jetson/cache/downloads",
+      "/home/builder/jetson/cache/sstate"
+    ],
+    "gitPaths": [],
+    "sourceTrees": [
+      "/home/builder/jetson/meta-aos-jetson",
+      "/home/builder/jetson/attempts/20261121T043318Z-166b709f/source/meta-aos-jetson"
+    ],
+    "metadataPaths": [
+      "/etc/apt/sources.list",
+      "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/SHA256SUMS",
+      "/home/builder/jetson/attempts/20261121T043318Z-166b709f/build-lock.json"
+    ]
+  },
+  "aaos-arm64": {
+    "roots": [],
+    "expectedFiles": [],
+    "cachePaths": [],
+    "gitPaths": [
+      "/home/builder/aaos-rpi5/source/device/brcm/rpi4",
+      "/home/builder/aaos-rpi5/source/device/brcm/rpi5",
+      "/home/builder/aaos-rpi5/source/device/brcm/rpi4-kernel",
+      "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel",
+      "/home/builder/aaos-rpi5/source/vendor/brcm",
+      "/home/builder/aaos-rpi5/source/external/alsa-lib",
+      "/home/builder/aaos-rpi5/source/external/alsa-utils",
+      "/home/builder/aaos-rpi5/source/build/make",
+      "/home/builder/aaos-rpi5/source/build/soong",
+      "/home/builder/aaos-rpi5/source/external/libcamera",
+      "/home/builder/aaos-rpi5/source/external/libpisp",
+      "/home/builder/aaos-rpi5/source/external/libyuv_chromium",
+      "/home/builder/aaos-rpi5/source/external/ffmpeg",
+      "/home/builder/aaos-rpi5/source/external/ffmpeg_codec2",
+      "/home/builder/aaos-rpi5/source/external/libudev-zero",
+      "/home/builder/aaos-rpi5/source/external/drm_hwcomposer",
+      "/home/builder/aaos-rpi5/source/external/mesa3d-rpi",
+      "/home/builder/aaos-rpi5/source/external/minigbm",
+      "/home/builder/aaos-rpi5/source/external/rust/ninja-to-soong",
+      "/home/builder/aaos-rpi5/source/external/v4l2_codec2"
+    ],
+    "sourceTrees": [],
+    "metadataPaths": [
+      "/etc/apt/sources.list"
+    ]
+  },
+  "aos-yocto": {
+    "roots": [],
+    "expectedFiles": [],
+    "cachePaths": [],
+    "gitPaths": [],
+    "sourceTrees": [],
+    "metadataPaths": [
+      "/etc/apt/sources.list"
+    ]
+  },
+  "sdv-arm64": {
+    "roots": [],
+    "expectedFiles": [],
+    "cachePaths": [],
+    "gitPaths": [
+      "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/factory-wrynose-build/retry-layer/meta-aos",
+      "/srv/sdv/workspaces/aosedge-domd-platform/20261112T161400Z/factory-port/wrynose-layer-probe/meta-aos",
+      "/srv/sdv/workspaces/aosedge-domd-platform/20261112T160022Z/zephyr-fixture/app",
+      "/srv/sdv/workspaces/agl-rpi5-upstream/zephyr/zephyr-xrun",
+      "/srv/sdv/workspaces/agl-rpi5-upstream/zephyr/zephyr-xenlib",
+      "/srv/sdv/workspaces/agl-rpi5-upstream/zephyr/zephyr-dom0-xt",
+      "/srv/sdv/workspaces/agl-rpi5-upstream/zephyr/zephyr"
+    ],
+    "sourceTrees": [],
+    "metadataPaths": [
+      "/etc/apt/sources.list"
+    ]
+  }
+}
