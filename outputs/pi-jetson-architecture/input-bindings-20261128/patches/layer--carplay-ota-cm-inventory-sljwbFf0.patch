@@ -1,0 +1,78 @@
+diff --git a/aos-communicationmanager-git/src/cm/communication/tests/CMakeLists.txt b/aos-communicationmanager-git/src/cm/communication/tests/CMakeLists.txt
+index da4ef580abf8b54a30fca6f9ff0f8795991568b0..0d0ca9a7f38bf51ccce19560f0e855eb723b359a 100644
+--- a/aos-communicationmanager-git/src/cm/communication/tests/CMakeLists.txt
++++ b/aos-communicationmanager-git/src/cm/communication/tests/CMakeLists.txt
+@@ -10,13 +10,13 @@ set(TARGET_NAME communication_test)
+ # Sources
+ # ######################################################################################################################
+ 
+-set(SOURCES communication.cpp)
++set(SOURCES communication.cpp cm-late-preinstalled-components-test.cpp)
+ 
+ # ######################################################################################################################
+ # Libraries
+ # ######################################################################################################################
+ 
+-set(LIBRARIES aos::cm::communication aos::common::tests::stubs aos::common::tests::utils
++set(LIBRARIES aos::cm::communication aos::core::cm::launcher aos::common::tests::stubs aos::common::tests::utils
+               aos::core::common::tests::crypto aos::core::common::tests::utils GTest::gmock_main
+ )
+ 
+diff --git a/aos-communicationmanager-git/src/cm/communication/tests/cm-late-preinstalled-components-test.cpp b/aos-communicationmanager-git/src/cm/communication/tests/cm-late-preinstalled-components-test.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..7ac291c3b1f30e838f28ed18c4fff64085614bd2
+--- /dev/null
++++ b/aos-communicationmanager-git/src/cm/communication/tests/cm-late-preinstalled-components-test.cpp
+@@ -0,0 +1,36 @@
++/*
++ * Copyright (C) 2026 EPAM Systems, Inc.
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#include <memory>
++
++#include <gtest/gtest.h>
++#include <core/cm/launcher/instancemanager.hpp>
++
++namespace aos::cm::launcher {
++
++TEST(CMPreinstalledInventoryTest, AcceptsVerifiedComponentAfterInitialSnapshot)
++{
++    auto manager = std::make_unique<InstanceManager>();
++    InstanceStatus baseline;
++    baseline.mItemID = "carplay";
++    baseline.mSubjectID = "aos-unit-1.0-main";
++    baseline.mNodeID = "test-node";
++    baseline.mRuntimeID = "test-runtime";
++    baseline.mType = UpdateItemTypeEnum::eComponent;
++    baseline.mVersion = "0.0.21";
++    baseline.mPreinstalled = true;
++    baseline.mState = aos::InstanceStateEnum::eFailed;
++
++    ASSERT_TRUE(manager->UpdateStatus(baseline).IsNone());
++    EXPECT_TRUE(manager->GetPreinstalledComponents().IsEmpty());
++
++    baseline.mState = aos::InstanceStateEnum::eActive;
++    ASSERT_TRUE(manager->UpdateStatus(baseline).IsNone());
++    ASSERT_TRUE(manager->UpdateStatus(baseline).IsNone());
++    ASSERT_EQ(manager->GetPreinstalledComponents().Size(), 1u);
++    EXPECT_EQ(manager->GetPreinstalledComponents()[0], baseline);
++}
++
++} // namespace aos::cm::launcher
+diff --git a/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/instancemanager.cpp b/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/instancemanager.cpp
+index 54d493791edfa062de04ec5d58316871f124a6e9..a8d5c24f0ade5eb325ade1794c96920d94e874d2 100644
+--- a/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/instancemanager.cpp
++++ b/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/instancemanager.cpp
+@@ -192,6 +192,11 @@ Error InstanceManager::UpdateStatus(const InstanceStatus& status)
+ 
+     if (!missingStatus) {
+         *existing = status;
++    } else if (status.mPreinstalled && status.mState == aos::InstanceStateEnum::eActive
++        && status.mManifestDigest.IsEmpty() && !status.mNodeID.IsEmpty() && !status.mRuntimeID.IsEmpty()) {
++        // A factory component can become observable after the SM's initial
++        // node snapshot. Retain the same status that a full snapshot accepts.
++        return SetStatus(statuses, status);
+     }
+ 
+     bool missingActiveInstance = false;

@@ -1,0 +1,8 @@
+{
+  "architecture": "aarch64",
+  "binary_sha256": "e1f7d8944c59e5b1513c4da4ecb298532a2c9116a66a209854bc494d0787b113",
+  "patch_sha256": "c13609848c469e053c85dfa1d58b1751cee0b27c4bd9e6753c0fcac809b97d38",
+  "tests_passed": true,
+  "node_resource_capacity": 6,
+  "parent_stage": "45dba0bc14745a396f9cc574338554e1"
+}

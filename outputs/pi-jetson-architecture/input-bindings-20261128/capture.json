@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "startedAt": "2026-11-28T05:44:52.889058+00:00",
+  "builders": [
+    {
+      "id": "aaos-arm64",
+      "startedAt": "2026-11-28T05:44:52.889901+00:00",
+      "status": "PASS",
+      "stoppedAt": "2026-11-28T05:45:16.389700+00:00",
+      "sshListenersClosed": true
+    },
+    {
+      "id": "sdv-arm64",
+      "startedAt": "2026-11-28T05:45:16.390363+00:00",
+      "status": "FAILED",
+      "error": "Command '['ssh', '-p', '10028', '-i', '/Users/alexagizim/.ssh/id_ed25519_rcar_gen5_builder', '-o', 'IdentitiesOnly=yes', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'UserKnownHostsFile=\"/Volumes/SDV-Lab/Xen - Renesas Gen5/builds/vm/local/known_hosts\"', '-o', 'ConnectTimeout=5', 'builder@127.0.0.1', 'sudo -n python3 -B - \\'{\"kind\": \"overlays\", \"overlayPaths\": [\"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-status-20261119T060027Z/sources/upper/aos-servicemanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-inventory-20261118/sources/upper/aos-servicemanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-delivery-20261118/sources/upper/aos-servicemanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-sm-20261120T001843Z/sources/upper/aos-servicemanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-afdVgP8A/sources/upper/aos-servicemanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-aBwlDb4H/sources/upper/aos-servicemanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-1GgBg4aQ/sources/upper/aos-servicemanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-18kWDMBD/sources/upper/aos-servicemanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz/sources/upper/aos-servicemanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-SM6btikb/sources/upper/aos-servicemanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-inventory-sljwbFf0/sources/upper/aos-communicationmanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-inventory-6e5hvEkK/sources/upper/aos-communicationmanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-cHBts54q/sources/upper/aos-communicationmanager-git\", \"/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-0rgrPk4z/sources/upper/aos-communicationmanager-git\"]}\\'']' returned non-zero exit status 1.",
+      "diagnostic": "Traceback (most recent call last):\n  File \"<stdin>\", line 160, in <module>\n  File \"<stdin>\", line 154, in main\n  File \"<stdin>\", line 85, in git_info\n  File \"<stdin>\", line 43, in git\nRuntimeError: Git read failed: /srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/factory-wrynose-build/build/tmp/work/cortexa76-poky-linux/aos-servicemanager/git/sources/aos-servicemanager-git status\n",
+      "stoppedAt": "2026-11-28T05:45:34.583029+00:00",
+      "sshListenersClosed": true
+    }
+  ],
+  "status": "PARTIAL",
+  "guestScriptSha256": "e5f85151ff625ddc0e36e0a346a10f62a608478c3b01127b3a970ed28514218b",
+  "finishedAt": "2026-11-28T05:45:34.583586+00:00"
+}

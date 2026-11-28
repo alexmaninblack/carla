@@ -1,0 +1,41 @@
+{
+  "aaos-arm64": {
+    "kind": "aaos",
+    "artifactPaths": [],
+    "gitPaths": [],
+    "sourceInputs": [
+      "/home/builder/aaos-netboot-kernel/source-lock.json",
+      "/home/builder/aaos-netboot-kernel/baseline.config",
+      "/home/builder/aaos-netboot-kernel/tool-source-lock.json",
+      "/home/builder/aaos-netboot-kernel/google-rust-lock.json",
+      "/home/builder/aaos-netboot-kernel/inputs.json",
+      "/home/builder/aaos-netboot-kernel/source/android_kernel_brcm_rpi-1bc0869a3e521e36b5802396b193e9012a8a0015/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c",
+      "/home/builder/aaos-netboot-kernel/source/android_kernel_brcm_rpi-1bc0869a3e521e36b5802396b193e9012a8a0015/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c",
+      "/home/builder/aaos-netboot-kernel/source/android_kernel_brcm_rpi-1bc0869a3e521e36b5802396b193e9012a8a0015/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.h"
+    ],
+    "exports": [
+      {
+        "kind": "file",
+        "path": "/home/builder/aaos-netboot-kernel/downloads/kernel-1bc0869a3e521e36b5802396b193e9012a8a0015.tar.gz",
+        "sha256": "2c2c0515d24afbf8ef721c2711d988be57836da39d8287efdda9e6aa3c4a0a5e"
+      }
+    ]
+  },
+  "sdv-arm64": {
+    "kind": "export-index",
+    "exports": [
+      {
+        "kind": "git",
+        "name": "aos-core-cpp",
+        "mirror": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/factory-wrynose-build/download-upper/git2/github.com.aosedge.aos_core_cpp.git",
+        "commit": "9d613a46df3c7f550062e2f19ae3406c57715694"
+      },
+      {
+        "kind": "git",
+        "name": "aos-core-lib-cpp",
+        "mirror": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/factory-wrynose-build/download-upper/git2/github.com.aosedge.aos_core_lib_cpp.git",
+        "commit": "5560291ba6914e36a5b841ade4d8fc54134a9e91"
+      }
+    ]
+  }
+}

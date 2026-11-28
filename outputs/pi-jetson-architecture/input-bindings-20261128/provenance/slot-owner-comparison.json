@@ -1,0 +1,143 @@
+{
+  "repository": "/Volumes/SDV-Dev/sdv/workspace/aos-vehicle-platform",
+  "commit": "81d098e5a958710d8c12a6bfdb86c7c493274920",
+  "prefix": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/",
+  "files": [
+    {
+      "path": "providerprofile.cpp",
+      "ownerSha256": "e25844bc6ae2aec0b76dadc4dbf4a6c26364db7dd1d73139e0517e272c24c591",
+      "retainedSha256": "e25844bc6ae2aec0b76dadc4dbf4a6c26364db7dd1d73139e0517e272c24c591",
+      "equal": true
+    },
+    {
+      "path": "providerarchive.hpp",
+      "ownerSha256": "660d65dcf8e4f241b08a4de2ecfa5813499657e59ab14503ac092b641eade489",
+      "retainedSha256": "660d65dcf8e4f241b08a4de2ecfa5813499657e59ab14503ac092b641eade489",
+      "equal": true
+    },
+    {
+      "path": "config.hpp",
+      "ownerSha256": "1784020d7c8f06abdac3da5a34c1833aaf4d7fbe23d079ba944fa5299ab1031d",
+      "retainedSha256": "1784020d7c8f06abdac3da5a34c1833aaf4d7fbe23d079ba944fa5299ab1031d",
+      "equal": true
+    },
+    {
+      "path": "providerprofile.hpp",
+      "ownerSha256": "c8227fbf942dc7d07915284a987d7fe0f825ee1558bd834cb5e1ecd717115da7",
+      "retainedSha256": "c8227fbf942dc7d07915284a987d7fe0f825ee1558bd834cb5e1ecd717115da7",
+      "equal": true
+    },
+    {
+      "path": "config.cpp",
+      "ownerSha256": "50460844063dcabdee0ec6e1201d52a112efb3304aa138d6cbf822011a9c4826",
+      "retainedSha256": "50460844063dcabdee0ec6e1201d52a112efb3304aa138d6cbf822011a9c4826",
+      "equal": true
+    },
+    {
+      "path": "runtime.hpp",
+      "ownerSha256": "6187c7a00ff3e63a5b5e6244569c1b2520e161a6bce5f6778affcf19d614a1ec",
+      "retainedSha256": "6187c7a00ff3e63a5b5e6244569c1b2520e161a6bce5f6778affcf19d614a1ec",
+      "equal": true
+    },
+    {
+      "path": "vissvehiclestate.hpp",
+      "ownerSha256": "ca3bf4c495e4aa5d278d7e5c21399c65f96ded34c97f4a006d122f5556f8f7e1",
+      "retainedSha256": "ca3bf4c495e4aa5d278d7e5c21399c65f96ded34c97f4a006d122f5556f8f7e1",
+      "equal": true
+    },
+    {
+      "path": "vissvehiclestate.cpp",
+      "ownerSha256": "90d164e7bafc181333d8fa616f5d127babc9c49cee0fb22250daf9b8e132c368",
+      "retainedSha256": "90d164e7bafc181333d8fa616f5d127babc9c49cee0fb22250daf9b8e132c368",
+      "equal": true
+    },
+    {
+      "path": "pocovisstransport.cpp",
+      "ownerSha256": "741cb189cfd07da6bc5f7ba0b60c2f9d786a9c27f3c8347f2c3dd7ae1f528635",
+      "retainedSha256": "9cc7fa218779755782e12b331c6c4b45f2d6b9dfc0c067ee7d8cc879fb40a639",
+      "equal": false
+    },
+    {
+      "path": "CMakeLists.txt",
+      "ownerSha256": "27b5ab171c25b648c36539a819f9b67787efa9095f740c9e50c7b3dbca38d1f2",
+      "retainedSha256": "27b5ab171c25b648c36539a819f9b67787efa9095f740c9e50c7b3dbca38d1f2",
+      "equal": true
+    },
+    {
+      "path": "safestop.hpp",
+      "ownerSha256": "05cfdd96c7e2768b19ce2274390bde578b700d13109cba496275413f9ca1c131",
+      "retainedSha256": "05cfdd96c7e2768b19ce2274390bde578b700d13109cba496275413f9ca1c131",
+      "equal": true
+    },
+    {
+      "path": "safestop.cpp",
+      "ownerSha256": "14cd701d1067ba5a93aaeeee59eda6bc529b3c9b3dc84303837ab17829120455",
+      "retainedSha256": "14cd701d1067ba5a93aaeeee59eda6bc529b3c9b3dc84303837ab17829120455",
+      "equal": true
+    },
+    {
+      "path": "runtime.cpp",
+      "ownerSha256": "ede691828372213844f7e4cd43aabeaf4dafcec0ca2bfa124cf12ebaa9eebb23",
+      "retainedSha256": "ede691828372213844f7e4cd43aabeaf4dafcec0ca2bfa124cf12ebaa9eebb23",
+      "equal": true
+    },
+    {
+      "path": ".pc/.quilt_series",
+      "missing": true
+    },
+    {
+      "path": ".pc/.quilt_patches",
+      "missing": true
+    },
+    {
+      "path": ".pc/.version",
+      "missing": true
+    },
+    {
+      "path": ".pc/applied-patches",
+      "missing": true
+    },
+    {
+      "path": ".pc/slot-poco-https-session.patch/.timestamp",
+      "missing": true
+    },
+    {
+      "path": ".pc/slot-poco-https-session.patch/pocovisstransport.cpp",
+      "missing": true
+    },
+    {
+      "path": "patches/series",
+      "missing": true
+    },
+    {
+      "path": "tests/providerarchive.cpp",
+      "ownerSha256": "8ca02b193fc27c6ee3fe7eaa4c50edf36218522b0356f46907f863b75b21dd1d",
+      "retainedSha256": "8ca02b193fc27c6ee3fe7eaa4c50edf36218522b0356f46907f863b75b21dd1d",
+      "equal": true
+    },
+    {
+      "path": "tests/vissvehiclestate.cpp",
+      "ownerSha256": "2ef9a98d2756ec46212f77cdd49c2d999e8b16f64f08a87833e42b8afe9880b9",
+      "retainedSha256": "2ef9a98d2756ec46212f77cdd49c2d999e8b16f64f08a87833e42b8afe9880b9",
+      "equal": true
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "ownerSha256": "8c2c38988e77af8b7913128db55e85c6e6f325ce1182e33d62eb5948824371f5",
+      "retainedSha256": "8c2c38988e77af8b7913128db55e85c6e6f325ce1182e33d62eb5948824371f5",
+      "equal": true
+    },
+    {
+      "path": "tests/safestop.cpp",
+      "ownerSha256": "e72968dd748bc87b80904c549600c8e3003306f65a048122b9f57bdf202b500c",
+      "retainedSha256": "e72968dd748bc87b80904c549600c8e3003306f65a048122b9f57bdf202b500c",
+      "equal": true
+    },
+    {
+      "path": "tests/runtime.cpp",
+      "ownerSha256": "b99e682a0c280ab4629411099da9b05ebecbcd05244a1b430f66c099abfd6a3e",
+      "retainedSha256": "b99e682a0c280ab4629411099da9b05ebecbcd05244a1b430f66c099abfd6a3e",
+      "equal": true
+    }
+  ]
+}

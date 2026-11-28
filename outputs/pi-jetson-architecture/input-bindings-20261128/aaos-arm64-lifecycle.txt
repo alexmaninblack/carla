@@ -1,0 +1,21 @@
+
+[2026-11-28T05:44:52.983634+00:00] Boot Ubuntu VM: 8 vCPU / 24 GiB / ARM64 hardware virtualization; see Linux boot console
+$ qemu-system-aarch64 -name rpi5-android17-arm64-builder -machine virt-11.0 -accel hvf -cpu host -smp 8 -m 24576 -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd -drive 'if=none,file=/Volumes/SDV-Lab/Raspberry Pi 5 - SDV Cockpit/builds/vm/local/ubuntu22-arm64.qcow2,format=qcow2,id=rootdisk,discard=unmap' -device virtio-blk-pci,drive=rootdisk -drive 'if=none,file=/Volumes/SDV-Lab/Raspberry Pi 5 - SDV Cockpit/builds/vm/local/seed.iso,format=raw,readonly=on,id=seed' -device virtio-blk-pci,drive=seed -netdev user,id=net0,hostfwd=tcp:127.0.0.1:10027-:22 -device virtio-net-pci,netdev=net0,mac=52:54:00:17:00:27 -device virtio-rng-pci -display none -serial 'file:/Volumes/SDV-Lab/Raspberry Pi 5 - SDV Cockpit/builds/vm/logs/serial.log' -qmp unix:/tmp/rpi5-android17-builder.qmp,server=on,wait=off -pidfile '/Volumes/SDV-Lab/Raspberry Pi 5 - SDV Cockpit/builds/vm/run/qemu.pid' -daemonize
+$ ssh -p 10027 -i /Users/alexagizim/.ssh/id_ed25519_rpi5_android_builder -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o 'UserKnownHostsFile="/Volumes/SDV-Lab/Raspberry Pi 5 - SDV Cockpit/builds/vm/local/known_hosts"' -o ConnectTimeout=5 builder@127.0.0.1 'cloud-init status --wait && uname -m && cat /etc/os-release'
+status: done
+aarch64
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+
+[2026-11-28T05:45:12.118729+00:00] Stop owned VM: Graceful ACPI shutdown; disk and all build inputs are preserved
+Verified: project VM and DNS helper stopped; SSH port released

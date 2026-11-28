@@ -1,0 +1,12 @@
+{
+  "architecture": "aarch64",
+  "binary_sha256": "8f9f6125ecf48aac10fd802add73c969b948c2f1cadf082cf6b82c492af12b4a",
+  "patch_sha256": "c13609848c469e053c85dfa1d58b1751cee0b27c4bd9e6753c0fcac809b97d38",
+  "tests_passed": true,
+  "node_resource_capacity": 6,
+  "parent_stage": "45dba0bc14745a396f9cc574338554e1",
+  "runtime_capacity_sha256": "5b2f5251e94cde48034f247b6ff55db0b976f11f50716cbe5c58cf3cd4820b99",
+  "node_runtime_capacity": 6,
+  "inventory_patch_sha256": "956792b922eb53e29b1b9b87c99220e895ac022af4f49c2756f2f4d44073edb2",
+  "inventory_test_sha256": "298060ea0c29790e1f46f30289bf170ec392b99cbac979d5193f93d4b0d0cc27"
+}

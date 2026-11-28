@@ -1,0 +1,20 @@
+{
+  "repository": "/Volumes/SDV-Dev/sdv/workspace/aos-vehicle-platform",
+  "commit": "81d098e5a958710d8c12a6bfdb86c7c493274920",
+  "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/pocovisstransport.cpp",
+  "blob": "e93fce984d3cf92d2329cd655d4ff1d5915211bc",
+  "baseSha256": "741cb189cfd07da6bc5f7ba0b60c2f9d786a9c27f3c8347f2c3dd7ae1f528635",
+  "before": {
+    "path": "provenance/slot-pocovisstransport-before.cpp",
+    "bytes": 12269,
+    "sha256": "741cb189cfd07da6bc5f7ba0b60c2f9d786a9c27f3c8347f2c3dd7ae1f528635"
+  },
+  "patch": {
+    "path": "provenance/slot-poco-https-session.patch",
+    "bytes": 850,
+    "sha256": "65477a6ef2eb610429da638d2473486405111bd321369c79405af46c8a0ddd07"
+  },
+  "retainedSha256": "9cc7fa218779755782e12b331c6c4b45f2d6b9dfc0c067ee7d8cc879fb40a639",
+  "patchReplayVerified": true,
+  "scope": "17 other source files equal owner HEAD; quilt state preserved separately in captured snapshot"
+}

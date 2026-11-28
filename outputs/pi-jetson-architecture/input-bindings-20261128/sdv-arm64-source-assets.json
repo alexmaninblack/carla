@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "operation": "read-only source/input binding",
+  "exports": [
+    {
+      "kind": "git",
+      "name": "aos-core-cpp",
+      "mirror": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/factory-wrynose-build/download-upper/git2/github.com.aosedge.aos_core_cpp.git",
+      "commit": "9d613a46df3c7f550062e2f19ae3406c57715694"
+    },
+    {
+      "kind": "git",
+      "name": "aos-core-lib-cpp",
+      "mirror": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/factory-wrynose-build/download-upper/git2/github.com.aosedge.aos_core_lib_cpp.git",
+      "commit": "5560291ba6914e36a5b841ade4d8fc54134a9e91"
+    }
+  ],
+  "exportedInputs": [
+    {
+      "kind": "git",
+      "name": "aos-core-cpp",
+      "mirror": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/factory-wrynose-build/download-upper/git2/github.com.aosedge.aos_core_cpp.git",
+      "commit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/61/61b2c12c4dd09118eca17e7635fd9e43612d42252a3ce68b9311c15b1e67f14a.bundle",
+        "bytes": 3784652,
+        "sha256": "61b2c12c4dd09118eca17e7635fd9e43612d42252a3ce68b9311c15b1e67f14a"
+      }
+    },
+    {
+      "kind": "git",
+      "name": "aos-core-lib-cpp",
+      "mirror": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/factory-wrynose-build/download-upper/git2/github.com.aosedge.aos_core_lib_cpp.git",
+      "commit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/8f/8f87d76338bdaca0811e8378c2aefebef7478551d263cb4f8f5b960eebf7f863.bundle",
+        "bytes": 4418995,
+        "sha256": "8f87d76338bdaca0811e8378c2aefebef7478551d263cb4f8f5b960eebf7f863"
+      }
+    }
+  ]
+}

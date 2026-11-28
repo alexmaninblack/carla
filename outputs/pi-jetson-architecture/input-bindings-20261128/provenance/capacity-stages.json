@@ -1,0 +1,10 @@
+{
+  "sm": {
+    "directory": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz",
+    "script": "build-aosedge-vdp-safe-stop.sh"
+  },
+  "cm": {
+    "directory": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-capacity-9uwLdKFy",
+    "script": "build-aosedge-vision-cm.sh"
+  }
+}

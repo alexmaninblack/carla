@@ -1,0 +1,53 @@
+Subject: cm: Admit active factory components reported after the node snapshot
+
+A guest can confirm its factory component once its authenticated channel is
+ready, after the Service Manager has emitted its first full node snapshot.
+Retain the later active component with the same registration path used by a
+full snapshot. Leave unknown service statuses subject to the existing rules.
+
+--- a/src/core/cm/launcher/instancemanager.cpp
++++ b/src/core/cm/launcher/instancemanager.cpp
+@@ -192,6 +192,11 @@
+ 
+     if (!missingStatus) {
+         *existing = status;
++    } else if (status.mPreinstalled && status.mState == aos::InstanceStateEnum::eActive
++        && status.mManifestDigest.IsEmpty() && !status.mNodeID.IsEmpty() && !status.mRuntimeID.IsEmpty()) {
++        // A factory component can become observable after the SM's initial
++        // node snapshot. Retain the same status that a full snapshot accepts.
++        return SetStatus(statuses, status);
+     }
+ 
+     bool missingActiveInstance = false;
+--- a/src/core/cm/launcher/tests/launcher.cpp
++++ b/src/core/cm/launcher/tests/launcher.cpp
+@@ -1978,6 +1978,29 @@
+     mLauncher.UnsubscribeListener(instanceStatusListener);
+ 
+     ASSERT_TRUE(mLauncher.Stop().IsNone());
++}
++
++TEST(CMPreinstalledInventoryTest, AcceptsVerifiedComponentAfterInitialSnapshot)
++{
++    auto manager = std::make_unique<InstanceManager>();
++    InstanceStatus baseline;
++    baseline.mItemID = "carplay";
++    baseline.mSubjectID = cNodeTypeVM;
++    baseline.mNodeID = cNodeIDLocalSM;
++    baseline.mRuntimeID = cRunnerRunc;
++    baseline.mType = UpdateItemTypeEnum::eComponent;
++    baseline.mVersion = "0.0.21";
++    baseline.mPreinstalled = true;
++    baseline.mState = aos::InstanceStateEnum::eFailed;
++
++    ASSERT_TRUE(manager->UpdateStatus(baseline).IsNone());
++    EXPECT_TRUE(manager->GetPreinstalledComponents().IsEmpty());
++
++    baseline.mState = aos::InstanceStateEnum::eActive;
++    ASSERT_TRUE(manager->UpdateStatus(baseline).IsNone());
++    ASSERT_TRUE(manager->UpdateStatus(baseline).IsNone());
++    ASSERT_EQ(manager->GetPreinstalledComponents().Size(), 1u);
++    EXPECT_EQ(manager->GetPreinstalledComponents()[0], baseline);
+ }
+ 
+ TEST_F(CMLauncherTest, PreinstalledComponents)

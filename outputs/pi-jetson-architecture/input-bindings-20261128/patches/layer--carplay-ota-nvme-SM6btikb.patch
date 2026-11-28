@@ -1,0 +1,2757 @@
+diff --git a/aos-servicemanager-git/src/sm/launcher/carplay-runtime.hpp b/aos-servicemanager-git/src/sm/launcher/carplay-runtime.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..77629020449c299163fb32b5f5e5b91a9e4e1847
+--- /dev/null
++++ b/aos-servicemanager-git/src/sm/launcher/carplay-runtime.hpp
+@@ -0,0 +1,186 @@
++/*
++ * Copyright (C) 2026 EPAM Systems, Inc.
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#ifndef SDV_CARPLAY_RUNTIME_HPP
++#define SDV_CARPLAY_RUNTIME_HPP
++
++#include <cerrno>
++#include <memory>
++#include <spawn.h>
++#include <string_view>
++#include <sys/wait.h>
++
++#include <core/common/iamclient/itf/currentnodeinfoprovider.hpp>
++#include <core/common/ocispec/itf/ocispec.hpp>
++#include <core/sm/imagemanager/itf/iteminfoprovider.hpp>
++#include <core/sm/launcher/itf/runtime.hpp>
++#include <sm/launcher/runtimes/config.hpp>
++#include <sm/launcher/runtimes/utils/utils.hpp>
++
++extern char** environ;
++
++namespace aos::sm::launcher {
++
++inline constexpr auto cRuntimeCarPlay = "carplay";
++inline constexpr auto cCarPlayLayerMediaType = "application/vnd.aos.image.component.full.v1+gzip";
++
++/** Pass the Service Manager's verified OCI layer to the CarPlay coordinator. */
++inline Error RunCarPlayDelivery(const char* manifest, const char* digest, const char* layer, const char* version)
++{
++    const char* const binary = "/usr/libexec/sdv-carplay-delivery";
++    char* const args[] = {const_cast<char*>(binary), const_cast<char*>(manifest), const_cast<char*>(digest),
++        const_cast<char*>(layer), const_cast<char*>(version), nullptr};
++
++    pid_t child;
++    if (posix_spawn(&child, binary, nullptr, nullptr, args, ::environ) != 0) {
++        return Error(ErrorEnum::eRuntime, "cannot start CarPlay delivery coordinator");
++    }
++
++    int status;
++    pid_t result;
++    do {
++        result = waitpid(child, &status, 0);
++    } while (result < 0 && errno == EINTR);
++
++    if (result != child || !WIFEXITED(status) || WEXITSTATUS(status) != 0) {
++        return Error(ErrorEnum::eRuntime, "CarPlay coordinator did not confirm the requested version");
++    }
++
++    return ErrorEnum::eNone;
++}
++
++/** AosEdge component runtime for a single admitted CarPlay receiver assignment. */
++class CarPlayRuntime final : public RuntimeItf {
++public:
++    using Deliver = decltype(&RunCarPlayDelivery);
++
++    explicit CarPlayRuntime(Deliver deliver = RunCarPlayDelivery) : mDeliver(deliver) {}
++
++    Error Init(const RuntimeConfig& config, iamclient::CurrentNodeInfoProviderItf& provider,
++        imagemanager::ItemInfoProviderItf& items, oci::OCISpecItf& ociSpec)
++    {
++        if (!config.isComponent || config.mType != cRuntimeCarPlay || !config.mConfig) {
++            return Error(ErrorEnum::eInvalidArgument, "invalid CarPlay component runtime");
++        }
++        const auto item = config.mConfig->optValue<std::string>("cloudComponentId", "");
++        const auto subject = config.mConfig->optValue<std::string>("cloudSubjectId", "");
++        if (!IsUuid(item) || !IsUuid(subject)) {
++            return Error(ErrorEnum::eInvalidArgument, "CarPlay requires an admitted cloud item and subject");
++        }
++
++        auto node = std::make_unique<NodeInfo>();
++        if (auto err = provider.GetCurrentNodeInfo(*node); !err.IsNone()) {
++            return err;
++        }
++        if (auto err = utils::CreateRuntimeInfo(config.mType, *node, 1, mRuntimeInfo); !err.IsNone()) {
++            return err;
++        }
++
++        mCloud.mItemID = item.c_str();
++        mCloud.mSubjectID = subject.c_str();
++        mNodeID = node->mNodeID;
++        mCloud.mType = UpdateItemTypeEnum::eComponent;
++        mCloud.mInstance = 0;
++        mItems = &items;
++        mOCISpec = &ociSpec;
++        return ErrorEnum::eNone;
++    }
++
++    Error Start() override { return ErrorEnum::eNone; }
++    Error Stop() override { return ErrorEnum::eNone; }
++    Error InitInstances(const Array<InstanceInfo>&) override { return ErrorEnum::eNone; }
++
++    Error GetRuntimeInfo(RuntimeInfo& info) const override
++    {
++        info = mRuntimeInfo;
++        return ErrorEnum::eNone;
++    }
++
++    Error StartInstance(const InstanceInfo& instance, InstanceStatus& status) override
++    {
++        if (static_cast<const InstanceIdent&>(instance) != mCloud || instance.mRuntimeID != mRuntimeInfo.mRuntimeID
++            || instance.mPreinstalled || instance.mVersion.IsEmpty() || !IsSha256(instance.mManifestDigest.CStr())) {
++            return Unsupported();
++        }
++
++        StaticString<cFilePathLen> manifestPath;
++        if (auto err = mItems->GetBlobPath(instance.mManifestDigest, manifestPath); !err.IsNone()) {
++            return err;
++        }
++        auto manifest = std::make_unique<oci::ImageManifest>();
++        if (auto err = mOCISpec->LoadImageManifest(manifestPath, *manifest); !err.IsNone()) {
++            return err;
++        }
++        if (manifest->mLayers.Size() != 1 || manifest->mLayers[0].mMediaType != cCarPlayLayerMediaType
++            || !IsSha256(manifest->mLayers[0].mDigest.CStr())) {
++            return Error(ErrorEnum::eInvalidArgument, "invalid CarPlay image layer");
++        }
++
++        const auto& layer = manifest->mLayers[0];
++        StaticString<cFilePathLen> layerPath;
++        if (auto err = mItems->GetBlobPath(layer.mDigest, layerPath); !err.IsNone()) {
++            return err;
++        }
++        if (auto err = mDeliver(instance.mManifestDigest.CStr(), layer.mDigest.CStr() + 7,
++                layerPath.CStr(), instance.mVersion.CStr()); !err.IsNone()) {
++            return err;
++        }
++
++        static_cast<InstanceIdent&>(status) = instance;
++        status.mNodeID = mNodeID;
++        status.mRuntimeID = mRuntimeInfo.mRuntimeID;
++        status.mVersion = instance.mVersion;
++        status.mManifestDigest = instance.mManifestDigest;
++        status.mState = InstanceStateEnum::eActive;
++        status.mError = ErrorEnum::eNone;
++        return ErrorEnum::eNone;
++    }
++
++    Error StopInstance(const InstanceIdent& instance, InstanceStatus&) override
++    {
++        // Preserve the installed receiver while AosEdge resolves its replacement.
++        return instance == mCloud ? Error(ErrorEnum::eNone) : Unsupported();
++    }
++
++    Error Reboot() override { return Unsupported(); }
++    Error GetInstanceMonitoringData(const InstanceIdent&, monitoring::InstanceMonitoringData&) override
++    {
++        return Unsupported();
++    }
++
++private:
++    static bool IsUuid(std::string_view value)
++    {
++        constexpr auto hex = "0123456789abcdef";
++        return value.size() == 36 && value[8] == '-' && value[13] == '-' && value[18] == '-' && value[23] == '-'
++            && value.substr(0, 8).find_first_not_of(hex) == std::string_view::npos
++            && value.substr(9, 4).find_first_not_of(hex) == std::string_view::npos
++            && value.substr(14, 4).find_first_not_of(hex) == std::string_view::npos
++            && value.substr(19, 4).find_first_not_of(hex) == std::string_view::npos
++            && value.substr(24, 12).find_first_not_of(hex) == std::string_view::npos;
++    }
++
++    static bool IsSha256(std::string_view digest)
++    {
++        return digest.size() == 71 && digest.substr(0, 7) == "sha256:"
++            && digest.find_first_not_of("0123456789abcdef", 7) == std::string_view::npos;
++    }
++
++    static Error Unsupported()
++    {
++        return Error(ErrorEnum::eNotSupported, "CarPlay runtime operation is unavailable for this instance");
++    }
++
++    RuntimeInfo mRuntimeInfo;
++    InstanceIdent mCloud;
++    decltype(InstanceStatus::mNodeID) mNodeID;
++    imagemanager::ItemInfoProviderItf* mItems {};
++    oci::OCISpecItf* mOCISpec {};
++    Deliver mDeliver;
++};
++
++} // namespace aos::sm::launcher
++
++#endif
+diff --git a/aos-servicemanager-git/src/sm/launcher/runtimes.cpp b/aos-servicemanager-git/src/sm/launcher/runtimes.cpp
+index fcf8af8b892fd0379c0680225019882262efd12a..49c86ddb97a7cd07e8c1a59e3e88b128efef440b 100644
+--- a/aos-servicemanager-git/src/sm/launcher/runtimes.cpp
++++ b/aos-servicemanager-git/src/sm/launcher/runtimes.cpp
+@@ -8,6 +8,7 @@
+ 
+ #include "runtimes.hpp"
+ #include "har-inventory.hpp"
++#include "carplay-runtime.hpp"
+ 
+ #ifdef AOS_SYSTEMD_SLOT_COMPONENT_RUNTIME
+ #include <runtime.hpp>
+@@ -53,6 +54,15 @@ Error Runtimes::Init(const Config&                             config,
+             continue;
+         }
+ 
++        if (runtimeConfig.mPlugin == cRuntimeCarPlay) {
++            auto runtime = std::make_unique<CarPlayRuntime>();
++            if (auto err = runtime->Init(runtimeConfig, currentNodeInfoProvider, itemInfoProvider, ociSpec); !err.IsNone()) {
++                return AOS_ERROR_WRAP(err);
++            }
++            mRuntimes.emplace_back(std::move(runtime));
++            continue;
++        }
++
+ #ifdef WITH_RUNTIME_CONTAINER
+         if (runtimeConfig.mPlugin == cRuntimeContainer) {
+             auto runtime = std::make_unique<ContainerRuntime>();
+diff --git a/aos-servicemanager-git/src/sm/launcher/tests/CMakeLists.txt b/aos-servicemanager-git/src/sm/launcher/tests/CMakeLists.txt
+index 4769752638be753ea80a0fd1e21cf72c7621403b..5794b599a938a55f2ed57654e42f78c217e0c69c 100644
+--- a/aos-servicemanager-git/src/sm/launcher/tests/CMakeLists.txt
++++ b/aos-servicemanager-git/src/sm/launcher/tests/CMakeLists.txt
+@@ -10,7 +10,7 @@ set(TARGET_NAME launcher_test)
+ # Sources
+ # ######################################################################################################################
+ 
+-set(SOURCES launcher.cpp har-inventory-test.cpp)
++set(SOURCES launcher.cpp har-inventory-test.cpp carplay-runtime-test.cpp)
+ 
+ # ######################################################################################################################
+ # Libraries
+diff --git a/aos-servicemanager-git/src/sm/launcher/tests/carplay-runtime-test.cpp b/aos-servicemanager-git/src/sm/launcher/tests/carplay-runtime-test.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..312d42417bd3f8f593417a8e47abaef7a81b8d54
+--- /dev/null
++++ b/aos-servicemanager-git/src/sm/launcher/tests/carplay-runtime-test.cpp
+@@ -0,0 +1,116 @@
++/*
++ * Copyright (C) 2026 EPAM Systems, Inc.
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#include <gtest/gtest.h>
++#include <core/common/tests/mocks/ocispecmock.hpp>
++#include <core/sm/tests/mocks/iteminfoprovidermock.hpp>
++
++#include "../carplay-runtime.hpp"
++
++namespace aos::sm::launcher {
++namespace {
++
++constexpr auto cItem = "a805b3ec-e486-4ad3-a5ce-87681acf257e";
++constexpr auto cSubject = "f599e21e-e713-4c16-b344-89546363dbcb";
++
++class CarPlayRuntimeTest : public testing::Test, public iamclient::CurrentNodeInfoProviderItf {
++protected:
++    Error GetCurrentNodeInfo(NodeInfo& node) const override
++    {
++        node.mNodeID = "test-pi";
++        node.mNodeType = "aos-unit-1.0-main";
++        return node.mCPUs.EmplaceBack();
++    }
++
++    Error SubscribeListener(iamclient::CurrentNodeInfoListenerItf&) override { return ErrorEnum::eNotSupported; }
++    Error UnsubscribeListener(iamclient::CurrentNodeInfoListenerItf&) override { return ErrorEnum::eNotSupported; }
++
++    RuntimeConfig Config()
++    {
++        RuntimeConfig config;
++        config.mPlugin = cRuntimeCarPlay;
++        config.mType = cRuntimeCarPlay;
++        config.isComponent = true;
++        config.mConfig = new Poco::JSON::Object;
++        config.mConfig->set("cloudComponentId", std::string(cItem));
++        config.mConfig->set("cloudSubjectId", std::string(cSubject));
++        return config;
++    }
++
++    testing::StrictMock<imagemanager::ItemInfoProviderMock> mItems;
++    testing::StrictMock<oci::OCISpecMock> mOci;
++};
++
++TEST_F(CarPlayRuntimeTest, RejectsUnadmittedCloudAssignment)
++{
++    auto config = Config();
++    config.mConfig->remove("cloudSubjectId");
++    CarPlayRuntime runtime;
++    EXPECT_TRUE(runtime.Init(config, *this, mItems, mOci).Is(ErrorEnum::eInvalidArgument));
++}
++
++TEST_F(CarPlayRuntimeTest, ConfirmsOnlyTheAdmittedInstanceAfterNativeActivation)
++{
++    using testing::_;
++    using testing::Invoke;
++
++    const auto manifestDigest = "sha256:" + std::string(64, 'a');
++    const auto layerDigest = "sha256:" + std::string(64, 'b');
++    CarPlayRuntime runtime([](const char* manifest, const char* digest, const char* path, const char* version) {
++        EXPECT_EQ(manifest, "sha256:" + std::string(64, 'a'));
++        EXPECT_EQ(digest, std::string(64, 'b'));
++        EXPECT_STREQ(version, "2.0.0");
++        if (std::string_view(path) == "/verified/failed-layer") {
++            return Error(ErrorEnum::eRuntime);
++        }
++        EXPECT_STREQ(path, "/verified/layer");
++        return Error(ErrorEnum::eNone);
++    });
++    ASSERT_TRUE(runtime.Init(Config(), *this, mItems, mOci).IsNone());
++    RuntimeInfo runtimeInfo;
++    ASSERT_TRUE(runtime.GetRuntimeInfo(runtimeInfo).IsNone());
++
++    InstanceInfo request;
++    request.mItemID = cItem;
++    request.mSubjectID = cSubject;
++    request.mType = UpdateItemTypeEnum::eComponent;
++    request.mInstance = 0;
++    request.mPreinstalled = false;
++    request.mVersion = "2.0.0";
++    request.mManifestDigest = manifestDigest.c_str();
++    request.mRuntimeID = "wrong-runtime";
++    InstanceStatus status;
++    EXPECT_TRUE(runtime.StartInstance(request, status).Is(ErrorEnum::eNotSupported));
++    request.mRuntimeID = runtimeInfo.mRuntimeID;
++    request.mSubjectID = cItem;
++    EXPECT_TRUE(runtime.StartInstance(request, status).Is(ErrorEnum::eNotSupported));
++    request.mSubjectID = cSubject;
++
++    EXPECT_CALL(mItems, GetBlobPath(String(manifestDigest.c_str()), _))
++        .Times(3).WillRepeatedly(Invoke([](const String&, String& path) { return path.Assign("/verified/manifest"); }));
++    EXPECT_CALL(mOci, LoadImageManifest(String("/verified/manifest"), _))
++        .WillOnce(Invoke([&layerDigest](const String&, oci::ImageManifest& manifest) {
++            return manifest.mLayers.EmplaceBack("application/octet-stream", layerDigest.c_str(), 100);
++        }))
++        .WillRepeatedly(Invoke([&layerDigest](const String&, oci::ImageManifest& manifest) {
++            return manifest.mLayers.EmplaceBack(cCarPlayLayerMediaType, layerDigest.c_str(), 100);
++        }));
++    EXPECT_CALL(mItems, GetBlobPath(String(layerDigest.c_str()), _))
++        .WillOnce(Invoke([](const String&, String& path) { return path.Assign("/verified/failed-layer"); }))
++        .WillOnce(Invoke([](const String&, String& path) { return path.Assign("/verified/layer"); }));
++
++    EXPECT_TRUE(runtime.StartInstance(request, status).Is(ErrorEnum::eInvalidArgument));
++    EXPECT_TRUE(runtime.StartInstance(request, status).Is(ErrorEnum::eRuntime));
++    EXPECT_TRUE(status.mVersion.IsEmpty());
++    EXPECT_TRUE(runtime.StartInstance(request, status).IsNone());
++    EXPECT_EQ(status.mState, InstanceStateEnum::eActive);
++    EXPECT_EQ(status.mVersion, request.mVersion);
++    EXPECT_EQ(status.mManifestDigest, request.mManifestDigest);
++    EXPECT_EQ(static_cast<const InstanceIdent&>(status), static_cast<const InstanceIdent&>(request));
++    EXPECT_TRUE(runtime.StopInstance(status, status).IsNone());
++}
++
++} // namespace
++} // namespace aos::sm::launcher
+diff --git a/systemd-slot-component/config.cpp b/systemd-slot-component/config.cpp
+index 76811bc99e57088e9770f6f3fd5215997fd68adc..f99fb538b56c2b50295fe1d1887915c82fccf467 100644
+--- a/systemd-slot-component/config.cpp
++++ b/systemd-slot-component/config.cpp
+@@ -6,6 +6,7 @@
+ #include "config.hpp"
+ 
+ #include <fstream>
++#include <regex>
+ 
+ #include <common/utils/exception.hpp>
+ #include <common/utils/filesystem.hpp>
+@@ -30,6 +31,8 @@ constexpr auto cSafeStopCancelTimeoutSeconds = 2U;
+ constexpr auto cVehicleStateRole = "PLATFORM_UPDATE_RUNTIME";
+ constexpr auto cVehicleStateEndpoint = "wss://10.0.0.1:6443";
+ constexpr auto cVehicleStateServerName = "127.0.0.1";
++constexpr auto cPiVehicleStateEndpoint = "wss://192.168.247.4:6443";
++constexpr auto cPiVehicleStateServerName = "192.168.247.4";
+ constexpr auto cCredentialDirectory = "/run/credentials/aos-sm.service/";
+ 
+ } // namespace
+@@ -41,6 +44,10 @@ Error ParseConfig(const RuntimeConfig &config,
+     const auto object =
+         common::utils::CaseInsensitiveObjectWrapper(config.mConfig);
+ 
++    result.mFactoryBaseArchive = object.GetValue<std::string>("factoryBaseArchive", "");
++    result.mFactoryBaseSha256 = object.GetValue<std::string>("factoryBaseSha256", "");
++    result.mFactoryBaseVersion = object.GetValue<std::string>(
++        "factoryBaseVersion", result.mFactoryBaseArchive.empty() ? "" : "1.0.0");
+     result.mWorkingDir = object.GetValue<std::string>(
+         "workingDir",
+         common::utils::JoinPath(config.mWorkingDir, cDefaultWorkingDir));
+@@ -83,6 +90,14 @@ Error ParseConfig(const RuntimeConfig &config,
+     return AOS_ERROR_WRAP(common::utils::ToAosError(error));
+   }
+ 
++  const auto &source = result.mVehicleState;
++  const bool legacyEndpoint = source.mEndpoint == cVehicleStateEndpoint &&
++                              source.mServerName == cVehicleStateServerName;
++  const bool piEndpoint = source.mEndpoint == cPiVehicleStateEndpoint &&
++                           source.mServerName == cPiVehicleStateServerName &&
++                           result.mSafeStopFreshnessProfile == "standard" &&
++                           !demoLocalInputs;
++
+   if (!result.mWorkingDir.is_absolute() ||
+       result.mWorkingDir.lexically_normal() != result.mWorkingDir ||
+       result.mUnit != cProviderUnit ||
+@@ -99,8 +114,7 @@ Error ParseConfig(const RuntimeConfig &config,
+       result.mSafeStopCancelTimeoutSeconds != cSafeStopCancelTimeoutSeconds ||
+       (result.mSafeStopFreshnessProfile != "standard" &&
+        result.mSafeStopFreshnessProfile != "demo-5s") ||
+-      result.mVehicleState.mEndpoint != cVehicleStateEndpoint ||
+-      result.mVehicleState.mServerName != cVehicleStateServerName ||
++      (!legacyEndpoint && !piEndpoint) ||
+       result.mVehicleState.mRole != cVehicleStateRole ||
+       result.mVehicleState.mCACredential !=
+           std::string(cCredentialDirectory) + "viss-update-ca" ||
+@@ -115,6 +129,16 @@ Error ParseConfig(const RuntimeConfig &config,
+               "invalid systemd slot component configuration"));
+   }
+ 
++  if (result.mFactoryBaseArchive.empty() != result.mFactoryBaseSha256.empty() ||
++      result.mFactoryBaseArchive.empty() != result.mFactoryBaseVersion.empty() ||
++      (!result.mFactoryBaseArchive.empty() &&
++       (!result.mFactoryBaseArchive.is_absolute() ||
++        result.mFactoryBaseArchive.lexically_normal() != result.mFactoryBaseArchive ||
++        !std::regex_match(result.mFactoryBaseSha256, std::regex("[a-f0-9]{64}")) ||
++        !std::regex_match(result.mFactoryBaseVersion, std::regex(R"([1-9][0-9]*\.[0-9]+\.[0-9]+)"))))) {
++    return Error(ErrorEnum::eInvalidArgument, "invalid Factory VDP archive binding");
++  }
++
+   if (demoLocalInputs) {
+     // Factory-owned opt-in to public local-demo inputs, inside the existing
+     // runtime data mount. No credentials are copied into the immutable image.
+diff --git a/systemd-slot-component/config.cpp.orig b/systemd-slot-component/config.cpp.orig
+new file mode 100644
+index 0000000000000000000000000000000000000000..27e187919f7184bef13ec7fe1c4bb1ece912df5d
+--- /dev/null
++++ b/systemd-slot-component/config.cpp.orig
+@@ -0,0 +1,173 @@
++/*
++ * SPDX-FileCopyrightText: 2026 maninblack
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#include "config.hpp"
++
++#include <fstream>
++#include <regex>
++
++#include <common/utils/exception.hpp>
++#include <common/utils/filesystem.hpp>
++#include <common/utils/json.hpp>
++
++namespace aos::sm::launcher {
++
++namespace {
++
++constexpr auto cDefaultWorkingDir = "runtimes/systemd-slot-component";
++constexpr auto cProviderUnit = "aos-vehicle-data-provider.service";
++constexpr auto cHealthAdapter = "/usr/libexec/aos-vehicle-data-provider-health";
++constexpr auto cLayoutVersion = 1U;
++constexpr auto cDefaultMaxPayloadBytes = 512ULL * 1024ULL * 1024ULL;
++constexpr auto cDefaultMinimumFreeBytes = 128ULL * 1024ULL * 1024ULL;
++constexpr auto cDefaultStartTimeoutSeconds = 30U;
++constexpr auto cDefaultStopTimeoutSeconds = 15U;
++constexpr auto cSafeStopWaitSeconds = 480U;
++constexpr auto cSafeStopReadTimeoutMilliseconds = 250U;
++constexpr auto cDemoSafeStopReadTimeoutMilliseconds = 1000U;
++constexpr auto cSafeStopCancelTimeoutSeconds = 2U;
++constexpr auto cVehicleStateRole = "PLATFORM_UPDATE_RUNTIME";
++constexpr auto cVehicleStateEndpoint = "wss://10.0.0.1:6443";
++constexpr auto cVehicleStateServerName = "127.0.0.1";
++constexpr auto cCredentialDirectory = "/run/credentials/aos-sm.service/";
++
++} // namespace
++
++Error ParseConfig(const RuntimeConfig &config,
++                  SystemdSlotComponentConfig &result) {
++  bool demoLocalInputs = false;
++  try {
++    const auto object =
++        common::utils::CaseInsensitiveObjectWrapper(config.mConfig);
++
++    result.mFactoryBaseArchive = object.GetValue<std::string>("factoryBaseArchive", "");
++    result.mFactoryBaseSha256 = object.GetValue<std::string>("factoryBaseSha256", "");
++    result.mFactoryBaseVersion = object.GetValue<std::string>(
++        "factoryBaseVersion", result.mFactoryBaseArchive.empty() ? "" : "1.0.0");
++    result.mWorkingDir = object.GetValue<std::string>(
++        "workingDir",
++        common::utils::JoinPath(config.mWorkingDir, cDefaultWorkingDir));
++    result.mUnit = object.GetValue<std::string>("unit", "");
++    result.mHealthAdapter =
++        object.GetValue<std::string>("healthAdapter", cHealthAdapter);
++    result.mLayoutVersion = object.GetValue<uint32_t>("layoutVersion", 0);
++    result.mMaxPayloadBytes =
++        object.GetValue<uint64_t>("maxPayloadBytes", cDefaultMaxPayloadBytes);
++    result.mMinimumFreeBytes =
++        object.GetValue<uint64_t>("minimumFreeBytes", cDefaultMinimumFreeBytes);
++    result.mStartTimeoutSeconds = object.GetValue<uint32_t>(
++        "startTimeoutSeconds", cDefaultStartTimeoutSeconds);
++    result.mStopTimeoutSeconds = object.GetValue<uint32_t>(
++        "stopTimeoutSeconds", cDefaultStopTimeoutSeconds);
++    result.mSafeStopWaitSeconds =
++        object.GetValue<uint32_t>("safeStopWaitSeconds", 0);
++    result.mSafeStopReadTimeoutMilliseconds = object.GetValue<uint32_t>(
++        "safeStopReadTimeoutMilliseconds", 0);
++    result.mSafeStopCancelTimeoutSeconds = object.GetValue<uint32_t>(
++        "safeStopCancelTimeoutSeconds", 0);
++    result.mSafeStopFreshnessProfile = object.GetValue<std::string>(
++        "safeStopFreshnessProfile", "standard");
++    demoLocalInputs = object.GetValue<bool>("demoLocalSourceInputs", false);
++    result.mVehicleState.mEndpoint =
++        object.GetValue<std::string>("vehicleStateEndpoint", "");
++    result.mVehicleState.mServerName =
++        object.GetValue<std::string>("vehicleStateServerName", "");
++    result.mVehicleState.mRole =
++        object.GetValue<std::string>("vehicleStateRole", "");
++    result.mVehicleState.mCACredential =
++        object.GetValue<std::string>("vehicleStateCACredential", "");
++    result.mVehicleState.mCertificateCredential = object.GetValue<std::string>(
++        "vehicleStateCertificateCredential", "");
++    result.mVehicleState.mPrivateKeyCredential = object.GetValue<std::string>(
++        "vehicleStatePrivateKeyCredential", "");
++    result.mVehicleState.mBindingCredential =
++        object.GetValue<std::string>("vehicleStateBindingCredential", "");
++  } catch (const std::exception &error) {
++    return AOS_ERROR_WRAP(common::utils::ToAosError(error));
++  }
++
++  if (!result.mWorkingDir.is_absolute() ||
++      result.mWorkingDir.lexically_normal() != result.mWorkingDir ||
++      result.mUnit != cProviderUnit ||
++      result.mHealthAdapter != cHealthAdapter ||
++      result.mLayoutVersion != cLayoutVersion || result.mMaxPayloadBytes == 0 ||
++      result.mMaxPayloadBytes > 4ULL * 1024ULL * 1024ULL * 1024ULL ||
++      result.mMinimumFreeBytes >
++          16ULL * 1024ULL * 1024ULL * 1024ULL * 1024ULL ||
++      result.mStartTimeoutSeconds == 0 || result.mStartTimeoutSeconds > 300 ||
++      result.mStopTimeoutSeconds == 0 || result.mStopTimeoutSeconds > 300 ||
++      result.mSafeStopWaitSeconds != cSafeStopWaitSeconds ||
++      result.mSafeStopReadTimeoutMilliseconds !=
++          cSafeStopReadTimeoutMilliseconds ||
++      result.mSafeStopCancelTimeoutSeconds != cSafeStopCancelTimeoutSeconds ||
++      (result.mSafeStopFreshnessProfile != "standard" &&
++       result.mSafeStopFreshnessProfile != "demo-5s") ||
++      result.mVehicleState.mEndpoint != cVehicleStateEndpoint ||
++      result.mVehicleState.mServerName != cVehicleStateServerName ||
++      result.mVehicleState.mRole != cVehicleStateRole ||
++      result.mVehicleState.mCACredential !=
++          std::string(cCredentialDirectory) + "viss-update-ca" ||
++      result.mVehicleState.mCertificateCredential !=
++          std::string(cCredentialDirectory) + "viss-update-certificate" ||
++      result.mVehicleState.mPrivateKeyCredential !=
++          std::string(cCredentialDirectory) + "viss-update-private-key" ||
++      result.mVehicleState.mBindingCredential !=
++          std::string(cCredentialDirectory) + "viss-update-binding") {
++    return AOS_ERROR_WRAP(
++        Error(ErrorEnum::eInvalidArgument,
++              "invalid systemd slot component configuration"));
++  }
++
++  if (result.mFactoryBaseArchive.empty() != result.mFactoryBaseSha256.empty() ||
++      result.mFactoryBaseArchive.empty() != result.mFactoryBaseVersion.empty() ||
++      (!result.mFactoryBaseArchive.empty() &&
++       (!result.mFactoryBaseArchive.is_absolute() ||
++        result.mFactoryBaseArchive.lexically_normal() != result.mFactoryBaseArchive ||
++        !std::regex_match(result.mFactoryBaseSha256, std::regex("[a-f0-9]{64}")) ||
++        !std::regex_match(result.mFactoryBaseVersion, std::regex(R"([1-9][0-9]*\.[0-9]+\.[0-9]+)"))))) {
++    return Error(ErrorEnum::eInvalidArgument, "invalid Factory VDP archive binding");
++  }
++
++  if (demoLocalInputs) {
++    // Factory-owned opt-in to public local-demo inputs, inside the existing
++    // runtime data mount. No credentials are copied into the immutable image.
++    const auto inputs = result.mWorkingDir / "demo-inputs";
++    result.mSafeStopFreshnessProfile = "standard";
++    result.mVehicleState.mCACredential = inputs / "viss-update-ca";
++    result.mVehicleState.mBindingCredential = inputs / "viss-update-binding";
++    std::error_code error;
++    const auto role = std::filesystem::symlink_status(inputs / "role", error);
++    if (error && error != std::errc::no_such_file_or_directory) {
++      return Error(ErrorEnum::eInvalidArgument, "demo role is unavailable");
++    }
++    if (!error && std::filesystem::exists(role)) {
++      if (!std::filesystem::is_regular_file(role) ||
++          (role.permissions() & (std::filesystem::perms::group_write |
++                                 std::filesystem::perms::others_write)) !=
++              std::filesystem::perms::none) {
++        return Error(ErrorEnum::eInvalidArgument, "unsafe demo role file");
++      }
++      if (std::filesystem::file_size(inputs / "role", error) > 16 || error) {
++        return Error(ErrorEnum::eInvalidArgument, "invalid demo role size");
++      }
++      std::ifstream stream(inputs / "role");
++      const std::string value((std::istreambuf_iterator<char>(stream)), {});
++      if (value != "test\n" && value != "production\n") {
++        return Error(ErrorEnum::eInvalidArgument, "invalid demo role");
++      }
++      result.mSafeStopFreshnessProfile =
++          value == "test\n" ? "demo-5s" : "standard";
++    }
++  }
++  // Keep the immutable bootstrap contract at 250 ms. Only the effective
++  // local-demo profile, after persistent role selection, relaxes the read.
++  if (result.mSafeStopFreshnessProfile == "demo-5s") {
++    result.mSafeStopReadTimeoutMilliseconds =
++        cDemoSafeStopReadTimeoutMilliseconds;
++  }
++  return ErrorEnum::eNone;
++}
++
++} // namespace aos::sm::launcher
+diff --git a/systemd-slot-component/config.hpp b/systemd-slot-component/config.hpp
+index c4b93479adfa3677420ea1d27b697d03d7b0196e..2b99703110d832fb23e517f61fe771664ef5b82f 100644
+--- a/systemd-slot-component/config.hpp
++++ b/systemd-slot-component/config.hpp
+@@ -33,6 +33,9 @@ struct SystemdSlotComponentConfig {
+   uint32_t mSafeStopCancelTimeoutSeconds{};
+   std::string mSafeStopFreshnessProfile;
+   Viss31MtlsConfig mVehicleState;
++  std::filesystem::path mFactoryBaseArchive;
++  std::string mFactoryBaseSha256;
++  std::string mFactoryBaseVersion;
+ };
+ 
+ /** Parses and validates the bootstrap runtime configuration. */
+diff --git a/systemd-slot-component/runtime.cpp b/systemd-slot-component/runtime.cpp
+index 3648142d527d34580722e31d660d50b84e3b2dd9..dad4db54b3edcbbc0effec744a274b92fc632ef1 100644
+--- a/systemd-slot-component/runtime.cpp
++++ b/systemd-slot-component/runtime.cpp
+@@ -20,6 +20,7 @@
+ 
+ #include <Poco/JSON/Object.h>
+ #include <Poco/InflatingStream.h>
++#include <Poco/SHA2Engine.h>
+ 
+ #include <core/common/tools/logger.hpp>
+ 
+@@ -584,6 +585,14 @@ Error SystemdSlotComponentRuntime::StartInstance(const InstanceInfo &instance,
+     return ErrorEnum::eNone;
+   }
+ 
++  if (mInstalled && instance.mPreinstalled && instance.mManifestDigest.IsEmpty() &&
++      mInstalled->mInstance.mPreinstalled &&
++      static_cast<const InstanceIdent &>(mInstalled->mInstance) == instance &&
++      std::string_view(instance.mVersion.CStr()) == mConfig.mFactoryBaseVersion) {
++    FillStatus(*mInstalled, InstanceStateEnum::eActive, ErrorEnum::eNone, status);
++    return ErrorEnum::eNone;
++  }
++
+   auto existing = std::make_unique<ComponentTransaction>();
+   if (auto err = LoadTransaction(*existing); !err.Is(ErrorEnum::eNotFound)) {
+     if (!err.IsNone()) {
+@@ -602,7 +611,7 @@ Error SystemdSlotComponentRuntime::StartInstance(const InstanceInfo &instance,
+               "a different component transaction is already active"));
+   }
+ 
+-  if (mInstalled.has_value() &&
++  if (mInstalled.has_value() && !instance.mManifestDigest.IsEmpty() &&
+       mInstalled->mInstance.mManifestDigest == instance.mManifestDigest) {
+     FillStatus(*mInstalled, InstanceStateEnum::eActive, ErrorEnum::eNone,
+                status);
+@@ -811,6 +820,9 @@ Error SystemdSlotComponentRuntime::Recover() {
+       std::string active;
+       auto activeError = ReadActive(active);
+       if (activeError.Is(ErrorEnum::eNotFound)) {
++        if (!mStopped && !mConfig.mFactoryBaseArchive.empty()) {
++          return InstallFactoryBase();
++        }
+         auto factoryComponent = std::make_unique<InstanceInfo>();
+         static_cast<InstanceIdent &>(*factoryComponent) = InstanceIdent{
+             mRuntimeInfo.mRuntimeType, cFactoryComponentSubject, 0,
+@@ -971,6 +983,10 @@ Error SystemdSlotComponentRuntime::Recover() {
+     FillStatus(*mInstalled, InstanceStateEnum::eActive, ErrorEnum::eNone,
+                *restored);
+     Notify(*restored);
++  } else if (!mStopped && transaction->mCandidate.mInstance.mPreinstalled &&
++             std::string_view(transaction->mCandidate.mInstance.mVersion.CStr()) == mConfig.mFactoryBaseVersion &&
++             !mConfig.mFactoryBaseArchive.empty()) {
++    return InstallFactoryBase();
+   }
+ 
+   return ErrorEnum::eNone;
+@@ -1016,23 +1032,94 @@ Error SystemdSlotComponentRuntime::GarbageCollect() const {
+   return ErrorEnum::eNone;
+ }
+ 
+-Error SystemdSlotComponentRuntime::PrepareCandidate(
+-    const InstanceInfo &instance, ComponentRelease &candidate) {
+-  StaticString<cFilePathLen> manifestPath;
+-  if (auto err = mItemInfoProvider->GetBlobPath(instance.mManifestDigest,
+-                                                manifestPath);
+-      !err.IsNone()) {
++Error SystemdSlotComponentRuntime::InstallFactoryBase() {
++  // Only Recover() can select the immutable image payload. Every request
++  // through StartInstance() still enters the guarded update transaction.
++  auto transaction = std::make_unique<ComponentTransaction>();
++  auto &candidate = transaction->mCandidate;
++  auto &instance = candidate.mInstance;
++  static_cast<InstanceIdent &>(instance) = InstanceIdent{
++      mRuntimeInfo.mRuntimeType, cFactoryComponentSubject, 0,
++      UpdateItemTypeEnum::eComponent};
++  instance.mRuntimeID = mRuntimeInfo.mRuntimeID;
++  if (auto err = instance.mVersion.Assign(mConfig.mFactoryBaseVersion.c_str()); !err.IsNone()) {
+     return AOS_ERROR_WRAP(err);
+   }
++  instance.mPreinstalled = true;
+ 
+-  auto manifest = std::make_unique<oci::ImageManifest>();
+-  if (auto err = mOCISpec->LoadImageManifest(manifestPath, *manifest);
++  try {
++    const auto &archive = mConfig.mFactoryBaseArchive;
++    if (!std::filesystem::is_regular_file(std::filesystem::symlink_status(archive)) ||
++        std::filesystem::file_size(archive) > mConfig.mMaxPayloadBytes) {
++      return Error(ErrorEnum::eInvalidArgument, "invalid Factory VDP archive");
++    }
++    std::ifstream input(archive, std::ios::binary);
++    Poco::SHA2Engine digest;
++    auto buffer = std::make_unique<std::array<char, 32768>>();
++    while (input.read(buffer->data(), buffer->size()) || input.gcount()) {
++      digest.update(buffer->data(), static_cast<size_t>(input.gcount()));
++    }
++    if (!input.eof() || input.bad() ||
++        Poco::DigestEngine::digestToHex(digest.digest()) != mConfig.mFactoryBaseSha256) {
++      return Error(ErrorEnum::eInvalidArgument, "Factory VDP archive digest mismatch");
++    }
++  } catch (const std::exception &error) {
++    return AOS_ERROR_WRAP(common::utils::ToAosError(error));
++  }
++
++  if (auto err = PrepareCandidate(instance, candidate, mConfig.mFactoryBaseArchive);
+       !err.IsNone()) {
+     return AOS_ERROR_WRAP(err);
+   }
+-  if (auto err = ValidateManifest(*manifest); !err.IsNone()) {
++  transaction->mPhase = ComponentTransactionPhase::ePrepared;
++  if (auto err = SaveTransaction(*transaction); !err.IsNone()) {
+     return AOS_ERROR_WRAP(err);
+   }
++  const auto rollback = [this, &transaction](const Error &failure) {
++    const auto err = Rollback(*transaction, failure);
++    return err.IsNone() ? failure : err;
++  };
++
++  if (auto err = SwitchActive(candidate.mSlot); !err.IsNone()) {
++    return rollback(err);
++  }
++  if (auto err = mProfile->StartProvider(); !err.IsNone()) {
++    return rollback(err);
++  }
++  if (auto err = mProfile->CheckHealth(); !err.IsNone()) {
++    return rollback(err);
++  }
++  if (auto err = SaveRelease(StatePath(cInstalledFile), candidate); !err.IsNone()) {
++    return rollback(err);
++  }
++  mInstalled = candidate;
++  if (auto err = RemoveStateFile(StatePath(cTransactionFile)); !err.IsNone()) {
++    LOG_WRN() << "Committed Factory VDP retains a stale transaction" << Log::Field(err);
++  }
++  auto status = std::make_unique<InstanceStatus>();
++  FillStatus(candidate, InstanceStateEnum::eActive, ErrorEnum::eNone, *status);
++  Notify(*status);
++  LOG_INF() << "Commissioned Factory VDP" << Log::Field("version", instance.mVersion);
++  return ErrorEnum::eNone;
++}
++
++Error SystemdSlotComponentRuntime::PrepareCandidate(
++    const InstanceInfo &instance, ComponentRelease &candidate,
++    const std::filesystem::path &factoryArchive) {
++  auto manifest = std::make_unique<oci::ImageManifest>();
++  if (factoryArchive.empty()) {
++    StaticString<cFilePathLen> manifestPath;
++    if (auto err = mItemInfoProvider->GetBlobPath(instance.mManifestDigest, manifestPath);
++        !err.IsNone()) {
++      return AOS_ERROR_WRAP(err);
++    }
++    if (auto err = mOCISpec->LoadImageManifest(manifestPath, *manifest); !err.IsNone()) {
++      return AOS_ERROR_WRAP(err);
++    }
++    if (auto err = ValidateManifest(*manifest); !err.IsNone()) {
++      return AOS_ERROR_WRAP(err);
++    }
++  }
+ 
+   StaticString<cFilePathLen> layerPath;
+   std::filesystem::path payloadSource;
+@@ -1049,12 +1136,13 @@ Error SystemdSlotComponentRuntime::PrepareCandidate(
+         }
+       });
+ 
+-  if (manifest->mLayers[0].mMediaType ==
++  if (!factoryArchive.empty() || manifest->mLayers[0].mMediaType ==
+       imagemanager::cProviderComponentLayerMediaType) {
+-    if (auto err = mItemInfoProvider->GetBlobPath(
+-            manifest->mLayers[0].mDigest, layerPath);
+-        !err.IsNone()) {
+-      return AOS_ERROR_WRAP(err);
++    if (factoryArchive.empty()) {
++      if (auto err = mItemInfoProvider->GetBlobPath(
++              manifest->mLayers[0].mDigest, layerPath); !err.IsNone()) {
++        return AOS_ERROR_WRAP(err);
++      }
+     }
+ 
+     std::error_code error;
+@@ -1072,7 +1160,8 @@ Error SystemdSlotComponentRuntime::PrepareCandidate(
+     constexpr auto maximumHeaderBytes =
+         (imagemanager::cProviderArchiveMaxEntries + 2ULL) * 512ULL;
+     if (auto err = InflateComponentArchive(
+-            layerPath.CStr(), archivePath,
++            factoryArchive.empty() ? std::filesystem::path(layerPath.CStr()) : factoryArchive,
++            archivePath,
+             mConfig.mMaxPayloadBytes + maximumHeaderBytes);
+         !err.IsNone()) {
+       return AOS_ERROR_WRAP(err);
+@@ -1344,9 +1433,15 @@ Error SystemdSlotComponentRuntime::ValidatePayloadMetadata(
+     if (auto err = ParseSemVer(version, parsedVersion); !err.IsNone()) {
+       return AOS_ERROR_WRAP(err);
+     }
++    // Existing Pi Factory archives use the kernel name for the same ABI.
++    const std::string_view runtimeArchitecture =
++        mRuntimeInfo.mArchInfo.mArchitecture.CStr();
++    const bool architectureMatches = architecture == runtimeArchitecture ||
++        (runtimeArchitecture == "arm64" && architecture == "aarch64");
++
+     if (schema != 1 || component != cComponentName ||
+         version != instance.mVersion.CStr() ||
+-        architecture != mRuntimeInfo.mArchInfo.mArchitecture.CStr() ||
++        !architectureMatches ||
+         os != cComponentOS || runtimeInterface != cRuntimeInterface ||
+         entrypoint != cProviderExecutable ||
+         configuration != cProviderConfiguration) {
+diff --git a/systemd-slot-component/runtime.hpp b/systemd-slot-component/runtime.hpp
+index 13b074392dff8bc64516421c2af46ee587e68771..0669f2e8b03f0ec9f785e8afd8186accd610e391 100644
+--- a/systemd-slot-component/runtime.hpp
++++ b/systemd-slot-component/runtime.hpp
+@@ -104,8 +104,10 @@ private:
+   Error Recover();
+   Error FailClosed(const Error &cause);
+   Error GarbageCollect() const;
++  Error InstallFactoryBase();
+   Error PrepareCandidate(const InstanceInfo &instance,
+-                         ComponentRelease &candidate);
++                         ComponentRelease &candidate,
++                         const std::filesystem::path &factoryArchive = {});
+   Error ValidateManifest(const oci::ImageManifest &manifest) const;
+   Error ValidateAndCopyPayload(const std::filesystem::path &source,
+                                const std::filesystem::path &destination,
+diff --git a/systemd-slot-component/tests/runtime.cpp b/systemd-slot-component/tests/runtime.cpp
+index 6f5125032e9b34c40c1f74c25a17cce27c04b6cc..5b03e968ad8cbbfc4add7ac2fa8cd4b63c15583d 100644
+--- a/systemd-slot-component/tests/runtime.cpp
++++ b/systemd-slot-component/tests/runtime.cpp
+@@ -501,6 +501,35 @@ protected:
+   bool mPreserveWorkingDir{};
+ };
+ 
++TEST_F(SystemdSlotComponentRuntimeTest, FactoryArchiveRejectsWrongDigest) {
++  const auto archive = mWorkingDir / "factory.tar.gz";
++  WriteFile(archive, "corrupt", std::filesystem::perms::owner_read);
++  auto config = CreateConfig();
++  config.mConfig->set("factoryBaseArchive", archive.string());
++  config.mConfig->set("factoryBaseSha256", std::string(64, 'a'));
++  SystemdSlotComponentRuntime runtime{&mProfile, &mVehicleState};
++  ASSERT_TRUE(Init(runtime, config).IsNone());
++  EXPECT_CALL(mProfile, StartProvider()).Times(0);
++  EXPECT_FALSE(runtime.Start().IsNone());
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, FactoryArchiveUsesConfiguredVersion) {
++  auto config = CreateConfig();
++  config.mConfig->set("factoryBaseArchive", (mWorkingDir / "factory.tar.gz").string());
++  config.mConfig->set("factoryBaseSha256", std::string(64, 'a'));
++  SystemdSlotComponentConfig parsed;
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mFactoryBaseVersion, "1.0.0");
++
++  config.mConfig->set("factoryBaseVersion", std::string("1.1.0"));
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mFactoryBaseVersion, "1.1.0");
++
++  config.mConfig->set("factoryBaseVersion", std::string("1.1"));
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++}
++
+ TEST_F(SystemdSlotComponentRuntimeTest,
+        RealProviderFirstInstallThroughProductionProfile) {
+   const char *payloadValue = std::getenv("R61_REAL_PROVIDER_PAYLOAD_020");
+@@ -630,6 +659,24 @@ TEST_F(SystemdSlotComponentRuntimeTest, AcceptsOnlyExplicitDemoFreshnessProfile)
+   EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
+ }
+ 
++TEST_F(SystemdSlotComponentRuntimeTest, PiEndpointRequiresPinnedPeerAndStandardMtls) {
++  auto config = CreateConfig();
++  SystemdSlotComponentConfig parsed;
++  config.mConfig->set("vehicleStateEndpoint", "wss://192.168.247.4:6443");
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++  config.mConfig->set("vehicleStateServerName", "192.168.247.4");
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mSafeStopReadTimeoutMilliseconds, 250U);
++  config.mConfig->set("safeStopFreshnessProfile", "demo-5s");
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++  config.mConfig->set("safeStopFreshnessProfile", "standard");
++  config.mConfig->set("demoLocalSourceInputs", true);
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++  config.mConfig->set("demoLocalSourceInputs", false);
++  config.mConfig->set("vehicleStateEndpoint", "wss://192.168.247.4:6444");
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++}
++
+ TEST_F(SystemdSlotComponentRuntimeTest, FactoryDemoInputsRespectPersistentRole) {
+   auto config = CreateConfig();
+   SystemdSlotComponentConfig parsed;
+@@ -1412,6 +1459,29 @@ TEST_F(SystemdSlotComponentRuntimeTest, RejectsUnsafePayloadSymlink) {
+   EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
+ }
+ 
++TEST_F(SystemdSlotComponentRuntimeTest, AcceptsAarch64PayloadOnArm64) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  ASSERT_EQ(info.mArchInfo.mArchitecture, String("arm64"));
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:aarch64");
++  ExpectComponentPayload(instance, CreatePayload("aarch64", "0.2.0", "aarch64"));
++  {
++    InSequence sequence;
++    EXPECT_CALL(mProfile, OfflineSelfTest(mWorkingDir / "slots/a"));
++    EXPECT_CALL(mProfile, MarkUnavailable());
++    EXPECT_CALL(mProfile, StartProvider());
++    EXPECT_CALL(mProfile, CheckHealth());
++  }
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  ASSERT_TRUE(err.IsNone()) << tests::utils::ErrorToStr(err);
++  WaitForTransactionCompletion();
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
+ TEST_F(SystemdSlotComponentRuntimeTest, RejectsWrongArchitecture) {
+   auto runtime = StartEmptyRuntime(CreateConfig());
+   RuntimeInfo info;
+diff --git a/systemd-slot-component/tests/runtime.cpp.orig b/systemd-slot-component/tests/runtime.cpp.orig
+new file mode 100644
+index 0000000000000000000000000000000000000000..5f354688d7d50010b0e8de45a748516eadf4e0ef
+--- /dev/null
++++ b/systemd-slot-component/tests/runtime.cpp.orig
+@@ -0,0 +1,1811 @@
++/*
++ * SPDX-FileCopyrightText: 2026 maninblack
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#include <atomic>
++#include <cstdlib>
++#include <filesystem>
++#include <fstream>
++#include <future>
++#include <thread>
++#include <sys/stat.h>
++#include <unistd.h>
++
++#include <gmock/gmock.h>
++#include <gtest/gtest.h>
++
++#include <core/common/tests/mocks/currentnodeinfoprovidermock.hpp>
++#include <core/common/tests/mocks/ocispecmock.hpp>
++#include <core/common/tests/utils/utils.hpp>
++#include <core/sm/tests/mocks/instancestatusreceivermock.hpp>
++#include <core/sm/tests/mocks/iteminfoprovidermock.hpp>
++
++#include <sm/tests/mocks/systemdconnmock.hpp>
++#include <sm/utils/systemdconn.hpp>
++
++#include "providerarchive.hpp"
++#include "providerprofile.hpp"
++#include "runtime.hpp"
++#include "safestop.hpp"
++
++using namespace testing;
++
++namespace aos::sm::launcher {
++
++namespace {
++
++constexpr auto cComponentType =
++    "aos-vm-1.0.0-main-qemuarm64-vehicle-data-provider";
++
++class ProviderProfileMock : public ProviderProfileItf {
++public:
++  MOCK_METHOD(Error, OfflineSelfTest, (const std::filesystem::path &),
++              (override));
++  MOCK_METHOD(Error, MarkUnavailable, (), (override));
++  MOCK_METHOD(Error, StopProvider, (), (override));
++  MOCK_METHOD(Error, StartProvider, (), (override));
++  MOCK_METHOD(Error, CheckHealth, (), (override));
++};
++
++class AlwaysSafeVehicleStateProvider : public VehicleStateProviderItf {
++public:
++  Error ReadFrame(VehicleStateFrame &frame,
++                  std::chrono::milliseconds) override {
++    const auto now = std::chrono::steady_clock::now();
++    const auto frameID = ++mFrame;
++    frame = {frameID,
++             "SAFE_STOP",
++             "STABLE",
++             1,
++             1,
++             false,
++             false,
++             0.0,
++             0.0,
++             100.0,
++             now,
++             now};
++    return ErrorEnum::eNone;
++  }
++
++  void Cancel() override {}
++
++private:
++  std::atomic_uint64_t mFrame{};
++};
++
++class ScriptedVehicleStateProvider : public VehicleStateProviderItf {
++public:
++  Error ReadFrame(VehicleStateFrame &frame,
++                  std::chrono::milliseconds) override {
++    if (mCanceled) {
++      return ErrorEnum::eWrongState;
++    }
++    const auto read = ++mReads;
++    const auto safe = mUnsafeBegin == 0 || read < mUnsafeBegin ||
++                      (mUnsafeEnd != 0 && read > mUnsafeEnd);
++    const auto now = std::chrono::steady_clock::now();
++    const auto frameID = mFixedFrame ? 1 : ++mFrame;
++    frame = {frameID,
++             safe ? "SAFE_STOP" : "AUTOPILOT",
++             "STABLE",
++             1,
++             1,
++             false,
++             false,
++             0.0,
++             0.0,
++             100.0,
++             now,
++             now};
++    if (!safe) {
++      std::this_thread::sleep_for(std::chrono::milliseconds{1});
++    }
++    return ErrorEnum::eNone;
++  }
++
++  void Cancel() override { mCanceled = true; }
++
++  void SetUnsafeRange(uint64_t begin, uint64_t end = 0) {
++    mUnsafeBegin = begin;
++    mUnsafeEnd = end;
++  }
++
++  void SetFixedFrame(bool fixed) { mFixedFrame = fixed; }
++
++  uint64_t Reads() const { return mReads; }
++
++private:
++  std::atomic_uint64_t mFrame{};
++  std::atomic_uint64_t mReads{};
++  std::atomic_uint64_t mUnsafeBegin{};
++  std::atomic_uint64_t mUnsafeEnd{};
++  std::atomic_bool mCanceled{};
++  std::atomic_bool mFixedFrame{};
++};
++
++class MissingCredentialVehicleStateProvider : public VehicleStateProviderItf {
++public:
++  Error ReadFrame(VehicleStateFrame &,
++                  std::chrono::milliseconds) override {
++    ++mReads;
++    return Error(
++        ErrorEnum::eNotFound,
++        "PLATFORM_UPDATE_RUNTIME systemd credential is unavailable");
++  }
++
++  void Cancel() override { mCanceled = true; }
++
++  uint64_t Reads() const { return mReads; }
++  bool Canceled() const { return mCanceled; }
++
++private:
++  std::atomic_uint64_t mReads{};
++  std::atomic_bool mCanceled{};
++};
++
++NodeInfo CreateNodeInfo() {
++  NodeInfo nodeInfo;
++  nodeInfo.mNodeID = "r61-bootstrap-node";
++  nodeInfo.mOSInfo.mOS = "linux";
++  nodeInfo.mCPUs.EmplaceBack();
++  nodeInfo.mCPUs.Back().mArchInfo.mArchitecture = "arm64";
++  return nodeInfo;
++}
++
++void WriteFile(const std::filesystem::path &path, const std::string &content,
++               std::filesystem::perms permissions) {
++  std::filesystem::create_directories(path.parent_path());
++  std::ofstream stream(path);
++  ASSERT_TRUE(stream.is_open());
++  stream << content;
++  stream.close();
++  std::filesystem::permissions(path, permissions,
++                               std::filesystem::perm_options::replace);
++}
++
++} // namespace
++
++class SystemdSlotComponentRuntimeTest : public Test {
++protected:
++  void SetUp() override {
++    mWorkingDir =
++        std::filesystem::temp_directory_path() /
++        ("r61-systemd-slot-component-test-" + std::to_string(getpid()));
++    std::filesystem::remove_all(mWorkingDir);
++
++    mNodeInfo = CreateNodeInfo();
++    ON_CALL(mNodeInfoProvider, GetCurrentNodeInfo(_))
++        .WillByDefault(
++            DoAll(SetArgReferee<0>(mNodeInfo), Return(ErrorEnum::eNone)));
++    ON_CALL(mStatusReceiver, OnInstancesStatusesReceived(_))
++        .WillByDefault(Return(ErrorEnum::eNone));
++    ON_CALL(mProfile, OfflineSelfTest(_))
++        .WillByDefault(Return(ErrorEnum::eNone));
++    ON_CALL(mProfile, MarkUnavailable())
++        .WillByDefault(Return(ErrorEnum::eNone));
++    ON_CALL(mProfile, StopProvider()).WillByDefault(Return(ErrorEnum::eNone));
++    ON_CALL(mProfile, StartProvider()).WillByDefault(Return(ErrorEnum::eNone));
++    ON_CALL(mProfile, CheckHealth()).WillByDefault(Return(ErrorEnum::eNone));
++  }
++
++  void TearDown() override {
++    if (!mPreserveWorkingDir) {
++      std::filesystem::remove_all(mWorkingDir);
++    }
++  }
++
++  RuntimeConfig CreateConfig(uint64_t minimumFreeBytes = 1) const {
++    auto config = Poco::makeShared<Poco::JSON::Object>();
++    config->set("workingDir", mWorkingDir.string());
++    config->set("unit", "aos-vehicle-data-provider.service");
++    config->set("healthAdapter",
++                "/usr/libexec/aos-vehicle-data-provider-health");
++    config->set("layoutVersion", 1);
++    config->set("maxPayloadBytes", 1024 * 1024);
++    config->set("minimumFreeBytes", minimumFreeBytes);
++    config->set("startTimeoutSeconds", 30);
++    config->set("stopTimeoutSeconds", 15);
++    config->set("safeStopWaitSeconds", 480);
++    config->set("safeStopReadTimeoutMilliseconds", 250);
++    config->set("safeStopCancelTimeoutSeconds", 2);
++    config->set("vehicleStateEndpoint", "wss://10.0.0.1:6443");
++    config->set("vehicleStateServerName", "127.0.0.1");
++    config->set("vehicleStateRole", "PLATFORM_UPDATE_RUNTIME");
++    config->set("vehicleStateCACredential",
++                "/run/credentials/aos-sm.service/viss-update-ca");
++    config->set("vehicleStateCertificateCredential",
++                "/run/credentials/aos-sm.service/viss-update-certificate");
++    config->set("vehicleStatePrivateKeyCredential",
++                "/run/credentials/aos-sm.service/viss-update-private-key");
++    config->set("vehicleStateBindingCredential",
++                "/run/credentials/aos-sm.service/viss-update-binding");
++
++    return {cRuntimeSystemdSlotComponent, cComponentType, true,
++            mWorkingDir.parent_path().string(), config};
++  }
++
++  Error Init(SystemdSlotComponentRuntime &runtime,
++             const RuntimeConfig &config) {
++    return runtime.Init(config, mNodeInfoProvider, mItemInfoProvider, mOCISpec,
++                        mStatusReceiver, mSystemdConn);
++  }
++
++  InstanceInfo CreateInstance(const RuntimeInfo &runtimeInfo,
++                              const std::string &version,
++                              const std::string &digest) const {
++    InstanceInfo instance;
++    static_cast<InstanceIdent &>(instance) =
++        InstanceIdent{runtimeInfo.mRuntimeType, "aos-vm-main", 0,
++                      UpdateItemTypeEnum::eComponent};
++    instance.mVersion = version.c_str();
++    instance.mManifestDigest = digest.c_str();
++    instance.mRuntimeID = runtimeInfo.mRuntimeID;
++    return instance;
++  }
++
++  std::filesystem::path
++  CreatePayload(const std::string &name, const std::string &version,
++                const std::string &architecture = "arm64") const {
++    const auto root = mWorkingDir.parent_path() / ("r61-payload-" + name);
++    std::filesystem::remove_all(root);
++    std::filesystem::create_directories(root / "bin");
++    std::filesystem::create_directories(root / "config");
++    for (const auto &directory : {root, root / "bin", root / "config"}) {
++      std::filesystem::permissions(
++          directory, std::filesystem::perms::owner_all |
++                         std::filesystem::perms::group_read |
++                         std::filesystem::perms::group_exec |
++                         std::filesystem::perms::others_read |
++                         std::filesystem::perms::others_exec,
++          std::filesystem::perm_options::replace);
++    }
++    WriteFile(root / "component.json",
++              "{\n"
++              "  \"schemaVersion\": 1,\n"
++              "  \"component\": \"vehicle-data-provider\",\n"
++              "  \"version\": \"" +
++                  version +
++                  "\",\n"
++                  "  \"architecture\": \"" +
++                  architecture +
++                  "\",\n"
++                  "  \"os\": \"linux\",\n"
++                  "  \"runtimeInterface\": 1,\n"
++                  "  \"entrypoint\": \"bin/vehicle-data-provider\",\n"
++                  "  \"configuration\": \"config/provider.json\"\n"
++                  "}\n",
++              std::filesystem::perms::owner_read |
++                  std::filesystem::perms::owner_write |
++                  std::filesystem::perms::group_read |
++                  std::filesystem::perms::others_read);
++    WriteFile(root / "bin/vehicle-data-provider", "#!/bin/sh\nexit 0\n",
++              std::filesystem::perms::owner_read |
++                  std::filesystem::perms::owner_write |
++                  std::filesystem::perms::owner_exec |
++                  std::filesystem::perms::group_read |
++                  std::filesystem::perms::group_exec |
++                  std::filesystem::perms::others_read |
++                  std::filesystem::perms::others_exec);
++    WriteFile(root / "config/provider.json", "{}\n",
++              std::filesystem::perms::owner_read |
++                  std::filesystem::perms::owner_write |
++                  std::filesystem::perms::group_read |
++                  std::filesystem::perms::others_read);
++    return root;
++  }
++
++  void ExpectPayload(const InstanceInfo &instance,
++                     const std::filesystem::path &payload,
++                     size_t layerSize = 256,
++                     const char *mediaType =
++                         imagemanager::cProviderLayerMediaType) {
++    EXPECT_CALL(mItemInfoProvider,
++                GetBlobPath(String(instance.mManifestDigest), _))
++        .WillOnce(Invoke([](const String &, String &path) {
++          return path.Assign("/tmp/provider-manifest.json");
++        }));
++    EXPECT_CALL(mOCISpec, LoadImageManifest(_, _))
++        .WillOnce(
++            Invoke([layerSize, mediaType](const String &,
++                                          oci::ImageManifest &manifest) {
++              manifest.mSchemaVersion = oci::cSchemaVersion;
++              return manifest.mLayers.EmplaceBack(
++                  mediaType, "sha256:provider-layer", layerSize);
++            }));
++    EXPECT_CALL(mItemInfoProvider,
++                GetLayerPath(String("sha256:provider-layer"), _))
++        .WillOnce(Invoke([payload](const String &, String &path) {
++          return path.Assign(payload.c_str());
++        }));
++  }
++
++  void ExpectComponentPayload(const InstanceInfo &instance,
++                              const std::filesystem::path &payload,
++                              size_t layerSize = 256) {
++    const auto archive = payload.parent_path() /
++                         (payload.filename().string() + ".tar.gz");
++    std::filesystem::remove(archive);
++    const auto command =
++        "tar --format=ustar -czf '" + archive.string() + "' -C '" +
++        payload.string() + "' component.json bin config";
++    ASSERT_EQ(std::system(command.c_str()), 0);
++
++    EXPECT_CALL(mItemInfoProvider,
++                GetBlobPath(String(instance.mManifestDigest), _))
++        .WillOnce(Invoke([](const String &, String &path) {
++          return path.Assign("/tmp/provider-manifest.json");
++        }));
++    EXPECT_CALL(mOCISpec, LoadImageManifest(_, _))
++        .WillOnce(Invoke([layerSize](const String &,
++                                    oci::ImageManifest &manifest) {
++          manifest.mSchemaVersion = oci::cSchemaVersion;
++          return manifest.mLayers.EmplaceBack(
++              imagemanager::cProviderComponentLayerMediaType,
++              "sha256:provider-layer", layerSize);
++        }));
++    EXPECT_CALL(mItemInfoProvider,
++                GetBlobPath(String("sha256:provider-layer"), _))
++        .WillOnce(Invoke([archive](const String &, String &path) {
++          return path.Assign(archive.c_str());
++        }));
++  }
++
++  void WriteInterruptedTransaction(const std::string &phase,
++                                   const InstanceInfo &candidate,
++                                   const InstanceInfo &previous) const {
++    WriteFile(mWorkingDir / "state/transaction.json",
++              "{\n"
++              "  \"schemaVersion\": 1,\n"
++              "  \"phase\": \"" +
++                  phase +
++                  "\",\n"
++                  "  \"candidateSlot\": \"b\",\n"
++                  "  \"candidateItemId\": \"" +
++                  candidate.mItemID.CStr() +
++                  "\",\n"
++                  "  \"candidateSubjectId\": \"" +
++                  candidate.mSubjectID.CStr() +
++                  "\",\n"
++                  "  \"candidateInstance\": 0,\n"
++                  "  \"candidateVersion\": \"" +
++                  candidate.mVersion.CStr() +
++                  "\",\n"
++                  "  \"candidateManifestDigest\": \"" +
++                  candidate.mManifestDigest.CStr() +
++                  "\",\n"
++                  "  \"candidateRuntimeId\": \"" +
++                  candidate.mRuntimeID.CStr() +
++                  "\",\n"
++                  "  \"candidatePreinstalled\": false,\n"
++                  "  \"hasPrevious\": true,\n"
++                  "  \"previousSlot\": \"a\",\n"
++                  "  \"previousItemId\": \"" +
++                  previous.mItemID.CStr() +
++                  "\",\n"
++                  "  \"previousSubjectId\": \"" +
++                  previous.mSubjectID.CStr() +
++                  "\",\n"
++                  "  \"previousInstance\": 0,\n"
++                  "  \"previousVersion\": \"" +
++                  previous.mVersion.CStr() +
++                  "\",\n"
++                  "  \"previousManifestDigest\": \"" +
++                  previous.mManifestDigest.CStr() +
++                  "\",\n"
++                  "  \"previousRuntimeId\": \"" +
++                  previous.mRuntimeID.CStr() +
++                  "\",\n"
++                  "  \"previousPreinstalled\": false\n"
++                  "}\n",
++              std::filesystem::perms::owner_read |
++                  std::filesystem::perms::owner_write);
++  }
++
++  std::unique_ptr<SystemdSlotComponentRuntime>
++  StartEmptyRuntime(const RuntimeConfig &config) {
++    auto runtime = std::make_unique<SystemdSlotComponentRuntime>(
++        &mProfile, &mVehicleState);
++    EXPECT_TRUE(Init(*runtime, config).IsNone());
++    EXPECT_TRUE(runtime->Start().IsNone());
++    return runtime;
++  }
++
++  std::unique_ptr<SystemdSlotComponentRuntime>
++  StartRuntime(const RuntimeConfig &config,
++               VehicleStateProviderItf &vehicleState) {
++    auto runtime = std::make_unique<SystemdSlotComponentRuntime>(
++        &mProfile, &vehicleState);
++    EXPECT_TRUE(Init(*runtime, config).IsNone());
++    EXPECT_TRUE(runtime->Start().IsNone());
++    return runtime;
++  }
++
++  void WaitForTransactionCompletion(
++      std::chrono::seconds timeout = std::chrono::seconds{5}) const {
++    const auto deadline = std::chrono::steady_clock::now() + timeout;
++    while (std::filesystem::exists(mWorkingDir / "state/transaction.json") &&
++           std::chrono::steady_clock::now() < deadline) {
++      std::this_thread::sleep_for(std::chrono::milliseconds{1});
++    }
++    ASSERT_FALSE(
++        std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++  }
++
++  template <typename Provider>
++  void WaitForReads(const Provider &provider, uint64_t minimum,
++                    std::chrono::seconds timeout =
++                        std::chrono::seconds{2}) const {
++    const auto deadline = std::chrono::steady_clock::now() + timeout;
++    while (provider.Reads() < minimum &&
++           std::chrono::steady_clock::now() < deadline) {
++      std::this_thread::sleep_for(std::chrono::milliseconds{1});
++    }
++    ASSERT_GE(provider.Reads(), minimum);
++  }
++
++  void QueuePreviousForRestart(bool remove, bool stoppedPrevious = false) {
++    ScriptedVehicleStateProvider unsafe;
++    unsafe.SetUnsafeRange(1);
++    auto runtime = StartEmptyRuntime(CreateConfig());
++    RuntimeInfo info;
++    ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++    const auto previous = CreateInstance(info, "0.2.0", "sha256:queued-previous");
++    ExpectPayload(previous, CreatePayload("queued-previous", "0.2.0"));
++    InstanceStatus status;
++    ASSERT_TRUE(runtime->StartInstance(previous, status).IsNone());
++    WaitForTransactionCompletion();
++    if (stoppedPrevious) {
++      ASSERT_FALSE(remove);
++      ASSERT_TRUE(runtime->StopInstance(previous, status).IsNone());
++    }
++    ASSERT_TRUE(runtime->Stop().IsNone());
++    runtime.reset();
++
++    runtime = StartRuntime(CreateConfig(), unsafe);
++    if (remove) {
++      auto stop = std::async(std::launch::async, [&]() {
++        return runtime->StopInstance(previous, status);
++      });
++      WaitForReads(unsafe, 2);
++      ASSERT_TRUE(runtime->Stop().IsNone());
++      ASSERT_EQ(stop.wait_for(std::chrono::seconds{2}), std::future_status::ready);
++      EXPECT_FALSE(stop.get().IsNone());
++    } else {
++      const auto candidate = CreateInstance(info, "0.3.0", "sha256:queued-candidate");
++      ExpectPayload(candidate, CreatePayload("queued-candidate", "0.3.0"));
++      ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++      WaitForReads(unsafe, 2);
++      ASSERT_TRUE(runtime->Stop().IsNone());
++    }
++    runtime.reset();
++    ASSERT_TRUE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++  }
++
++  std::string StateText(const char *name) const {
++    std::ifstream stream(mWorkingDir / "state" / name);
++    EXPECT_TRUE(stream.is_open());
++    return std::string(std::istreambuf_iterator<char>(stream), {});
++  }
++
++  NiceMock<iamclient::CurrentNodeInfoProviderMock> mNodeInfoProvider;
++  NiceMock<imagemanager::ItemInfoProviderMock> mItemInfoProvider;
++  NiceMock<oci::OCISpecMock> mOCISpec;
++  NiceMock<InstanceStatusReceiverMock> mStatusReceiver;
++  NiceMock<sm::utils::SystemdConnMock> mSystemdConn;
++  NiceMock<ProviderProfileMock> mProfile;
++  AlwaysSafeVehicleStateProvider mVehicleState;
++  std::filesystem::path mWorkingDir;
++  NodeInfo mNodeInfo;
++  bool mPreserveWorkingDir{};
++};
++
++TEST_F(SystemdSlotComponentRuntimeTest, FactoryArchiveRejectsWrongDigest) {
++  const auto archive = mWorkingDir / "factory.tar.gz";
++  WriteFile(archive, "corrupt", std::filesystem::perms::owner_read);
++  auto config = CreateConfig();
++  config.mConfig->set("factoryBaseArchive", archive.string());
++  config.mConfig->set("factoryBaseSha256", std::string(64, 'a'));
++  SystemdSlotComponentRuntime runtime{&mProfile, &mVehicleState};
++  ASSERT_TRUE(Init(runtime, config).IsNone());
++  EXPECT_CALL(mProfile, StartProvider()).Times(0);
++  EXPECT_FALSE(runtime.Start().IsNone());
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, FactoryArchiveUsesConfiguredVersion) {
++  auto config = CreateConfig();
++  config.mConfig->set("factoryBaseArchive", (mWorkingDir / "factory.tar.gz").string());
++  config.mConfig->set("factoryBaseSha256", std::string(64, 'a'));
++  SystemdSlotComponentConfig parsed;
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mFactoryBaseVersion, "1.0.0");
++
++  config.mConfig->set("factoryBaseVersion", std::string("1.1.0"));
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mFactoryBaseVersion, "1.1.0");
++
++  config.mConfig->set("factoryBaseVersion", std::string("1.1"));
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       RealProviderFirstInstallThroughProductionProfile) {
++  const char *payloadValue = std::getenv("R61_REAL_PROVIDER_PAYLOAD_020");
++  if (payloadValue == nullptr) {
++    GTEST_SKIP() << "real provider qualification is not requested";
++  }
++  ASSERT_EQ(getuid(), 0);
++
++  std::filesystem::remove_all(mWorkingDir);
++  mWorkingDir =
++      "/var/aos/workdirs/sm/runtimes/systemd-slot-component";
++  mPreserveWorkingDir = true;
++  ASSERT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  ASSERT_TRUE(std::filesystem::is_empty(mWorkingDir / "slots"));
++
++  auto config = CreateConfig(64 * 1024 * 1024);
++  config.mConfig->set("maxPayloadBytes", 128 * 1024 * 1024);
++  sm::utils::SystemdConn systemdConn;
++  SystemdSlotComponentRuntime runtime;
++  const auto initError =
++      runtime.Init(config, mNodeInfoProvider, mItemInfoProvider, mOCISpec,
++                   mStatusReceiver, systemdConn);
++  ASSERT_TRUE(initError.IsNone()) << tests::utils::ErrorToStr(initError);
++  ASSERT_TRUE(runtime.Start().IsNone());
++
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime.GetRuntimeInfo(info).IsNone());
++  const auto instance =
++      CreateInstance(info, "0.2.0", "sha256:r61-real-provider-020");
++  ExpectPayload(instance, payloadValue, 32 * 1024 * 1024);
++
++  InstanceStatus status;
++  const auto error = runtime.StartInstance(instance, status);
++  ASSERT_TRUE(error.IsNone()) << tests::utils::ErrorToStr(error);
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++  WaitForTransactionCompletion(std::chrono::seconds{60});
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       RealProviderUpdateAndRollbackThroughProductionProfile) {
++  const char *updateValue = std::getenv("R61_REAL_PROVIDER_PAYLOAD_030");
++  const char *badValue = std::getenv("R61_REAL_PROVIDER_PAYLOAD_040_BAD");
++  if (updateValue == nullptr || badValue == nullptr) {
++    GTEST_SKIP() << "real provider qualification is not requested";
++  }
++  ASSERT_EQ(getuid(), 0);
++
++  std::filesystem::remove_all(mWorkingDir);
++  mWorkingDir =
++      "/var/aos/workdirs/sm/runtimes/systemd-slot-component";
++  mPreserveWorkingDir = true;
++  ASSERT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++
++  auto config = CreateConfig(64 * 1024 * 1024);
++  config.mConfig->set("maxPayloadBytes", 128 * 1024 * 1024);
++  sm::utils::SystemdConn systemdConn;
++  SystemdSlotComponentRuntime runtime;
++  const auto initError =
++      runtime.Init(config, mNodeInfoProvider, mItemInfoProvider, mOCISpec,
++                   mStatusReceiver, systemdConn);
++  ASSERT_TRUE(initError.IsNone()) << tests::utils::ErrorToStr(initError);
++  ASSERT_TRUE(runtime.Start().IsNone());
++
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime.GetRuntimeInfo(info).IsNone());
++  const auto update =
++      CreateInstance(info, "0.3.0", "sha256:r61-real-provider-030");
++  ExpectPayload(update, updateValue, 32 * 1024 * 1024);
++  InstanceStatus status;
++  auto error = runtime.StartInstance(update, status);
++  ASSERT_TRUE(error.IsNone()) << tests::utils::ErrorToStr(error);
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++  WaitForTransactionCompletion(std::chrono::seconds{60});
++  ASSERT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/b"));
++
++  const auto downgrade =
++      CreateInstance(info, "0.2.0", "sha256:r61-real-provider-downgrade");
++  error = runtime.StartInstance(downgrade, status);
++  EXPECT_TRUE(error.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(error);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/b"));
++
++  const auto bad =
++      CreateInstance(info, "0.4.0", "sha256:r61-real-provider-bad");
++  ExpectPayload(bad, badValue, 32 * 1024 * 1024);
++  error = runtime.StartInstance(bad, status);
++  EXPECT_TRUE(error.IsNone()) << tests::utils::ErrorToStr(error);
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++  WaitForTransactionCompletion(std::chrono::seconds{60});
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "state/last-failure.json"));
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/b"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RequiresTheFixedBootstrapContract) {
++  SystemdSlotComponentRuntime runtime(&mProfile, &mVehicleState);
++  auto config = CreateConfig();
++  config.mConfig->set("layoutVersion", 2);
++
++  const auto err = Init(runtime, config);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, AcceptsOnlyExplicitDemoFreshnessProfile) {
++  auto config = CreateConfig();
++  SystemdSlotComponentConfig parsed;
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mSafeStopFreshnessProfile, "standard");
++  EXPECT_EQ(parsed.mSafeStopReadTimeoutMilliseconds, 250U);
++  config.mConfig->set("safeStopFreshnessProfile", "demo-5s");
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mSafeStopFreshnessProfile, "demo-5s");
++  EXPECT_EQ(parsed.mSafeStopReadTimeoutMilliseconds, 1000U);
++  EXPECT_EQ(config.mConfig->getValue<uint32_t>("safeStopReadTimeoutMilliseconds"), 250U);
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mSafeStopReadTimeoutMilliseconds, 1000U);
++  config.mConfig->set("safeStopReadTimeoutMilliseconds", 1000);
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++  config.mConfig->set("safeStopReadTimeoutMilliseconds", 250);
++  config.mConfig->set("safeStopFreshnessProfile", "unlimited");
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, FactoryDemoInputsRespectPersistentRole) {
++  auto config = CreateConfig();
++  SystemdSlotComponentConfig parsed;
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mVehicleState.mCACredential,
++            "/run/credentials/aos-sm.service/viss-update-ca");
++  config.mConfig->set("demoLocalSourceInputs", true);
++  config.mConfig->set("safeStopFreshnessProfile", "demo-5s");
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mSafeStopFreshnessProfile, "standard");
++  EXPECT_EQ(parsed.mSafeStopReadTimeoutMilliseconds, 250U);
++  const auto inputs = mWorkingDir / "demo-inputs";
++  const auto mode = std::filesystem::perms::owner_read |
++                    std::filesystem::perms::owner_write;
++  EXPECT_EQ(parsed.mVehicleState.mCACredential, inputs / "viss-update-ca");
++  EXPECT_EQ(parsed.mVehicleState.mBindingCredential, inputs / "viss-update-binding");
++  WriteFile(inputs / "role", "test\n", mode);
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mSafeStopFreshnessProfile, "demo-5s");
++  EXPECT_EQ(parsed.mSafeStopReadTimeoutMilliseconds, 1000U);
++  WriteFile(inputs / "role", "production\n", mode);
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mSafeStopFreshnessProfile, "standard");
++  EXPECT_EQ(parsed.mSafeStopReadTimeoutMilliseconds, 250U);
++  WriteFile(inputs / "role", "unknown\n", mode);
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++  std::filesystem::remove(inputs / "role");
++  std::filesystem::create_symlink("viss-update-binding", inputs / "role");
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, MainlineInitHookCannotInstallOrActivate) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  EXPECT_CALL(mProfile, StopProvider()).Times(0);
++  EXPECT_CALL(mProfile, StartProvider()).Times(0);
++  EXPECT_CALL(mProfile, OfflineSelfTest(_)).Times(0);
++  EXPECT_CALL(mStatusReceiver, OnInstancesStatusesReceived(_)).Times(0);
++  InstanceInfo stored;
++  stored.mItemID = cComponentType;
++  stored.mVersion = "99.0.0";
++  stored.mType = UpdateItemTypeEnum::eComponent;
++  const Array<InstanceInfo> instances(&stored, 1);
++  EXPECT_TRUE(runtime->InitInstances(instances).IsNone());
++  EXPECT_TRUE(runtime->InitInstances(instances).IsNone());
++  EXPECT_TRUE(runtime->InitInstances({}).IsNone());
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/installed.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, StartsWithAnEmptyPersistentStore) {
++  InstanceStatus factoryStatus;
++  EXPECT_CALL(mStatusReceiver, OnInstancesStatusesReceived(_))
++      .WillOnce(Invoke([&factoryStatus](const Array<InstanceStatus> &statuses) {
++        EXPECT_EQ(statuses.Size(), 1U);
++        factoryStatus = statuses[0];
++        return ErrorEnum::eNone;
++      }));
++
++  auto runtime = StartEmptyRuntime(CreateConfig());
++
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  EXPECT_EQ(info.mRuntimeType, String(cComponentType));
++  EXPECT_EQ(info.mArchInfo.mArchitecture, String("arm64"));
++  EXPECT_EQ(info.mMaxInstances, 1U);
++  EXPECT_TRUE(std::filesystem::is_directory(mWorkingDir / "slots"));
++  EXPECT_TRUE(std::filesystem::is_directory(mWorkingDir / "state"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_EQ(factoryStatus.mItemID, String(cComponentType));
++  EXPECT_EQ(factoryStatus.mSubjectID, String("aos-vm-main"));
++  EXPECT_EQ(factoryStatus.mVersion, String("0.0.0"));
++  EXPECT_EQ(factoryStatus.mRuntimeID, info.mRuntimeID);
++  EXPECT_EQ(factoryStatus.mState, InstanceStateEnum::eActive);
++  EXPECT_EQ(factoryStatus.mType, UpdateItemTypeEnum::eComponent);
++  EXPECT_TRUE(factoryStatus.mPreinstalled);
++
++  InstanceInfo factoryHandshake;
++  static_cast<InstanceIdent &>(factoryHandshake) =
++      static_cast<const InstanceIdent &>(factoryStatus);
++  factoryHandshake.mVersion = factoryStatus.mVersion;
++  factoryHandshake.mManifestDigest = factoryStatus.mManifestDigest;
++  factoryHandshake.mRuntimeID = factoryStatus.mRuntimeID;
++  factoryHandshake.mPreinstalled = factoryStatus.mPreinstalled;
++  InstanceStatus handshakeStatus;
++  ASSERT_TRUE(runtime->StartInstance(factoryHandshake, handshakeStatus).IsNone());
++  EXPECT_EQ(handshakeStatus.mState, InstanceStateEnum::eActive);
++  EXPECT_TRUE(handshakeStatus.mPreinstalled);
++  EXPECT_FALSE(
++      std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++  EXPECT_FALSE(
++      std::filesystem::exists(mWorkingDir / "state/installed.json"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_TRUE(runtime->Reboot().Is(ErrorEnum::eNotSupported));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       FactoryPlaceholderDoesNotConflictWithResumedFirstInstall) {
++  ScriptedVehicleStateProvider unavailable;
++  unavailable.SetUnsafeRange(1);
++  auto runtime = StartRuntime(CreateConfig(), unavailable);
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto candidate = CreateInstance(info, "7.0.0", "sha256:factory-wait");
++  ExpectPayload(candidate, CreatePayload("factory-wait", "7.0.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++  WaitForReads(unavailable, 2);
++  ASSERT_TRUE(runtime->Stop().IsNone());
++  runtime.reset();
++
++  ScriptedVehicleStateProvider resumed;
++  resumed.SetUnsafeRange(1);
++  runtime = StartRuntime(CreateConfig(), resumed);
++  WaitForReads(resumed, 2);
++  auto factory = CreateInstance(info, "0.0.0", "");
++  factory.mPreinstalled = true;
++  ASSERT_TRUE(runtime->StartInstance(factory, status).IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActive);
++  EXPECT_TRUE(status.mPreinstalled);
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++
++  const auto competing = CreateInstance(info, "8.0.0", "sha256:competing");
++  EXPECT_TRUE(runtime->StartInstance(competing, status).Is(ErrorEnum::eWrongState));
++  EXPECT_EQ(status.mState, InstanceStateEnum::eFailed);
++  EXPECT_EQ(status.mVersion, String("8.0.0"));
++  EXPECT_FALSE(status.mError.IsNone());
++  // A terminal error for a different request does not cancel the first one.
++  ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++
++  std::atomic_bool retired{};
++  EXPECT_CALL(mStatusReceiver, OnInstancesStatusesReceived(_))
++      .WillRepeatedly(Invoke([&retired](const Array<InstanceStatus> &statuses) {
++        for (const auto &item : statuses) {
++          if (item.mPreinstalled && item.mVersion == String("0.0.0") &&
++              item.mState == InstanceStateEnum::eInactive) {
++            retired = true;
++          }
++        }
++        return ErrorEnum::eNone;
++      }));
++  resumed.SetUnsafeRange(0);
++  WaitForTransactionCompletion();
++  ASSERT_TRUE(runtime->Stop().IsNone());
++  EXPECT_TRUE(retired);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       FactoryPlaceholderIsInactiveAfterInstalledRecovery) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto candidate = CreateInstance(info, "8.0.0", "sha256:factory-installed");
++  ExpectPayload(candidate, CreatePayload("factory-installed", "8.0.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++  WaitForTransactionCompletion();
++  ASSERT_TRUE(runtime->Stop().IsNone());
++  runtime.reset();
++
++  runtime = StartEmptyRuntime(CreateConfig());
++  auto factory = CreateInstance(info, "0.0.0", "");
++  factory.mPreinstalled = true;
++  ASSERT_TRUE(runtime->StartInstance(factory, status).IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eInactive);
++  EXPECT_TRUE(status.mPreinstalled);
++  EXPECT_TRUE(status.mError.IsNone());
++  ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActive);
++  EXPECT_EQ(status.mVersion, String("8.0.0"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       WaitingIsNonDestructiveAndCandidateRetriesAreDeterministic) {
++  ScriptedVehicleStateProvider vehicleState;
++  vehicleState.SetFixedFrame(true);
++  auto runtime = StartRuntime(CreateConfig(), vehicleState);
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto candidate =
++      CreateInstance(info, "0.2.0", "sha256:waiting-release020");
++  ExpectPayload(candidate, CreatePayload("waiting020", "0.2.0"));
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(0);
++  EXPECT_CALL(mProfile, StopProvider()).Times(0);
++  EXPECT_CALL(mProfile, StartProvider()).Times(0);
++
++  InstanceStatus status;
++  const auto startError = runtime->StartInstance(candidate, status);
++  ASSERT_TRUE(startError.IsNone()) << tests::utils::ErrorToStr(startError);
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++  WaitForReads(vehicleState, 2);
++  EXPECT_TRUE(
++      std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++
++  ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++
++  const auto different =
++      CreateInstance(info, "0.3.0", "sha256:different-while-waiting");
++  EXPECT_TRUE(runtime->StartInstance(different, status)
++                  .Is(ErrorEnum::eWrongState));
++  ASSERT_TRUE(runtime->Stop().IsNone());
++  EXPECT_TRUE(
++      std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       MissingVehicleStateCredentialsKeepPlatformUpdateWaitingAndNonDestructive) {
++  MissingCredentialVehicleStateProvider vehicleState;
++  auto runtime = StartRuntime(CreateConfig(), vehicleState);
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto candidate =
++      CreateInstance(info, "0.2.0", "sha256:missing-safe-stop-credentials");
++  ExpectPayload(candidate,
++                CreatePayload("missing-safe-stop-credentials", "0.2.0"));
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(0);
++  EXPECT_CALL(mProfile, StopProvider()).Times(0);
++  EXPECT_CALL(mProfile, StartProvider()).Times(0);
++  EXPECT_CALL(mProfile, CheckHealth()).Times(0);
++
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++  WaitForReads(vehicleState, 1);
++  EXPECT_TRUE(
++      std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_FALSE(
++      std::filesystem::exists(mWorkingDir / "state/installed.json"));
++  ASSERT_TRUE(runtime->Stop().IsNone());
++  EXPECT_TRUE(vehicleState.Canceled());
++  EXPECT_TRUE(
++      std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       SafeStopLossBeforeApplyReturnsToWaitingThenInstalls) {
++  ScriptedVehicleStateProvider vehicleState;
++  vehicleState.SetUnsafeRange(13, 13);
++  auto runtime = StartRuntime(CreateConfig(), vehicleState);
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto candidate =
++      CreateInstance(info, "0.2.0", "sha256:pre-apply-loss");
++  ExpectPayload(candidate, CreatePayload("pre-apply-loss", "0.2.0"));
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(1);
++
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++  WaitForTransactionCompletion();
++  EXPECT_GE(vehicleState.Reads(), 29U);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       SafeStopLossAfterPreviousStopRollsBackReplacement) {
++  auto initial = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(initial->GetRuntimeInfo(info).IsNone());
++  const auto previous =
++      CreateInstance(info, "0.2.0", "sha256:loss-previous");
++  ExpectPayload(previous, CreatePayload("loss-previous", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(initial->StartInstance(previous, status).IsNone());
++  WaitForTransactionCompletion();
++  ASSERT_TRUE(initial->Stop().IsNone());
++  initial.reset();
++
++  ScriptedVehicleStateProvider vehicleState;
++  vehicleState.SetUnsafeRange(15, 15);
++  auto runtime = StartRuntime(CreateConfig(), vehicleState);
++  const auto candidate =
++      CreateInstance(info, "0.3.0", "sha256:loss-candidate");
++  ExpectPayload(candidate, CreatePayload("loss-candidate", "0.3.0"));
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(2);
++  EXPECT_CALL(mProfile, StopProvider()).Times(2);
++  EXPECT_CALL(mProfile, StartProvider()).Times(1);
++
++  ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++  WaitForTransactionCompletion();
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir /
++                                      "state/last-failure.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       RestartWhileWaitingDiscardsSamplesAndCollectsANewWindow) {
++  ScriptedVehicleStateProvider unavailable;
++  unavailable.SetUnsafeRange(1);
++  auto waiting = StartRuntime(CreateConfig(), unavailable);
++  RuntimeInfo info;
++  ASSERT_TRUE(waiting->GetRuntimeInfo(info).IsNone());
++  const auto candidate =
++      CreateInstance(info, "0.2.0", "sha256:restart-waiting");
++  ExpectPayload(candidate, CreatePayload("restart-waiting", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(waiting->StartInstance(candidate, status).IsNone());
++  WaitForReads(unavailable, 2);
++  ASSERT_TRUE(waiting->Stop().IsNone());
++  waiting.reset();
++
++  auto recovered = StartEmptyRuntime(CreateConfig());
++  WaitForTransactionCompletion();
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
++class SystemdSlotComponentWaitingRecoveryTest
++    : public SystemdSlotComponentRuntimeTest,
++      public WithParamInterface<bool> {};
++
++TEST_P(SystemdSlotComponentWaitingRecoveryTest,
++       ColdBootStartsInactiveCommittedPrevious) {
++  QueuePreviousForRestart(GetParam());
++  const auto installed = StateText("installed.json");
++  const auto transaction = StateText("transaction.json");
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(0);
++  EXPECT_CALL(mProfile, StopProvider()).Times(0);
++  {
++    InSequence sequence;
++    EXPECT_CALL(mProfile, CheckHealth()).WillOnce(Return(ErrorEnum::eFailed));
++    EXPECT_CALL(mProfile, StartProvider()).WillOnce(Return(ErrorEnum::eNone));
++    EXPECT_CALL(mProfile, CheckHealth()).WillOnce(Return(ErrorEnum::eNone));
++  }
++  ScriptedVehicleStateProvider unsafe;
++  unsafe.SetUnsafeRange(1);
++  auto recovered = StartRuntime(CreateConfig(), unsafe);
++  WaitForReads(unsafe, 2);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++  EXPECT_EQ(StateText("installed.json"), installed);
++  EXPECT_EQ(StateText("transaction.json"), transaction);
++  ASSERT_TRUE(recovered->Stop().IsNone());
++}
++
++TEST_P(SystemdSlotComponentWaitingRecoveryTest,
++       HealthyPreviousDoesNotRestart) {
++  QueuePreviousForRestart(GetParam());
++  const auto transaction = StateText("transaction.json");
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(0);
++  EXPECT_CALL(mProfile, StopProvider()).Times(0);
++  EXPECT_CALL(mProfile, StartProvider()).Times(0);
++  EXPECT_CALL(mProfile, CheckHealth()).WillOnce(Return(ErrorEnum::eNone));
++  ScriptedVehicleStateProvider unsafe;
++  unsafe.SetUnsafeRange(1);
++  auto recovered = StartRuntime(CreateConfig(), unsafe);
++  WaitForReads(unsafe, 2);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++  EXPECT_EQ(StateText("transaction.json"), transaction);
++  ASSERT_TRUE(recovered->Stop().IsNone());
++}
++
++TEST_P(SystemdSlotComponentWaitingRecoveryTest,
++       StartFailurePreservesWaitingState) {
++  QueuePreviousForRestart(GetParam());
++  const auto installed = StateText("installed.json");
++  const auto transaction = StateText("transaction.json");
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(0);
++  EXPECT_CALL(mProfile, StopProvider()).Times(0);
++  {
++    InSequence sequence;
++    EXPECT_CALL(mProfile, CheckHealth()).WillOnce(Return(ErrorEnum::eFailed));
++    EXPECT_CALL(mProfile, StartProvider()).WillOnce(Return(ErrorEnum::eFailed));
++  }
++  ScriptedVehicleStateProvider unsafe;
++  unsafe.SetUnsafeRange(1);
++  SystemdSlotComponentRuntime recovered(&mProfile, &unsafe);
++  ASSERT_TRUE(Init(recovered, CreateConfig()).IsNone());
++  EXPECT_FALSE(recovered.Start().IsNone());
++  EXPECT_EQ(unsafe.Reads(), 0U);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++  EXPECT_EQ(StateText("installed.json"), installed);
++  EXPECT_EQ(StateText("transaction.json"), transaction);
++}
++
++TEST_P(SystemdSlotComponentWaitingRecoveryTest,
++       HealthRecheckFailurePreservesWaitingState) {
++  QueuePreviousForRestart(GetParam());
++  const auto installed = StateText("installed.json");
++  const auto transaction = StateText("transaction.json");
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(0);
++  EXPECT_CALL(mProfile, StopProvider()).Times(0);
++  {
++    InSequence sequence;
++    EXPECT_CALL(mProfile, CheckHealth()).WillOnce(Return(ErrorEnum::eFailed));
++    EXPECT_CALL(mProfile, StartProvider()).WillOnce(Return(ErrorEnum::eNone));
++    EXPECT_CALL(mProfile, CheckHealth()).WillOnce(Return(ErrorEnum::eFailed));
++  }
++  ScriptedVehicleStateProvider unsafe;
++  unsafe.SetUnsafeRange(1);
++  SystemdSlotComponentRuntime recovered(&mProfile, &unsafe);
++  ASSERT_TRUE(Init(recovered, CreateConfig()).IsNone());
++  EXPECT_FALSE(recovered.Start().IsNone());
++  EXPECT_EQ(unsafe.Reads(), 0U);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++  EXPECT_EQ(StateText("installed.json"), installed);
++  EXPECT_EQ(StateText("transaction.json"), transaction);
++}
++
++TEST_P(SystemdSlotComponentWaitingRecoveryTest, MissingActiveIsNotRecreated) {
++  QueuePreviousForRestart(GetParam());
++  const auto installed = StateText("installed.json");
++  const auto transaction = StateText("transaction.json");
++  std::filesystem::remove(mWorkingDir / "active");
++  EXPECT_CALL(mProfile, StartProvider()).Times(0);
++  EXPECT_CALL(mProfile, CheckHealth()).Times(0);
++  ScriptedVehicleStateProvider unsafe;
++  SystemdSlotComponentRuntime recovered(&mProfile, &unsafe);
++  ASSERT_TRUE(Init(recovered, CreateConfig()).IsNone());
++  EXPECT_FALSE(recovered.Start().IsNone());
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_EQ(StateText("installed.json"), installed);
++  EXPECT_EQ(StateText("transaction.json"), transaction);
++}
++
++INSTANTIATE_TEST_SUITE_P(QueuedRemoveAndReplace,
++                        SystemdSlotComponentWaitingRecoveryTest, Bool());
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       IntentionallyStoppedPreviousRemainsStopped) {
++  QueuePreviousForRestart(false, true);
++  const auto stopped = StateText("stopped.json");
++  const auto transaction = StateText("transaction.json");
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(0);
++  EXPECT_CALL(mProfile, StopProvider()).Times(0);
++  EXPECT_CALL(mProfile, StartProvider()).Times(0);
++  EXPECT_CALL(mProfile, CheckHealth()).Times(0);
++  ScriptedVehicleStateProvider unsafe;
++  unsafe.SetUnsafeRange(1);
++  auto recovered = StartRuntime(CreateConfig(), unsafe);
++  WaitForReads(unsafe, 2);
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/installed.json"));
++  EXPECT_EQ(StateText("stopped.json"), stopped);
++  EXPECT_EQ(StateText("transaction.json"), transaction);
++  ASSERT_TRUE(recovered->Stop().IsNone());
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, InstallsFirstReleaseAtomically) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:release020");
++  const auto payload = CreatePayload("020", "0.2.0");
++  ExpectComponentPayload(instance, payload);
++  EXPECT_CALL(mProfile, StopProvider()).Times(0);
++
++  {
++    InSequence sequence;
++    EXPECT_CALL(mProfile, OfflineSelfTest(mWorkingDir / "slots/a"));
++    EXPECT_CALL(mProfile, MarkUnavailable());
++    EXPECT_CALL(mProfile, StartProvider());
++    EXPECT_CALL(mProfile, CheckHealth());
++  }
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  ASSERT_TRUE(err.IsNone()) << tests::utils::ErrorToStr(err);
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++  WaitForTransactionCompletion();
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++  EXPECT_TRUE(std::filesystem::is_regular_file(mWorkingDir /
++                                               "slots/a/.aos-instance.json"));
++  EXPECT_TRUE(
++      std::filesystem::is_regular_file(mWorkingDir / "state/installed.json"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       FailedCandidateRollsBackToPreviousRelease) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++
++  const auto first = CreateInstance(info, "0.2.0", "sha256:release020");
++  ExpectPayload(first, CreatePayload("020", "0.2.0"));
++  InstanceStatus firstStatus;
++  ASSERT_TRUE(runtime->StartInstance(first, firstStatus).IsNone());
++  WaitForTransactionCompletion();
++
++  const auto candidate = CreateInstance(info, "0.3.0", "sha256:release030");
++  ExpectPayload(candidate, CreatePayload("030", "0.3.0"));
++  EXPECT_CALL(mProfile, CheckHealth())
++      .WillOnce(Return(ErrorEnum::eFailed))
++      .WillOnce(Return(ErrorEnum::eNone));
++
++  InstanceStatus candidateStatus;
++  const auto err = runtime->StartInstance(candidate, candidateStatus);
++  EXPECT_TRUE(err.IsNone()) << tests::utils::ErrorToStr(err);
++  EXPECT_EQ(candidateStatus.mState, InstanceStateEnum::eActivating);
++  WaitForTransactionCompletion();
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "slots/b"));
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "state/last-failure.json"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       OfflineSelfTestFailureDoesNotSwitchFirstInstall) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:offlinefail");
++  ExpectPayload(instance, CreatePayload("offlinefail", "0.2.0"));
++  EXPECT_CALL(mProfile, OfflineSelfTest(mWorkingDir / "slots/a"))
++      .WillOnce(Return(ErrorEnum::eFailed));
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(0);
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eFailed)) << tests::utils::ErrorToStr(err);
++  EXPECT_EQ(status.mState, InstanceStateEnum::eFailed);
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/installed.json"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       FirstInstallHealthFailureLeavesNoActiveProvider) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:healthfail");
++  ExpectPayload(instance, CreatePayload("healthfail", "0.2.0"));
++  EXPECT_CALL(mProfile, CheckHealth()).WillOnce(Return(ErrorEnum::eFailed));
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.IsNone()) << tests::utils::ErrorToStr(err);
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++  WaitForTransactionCompletion();
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/installed.json"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "state/last-failure.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       CandidateStartFailureRestoresPreviousRelease) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto previous = CreateInstance(info, "0.2.0", "sha256:release020");
++  ExpectPayload(previous, CreatePayload("020", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(previous, status).IsNone());
++  WaitForTransactionCompletion();
++
++  const auto candidate = CreateInstance(info, "0.3.0", "sha256:startfail");
++  ExpectPayload(candidate, CreatePayload("startfail", "0.3.0"));
++  EXPECT_CALL(mProfile, StartProvider())
++      .WillOnce(Return(ErrorEnum::eFailed))
++      .WillOnce(Return(ErrorEnum::eNone));
++
++  const auto err = runtime->StartInstance(candidate, status);
++  EXPECT_TRUE(err.IsNone()) << tests::utils::ErrorToStr(err);
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++  WaitForTransactionCompletion();
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       UnavailableMarkFailureDoesNotDiscardRestoredRelease) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto previous = CreateInstance(info, "0.2.0", "sha256:release020");
++  ExpectPayload(previous, CreatePayload("020", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(previous, status).IsNone());
++  WaitForTransactionCompletion();
++
++  const auto candidate = CreateInstance(info, "0.3.0", "sha256:startfail");
++  ExpectPayload(candidate, CreatePayload("startfail", "0.3.0"));
++  EXPECT_CALL(mProfile, MarkUnavailable())
++      .WillOnce(Return(ErrorEnum::eNone))
++      .WillOnce(Return(ErrorEnum::eFailed));
++  EXPECT_CALL(mProfile, StartProvider())
++      .WillOnce(Return(ErrorEnum::eFailed))
++      .WillOnce(Return(ErrorEnum::eNone));
++
++  const auto err = runtime->StartInstance(candidate, status);
++  EXPECT_TRUE(err.IsNone()) << tests::utils::ErrorToStr(err);
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++  WaitForTransactionCompletion();
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "state/installed.json"));
++  EXPECT_TRUE(
++      std::filesystem::exists(mWorkingDir / "state/last-failure.json"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, UpdatesFromSlotAToSlotB) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++
++  const auto first = CreateInstance(info, "0.2.0", "sha256:release020");
++  ExpectPayload(first, CreatePayload("020", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(first, status).IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++  WaitForTransactionCompletion();
++
++  const auto second = CreateInstance(info, "0.3.0", "sha256:release030");
++  ExpectPayload(second, CreatePayload("030", "0.3.0"));
++  ASSERT_TRUE(runtime->StartInstance(second, status).IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActivating);
++  WaitForTransactionCompletion();
++  EXPECT_EQ(status.mVersion, String("0.3.0"));
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/b"));
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "slots/a"));
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "slots/b"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RepeatedDigestIsIdempotent) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:release020");
++  ExpectPayload(instance, CreatePayload("020", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(instance, status).IsNone());
++  WaitForTransactionCompletion();
++
++  EXPECT_CALL(mItemInfoProvider, GetBlobPath(_, _)).Times(0);
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(0);
++  ASSERT_TRUE(runtime->StartInstance(instance, status).IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eActive);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsMultiLayerManifest) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:multilayer");
++  EXPECT_CALL(mItemInfoProvider, GetBlobPath(_, _))
++      .WillOnce(Invoke([](const String &, String &path) {
++        return path.Assign("/tmp/provider-manifest.json");
++      }));
++  EXPECT_CALL(mOCISpec, LoadImageManifest(_, _))
++      .WillOnce(Invoke([](const String &, oci::ImageManifest &manifest) {
++        auto err = manifest.mLayers.EmplaceBack(oci::cMediaTypeLayerTarGZip,
++                                                "sha256:layer-one", 128);
++        if (!err.IsNone()) {
++          return err;
++        }
++        return manifest.mLayers.EmplaceBack(oci::cMediaTypeLayerTarGZip,
++                                            "sha256:layer-two", 128);
++      }));
++  EXPECT_CALL(mItemInfoProvider, GetLayerPath(_, _)).Times(0);
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsGroupWritablePayload) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:writable");
++  const auto payload = CreatePayload("writable", "0.2.0");
++  std::filesystem::permissions(payload / "config/provider.json",
++                               std::filesystem::perms::group_write,
++                               std::filesystem::perm_options::add);
++  ExpectPayload(instance, payload);
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsBootstrapOwnedMetadata) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:reserved");
++  const auto payload = CreatePayload("reserved", "0.2.0");
++  WriteFile(payload / ".aos-instance.json", "{}\n",
++            std::filesystem::perms::owner_read |
++                std::filesystem::perms::owner_write);
++  ExpectPayload(instance, payload);
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsSpecialPayloadFile) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:special");
++  const auto payload = CreatePayload("special", "0.2.0");
++  ASSERT_EQ(mkfifo((payload / "unexpected-fifo").c_str(), 0644), 0);
++  ExpectPayload(instance, payload);
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsUnexpectedExecutable) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:extraexec");
++  const auto payload = CreatePayload("extraexec", "0.2.0");
++  WriteFile(payload / "bin/unexpected", "#!/bin/sh\nexit 0\n",
++            std::filesystem::perms::owner_read |
++                std::filesystem::perms::owner_write |
++                std::filesystem::perms::owner_exec);
++  ExpectPayload(instance, payload);
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsControlCharacterInPath) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:controlpath");
++  const auto payload = CreatePayload("controlpath", "0.2.0");
++  WriteFile(payload / "bad\nname", "bad\n",
++            std::filesystem::perms::owner_read |
++                std::filesystem::perms::owner_write);
++  ExpectPayload(instance, payload);
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsUnsafePayloadSymlink) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:unsafe");
++  const auto payload = CreatePayload("unsafe", "0.2.0");
++  std::filesystem::create_symlink("/etc/passwd", payload / "escape");
++  ExpectPayload(instance, payload);
++
++  EXPECT_CALL(mProfile, OfflineSelfTest(_)).Times(0);
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, AcceptsAarch64PayloadOnArm64) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  ASSERT_EQ(info.mArchInfo.mArchitecture, String("arm64"));
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:aarch64");
++  ExpectComponentPayload(instance, CreatePayload("aarch64", "0.2.0", "aarch64"));
++  {
++    InSequence sequence;
++    EXPECT_CALL(mProfile, OfflineSelfTest(mWorkingDir / "slots/a"));
++    EXPECT_CALL(mProfile, MarkUnavailable());
++    EXPECT_CALL(mProfile, StartProvider());
++    EXPECT_CALL(mProfile, CheckHealth());
++  }
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  ASSERT_TRUE(err.IsNone()) << tests::utils::ErrorToStr(err);
++  WaitForTransactionCompletion();
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsWrongArchitecture) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:wrongarch");
++  ExpectPayload(instance, CreatePayload("wrongarch", "0.2.0", "amd64"));
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsInsufficientStorageReserve) {
++  constexpr uint64_t cImpossibleReserve =
++      16ULL * 1024ULL * 1024ULL * 1024ULL * 1024ULL;
++  auto runtime = StartEmptyRuntime(CreateConfig(cImpossibleReserve));
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:nospace");
++  ExpectPayload(instance, CreatePayload("nospace", "0.2.0"));
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eNoMemory)) << tests::utils::ErrorToStr(err);
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsOversizedManifestLayer) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:oversized");
++  EXPECT_CALL(mItemInfoProvider, GetBlobPath(_, _))
++      .WillOnce(Invoke([](const String &, String &path) {
++        return path.Assign("/tmp/provider-manifest.json");
++      }));
++  EXPECT_CALL(mOCISpec, LoadImageManifest(_, _))
++      .WillOnce(Invoke([](const String &, oci::ImageManifest &manifest) {
++        manifest.mSchemaVersion = oci::cSchemaVersion;
++        return manifest.mLayers.EmplaceBack(
++            imagemanager::cProviderLayerMediaType, "sha256:provider-layer",
++            2 * 1024 * 1024);
++      }));
++  EXPECT_CALL(mItemInfoProvider, GetLayerPath(_, _)).Times(0);
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsDowngradeWithoutSwitching) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto current = CreateInstance(info, "0.3.0", "sha256:release030");
++  ExpectPayload(current, CreatePayload("030", "0.3.0"));
++  InstanceStatus currentStatus;
++  ASSERT_TRUE(runtime->StartInstance(current, currentStatus).IsNone());
++  WaitForTransactionCompletion();
++
++  const auto downgrade = CreateInstance(info, "0.2.0", "sha256:release020");
++  EXPECT_CALL(mItemInfoProvider, GetBlobPath(_, _)).Times(0);
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(downgrade, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, RejectsSameVersionWithDifferentDigest) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto current = CreateInstance(info, "0.2.0", "sha256:release020");
++  ExpectPayload(current, CreatePayload("020", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(current, status).IsNone());
++  WaitForTransactionCompletion();
++
++  const auto ambiguous = CreateInstance(info, "0.2.0", "sha256:different020");
++  EXPECT_CALL(mItemInfoProvider, GetBlobPath(_, _)).Times(0);
++  const auto err = runtime->StartInstance(ambiguous, status);
++  EXPECT_TRUE(err.Is(ErrorEnum::eInvalidArgument))
++      << tests::utils::ErrorToStr(err);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, StopMakesTheComponentUnavailable) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:release020");
++  ExpectPayload(instance, CreatePayload("020", "0.2.0"));
++  InstanceStatus active;
++  ASSERT_TRUE(runtime->StartInstance(instance, active).IsNone());
++  WaitForTransactionCompletion();
++
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(1);
++  EXPECT_CALL(mProfile, StopProvider()).Times(1);
++  InstanceStatus stopped;
++  ASSERT_TRUE(runtime->StopInstance(instance, stopped).IsNone());
++  EXPECT_EQ(stopped.mState, InstanceStateEnum::eInactive);
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/installed.json"));
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "state/stopped.json"));
++}
++
++class SystemdSlotComponentStopStartTest
++    : public SystemdSlotComponentRuntimeTest,
++      public WithParamInterface<std::tuple<bool, bool>> {};
++
++TEST_P(SystemdSlotComponentStopStartTest,
++       NativeCompletionBarrierPreservesRollbackAcrossRestart) {
++  const auto [restart, failHealth] = GetParam();
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto previous = CreateInstance(info, "0.2.0", "sha256:stop-start-old");
++  ExpectPayload(previous, CreatePayload("stop-start-old", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(previous, status).IsNone());
++  WaitForTransactionCompletion();
++  ASSERT_TRUE(runtime->Stop().IsNone());
++  runtime.reset();
++
++  ScriptedVehicleStateProvider source;
++  source.SetUnsafeRange(1);
++  runtime = StartRuntime(CreateConfig(), source);
++  auto stop = std::async(std::launch::async, [&]() {
++    return runtime->StopInstance(previous, status);
++  });
++  WaitForReads(source, 2);
++  EXPECT_EQ(stop.wait_for(std::chrono::milliseconds{5}),
++            std::future_status::timeout);
++  // Status remains available: the completion barrier must not own mMutex.
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "active"));
++  source.SetUnsafeRange(0);
++  ASSERT_EQ(stop.wait_for(std::chrono::seconds{2}), std::future_status::ready);
++  ASSERT_TRUE(stop.get().IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eInactive);
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++
++  if (restart) {
++    ASSERT_TRUE(runtime->Stop().IsNone());
++    runtime.reset();
++    EXPECT_CALL(mProfile, StartProvider()).Times(0);
++    runtime = StartEmptyRuntime(CreateConfig());
++    EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++    Mock::VerifyAndClearExpectations(&mProfile);
++  }
++
++  const auto candidate = CreateInstance(info, "0.3.0", "sha256:stop-start-new");
++  ExpectPayload(candidate, CreatePayload("stop-start-new", "0.3.0"));
++  if (failHealth) {
++    EXPECT_CALL(mProfile, CheckHealth())
++        .WillOnce(Return(ErrorEnum::eFailed))
++        .WillOnce(Return(ErrorEnum::eNone));
++  }
++  // No wait/retry between successful native StopInstance and StartInstance.
++  ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++  WaitForTransactionCompletion();
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path(failHealth ? "slots/a" : "slots/b"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/stopped.json"));
++  ASSERT_TRUE(runtime->Stop().IsNone());
++}
++
++INSTANTIATE_TEST_SUITE_P(NativeStopStart, SystemdSlotComponentStopStartTest,
++                        Combine(Bool(), Bool()));
++
++TEST_F(SystemdSlotComponentRuntimeTest, StopCancellationNeverReturnsSuccess) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto previous = CreateInstance(info, "0.2.0", "sha256:stop-cancel");
++  ExpectPayload(previous, CreatePayload("stop-cancel", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(previous, status).IsNone());
++  WaitForTransactionCompletion();
++  ASSERT_TRUE(runtime->Stop().IsNone());
++  runtime.reset();
++  ScriptedVehicleStateProvider source;
++  source.SetUnsafeRange(1);
++  runtime = StartRuntime(CreateConfig(), source);
++  auto stop = std::async(std::launch::async, [&]() {
++    return runtime->StopInstance(previous, status);
++  });
++  WaitForReads(source, 2);
++  ASSERT_TRUE(runtime->Stop().IsNone());
++  ASSERT_EQ(stop.wait_for(std::chrono::seconds{2}), std::future_status::ready);
++  EXPECT_FALSE(stop.get().IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eFailed);
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "state/installed.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, StopMissingComponentIsIdempotent) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:release020");
++
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StopInstance(instance, status).IsNone());
++  EXPECT_EQ(status.mState, InstanceStateEnum::eInactive);
++  EXPECT_TRUE(status.mError.IsNone());
++}
++
++class SystemdSlotComponentRecoveryTest
++    : public SystemdSlotComponentRuntimeTest,
++      public WithParamInterface<const char *> {};
++
++TEST_P(SystemdSlotComponentRecoveryTest,
++       RestoresPreviousReleaseAtEveryDurableBoundary) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto previous = CreateInstance(info, "0.2.0", "sha256:release020");
++  ExpectPayload(previous, CreatePayload("020", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(previous, status).IsNone());
++  WaitForTransactionCompletion();
++  ASSERT_TRUE(runtime->Stop().IsNone());
++
++  const auto candidate = CreateInstance(info, "0.3.0", "sha256:release030");
++  WriteInterruptedTransaction(GetParam(), candidate, previous);
++  if (std::string(GetParam()) == "switched" ||
++      std::string(GetParam()) == "candidate-started") {
++    std::filesystem::remove(mWorkingDir / "active");
++    std::filesystem::create_symlink("slots/b", mWorkingDir / "active");
++  }
++
++  auto recovered = std::make_unique<SystemdSlotComponentRuntime>(
++      &mProfile, &mVehicleState);
++  ASSERT_TRUE(Init(*recovered, CreateConfig()).IsNone());
++  const auto err = recovered->Start();
++  ASSERT_TRUE(err.IsNone()) << tests::utils::ErrorToStr(err);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++
++  std::ifstream installed(mWorkingDir / "state/installed.json");
++  ASSERT_TRUE(installed.is_open());
++  const std::string installedContent(
++      (std::istreambuf_iterator<char>(installed)),
++      std::istreambuf_iterator<char>());
++  EXPECT_THAT(installedContent, HasSubstr("0.2.0"));
++  EXPECT_THAT(installedContent, Not(HasSubstr("0.3.0")));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       ClearsStaleTransactionAfterCommittedCandidate) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto previous = CreateInstance(info, "0.2.0", "sha256:release020");
++  ExpectPayload(previous, CreatePayload("020", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(previous, status).IsNone());
++  WaitForTransactionCompletion();
++  const auto candidate = CreateInstance(info, "0.3.0", "sha256:release030");
++  ExpectPayload(candidate, CreatePayload("030", "0.3.0"));
++  ASSERT_TRUE(runtime->StartInstance(candidate, status).IsNone());
++  WaitForTransactionCompletion();
++  ASSERT_TRUE(runtime->Stop().IsNone());
++
++  WriteInterruptedTransaction("candidate-started", candidate, previous);
++  auto recovered = std::make_unique<SystemdSlotComponentRuntime>(
++      &mProfile, &mVehicleState);
++  ASSERT_TRUE(Init(*recovered, CreateConfig()).IsNone());
++  const auto err = recovered->Start();
++  ASSERT_TRUE(err.IsNone()) << tests::utils::ErrorToStr(err);
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/b"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       FailedPreviousHealthLeavesComponentFailSafe) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto previous = CreateInstance(info, "0.2.0", "sha256:release020");
++  ExpectPayload(previous, CreatePayload("020", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(previous, status).IsNone());
++  WaitForTransactionCompletion();
++  ASSERT_TRUE(runtime->Stop().IsNone());
++
++  const auto candidate = CreateInstance(info, "0.3.0", "sha256:release030");
++  WriteInterruptedTransaction("switched", candidate, previous);
++  std::filesystem::remove(mWorkingDir / "active");
++  std::filesystem::create_symlink("slots/b", mWorkingDir / "active");
++  EXPECT_CALL(mProfile, CheckHealth()).WillOnce(Return(ErrorEnum::eFailed));
++
++  auto recovered = std::make_unique<SystemdSlotComponentRuntime>(
++      &mProfile, &mVehicleState);
++  ASSERT_TRUE(Init(*recovered, CreateConfig()).IsNone());
++  const auto err = recovered->Start();
++  EXPECT_TRUE(err.Is(ErrorEnum::eFailed)) << tests::utils::ErrorToStr(err);
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "state/installed.json"));
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "state/last-failure.json"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest,
++       CorruptedTransactionStateStopsProviderAndRemovesActiveSelection) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  const auto installed = CreateInstance(info, "0.2.0", "sha256:release020");
++  ExpectPayload(installed, CreatePayload("020", "0.2.0"));
++  InstanceStatus status;
++  ASSERT_TRUE(runtime->StartInstance(installed, status).IsNone());
++  WaitForTransactionCompletion();
++  ASSERT_TRUE(runtime->Stop().IsNone());
++
++  WriteFile(mWorkingDir / "state/transaction.json", "{not-json\n",
++            std::filesystem::perms::owner_read |
++                std::filesystem::perms::owner_write);
++  EXPECT_CALL(mProfile, MarkUnavailable()).Times(1);
++  EXPECT_CALL(mProfile, StopProvider()).Times(1);
++
++  auto recovered = std::make_unique<SystemdSlotComponentRuntime>(
++      &mProfile, &mVehicleState);
++  ASSERT_TRUE(Init(*recovered, CreateConfig()).IsNone());
++  const auto error = recovered->Start();
++  EXPECT_FALSE(error.IsNone());
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++  EXPECT_TRUE(std::filesystem::exists(mWorkingDir / "state/installed.json"));
++  EXPECT_TRUE(
++      std::filesystem::exists(mWorkingDir / "state/transaction.json"));
++}
++
++INSTANTIATE_TEST_SUITE_P(AllTransactionPhases, SystemdSlotComponentRecoveryTest,
++                         Values("prepared", "unavailable", "previous-stopped",
++                                "switched", "candidate-started"));
++
++} // namespace aos::sm::launcher

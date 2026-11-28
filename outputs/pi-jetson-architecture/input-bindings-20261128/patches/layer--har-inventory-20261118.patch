@@ -1,0 +1,262 @@
+diff --git a/aos-servicemanager-git/src/sm/launcher/har-inventory.hpp b/aos-servicemanager-git/src/sm/launcher/har-inventory.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..b0e062f46e1b5d13aeb7651b9d6cdee774e93f02
+--- /dev/null
++++ b/aos-servicemanager-git/src/sm/launcher/har-inventory.hpp
+@@ -0,0 +1,112 @@
++/*
++ * Copyright (C) 2026 EPAM Systems, Inc.
++ *
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#ifndef SDV_HAR_INVENTORY_RUNTIME_HPP
++#define SDV_HAR_INVENTORY_RUNTIME_HPP
++
++#include <memory>
++
++#include <core/common/iamclient/itf/currentnodeinfoprovider.hpp>
++#include <core/common/tools/logger.hpp>
++#include <core/sm/launcher/itf/instancestatusreceiver.hpp>
++#include <core/sm/launcher/itf/runtime.hpp>
++#include <sm/launcher/runtimes/config.hpp>
++#include <sm/launcher/runtimes/utils/utils.hpp>
++
++namespace aos::sm::launcher {
++
++inline constexpr auto cRuntimeHarInventory = "har-inventory";
++inline constexpr auto cHarComponent = "har";
++inline constexpr auto cHarPackage = "com.google.display_safety.har";
++inline constexpr auto cHarVersion = "1.0.0";
++
++/** Reports the HAR v1 present in the sealed cockpit activation. */
++class HarInventoryRuntime final : public RuntimeItf {
++public:
++    Error Init(const RuntimeConfig& config, iamclient::CurrentNodeInfoProviderItf& provider,
++        InstanceStatusReceiverItf& receiver)
++    {
++        if (!config.isComponent || config.mType != cHarComponent) {
++            return Error(ErrorEnum::eInvalidArgument, "invalid HAR inventory type");
++        }
++
++        auto node = std::make_unique<NodeInfo>();
++        if (auto err = provider.GetCurrentNodeInfo(*node); !err.IsNone()) {
++            return err;
++        }
++        if (auto err = utils::CreateRuntimeInfo(config.mType, *node, 1, mRuntimeInfo); !err.IsNone()) {
++            return err;
++        }
++
++        mReceiver = &receiver;
++        mBaseline.mItemID = cHarComponent;
++        mBaseline.mSubjectID = node->mNodeType;
++        mBaseline.mNodeID = node->mNodeID;
++        mBaseline.mRuntimeID = mRuntimeInfo.mRuntimeID;
++        mBaseline.mType = UpdateItemTypeEnum::eComponent;
++        mBaseline.mInstance = 0;
++        mBaseline.mPreinstalled = true;
++        mBaseline.mVersion = cHarVersion;
++        mBaseline.mState = InstanceStateEnum::eActive;
++
++        // The stage verifier binds this manifest to the retained guest disk.
++        mVerified = config.mConfig && config.mConfig->optValue<std::string>("package", "") == cHarPackage
++            && config.mConfig->optValue<std::string>("version", "") == cHarVersion
++            && config.mConfig->optValue<int>("versionCode", 0) == 1;
++        return ErrorEnum::eNone;
++    }
++
++    Error Start() override
++    {
++        if (!mVerified) {
++            LOG_WRN() << "HAR inventory has no verified baseline";
++            return ErrorEnum::eNone;
++        }
++        return mReceiver->OnInstancesStatusesReceived(Array<InstanceStatus> {&mBaseline, 1});
++    }
++
++    Error Stop() override { return ErrorEnum::eNone; }
++    Error InitInstances(const Array<InstanceInfo>&) override { return ErrorEnum::eNone; }
++
++    Error GetRuntimeInfo(RuntimeInfo& info) const override
++    {
++        info = mRuntimeInfo;
++        return ErrorEnum::eNone;
++    }
++
++    Error StartInstance(const InstanceInfo& instance, InstanceStatus& status) override
++    {
++        if (mVerified && instance.mPreinstalled && instance.mManifestDigest.IsEmpty()
++            && static_cast<const InstanceIdent&>(mBaseline) == static_cast<const InstanceIdent&>(instance)
++            && instance.mRuntimeID == mBaseline.mRuntimeID && instance.mVersion == mBaseline.mVersion) {
++            status = mBaseline;
++            return ErrorEnum::eNone;
++        }
++        return Unsupported();
++    }
++
++    Error StopInstance(const InstanceIdent&, InstanceStatus&) override { return Unsupported(); }
++    Error Reboot() override { return Unsupported(); }
++    Error GetInstanceMonitoringData(const InstanceIdent&, monitoring::InstanceMonitoringData&) override
++    {
++        return Unsupported();
++    }
++
++private:
++    static Error Unsupported()
++    {
++        return Error(ErrorEnum::eNotSupported, "HAR inventory does not perform guest operations");
++    }
++
++    RuntimeInfo mRuntimeInfo;
++    InstanceStatus mBaseline;
++    InstanceStatusReceiverItf* mReceiver {};
++    bool mVerified {};
++};
++
++} // namespace aos::sm::launcher
++
++#endif
+diff --git a/aos-servicemanager-git/src/sm/launcher/runtimes.cpp b/aos-servicemanager-git/src/sm/launcher/runtimes.cpp
+index d90c78fa2bfb33f323e62bfae7309e74302e6bed..c68f10c719a6991578a7003cd988d17b50007546 100644
+--- a/aos-servicemanager-git/src/sm/launcher/runtimes.cpp
++++ b/aos-servicemanager-git/src/sm/launcher/runtimes.cpp
+@@ -7,6 +7,7 @@
+ #include <core/common/tools/logger.hpp>
+ 
+ #include "runtimes.hpp"
++#include "har-inventory.hpp"
+ 
+ #ifdef AOS_SYSTEMD_SLOT_COMPONENT_RUNTIME
+ #include <runtime.hpp>
+@@ -43,6 +44,15 @@ Error Runtimes::Init(const Config&                             config,
+         LOG_DBG() << "Init runtime" << Log::Field("plugin", runtimeConfig.mPlugin.c_str())
+                   << Log::Field("type", runtimeConfig.mType.c_str());
+ 
++        if (runtimeConfig.mPlugin == cRuntimeHarInventory) {
++            auto runtime = std::make_unique<HarInventoryRuntime>();
++            if (auto err = runtime->Init(runtimeConfig, currentNodeInfoProvider, statusReceiver); !err.IsNone()) {
++                return AOS_ERROR_WRAP(err);
++            }
++            mRuntimes.emplace_back(std::move(runtime));
++            continue;
++        }
++
+ #ifdef WITH_RUNTIME_CONTAINER
+         if (runtimeConfig.mPlugin == cRuntimeContainer) {
+             auto runtime = std::make_unique<ContainerRuntime>();
+diff --git a/aos-servicemanager-git/src/sm/launcher/tests/CMakeLists.txt b/aos-servicemanager-git/src/sm/launcher/tests/CMakeLists.txt
+index fbe24375a16a91a2de500087becd7c182822e1be..4769752638be753ea80a0fd1e21cf72c7621403b 100644
+--- a/aos-servicemanager-git/src/sm/launcher/tests/CMakeLists.txt
++++ b/aos-servicemanager-git/src/sm/launcher/tests/CMakeLists.txt
+@@ -10,7 +10,7 @@ set(TARGET_NAME launcher_test)
+ # Sources
+ # ######################################################################################################################
+ 
+-set(SOURCES launcher.cpp)
++set(SOURCES launcher.cpp har-inventory-test.cpp)
+ 
+ # ######################################################################################################################
+ # Libraries
+diff --git a/aos-servicemanager-git/src/sm/launcher/tests/har-inventory-test.cpp b/aos-servicemanager-git/src/sm/launcher/tests/har-inventory-test.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..d1df3ce81070605a48547c61b8a23c5d652c1396
+--- /dev/null
++++ b/aos-servicemanager-git/src/sm/launcher/tests/har-inventory-test.cpp
+@@ -0,0 +1,97 @@
++/*
++ * Copyright (C) 2026 EPAM Systems, Inc.
++ *
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#include <gtest/gtest.h>
++
++#include "../har-inventory.hpp"
++
++namespace aos::sm::launcher {
++namespace {
++
++class HarInventoryTest : public testing::Test,
++                         public iamclient::CurrentNodeInfoProviderItf,
++                         public InstanceStatusReceiverItf {
++protected:
++    Error GetCurrentNodeInfo(NodeInfo& node) const override
++    {
++        node.mNodeID = "test-pi";
++        node.mNodeType = "aos-unit-1.0-main";
++        return node.mCPUs.EmplaceBack();
++    }
++
++    Error SubscribeListener(iamclient::CurrentNodeInfoListenerItf&) override { return ErrorEnum::eNotSupported; }
++    Error UnsubscribeListener(iamclient::CurrentNodeInfoListenerItf&) override { return ErrorEnum::eNotSupported; }
++    Error RebootRequired(const String&) override { return ErrorEnum::eNotSupported; }
++
++    Error OnInstancesStatusesReceived(const Array<InstanceStatus>& statuses) override
++    {
++        mReported = statuses[0];
++        ++mReports;
++        return ErrorEnum::eNone;
++    }
++
++    RuntimeConfig Config(int code)
++    {
++        RuntimeConfig config;
++        config.mPlugin = cRuntimeHarInventory;
++        config.mType = cHarComponent;
++        config.isComponent = true;
++        config.mConfig = new Poco::JSON::Object;
++        config.mConfig->set("package", std::string(cHarPackage));
++        config.mConfig->set("version", std::string(cHarVersion));
++        config.mConfig->set("versionCode", code);
++        return config;
++    }
++
++    HarInventoryRuntime mRuntime;
++    InstanceStatus mReported;
++    size_t mReports {};
++};
++
++TEST_F(HarInventoryTest, ReportsVerifiedBaselineAndRejectsMutations)
++{
++    ASSERT_TRUE(mRuntime.Init(Config(1), *this, *this).IsNone());
++    ASSERT_TRUE(mRuntime.Start().IsNone());
++    ASSERT_EQ(mReports, 1U);
++    EXPECT_STREQ(mReported.mItemID.CStr(), cHarComponent);
++    EXPECT_STREQ(mReported.mVersion.CStr(), cHarVersion);
++    EXPECT_STREQ(mReported.mSubjectID.CStr(), "aos-unit-1.0-main");
++    EXPECT_STREQ(mReported.mNodeID.CStr(), "test-pi");
++    EXPECT_TRUE(mReported.mPreinstalled);
++    EXPECT_EQ(mReported.mState, InstanceStateEnum::eActive);
++
++    InstanceInfo request;
++    static_cast<InstanceIdent&>(request) = mReported;
++    request.mRuntimeID = mReported.mRuntimeID;
++    request.mVersion = cHarVersion;
++    InstanceStatus response;
++    EXPECT_TRUE(mRuntime.StartInstance(request, response).IsNone());
++    EXPECT_EQ(response, mReported);
++
++    request.mVersion = "2.0.0";
++    EXPECT_TRUE(mRuntime.StartInstance(request, response).Is(ErrorEnum::eNotSupported));
++    request.mVersion = cHarVersion;
++    request.mManifestDigest = "sha256:artifact";
++    EXPECT_TRUE(mRuntime.StartInstance(request, response).Is(ErrorEnum::eNotSupported));
++    EXPECT_TRUE(mRuntime.StopInstance(request, response).Is(ErrorEnum::eNotSupported));
++    EXPECT_TRUE(mRuntime.Reboot().Is(ErrorEnum::eNotSupported));
++    EXPECT_EQ(mReports, 1U);
++}
++
++TEST_F(HarInventoryTest, WithholdsUnverifiedBaseline)
++{
++    auto config = Config(2);
++    ASSERT_TRUE(mRuntime.Init(config, *this, *this).IsNone());
++    EXPECT_TRUE(mRuntime.Start().IsNone());
++    EXPECT_EQ(mReports, 0U);
++    config.mConfig = nullptr;
++    ASSERT_TRUE(mRuntime.Init(config, *this, *this).IsNone());
++    EXPECT_TRUE(mRuntime.Start().IsNone());
++    EXPECT_EQ(mReports, 0U);
++}
++
++} // namespace
++} // namespace aos::sm::launcher
