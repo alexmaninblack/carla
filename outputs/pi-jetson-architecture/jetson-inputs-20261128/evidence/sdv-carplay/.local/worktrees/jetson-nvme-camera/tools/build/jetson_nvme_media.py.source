@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Bounded GPT inspection and explicit on-board NVMe base-image staging.
+
+Inspect is read-only. Write-base never changes SD/QSPI, boot selection,
+provisioning or the existing NFS-backed state. It requires a blank, idle NVMe
+and its exact serial. Retained-state migration is a separate operation.
+"""
+import argparse
+import binascii
+import fcntl
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import struct
+import subprocess
+
+SECTOR = 512
+HEADER = struct.Struct('<8sIIIIQQQQ16sQIII')
+
+
+def gpt(stream, image_bytes):
+    """Validate both GPT copies, their CRCs and non-overlapping partitions."""
+    if image_bytes % SECTOR:
+        raise ValueError('Image size is not sector aligned')
+    stream.seek(SECTOR)
+    sector = stream.read(SECTOR)
+    if len(sector) != SECTOR:
+        raise ValueError('Truncated GPT')
+    fields = list(HEADER.unpack_from(sector))
+    if fields[0] != b'EFI PART' or not HEADER.size <= fields[2] <= SECTOR:
+        raise ValueError('Invalid GPT header')
+    checked = bytearray(sector[:fields[2]])
+    struct.pack_into('<I', checked, 16, 0)
+    if binascii.crc32(checked) & 0xffffffff != fields[3]:
+        raise ValueError('GPT header CRC differs')
+    if (fields[5] != 1 or fields[6] != image_bytes // SECTOR - 1
+            or not 1 <= fields[11] <= 4096 or not 128 <= fields[12] <= 1024
+            or fields[12] % 128 or not fields[10] >= 2):
+        raise ValueError('Unsupported GPT geometry')
+    count, size = fields[11:13]
+    length = count * size
+    if fields[10] * SECTOR + length > fields[7] * SECTOR:
+        raise ValueError('GPT entries overlap usable space')
+    stream.seek(fields[10] * SECTOR)
+    entries = stream.read(length)
+    if len(entries) != length or binascii.crc32(entries) & 0xffffffff != fields[13]:
+        raise ValueError('GPT entry CRC differs')
+    table_sectors = (length + SECTOR - 1) // SECTOR
+    if fields[8] >= fields[6] - table_sectors:
+        raise ValueError('Usable space overlaps the backup GPT')
+    stream.seek(fields[6] * SECTOR)
+    backup_sector = stream.read(SECTOR)
+    if len(backup_sector) != SECTOR:
+        raise ValueError('Truncated backup GPT')
+    backup = list(HEADER.unpack_from(backup_sector))
+    expected = fields[:]
+    expected[3], expected[5], expected[6], expected[10] = backup[3], fields[6], 1, fields[6] - table_sectors
+    checked = bytearray(backup_sector[:fields[2]])
+    struct.pack_into('<I', checked, 16, 0)
+    if backup != expected or binascii.crc32(checked) & 0xffffffff != backup[3]:
+        raise ValueError('Backup GPT header differs')
+    stream.seek(backup[10] * SECTOR)
+    if stream.read(length) != entries:
+        raise ValueError('Backup GPT entries differ')
+    stream.seek(0)
+    mbr = stream.read(SECTOR)
+    protective = [i for i in range(4) if mbr[446 + 16 * i + 4] == 0xee]
+    if mbr[510:512] != b'\x55\xaa' or len(protective) != 1:
+        raise ValueError('Protective MBR is absent or ambiguous')
+    partitions = []
+    for index in range(count):
+        entry = entries[index * size:(index + 1) * size]
+        if entry[:16] == bytes(16):
+            continue
+        first, last = struct.unpack_from('<QQ', entry, 32)
+        if not fields[7] <= first <= last <= fields[8] < fields[6]:
+            raise ValueError('Partition exceeds GPT bounds')
+        name = entry[56:128].decode('utf-16-le').split('\0', 1)[0]
+        partitions.append({'number': index + 1, 'name': name, 'first_lba': first,
+                           'last_lba': last, 'bytes': (last - first + 1) * SECTOR})
+    ordered = sorted(partitions, key=lambda p: p['first_lba'])
+    if any(a['last_lba'] >= b['first_lba'] for a, b in zip(ordered, ordered[1:])):
+        raise ValueError('GPT partitions overlap')
+    names = [p['name'] for p in partitions]
+    if any(names.count(name) != 1 for name in ('APP', 'aos-data', 'aos-store')):
+        raise ValueError('Required Jetson/Aos partitions are absent or duplicated')
+    return {'fields': fields, 'sector': sector, 'entries': entries,
+            'partitions': partitions, 'bytes': image_bytes}
+
+
+def relocate_backup(stream, info, device_bytes):
+    """Place the backup GPT at the larger blank target's end; never resize data."""
+    if device_bytes < info['bytes'] or device_bytes % SECTOR:
+        raise ValueError('Target geometry cannot contain this image')
+    if device_bytes == info['bytes']:
+        return
+    fields = info['fields'][:]
+    table_sectors = (len(info['entries']) + SECTOR - 1) // SECTOR
+    last = device_bytes // SECTOR - 1
+    fields[6], fields[8] = last, last - table_sectors - 1
+
+    def header(values):
+        sector = bytearray(info['sector'])
+        values = values[:]
+        values[3] = 0
+        HEADER.pack_into(sector, 0, *values)
+        values[3] = binascii.crc32(sector[:values[2]]) & 0xffffffff
+        HEADER.pack_into(sector, 0, *values)
+        return sector
+
+    backup = fields[:]
+    backup[5], backup[6], backup[10] = last, 1, last - table_sectors
+    stream.seek(backup[10] * SECTOR)
+    stream.write(info['entries'].ljust(table_sectors * SECTOR, b'\0'))
+    stream.seek(last * SECTOR)
+    stream.write(header(backup))
+    stream.flush()
+    os.fsync(stream.fileno())
+    stream.seek(SECTOR)
+    stream.write(header(fields))
+    stream.seek(0)
+    mbr = bytearray(stream.read(SECTOR))
+    index = next(i for i in range(4) if mbr[446 + 16 * i + 4] == 0xee)
+    struct.pack_into('<I', mbr, 446 + 16 * index + 12, min(last, 0xffffffff))
+    stream.seek(0)
+    stream.write(mbr)
+    stream.flush()
+    os.fsync(stream.fileno())
+
+
+def validate_device(device, expected_serial, raw_bytes, nodes, mounted):
+    """Validate an lsblk observation; independent of the later exclusive open."""
+    if not re.fullmatch(r'/dev/nvme[0-9]+n[0-9]+', device):
+        raise ValueError('Only a directly attached NVMe namespace is permitted')
+    if len(nodes) != 1:
+        raise ValueError('NVMe observation is ambiguous')
+    node = nodes[0]
+    if (node['path'] != device or node['type'] != 'disk' or node['tran'] != 'nvme'
+            or node['serial'].strip() != expected_serial or not expected_serial.strip()
+            or int(node['size']) < raw_bytes or node.get('ro')
+            or int(node['log-sec']) != SECTOR or node.get('children')
+            or node.get('fstype') or node.get('mountpoints') not in (None, [], [None])):
+        raise ValueError('Target is not the exact blank, sufficiently large NVMe')
+    if node['maj:min'] in mounted:
+        raise ValueError('Target belongs to a mounted filesystem')
+    return node
+
+
+def observe_device(device):
+    result = subprocess.run(['lsblk', '-b', '-J', '-p', '-o',
+        'PATH,TYPE,TRAN,SERIAL,SIZE,RO,LOG-SEC,FSTYPE,MOUNTPOINTS,MAJ:MIN', device],
+        capture_output=True, text=True, check=True, timeout=10)
+    mounted = set()
+    for process in Path('/proc').iterdir():
+        if not process.name.isdigit():
+            continue
+        try:
+            lines = (process / 'mountinfo').read_text().splitlines()
+        except FileNotFoundError:
+            continue
+        # Permission errors preserve uncertainty and must reject a write.
+        mounted.update(row.split()[2] for row in lines)
+    return json.loads(result.stdout)['blockdevices'], mounted
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('inspect', 'write-base'))
+    parser.add_argument('--manifest', type=Path, required=True)
+    parser.add_argument('--device', required=True)
+    parser.add_argument('--serial', required=True)
+    parser.add_argument('--evidence', type=Path, required=True)
+    args = parser.parse_args()
+    args.manifest = args.manifest.resolve(strict=True)
+    if os.uname().machine != 'aarch64' or os.geteuid() != 0:
+        raise RuntimeError('Run on the admitted Jetson as its administrator')
+    manifest = json.loads(args.manifest.read_text())
+    if (manifest['schema'] != 1 or manifest['compression'] != 'gzip'
+            or manifest['machine'] != 'jetson-orin-nano-devkit-nvme'
+            or Path('/etc/machine-id').read_text().strip() != manifest['retained_node_id']):
+        raise ValueError('Candidate or retained board identity differs')
+    image = args.manifest.parent / manifest['image']
+    if image.resolve() != image or not image.is_file():
+        raise ValueError('Candidate image is missing or symlinked')
+    nodes, mounted = observe_device(args.device)
+    node = validate_device(args.device, args.serial, manifest['raw_bytes'], nodes, mounted)
+    helpers = args.manifest.parent / 'signature-probe'
+    for item in manifest['signature_helpers']:
+        path = helpers / item['name']
+        if (Path(item['name']).name != item['name'] or path.is_symlink()
+                or path.stat().st_size != item['bytes']
+                or hashlib.sha256(path.read_bytes()).hexdigest() != item['sha256']):
+            raise ValueError('Read-only signature-probe transfer differs')
+    signatures = subprocess.run([str(helpers / 'ld-linux-aarch64.so.1'),
+        '--library-path', str(helpers), str(helpers / 'wipefs'), '--no-act', '--json', args.device],
+        capture_output=True, text=True, check=True, timeout=10)
+    if json.loads(signatures.stdout).get('signatures'):
+        raise ValueError('NVMe has existing signatures; preserve and review it')
+    if args.action == 'inspect':
+        print(json.dumps({'status': 'BLANK_NVME_ADMITTED', 'device': node,
+                          'raw_bytes': manifest['raw_bytes'], 'media_written': False}))
+        return
+    args.evidence.mkdir(mode=0o700, parents=True, exist_ok=True)
+    intent = args.evidence / 'write-intent.json'
+    if intent.exists():
+        raise RuntimeError('An earlier write must be reconciled before retrying')
+    image_fd = os.open(image, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    with os.fdopen(image_fd, 'rb') as source:
+        checksum = hashlib.sha256()
+        for block in iter(lambda: source.read(4 * 1024**2), b''):
+            checksum.update(block)
+        if checksum.hexdigest() != manifest['compressed_sha256']:
+            raise ValueError('Compressed transfer digest differs')
+        source.seek(0)
+        write_base(args, manifest, node, source, intent)
+
+
+def write_base(args, manifest, node, source, intent):
+    """Use one verified image handle and verify physical readback before sealing."""
+    # Re-admit immediately before a kernel-exclusive, no-follow block open.
+    nodes, mounted = observe_device(args.device)
+    current = validate_device(args.device, args.serial, manifest['raw_bytes'], nodes, mounted)
+    if current != node:
+        raise ValueError('NVMe observation changed before its exclusive open')
+    fd = os.open(args.device, os.O_RDWR | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        opened = os.fstat(fd)
+        device_number = f'{os.major(opened.st_rdev)}:{os.minor(opened.st_rdev)}'
+        size = struct.unpack('Q', fcntl.ioctl(fd, 0x80081272, bytes(8)))[0]
+        sector = struct.unpack('I', fcntl.ioctl(fd, 0x1268, bytes(4)))[0]
+        if (not stat.S_ISBLK(opened.st_mode) or device_number != node['maj:min']
+                or size != int(node['size']) or sector != SECTOR):
+            raise ValueError('Opened target differs from the admitted NVMe geometry')
+        record = {'status': 'WRITING', 'device': args.device, 'serial': args.serial,
+                  'image_sha256': manifest['compressed_sha256'], 'boot_selection_changed': False,
+                  'retained_state_copied': False}
+        with intent.open('x') as stream:
+            json.dump(record, stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+        directory = os.open(args.evidence, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+        raw_hash = hashlib.sha256()
+        count = 0
+        with os.fdopen(fd, 'r+b', buffering=0, closefd=False) as target, gzip.GzipFile(fileobj=source) as raw:
+            while block := raw.read(4 * 1024**2):
+                count += len(block)
+                if count > manifest['raw_bytes']:
+                    raise ValueError('Decompressed image exceeds its manifest')
+                raw_hash.update(block)
+                view = memoryview(block)
+                while view:
+                    written = target.write(view)
+                    if not written:
+                        raise OSError('Short NVMe write')
+                    view = view[written:]
+            os.fsync(fd)
+            if count != manifest['raw_bytes'] or raw_hash.hexdigest() != manifest['raw_sha256']:
+                raise ValueError('Decompressed image differs; leave target inactive')
+            target.seek(0)
+            readback, remaining = hashlib.sha256(), count
+            while remaining:
+                block = target.read(min(4 * 1024**2, remaining))
+                if not block:
+                    raise OSError('Truncated physical readback')
+                readback.update(block)
+                remaining -= len(block)
+            if readback.hexdigest() != manifest['raw_sha256']:
+                raise ValueError('Physical NVMe readback differs; leave target inactive')
+            info = gpt(target, count)
+            relocate_backup(target, info, int(node['size']))
+            gpt(target, int(node['size']))
+        record.update(status='BASE_WRITTEN_NOT_ACTIVATED', bytes=count,
+                      physical_base_readback_sha256=readback.hexdigest(),
+                      gpt_copies_verified=True, partitions_resized=False)
+        result = args.evidence / 'write-result.json'
+        with result.open('x') as stream:
+            stream.write(json.dumps(record, indent=2) + '\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        directory = os.open(args.evidence, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+        print(json.dumps(record))
+    finally:
+        os.close(fd)
+
+
+if __name__ == '__main__':
+    main()

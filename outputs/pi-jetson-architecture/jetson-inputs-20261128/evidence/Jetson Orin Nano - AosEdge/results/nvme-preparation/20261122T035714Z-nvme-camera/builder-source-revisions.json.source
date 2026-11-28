@@ -1,0 +1,34 @@
+{
+  "meta-aos": {
+    "head": "176da6346b1199f854106dede4cc49604174619c",
+    "status": ""
+  },
+  "meta-openembedded": {
+    "head": "2db6aece32c7f8ebf6015b468e1b4e21de072e3b",
+    "status": ""
+  },
+  "meta-security": {
+    "head": "97e482b71688b62ac1109d16e89368122f039cbf",
+    "status": ""
+  },
+  "meta-selinux": {
+    "head": "536df5a4fbce3c9fd63f51580f43d248a0d1b0ef",
+    "status": ""
+  },
+  "meta-tegra": {
+    "head": "e7d217e24ca9943e959e80da78a6025fe1373908",
+    "status": ""
+  },
+  "meta-tegra-community": {
+    "head": "7bb9a44281367129a5c21e722f6fa1cf192b0827",
+    "status": ""
+  },
+  "meta-virtualization": {
+    "head": "6e8e75775f1c73c7d5e8ffa9b1eb6040f7d10819",
+    "status": ""
+  },
+  "poky": {
+    "head": "9517df0a9af21f1e0f9d6ba5a78c5ae1d7c83184",
+    "status": ""
+  }
+}

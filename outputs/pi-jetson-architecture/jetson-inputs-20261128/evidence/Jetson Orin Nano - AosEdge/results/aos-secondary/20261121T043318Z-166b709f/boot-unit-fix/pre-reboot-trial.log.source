@@ -1,0 +1,3 @@
+Unmanaged=yes
+Job for systemd-network-generator.service failed because the control process exited with error code.
+See "systemctl status systemd-network-generator.service" and "journalctl -xeu systemd-network-generator.service" for details.

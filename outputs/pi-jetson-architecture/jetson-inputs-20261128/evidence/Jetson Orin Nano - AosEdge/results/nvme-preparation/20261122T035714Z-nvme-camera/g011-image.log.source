@@ -1,0 +1,107 @@
+{"step": "candidate-prerequisites", "status": "RUNNING"}
+{"step": "candidate-prerequisites", "status": "PASS"}
+{"step": "image", "status": "RUNNING"}
+-target-1.0-r0: task do_install: Started
+NOTE: recipe aos-target-1.0-r0: task do_install: Succeeded
+NOTE: Running task 6483 of 8589 (/home/builder/jetson/sources/meta-aos/recipes-aos/aos-target/aos-target.bb:do_package)
+NOTE: recipe aos-target-1.0-r0: task do_package: Started
+NOTE: recipe aos-target-1.0-r0: task do_package: Succeeded
+NOTE: Running task 6484 of 8589 (virtual:native:/home/builder/jetson/sources/meta-tegra/recipes-devtools/cuda/cuda-cccl_12.6.37-1.bb:do_collect_spdx_deps)
+NOTE: recipe cuda-cccl-native-12.6.37-1-r0: task do_collect_spdx_deps: Started
+NOTE: recipe cuda-cccl-native-12.6.37-1-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 6485 of 8589 (virtual:native:/home/builder/jetson/sources/meta-tegra/recipes-devtools/cuda/cuda-driver_12.6.68-1.bb:do_collect_spdx_deps)
+NOTE: recipe cuda-driver-native-12.6.68-1-r0: task do_collect_spdx_deps: Started
+NOTE: recipe cuda-driver-native-12.6.68-1-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 6486 of 8589 (virtual:native:/home/builder/jetson/sources/poky/meta/recipes-devtools/python/python3-toml_0.10.2.bb:do_collect_spdx_deps)
+NOTE: recipe python3-toml-native-0.10.2-r0: task do_collect_spdx_deps: Started
+NOTE: recipe python3-toml-native-0.10.2-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 6487 of 8589 (virtual:native:/home/builder/jetson/sources/meta-tegra/recipes-devtools/cuda/cuda-cccl_12.6.37-1.bb:do_create_spdx)
+NOTE: recipe cuda-cccl-native-12.6.37-1-r0: task do_create_spdx: Started
+NOTE: recipe cuda-cccl-native-12.6.37-1-r0: task do_create_spdx: Succeeded
+NOTE: Running task 6488 of 8589 (virtual:native:/home/builder/jetson/sources/meta-tegra/recipes-devtools/cuda/cuda-driver_12.6.68-1.bb:do_create_spdx)
+NOTE: recipe cuda-driver-native-12.6.68-1-r0: task do_create_spdx: Started
+NOTE: recipe cuda-driver-native-12.6.68-1-r0: task do_create_spdx: Succeeded
+NOTE: Running task 6489 of 8589 (virtual:native:/home/builder/jetson/sources/poky/meta/recipes-devtools/python/python3-toml_0.10.2.bb:do_create_spdx)
+NOTE: recipe python3-toml-native-0.10.2-r0: task do_create_spdx: Started
+NOTE: recipe python3-toml-native-0.10.2-r0: task do_create_spdx: Succeeded
+NOTE: Running task 6494 of 8589 (/home/builder/jetson/sources/poky/meta/recipes-extended/parted/parted_3.6.bb:do_compile_ptest_base)
+NOTE: recipe parted-3.6-r0: task do_compile_ptest_base: Started
+NOTE: recipe parted-3.6-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 6496 of 8589 (/home/builder/jetson/sources/poky/meta/recipes-extended/parted/parted_3.6.bb:do_install)
+NOTE: recipe parted-3.6-r0: task do_install: Started
+NOTE: recipe parted-3.6-r0: task do_install: Succeeded
+NOTE: Running task 6504 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-libraries-dla-compiler_36.5.2.bb:do_collect_spdx_deps)
+NOTE: recipe tegra-libraries-dla-compiler-36.5.2-20260716114719-r0: task do_collect_spdx_deps: Started
+NOTE: recipe tegra-libraries-dla-compiler-36.5.2-20260716114719-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 6505 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-libraries-multimedia_36.5.2.bb:do_collect_spdx_deps)
+NOTE: recipe tegra-libraries-multimedia-36.5.2-20260716114719-r0: task do_collect_spdx_deps: Started
+NOTE: recipe tegra-libraries-multimedia-36.5.2-20260716114719-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 6506 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-libraries-dla-compiler_36.5.2.bb:do_create_spdx)
+NOTE: recipe tegra-libraries-dla-compiler-36.5.2-20260716114719-r0: task do_create_spdx: Started
+NOTE: recipe tegra-libraries-dla-compiler-36.5.2-20260716114719-r0: task do_create_spdx: Succeeded
+NOTE: Running task 6507 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-libraries-multimedia_36.5.2.bb:do_create_spdx)
+NOTE: recipe tegra-libraries-multimedia-36.5.2-20260716114719-r0: task do_create_spdx: Started
+NOTE: recipe tegra-libraries-multimedia-36.5.2-20260716114719-r0: task do_create_spdx: Succeeded
+NOTE: Running task 6515 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-redundant-boot-base_36.5.2.bb:do_deploy_source_date_epoch)
+NOTE: recipe tegra-redundant-boot-base-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe tegra-redundant-boot-base-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 6516 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-nvsciipc-base_36.5.2.bb:do_deploy_source_date_epoch)
+NOTE: recipe tegra-nvsciipc-base-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe tegra-nvsciipc-base-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 6517 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-nvs-base_36.5.2.bb:do_deploy_source_date_epoch)
+NOTE: recipe tegra-nvs-base-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe tegra-nvs-base-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 6518 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-nvphs-base_36.5.2.bb:do_deploy_source_date_epoch)
+NOTE: recipe tegra-nvphs-base-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe tegra-nvphs-base-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 6519 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-nvpmodel-base_36.5.2.bb:do_deploy_source_date_epoch)
+NOTE: recipe tegra-nvpmodel-base-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe tegra-nvpmodel-base-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 6536 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-devtools/cuda/cuda-nvml_12.6.68-1.bb:do_deploy_source_date_epoch)
+NOTE: recipe cuda-nvml-12.6.68-1-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe cuda-nvml-12.6.68-1-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 6537 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-libraries-glescore_36.5.2.bb:do_deploy_source_date_epoch)
+NOTE: recipe tegra-libraries-glescore-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe tegra-libraries-glescore-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 6538 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-libraries-glxcore_36.5.2.bb:do_deploy_source_date_epoch)
+NOTE: recipe tegra-libraries-glxcore-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe tegra-libraries-glxcore-36.5.2-20260716114719-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 6540 of 8589 (/home/builder/jetson/sources/poky/meta/recipes-graphics/cantarell-fonts/cantarell-fonts_0.303.1.bb:do_deploy_source_date_epoch)
+NOTE: recipe cantarell-fonts-0.303.1-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe cantarell-fonts-0.303.1-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 6544 of 8589 (/home/builder/jetson/sources/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_deploy_source_date_epoch)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 6551 of 8589 (/home/builder/jetson/sources/poky/meta/recipes-devtools/python/python3-more-itertools_10.2.0.bb:do_packagedata)
+NOTE: recipe python3-more-itertools-10.2.0-r0: task do_packagedata: Started
+NOTE: recipe python3-more-itertools-10.2.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 6552 of 8589 (/home/builder/jetson/sources/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_install)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_install: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_install: Succeeded
+NOTE: Running task 6553 of 8589 (/home/builder/jetson/sources/meta-tegra/recipes-bsp/tegra-binaries/tegra-kernel-makefile_36.5.2.bb:do_package)
+NOTE: recipe tegra-kernel-makefile-36.5.2-r0: task do_package: Started
+NOTE: recipe tegra-kernel-makefile-36.5.2-r0: task do_package: Succeeded
+NOTE: Running task 6554 of 8589 (/home/builder/jetson/sources/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_package)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_package: Started
+
+Keyboard Interrupt, closing down...
+
+NOTE: recipe make-mod-scripts-1.0-r0: task do_package: Succeeded
+
+Second Keyboard Interrupt, stopping...
+
+WARNING: Exiting due to interrupt.
+NOTE: Sending SIGTERM to remaining 3 tasks
+
+Summary: There was 1 WARNING message.
+Execution was interrupted, returning a non-zero exit code.
+
+{"status": "FAILED", "phase": "image", "source": "/home/builder/jetson/nvme-preparation/20261122T035714Z-nvme-camera/sources/g011", "started_utc": "2026-11-22T07:22:57.576273+00:00", "steps": [{"name": "candidate-prerequisites", "exit": 0, "seconds": 7.42}, {"name": "image", "exit": 1, "seconds": 108.13}], "vm_lifecycle_changed": false, "media_written": false, "stand_switched": false, "native_units": {"tests": 87, "failures": 0, "executable_sha256": "cb4f0800b0ba8376f0f3023939bfbd898f3d06f58dce26783d57912e19ca91d9"}, "policy": {"status": "PASS", "kernel_policy_version": 33, "policy_sha256": "0be55bd72c1063c2c4113c9b264f39cae2ed169b8d717706172fb9969a3c3aa0"}, "error": "RuntimeError: Preparation failed at image"}
+Traceback (most recent call last):
+  File "/home/builder/jetson/nvme-preparation/20261122T035714Z-nvme-camera/sources/g011/integration/tools/build/jetson_nvme_guest.py", line 230, in <module>
+    main()
+  File "/home/builder/jetson/nvme-preparation/20261122T035714Z-nvme-camera/sources/g011/integration/tools/build/jetson_nvme_guest.py", line 215, in main
+    run('image', ['jetson-image-aos'], 14400)
+  File "/home/builder/jetson/nvme-preparation/20261122T035714Z-nvme-camera/sources/g011/integration/tools/build/jetson_nvme_guest.py", line 192, in run
+    raise RuntimeError('Preparation failed at ' + name)
+RuntimeError: Preparation failed at image

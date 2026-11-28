@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# v9.1's boot-runtime CMake checks blkid and efivar even when the image does
+# not advertise that runtime. Declare both direct build dependencies.
+DEPENDS:append = " util-linux efivar"
+RDEPENDS:${PN}:append = " jetson-node python3-core"
+
+python do_update_config:append() {
+    import json
+    path = oe.path.join(d.getVar('D'), d.getVar('sysconfdir'), 'aos', 'sm.cfg')
+    with open(path) as stream:
+        value = json.load(stream)
+    # The VM boot/rootfs component handlers do not implement Tegra FOTA.
+    value['runtimes'] = [r for r in value['runtimes'] if not r.get('isComponent', False)]
+    with open(path, 'w') as stream:
+        json.dump(value, stream, indent=4)
+}

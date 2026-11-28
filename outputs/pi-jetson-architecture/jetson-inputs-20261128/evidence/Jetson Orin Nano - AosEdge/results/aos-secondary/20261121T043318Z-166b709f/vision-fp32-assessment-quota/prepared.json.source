@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED",
+  "unit": "3d1cc8ac-791d-4465-ac5f-dad7aab13c78",
+  "node": "4bbfbb0b4c2b443ead8e9089dd081e56",
+  "subject": "cb5cfaa9-2455-4407-a6e6-a4d214f58081",
+  "capacityDMIPS": 10000,
+  "bundleSha256": "d07a9057c5917a813e568143e3b2e74d7972791f240afe8c9c0c5f7c5392c1af",
+  "items": {
+    "vision-perception": {
+      "id": "ae615011-9803-4829-88fc-81fb66549b8a",
+      "codename": "vision-perception-jetson-tensorrt",
+      "previous": "0.2.1",
+      "previousId": "7c7fd9ab-7cb1-40ec-a0a3-bb39fad3f4d3",
+      "target": "0.2.2",
+      "dmips": 7000
+    },
+    "vision-assessment": {
+      "id": "5fe69a74-54dc-4c81-b7e8-3185d859ac1e",
+      "codename": "vision-assessment-jetson-cpu",
+      "previous": "0.1.1",
+      "previousId": "46512ce6-c1ca-494b-ae7c-604a4710a670",
+      "target": "0.1.2",
+      "dmips": 2000
+    }
+  }
+}

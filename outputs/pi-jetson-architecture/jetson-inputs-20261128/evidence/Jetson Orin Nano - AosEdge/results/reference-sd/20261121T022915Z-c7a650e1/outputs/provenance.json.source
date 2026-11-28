@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "run_id": "20261121T022915Z-c7a650e1",
+  "component": "jetson-reference-sd",
+  "firmware_observed": "36.4.7-gcid-42132812",
+  "version": "JetPack 6.2.1 / L4T 36.4.4",
+  "url": "https://developer.download.nvidia.com/embedded/L4T/r36_Release_v4.4/jetson-orin-nano-devkit-super-SD-image_JP6.2.1.zip",
+  "expected_bytes": 11725610175,
+  "started_utc": "2026-11-21T02:29:15.706017+00:00",
+  "physical_storage_written": false,
+  "bytes": 11725610175,
+  "sha256": "3cfaa8346b96aa82529cdb72faf4550cbb43ecee1efc6f1b616d52dfe199916d",
+  "path": "/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/results/reference-sd/20261121T022915Z-c7a650e1/outputs/jetson-orin-nano-devkit-super-SD-image_JP6.2.1.zip",
+  "zip_crc": "PASS",
+  "image_member": {
+    "name": "sd-blob.img",
+    "bytes": 24086839296,
+    "crc32": "9dd34ec8"
+  },
+  "elapsed_seconds": 233.2,
+  "finished_utc": "2026-11-21T02:33:08.936449+00:00",
+  "vendor_checksum": "No separately published checksum found; measured SHA256 seals HTTPS download and ZIP CRC validation"
+}

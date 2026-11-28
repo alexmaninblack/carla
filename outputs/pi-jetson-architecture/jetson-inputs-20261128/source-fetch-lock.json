@@ -1,0 +1,4771 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "recipe": "recipe-autoconf-native.spdx.json",
+      "name": "autoconf-native-source-1",
+      "downloadLocation": "https://alpha.gnu.org/gnu/autoconf/autoconf-2.72e.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f3478d3b597d51f5d61596fb2f6f6aba49cdd974b4b05ff0bac57f56b5cfdb39"
+        }
+      ],
+      "cachedArchive": "autoconf-2.72e.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gnu-config-native.spdx.json",
+      "name": "gnu-config-native-source-1",
+      "downloadLocation": "git+https://git.savannah.gnu.org/git/config.git@948ae97ca5703224bd3eada06b7a69f40dd15a02",
+      "checksums": [],
+      "commit": "948ae97ca5703224bd3eada06b7a69f40dd15a02",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.savannah.gnu.org.git.config.git"
+    },
+    {
+      "recipe": "recipe-m4-native.spdx.json",
+      "name": "m4-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/m4/m4-1.4.19.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "f4a2b0284d80353b995f8ef2385ed73c"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3be4a26d825ffdfda52a56fc43246456989a3630093cced3fbddf4771ee58a70"
+        }
+      ],
+      "cachedArchive": "m4-1.4.19.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gettext-minimal-native.spdx.json",
+      "name": "gettext-minimal-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/gettext/gettext-0.22.5.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ec1705b1e969b83a9f073144ec806151db88127f5e40fe5a94cb6c8fa48996a0"
+        }
+      ],
+      "cachedArchive": "gettext-0.22.5.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-automake-native.spdx.json",
+      "name": "automake-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/automake/automake-1.16.5.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "07bd24ad08a64bc17250ce09ec56e921d6343903943e99ccf63bbf0705e34605"
+        }
+      ],
+      "cachedArchive": "automake-1.16.5.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-binutils-cross-aarch64.spdx.json",
+      "name": "binutils-cross-aarch64-source-1",
+      "downloadLocation": "git+https://sourceware.org/git/binutils-gdb.git@f9488b0d92b591bdf3ff8cce485cb0e1b3727cc0",
+      "checksums": [],
+      "commit": "f9488b0d92b591bdf3ff8cce485cb0e1b3727cc0",
+      "cachedArchive": "gitshallow_sourceware.org.git.binutils-gdb.git_f9488b0-1_binutils-2_42-branch.tar.gz"
+    },
+    {
+      "recipe": "recipe-bison-native.spdx.json",
+      "name": "bison-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/bison/bison-3.8.2.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9bba0214ccf7f1079c5d59210045227bcf619519840ebfa80cd3849cff5a5bf2"
+        }
+      ],
+      "cachedArchive": "bison-3.8.2.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-flex-native.spdx.json",
+      "name": "flex-native-source-1",
+      "downloadLocation": "https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "2882e3179748cc9f9c23ec593d6adc8d"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e87aae032bf07c26f85ac0ed3250998c37621d95f8bd748b31f15b33c45ee995"
+        }
+      ],
+      "cachedArchive": "flex-2.6.4.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libtool-native.spdx.json",
+      "name": "libtool-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/libtool/libtool-2.4.7.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "04e96c2404ea70c590c546eba4202a4e12722c640016c12b9b2f1ce3d481e9a8"
+        }
+      ],
+      "cachedArchive": "libtool-2.4.7.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-pkgconfig-native.spdx.json",
+      "name": "pkgconfig-native-source-1",
+      "downloadLocation": "git+https://gitlab.freedesktop.org/pkg-config/pkg-config.git@d97db4fae4c1cd099b506970b285dc2afd818ea2",
+      "checksums": [],
+      "commit": "d97db4fae4c1cd099b506970b285dc2afd818ea2",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.pkg-config.pkg-config.git"
+    },
+    {
+      "recipe": "recipe-zlib-native.spdx.json",
+      "name": "zlib-native-source-1",
+      "downloadLocation": "https://zlib.net/zlib-1.3.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23"
+        }
+      ],
+      "cachedArchive": "zlib-1.3.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gmp-native.spdx.json",
+      "name": "gmp-native-source-1",
+      "downloadLocation": "https://gmplib.org/download/gmp/gmp-6.3.0.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb"
+        }
+      ],
+      "cachedArchive": "gmp-6.3.0.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libmpc-native.spdx.json",
+      "name": "libmpc-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/mpc/mpc-1.3.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ab642492f5cf882b74aa0cb730cd410a81edcdbec895183ce930e706c1c759b8"
+        }
+      ],
+      "cachedArchive": "mpc-1.3.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-mpfr-native.spdx.json",
+      "name": "mpfr-native-source-1",
+      "downloadLocation": "https://www.mpfr.org/mpfr-4.2.1/mpfr-4.2.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "277807353a6726978996945af13e52829e3abd7a9a5b7fb2793894e18f1fcbb2"
+        }
+      ],
+      "cachedArchive": "mpfr-4.2.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-autoconf-archive-native.spdx.json",
+      "name": "autoconf-archive-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/autoconf-archive/autoconf-archive-2023.02.20.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "71d4048479ae28f1f5794619c3d72df9c01df49b1c628ef85fde37596dc31a33"
+        }
+      ],
+      "cachedArchive": "autoconf-archive-2023.02.20.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-linux-libc-headers.spdx.json",
+      "name": "linux-libc-headers-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d926a06c63dd8ac7df3f86ee1ffc2ce2a3b81a2d168484e76b5b389aba8e56d0"
+        }
+      ],
+      "cachedArchive": "linux-6.6.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-rsync-native.spdx.json",
+      "name": "rsync-native-source-1",
+      "downloadLocation": "https://download.samba.org/pub/rsync/src/rsync-3.2.7.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4e7d9d3f6ed10878c58c5fb724a67dacf4b6aac7340b13e488fb2dc41346f2bb"
+        }
+      ],
+      "cachedArchive": "rsync-3.2.7.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-acl-native.spdx.json",
+      "name": "acl-native-source-1",
+      "downloadLocation": "https://download.savannah.gnu.org/releases/acl/acl-2.3.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5f2bdbad629707aa7d85c623f994aa8a1d2dec55a73de5205bac0bf6058a2f7c"
+        }
+      ],
+      "cachedArchive": "acl-2.3.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-attr-native.spdx.json",
+      "name": "attr-native-source-1",
+      "downloadLocation": "https://download.savannah.gnu.org/releases/attr/attr-2.5.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bae1c6949b258a0d68001367ce0c741cebdacdd3b62965d17e5eb23cd78adaf8"
+        }
+      ],
+      "cachedArchive": "attr-2.5.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-popt-native.spdx.json",
+      "name": "popt-native-source-1",
+      "downloadLocation": "http://ftp.rpm.org/popt/releases/popt-1.x/popt-1.19.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c25a4838fc8e4c1c8aacb8bd620edb3084a3d63bf8987fdad3ca2758c63240f9"
+        }
+      ],
+      "cachedArchive": "popt-1.19.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-unifdef-native.spdx.json",
+      "name": "unifdef-native-source-1",
+      "downloadLocation": "http://dotat.at/prog/unifdef/unifdef-2.12.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "ae8c0b3b4c43c1f6bc5f32412a820818"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "43ce0f02ecdcdc723b2475575563ddb192e988c886d368260bc0a63aee3ac400"
+        }
+      ],
+      "cachedArchive": "unifdef-2.12.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-zstd-native.spdx.json",
+      "name": "zstd-native-source-1",
+      "downloadLocation": "git+https://github.com/facebook/zstd.git@63779c798237346c2b245c546c40b72a5a5913fe",
+      "checksums": [],
+      "commit": "63779c798237346c2b245c546c40b72a5a5913fe",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.facebook.zstd.git"
+    },
+    {
+      "recipe": "recipe-glibc.spdx.json",
+      "name": "glibc-source-1",
+      "downloadLocation": "git+https://sourceware.org/git/glibc.git@b7a0de2c8f68722cfdfc735b8358a3a6559ec0eb",
+      "checksums": [],
+      "commit": "b7a0de2c8f68722cfdfc735b8358a3a6559ec0eb",
+      "cachedArchive": "gitshallow_sourceware.org.git.glibc.git_b7a0de2-1_release.2.39.master.tar.gz"
+    },
+    {
+      "recipe": "recipe-gawk-native.spdx.json",
+      "name": "gawk-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/gawk/gawk-5.3.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "378f8864ec21cfceaa048f7e1869ac9b4597b449087caf1eb55e440d30273336"
+        }
+      ],
+      "cachedArchive": "gawk-5.3.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gperf-native.spdx.json",
+      "name": "gperf-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/gperf/gperf-3.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "9e251c0a618ad0824b51117d5d9db87e"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "588546b945bba4b70b6a3a616e80b4ab466e3f33024a352fc2198112cdbb3ae2"
+        }
+      ],
+      "cachedArchive": "gperf-3.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-nftables.spdx.json",
+      "name": "nftables-source-1",
+      "downloadLocation": "http://www.netfilter.org/projects/nftables/files/nftables-1.0.9.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a3c304cd9ba061239ee0474f9afb938a9bb99d89b960246f66f0c3a0a85e14cd"
+        }
+      ],
+      "cachedArchive": "nftables-1.0.9.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gmp.spdx.json",
+      "name": "gmp-source-1",
+      "downloadLocation": "https://gmplib.org/download/gmp/gmp-6.3.0.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb"
+        }
+      ],
+      "cachedArchive": "gmp-6.3.0.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libtool-cross.spdx.json",
+      "name": "libtool-cross-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/libtool/libtool-2.4.7.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "04e96c2404ea70c590c546eba4202a4e12722c640016c12b9b2f1ce3d481e9a8"
+        }
+      ],
+      "cachedArchive": "libtool-2.4.7.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-jansson.spdx.json",
+      "name": "jansson-source-1",
+      "downloadLocation": "https://github.com/akheron/jansson/releases/download/v2.14/jansson-2.14.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fba956f27c6ae56ce6dfd52fbf9d20254aad42821f74fa52f83957625294afb9"
+        }
+      ],
+      "cachedArchive": "jansson-2.14.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cmake-native.spdx.json",
+      "name": "cmake-native-source-1",
+      "downloadLocation": "https://cmake.org/files/v3.28/cmake-3.28.3.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "72b7570e5c8593de6ac4ab433b73eab18c5fb328880460c86ce32608141ad5c1"
+        }
+      ],
+      "cachedArchive": "cmake-3.28.3.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-bzip2-native.spdx.json",
+      "name": "bzip2-native-source-1",
+      "downloadLocation": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "67e051268d0c475ea773822f7500d0e5"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+        }
+      ],
+      "cachedArchive": "bzip2-1.0.8.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-bzip2-native.spdx.json",
+      "name": "bzip2-native-source-2",
+      "downloadLocation": "git+https://sourceware.org/git/bzip2-tests.git@f9061c030a25de5b6829e1abf373057309c734c0",
+      "checksums": [],
+      "commit": "f9061c030a25de5b6829e1abf373057309c734c0",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/sourceware.org.git.bzip2-tests.git"
+    },
+    {
+      "recipe": "recipe-ncurses-native.spdx.json",
+      "name": "ncurses-native-source-1",
+      "downloadLocation": "git+https://github.com/ThomasDickey/ncurses-snapshots.git@1003914e200fd622a27237abca155ce6bf2e6030",
+      "checksums": [],
+      "commit": "1003914e200fd622a27237abca155ce6bf2e6030",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.ThomasDickey.ncurses-snapshots.git"
+    },
+    {
+      "recipe": "recipe-openssl-native.spdx.json",
+      "name": "openssl-native-source-1",
+      "downloadLocation": "http://www.openssl.org/source/openssl-3.5.9.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a"
+        }
+      ],
+      "cachedArchive": "openssl-3.5.9.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-perl-native.spdx.json",
+      "name": "perl-native-source-1",
+      "downloadLocation": "https://www.cpan.org/src/5.0/perl-5.38.4.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fb888accf8b50b5180e91166e5153608be294c57c19878e95f7659c1f1f12758"
+        }
+      ],
+      "cachedArchive": "perl-5.38.4.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gdbm-native.spdx.json",
+      "name": "gdbm-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/gdbm/gdbm-1.23.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "74b1081d21fff13ae4bd7c16e5d6e504a4c26f7cde1dca0d963a484174bbcacd"
+        }
+      ],
+      "cachedArchive": "gdbm-1.23.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-make-native.spdx.json",
+      "name": "make-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/make/make-4.4.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3"
+        }
+      ],
+      "cachedArchive": "make-4.4.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-perlcross-native.spdx.json",
+      "name": "perlcross-native-source-1",
+      "downloadLocation": "https://github.com/arsv/perl-cross/releases//download/1.6.2/perl-cross-1.6.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "131f7496152ee32067dbac2bc9b44b2f582fc778140e545701b3b2faee782f1d"
+        }
+      ],
+      "cachedArchive": "perl-cross-1.6.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-xz-native.spdx.json",
+      "name": "xz-native-source-1",
+      "downloadLocation": "https://github.com/tukaani-project/xz/releases/download/v5.4.7/xz-5.4.7.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8db6664c48ca07908b92baedcfe7f3ba23f49ef2476864518ab5db6723836e71"
+        }
+      ],
+      "cachedArchive": "xz-5.4.7.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-ninja-native.spdx.json",
+      "name": "ninja-native-source-1",
+      "downloadLocation": "git+https://github.com/ninja-build/ninja.git@a524bf3f6bacd1b4ad85d719eed2737d8562f27a",
+      "checksums": [],
+      "commit": "a524bf3f6bacd1b4ad85d719eed2737d8562f27a",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.ninja-build.ninja.git"
+    },
+    {
+      "recipe": "recipe-re2c-native.spdx.json",
+      "name": "re2c-native-source-1",
+      "downloadLocation": "https://github.com/skvadrik/re2c/releases/download/3.1/re2c-3.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0ac299ad359e3f512b06a99397d025cfff81d3be34464ded0656f8a96676c029"
+        }
+      ],
+      "cachedArchive": "re2c-3.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libmnl.spdx.json",
+      "name": "libmnl-source-1",
+      "downloadLocation": "https://netfilter.org/projects/libmnl/files/libmnl-1.0.5.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "274b9b919ef3152bfb3da3a13c950dd60d6e2bcd54230ffeca298d03b40d0525"
+        }
+      ],
+      "cachedArchive": "libmnl-1.0.5.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libnftnl.spdx.json",
+      "name": "libnftnl-source-1",
+      "downloadLocation": "git+git://git.netfilter.org/libnftnl@83dd4dc316b4189d16ead54cd30bfc89e5160cfd",
+      "checksums": [],
+      "commit": "83dd4dc316b4189d16ead54cd30bfc89e5160cfd",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.netfilter.org.libnftnl"
+    },
+    {
+      "recipe": "recipe-python3.spdx.json",
+      "name": "python3-source-1",
+      "downloadLocation": "http://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+        }
+      ],
+      "cachedArchive": "Python-3.12.16.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-bzip2.spdx.json",
+      "name": "bzip2-source-1",
+      "downloadLocation": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "67e051268d0c475ea773822f7500d0e5"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+        }
+      ],
+      "cachedArchive": "bzip2-1.0.8.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-bzip2.spdx.json",
+      "name": "bzip2-source-2",
+      "downloadLocation": "git+https://sourceware.org/git/bzip2-tests.git@f9061c030a25de5b6829e1abf373057309c734c0",
+      "checksums": [],
+      "commit": "f9061c030a25de5b6829e1abf373057309c734c0",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/sourceware.org.git.bzip2-tests.git"
+    },
+    {
+      "recipe": "recipe-opkg-utils.spdx.json",
+      "name": "opkg-utils-source-1",
+      "downloadLocation": "git+https://git.yoctoproject.org/opkg-utils@589880d01969eb9af1e66120e731d43193504718",
+      "checksums": [],
+      "commit": "589880d01969eb9af1e66120e731d43193504718",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.opkg-utils"
+    },
+    {
+      "recipe": "recipe-expat.spdx.json",
+      "name": "expat-source-1",
+      "downloadLocation": "https://github.com/libexpat/libexpat/releases//download/R_2_8_3/expat-2.8.3.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b4cc2483927d5e90bf8c40b44a6b95b368b42a8a96e25883fce188b48a92b670"
+        }
+      ],
+      "cachedArchive": "expat-2.8.3.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gdbm.spdx.json",
+      "name": "gdbm-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/gdbm/gdbm-1.23.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "74b1081d21fff13ae4bd7c16e5d6e504a4c26f7cde1dca0d963a484174bbcacd"
+        }
+      ],
+      "cachedArchive": "gdbm-1.23.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gettext-native.spdx.json",
+      "name": "gettext-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/gettext/gettext-0.22.5.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ec1705b1e969b83a9f073144ec806151db88127f5e40fe5a94cb6c8fa48996a0"
+        }
+      ],
+      "cachedArchive": "gettext-0.22.5.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libedit.spdx.json",
+      "name": "libedit-source-1",
+      "downloadLocation": "http://www.thrysoee.dk/editline/libedit-20230828-3.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4ee8182b6e569290e7d1f44f0f78dac8716b35f656b76528f699c69c98814dad"
+        }
+      ],
+      "cachedArchive": "libedit-20230828-3.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-ncurses.spdx.json",
+      "name": "ncurses-source-1",
+      "downloadLocation": "git+https://github.com/ThomasDickey/ncurses-snapshots.git@1003914e200fd622a27237abca155ce6bf2e6030",
+      "checksums": [],
+      "commit": "1003914e200fd622a27237abca155ce6bf2e6030",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.ThomasDickey.ncurses-snapshots.git"
+    },
+    {
+      "recipe": "recipe-libffi.spdx.json",
+      "name": "libffi-source-1",
+      "downloadLocation": "https://github.com/libffi/libffi/releases//download/v3.4.6/libffi-3.4.6.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b0dea9df23c863a7a50e825440f3ebffabd65df1497108e5d437747843895a4e"
+        }
+      ],
+      "cachedArchive": "libffi-3.4.6.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libnsl2.spdx.json",
+      "name": "libnsl2-source-1",
+      "downloadLocation": "git+https://github.com/thkukuk/libnsl@d4b22e54b5e6637a69b26eab5faad2a326c9b182",
+      "checksums": [],
+      "commit": "d4b22e54b5e6637a69b26eab5faad2a326c9b182",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.thkukuk.libnsl"
+    },
+    {
+      "recipe": "recipe-libtirpc.spdx.json",
+      "name": "libtirpc-source-1",
+      "downloadLocation": "https://downloads.sourceforge.net/libtirpc/libtirpc-1.3.4.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1e0b0c7231c5fa122e06c0609a76723664d068b0dba3b8219b63e6340b347860"
+        }
+      ],
+      "cachedArchive": "libtirpc-1.3.4.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxcrypt.spdx.json",
+      "name": "libxcrypt-source-1",
+      "downloadLocation": "git+https://github.com/besser82/libxcrypt.git@f531a36aa916a22ef2ce7d270ba381e264250cbf",
+      "checksums": [],
+      "commit": "f531a36aa916a22ef2ce7d270ba381e264250cbf",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.besser82.libxcrypt.git"
+    },
+    {
+      "recipe": "recipe-openssl.spdx.json",
+      "name": "openssl-source-1",
+      "downloadLocation": "http://www.openssl.org/source/openssl-3.5.9.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a"
+        }
+      ],
+      "cachedArchive": "openssl-3.5.9.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-native.spdx.json",
+      "name": "python3-native-source-1",
+      "downloadLocation": "http://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+        }
+      ],
+      "cachedArchive": "Python-3.12.16.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-expat-native.spdx.json",
+      "name": "expat-native-source-1",
+      "downloadLocation": "https://github.com/libexpat/libexpat/releases//download/R_2_8_3/expat-2.8.3.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b4cc2483927d5e90bf8c40b44a6b95b368b42a8a96e25883fce188b48a92b670"
+        }
+      ],
+      "cachedArchive": "expat-2.8.3.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libedit-native.spdx.json",
+      "name": "libedit-native-source-1",
+      "downloadLocation": "http://www.thrysoee.dk/editline/libedit-20230828-3.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4ee8182b6e569290e7d1f44f0f78dac8716b35f656b76528f699c69c98814dad"
+        }
+      ],
+      "cachedArchive": "libedit-20230828-3.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libffi-native.spdx.json",
+      "name": "libffi-native-source-1",
+      "downloadLocation": "https://github.com/libffi/libffi/releases//download/v3.4.6/libffi-3.4.6.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b0dea9df23c863a7a50e825440f3ebffabd65df1497108e5d437747843895a4e"
+        }
+      ],
+      "cachedArchive": "libffi-3.4.6.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libnsl2-native.spdx.json",
+      "name": "libnsl2-native-source-1",
+      "downloadLocation": "git+https://github.com/thkukuk/libnsl@d4b22e54b5e6637a69b26eab5faad2a326c9b182",
+      "checksums": [],
+      "commit": "d4b22e54b5e6637a69b26eab5faad2a326c9b182",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.thkukuk.libnsl"
+    },
+    {
+      "recipe": "recipe-libtirpc-native.spdx.json",
+      "name": "libtirpc-native-source-1",
+      "downloadLocation": "https://downloads.sourceforge.net/libtirpc/libtirpc-1.3.4.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1e0b0c7231c5fa122e06c0609a76723664d068b0dba3b8219b63e6340b347860"
+        }
+      ],
+      "cachedArchive": "libtirpc-1.3.4.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-sqlite3-native.spdx.json",
+      "name": "sqlite3-native-source-1",
+      "downloadLocation": "http://www.sqlite.org/2024/sqlite-autoconf-3450300.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b2809ca53124c19c60f42bf627736eae011afdcc205bb48270a5ee9a38191531"
+        }
+      ],
+      "cachedArchive": "sqlite-autoconf-3450300.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-util-linux-libuuid-native.spdx.json",
+      "name": "util-linux-libuuid-native-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/linux/utils/util-linux/v2.39/util-linux-2.39.3.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7b6605e48d1a49f43cc4b4cfc59f313d0dd5402fa40b96810bd572e167dfed0f"
+        }
+      ],
+      "cachedArchive": "util-linux-2.39.3.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-sqlite3.spdx.json",
+      "name": "sqlite3-source-1",
+      "downloadLocation": "http://www.sqlite.org/2024/sqlite-autoconf-3450300.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b2809ca53124c19c60f42bf627736eae011afdcc205bb48270a5ee9a38191531"
+        }
+      ],
+      "cachedArchive": "sqlite-autoconf-3450300.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-util-linux-libuuid.spdx.json",
+      "name": "util-linux-libuuid-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/linux/utils/util-linux/v2.39/util-linux-2.39.3.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7b6605e48d1a49f43cc4b4cfc59f313d0dd5402fa40b96810bd572e167dfed0f"
+        }
+      ],
+      "cachedArchive": "util-linux-2.39.3.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-xz.spdx.json",
+      "name": "xz-source-1",
+      "downloadLocation": "https://github.com/tukaani-project/xz/releases/download/v5.4.7/xz-5.4.7.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8db6664c48ca07908b92baedcfe7f3ba23f49ef2476864518ab5db6723836e71"
+        }
+      ],
+      "cachedArchive": "xz-5.4.7.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-zlib.spdx.json",
+      "name": "zlib-source-1",
+      "downloadLocation": "https://zlib.net/zlib-1.3.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23"
+        }
+      ],
+      "cachedArchive": "zlib-1.3.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-build-native.spdx.json",
+      "name": "python3-build-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/b/build/build-1.1.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8eea65bb45b1aac2e734ba2cc8dad3a6d97d97901a395bd0ed3e7b46953d2a31"
+        }
+      ],
+      "cachedArchive": "build-1.1.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-flit-core-native.spdx.json",
+      "name": "python3-flit-core-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/f/flit/flit-3.9.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d75edf5eb324da20d53570a6a6f87f51e606eee8384925cd66a90611140844c7"
+        }
+      ],
+      "cachedArchive": "flit-3.9.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-unzip-native.spdx.json",
+      "name": "unzip-native-source-1",
+      "downloadLocation": "https://downloads.sourceforge.net/infozip/UnZip 6.x (latest)/UnZip 6.0/unzip60.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "62b490407489521db863b523a7f86375"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "036d96991646d0449ed0aa952e4fbe21b476ce994abc276e49d30e686708bd37"
+        }
+      ],
+      "cachedArchive": "unzip60.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-installer-native.spdx.json",
+      "name": "python3-installer-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/i/installer/installer-0.7.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a26d3e3116289bb08216e0d0f7d925fcef0b0194eedfa0c944bcaaa106c4b631"
+        }
+      ],
+      "cachedArchive": "installer-0.7.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-pyproject-hooks-native.spdx.json",
+      "name": "python3-pyproject-hooks-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/p/pyproject_hooks/pyproject_hooks-1.0.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f271b298b97f5955d53fb12b72c1fb1948c22c1a6b70b315c54cedaca0264ef5"
+        }
+      ],
+      "cachedArchive": "pyproject_hooks-1.0.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-setuptools-native.spdx.json",
+      "name": "python3-setuptools-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-69.1.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5c0806c7d9af348e6dd3777b4f4dbb42c7ad85b190104837488eab9a7c945cf8"
+        }
+      ],
+      "cachedArchive": "setuptools-69.1.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-wheel-native.spdx.json",
+      "name": "python3-wheel-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/w/wheel/wheel-0.42.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c45be39f7882c9d34243236f2d63cbd58039e360f85d0913425fbd7ceea617a8"
+        }
+      ],
+      "cachedArchive": "wheel-0.42.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-readline.spdx.json",
+      "name": "readline-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/readline/readline-8.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3feb7171f16a84ee82ca18a36d7b9be109a52c04f492a053331d7d1095007c35"
+        }
+      ],
+      "cachedArchive": "readline-8.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-aos-iamanager.spdx.json",
+      "name": "aos-iamanager-source-1",
+      "downloadLocation": "git+https://github.com/aosedge/aos_core_cpp.git@9eecb80c4994937b5c8cbe0464970f81e8ad4c2d",
+      "checksums": [],
+      "commit": "9eecb80c4994937b5c8cbe0464970f81e8ad4c2d",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.aosedge.aos_core_cpp.git"
+    },
+    {
+      "recipe": "recipe-curl.spdx.json",
+      "name": "curl-source-1",
+      "downloadLocation": "https://curl.se/download/curl-8.7.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6fea2aac6a4610fbd0400afb0bcddbe7258a64c63f1f68e5855ebc0c659710cd"
+        }
+      ],
+      "cachedArchive": "curl-8.7.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libidn2.spdx.json",
+      "name": "libidn2-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/libidn/libidn2-2.3.7.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4c21a791b610b9519b9d0e12b8097bf2f359b12f8dd92647611a929e6bfd7d64"
+        }
+      ],
+      "cachedArchive": "libidn2-2.3.7.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gtk-doc-native.spdx.json",
+      "name": "gtk-doc-native-source-1",
+      "downloadLocation": "https://download.gnome.org/sources//gtk-doc/1.33/gtk-doc-1.33.2.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cc1b709a20eb030a278a1f9842a362e00402b7f834ae1df4c1998a723152bf43"
+        }
+      ],
+      "cachedArchive": "gtk-doc-1.33.2.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libunistring.spdx.json",
+      "name": "libunistring-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/libunistring/libunistring-1.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fd6d5662fa706487c48349a758b57bc149ce94ec6c30624ec9fdc473ceabbc8e"
+        }
+      ],
+      "cachedArchive": "libunistring-1.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-grpc.spdx.json",
+      "name": "grpc-source-1",
+      "downloadLocation": "gitsm+https://github.com/grpc/grpc.git@e5ae3b6b44bf3b64d24bfb4b4f82556239b986db",
+      "checksums": [],
+      "commit": "e5ae3b6b44bf3b64d24bfb4b4f82556239b986db",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.grpc.grpc.git"
+    },
+    {
+      "recipe": "recipe-abseil-cpp.spdx.json",
+      "name": "abseil-cpp-source-1",
+      "downloadLocation": "git+https://github.com/abseil/abseil-cpp@54fac219c4ef0bc379dfffb0b8098725d77ac81b",
+      "checksums": [],
+      "commit": "54fac219c4ef0bc379dfffb0b8098725d77ac81b",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.abseil.abseil-cpp"
+    },
+    {
+      "recipe": "recipe-c-ares.spdx.json",
+      "name": "c-ares-source-1",
+      "downloadLocation": "https://github.com/c-ares/c-ares/releases/download/cares-1_27_0/c-ares-1.27.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0a72be66959955c43e2af2fbd03418e82a2bd5464604ec9a62147e37aceb420b"
+        }
+      ],
+      "cachedArchive": "c-ares-1.27.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-googletest.spdx.json",
+      "name": "googletest-source-1",
+      "downloadLocation": "git+https://github.com/google/googletest.git@f8d7d77c06936315286eb55f8de22cd23c188571",
+      "checksums": [],
+      "commit": "f8d7d77c06936315286eb55f8de22cd23c188571",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.google.googletest.git"
+    },
+    {
+      "recipe": "recipe-grpc-native.spdx.json",
+      "name": "grpc-native-source-1",
+      "downloadLocation": "gitsm+https://github.com/grpc/grpc.git@e5ae3b6b44bf3b64d24bfb4b4f82556239b986db",
+      "checksums": [],
+      "commit": "e5ae3b6b44bf3b64d24bfb4b4f82556239b986db",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.grpc.grpc.git"
+    },
+    {
+      "recipe": "recipe-abseil-cpp-native.spdx.json",
+      "name": "abseil-cpp-native-source-1",
+      "downloadLocation": "git+https://github.com/abseil/abseil-cpp@54fac219c4ef0bc379dfffb0b8098725d77ac81b",
+      "checksums": [],
+      "commit": "54fac219c4ef0bc379dfffb0b8098725d77ac81b",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.abseil.abseil-cpp"
+    },
+    {
+      "recipe": "recipe-c-ares-native.spdx.json",
+      "name": "c-ares-native-source-1",
+      "downloadLocation": "https://github.com/c-ares/c-ares/releases/download/cares-1_27_0/c-ares-1.27.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0a72be66959955c43e2af2fbd03418e82a2bd5464604ec9a62147e37aceb420b"
+        }
+      ],
+      "cachedArchive": "c-ares-1.27.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-protobuf-native.spdx.json",
+      "name": "protobuf-native-source-1",
+      "downloadLocation": "gitsm+https://github.com/protocolbuffers/protobuf.git@a4cbdd3ed0042e8f9b9c30e8b0634096d9532809",
+      "checksums": [],
+      "commit": "a4cbdd3ed0042e8f9b9c30e8b0634096d9532809",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.protocolbuffers.protobuf.git"
+    },
+    {
+      "recipe": "recipe-re2-native.spdx.json",
+      "name": "re2-native-source-1",
+      "downloadLocation": "git+https://github.com/google/re2.git@2d866a3d0753f4f4fce93cccc6c59c4b052d7db4",
+      "checksums": [],
+      "commit": "2d866a3d0753f4f4fce93cccc6c59c4b052d7db4",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.google.re2.git"
+    },
+    {
+      "recipe": "recipe-protobuf.spdx.json",
+      "name": "protobuf-source-1",
+      "downloadLocation": "gitsm+https://github.com/protocolbuffers/protobuf.git@a4cbdd3ed0042e8f9b9c30e8b0634096d9532809",
+      "checksums": [],
+      "commit": "a4cbdd3ed0042e8f9b9c30e8b0634096d9532809",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.protocolbuffers.protobuf.git"
+    },
+    {
+      "recipe": "recipe-re2.spdx.json",
+      "name": "re2-source-1",
+      "downloadLocation": "git+https://github.com/google/re2.git@2d866a3d0753f4f4fce93cccc6c59c4b052d7db4",
+      "checksums": [],
+      "commit": "2d866a3d0753f4f4fce93cccc6c59c4b052d7db4",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.google.re2.git"
+    },
+    {
+      "recipe": "recipe-googlebenchmark.spdx.json",
+      "name": "googlebenchmark-source-1",
+      "downloadLocation": "git+https://github.com/google/benchmark.git@344117638c8ff7e239044fd0fa7085839fc03021",
+      "checksums": [],
+      "commit": "344117638c8ff7e239044fd0fa7085839fc03021",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.google.benchmark.git"
+    },
+    {
+      "recipe": "recipe-poco.spdx.json",
+      "name": "poco-source-1",
+      "downloadLocation": "git+https://github.com/pocoproject/poco.git@1d6fb3e1383e559cacbada5e3f861c0dafaf5d30",
+      "checksums": [],
+      "commit": "1d6fb3e1383e559cacbada5e3f861c0dafaf5d30",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.pocoproject.poco.git"
+    },
+    {
+      "recipe": "recipe-libpcre2.spdx.json",
+      "name": "libpcre2-source-1",
+      "downloadLocation": "git+https://github.com/PCRE2Project/pcre2@50b3c0d7ceaf23578d04e644c02781c322ef6cb0",
+      "checksums": [],
+      "commit": "50b3c0d7ceaf23578d04e644c02781c322ef6cb0",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.PCRE2Project.pcre2"
+    },
+    {
+      "recipe": "recipe-systemd.spdx.json",
+      "name": "systemd-source-1",
+      "downloadLocation": "git+https://github.com/systemd/systemd-stable.git@356c54394add8c6a1d52773852c23656590dc33b",
+      "checksums": [],
+      "commit": "356c54394add8c6a1d52773852c23656590dc33b",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.systemd.systemd-stable.git"
+    },
+    {
+      "recipe": "recipe-acl.spdx.json",
+      "name": "acl-source-1",
+      "downloadLocation": "https://download.savannah.gnu.org/releases/acl/acl-2.3.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5f2bdbad629707aa7d85c623f994aa8a1d2dec55a73de5205bac0bf6058a2f7c"
+        }
+      ],
+      "cachedArchive": "acl-2.3.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-attr.spdx.json",
+      "name": "attr-source-1",
+      "downloadLocation": "https://download.savannah.gnu.org/releases/attr/attr-2.5.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bae1c6949b258a0d68001367ce0c741cebdacdd3b62965d17e5eb23cd78adaf8"
+        }
+      ],
+      "cachedArchive": "attr-2.5.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-audit.spdx.json",
+      "name": "audit-source-1",
+      "downloadLocation": "git+https://github.com/linux-audit/audit-userspace.git@4e6deae41d4646d28bb3ba9524a8a227a38ccd0b",
+      "checksums": [],
+      "commit": "4e6deae41d4646d28bb3ba9524a8a227a38ccd0b",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.linux-audit.audit-userspace.git"
+    },
+    {
+      "recipe": "recipe-coreutils-native.spdx.json",
+      "name": "coreutils-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/coreutils/coreutils-9.4.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ea613a4cf44612326e917201bbbcdfbd301de21ffc3b59b6e5c07e040b275e52"
+        }
+      ],
+      "cachedArchive": "coreutils-9.4.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libcap-ng.spdx.json",
+      "name": "libcap-ng-source-1",
+      "downloadLocation": "git+https://github.com/stevegrubb/libcap-ng.git@f5d39702622208b3ada064d7b2eaeaf1454c9bd3",
+      "checksums": [],
+      "commit": "f5d39702622208b3ada064d7b2eaeaf1454c9bd3",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.stevegrubb.libcap-ng.git"
+    },
+    {
+      "recipe": "recipe-swig-native.spdx.json",
+      "name": "swig-native-source-1",
+      "downloadLocation": "https://downloads.sourceforge.net/swig/swig-4.2.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa045354e2d048b2cddc69579e4256245d4676894858fcf0bab2290ecf59b7d8"
+        }
+      ],
+      "cachedArchive": "swig-4.2.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libpcre2-native.spdx.json",
+      "name": "libpcre2-native-source-1",
+      "downloadLocation": "git+https://github.com/PCRE2Project/pcre2@50b3c0d7ceaf23578d04e644c02781c322ef6cb0",
+      "checksums": [],
+      "commit": "50b3c0d7ceaf23578d04e644c02781c322ef6cb0",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.PCRE2Project.pcre2"
+    },
+    {
+      "recipe": "recipe-tcp-wrappers.spdx.json",
+      "name": "tcp-wrappers-source-1",
+      "downloadLocation": "http://ftp.porcupine.org/pub/security/tcp_wrappers_7.6.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "e6fa25f71226d090f34de3f6b122fb5a"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9543d7adedf78a6de0b221ccbbd1952e08b5138717f4ade814039bb489a4315d"
+        }
+      ],
+      "cachedArchive": "tcp_wrappers_7.6.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-base-passwd.spdx.json",
+      "name": "base-passwd-source-1",
+      "downloadLocation": "https://launchpad.net/debian/+archive/primary/+files/base-passwd_3.6.8.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fab3d0e6e8b641e116bda9bd5f7a7ed24482384c1513f6a369b506327fbc8dde"
+        }
+      ],
+      "cachedArchive": "base-passwd_3.6.8.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libselinux.spdx.json",
+      "name": "libselinux-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-libsepol.spdx.json",
+      "name": "libsepol-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-bash-completion.spdx.json",
+      "name": "bash-completion-source-1",
+      "downloadLocation": "https://github.com/scop/bash-completion/releases/download/2.12.0/bash-completion-2.12.0.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3eb05b1783c339ef59ed576afb0f678fa4ef49a6de8a696397df3148f8345af9"
+        }
+      ],
+      "cachedArchive": "bash-completion-2.12.0.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-kmod.spdx.json",
+      "name": "kmod-source-1",
+      "downloadLocation": "git+https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git@aff617ea871d0568cc491bd116c0be1e857463bb",
+      "checksums": [],
+      "commit": "aff617ea871d0568cc491bd116c0be1e857463bb",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.utils.kernel.kmod.kmod.git"
+    },
+    {
+      "recipe": "recipe-libcap.spdx.json",
+      "name": "libcap-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.69.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f311f8f3dad84699d0566d1d6f7ec943a9298b28f714cae3c931dfd57492d7eb"
+        }
+      ],
+      "cachedArchive": "libcap-2.69.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libpam.spdx.json",
+      "name": "libpam-source-1",
+      "downloadLocation": "https://github.com/linux-pam/linux-pam/releases/download/v1.5.3/Linux-PAM-1.5.3.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7ac4b50feee004a9fa88f1dfd2d2fa738a82896763050cd773b3c54b0a818283"
+        }
+      ],
+      "cachedArchive": "Linux-PAM-1.5.3.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxml2-native.spdx.json",
+      "name": "libxml2-native-source-1",
+      "downloadLocation": "https://download.gnome.org/sources//libxml2/2.12/libxml2-2.12.10.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c3d8c0c34aa39098f66576fe51969db12a5100b956233dc56506f7a8679be995"
+        }
+      ],
+      "cachedArchive": "libxml2-2.12.10.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxml2-native.spdx.json",
+      "name": "libxml2-native-source-2",
+      "downloadLocation": "http://www.w3.org/XML/Test/xmlts20130923.tar",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c6b2d42ee50b8b236e711a97d68e6c4b5c8d83e69a2be4722379f08702ea7273"
+        }
+      ],
+      "cachedArchive": "xmlts20130923.tar",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libseccomp.spdx.json",
+      "name": "libseccomp-source-1",
+      "downloadLocation": "git+https://github.com/seccomp/libseccomp.git@f0b04ab0b4fc0bc2cde6da1f407b4a487fe6d78f",
+      "checksums": [],
+      "commit": "f0b04ab0b4fc0bc2cde6da1f407b4a487fe6d78f",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.seccomp.libseccomp.git"
+    },
+    {
+      "recipe": "recipe-libxkbcommon.spdx.json",
+      "name": "libxkbcommon-source-1",
+      "downloadLocation": "http://xkbcommon.org/download/libxkbcommon-1.6.0.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0edc14eccdd391514458bc5f5a4b99863ed2d651e4dd761a90abf4f46ef99c2b"
+        }
+      ],
+      "cachedArchive": "libxkbcommon-1.6.0.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxcb.spdx.json",
+      "name": "libxcb-source-1",
+      "downloadLocation": "http://xcb.freedesktop.org/dist/libxcb-1.16.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4348566aa0fbf196db5e0a576321c65966189210cb51328ea2bb2be39c711d71"
+        }
+      ],
+      "cachedArchive": "libxcb-1.16.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libpthread-stubs.spdx.json",
+      "name": "libpthread-stubs-source-1",
+      "downloadLocation": "http://xcb.freedesktop.org/dist/libpthread-stubs-0.5.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "59da566decceba7c2a7970a4a03b48d9905f1262ff94410a649224e33d2442bc"
+        }
+      ],
+      "cachedArchive": "libpthread-stubs-0.5.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxau.spdx.json",
+      "name": "libxau-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXau-1.0.11.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f3fa3282f5570c3f6bd620244438dbfbdd580fc80f02f549587a0f8ab329bbeb"
+        }
+      ],
+      "cachedArchive": "libXau-1.0.11.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-util-macros.spdx.json",
+      "name": "util-macros-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/util/util-macros-1.20.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8daf36913d551a90fd1013cb078401375dabae021cb4713b9b256a70f00eeb74"
+        }
+      ],
+      "cachedArchive": "util-macros-1.20.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-xorgproto.spdx.json",
+      "name": "xorgproto-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/proto/xorgproto-2023.2.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b61fbc7db82b14ce2dc705ab590efc32b9ad800037113d1973811781d5118c2c"
+        }
+      ],
+      "cachedArchive": "xorgproto-2023.2.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-meson-native.spdx.json",
+      "name": "meson-native-source-1",
+      "downloadLocation": "https://github.com/mesonbuild/meson/releases//download/1.3.1/meson-1.3.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6020568bdede1643d4fb41e28215be38eff5d52da28ac7d125457c59e0032ad7"
+        }
+      ],
+      "cachedArchive": "meson-1.3.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-qemu-native.spdx.json",
+      "name": "qemu-native-source-1",
+      "downloadLocation": "https://download.qemu.org/qemu-8.2.7.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1f0604f296ab9acb4854c054764a1ba408643fc299bd54a6500cccfaaca65b55"
+        }
+      ],
+      "cachedArchive": "qemu-8.2.7.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-glib-2.0-native.spdx.json",
+      "name": "glib-2.0-native-source-1",
+      "downloadLocation": "https://download.gnome.org/sources//glib/2.78/glib-2.78.6.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "244854654dd82c7ebcb2f8e246156d2a05eb9cd1ad07ed7a779659b4602c9fae"
+        }
+      ],
+      "cachedArchive": "glib-2.78.6.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-util-linux-native.spdx.json",
+      "name": "util-linux-native-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/linux/utils/util-linux/v2.39/util-linux-2.39.3.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7b6605e48d1a49f43cc4b4cfc59f313d0dd5402fa40b96810bd572e167dfed0f"
+        }
+      ],
+      "cachedArchive": "util-linux-2.39.3.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libcap-ng-native.spdx.json",
+      "name": "libcap-ng-native-source-1",
+      "downloadLocation": "git+https://github.com/stevegrubb/libcap-ng.git@f5d39702622208b3ada064d7b2eaeaf1454c9bd3",
+      "checksums": [],
+      "commit": "f5d39702622208b3ada064d7b2eaeaf1454c9bd3",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.stevegrubb.libcap-ng.git"
+    },
+    {
+      "recipe": "recipe-libxdmcp.spdx.json",
+      "name": "libxdmcp-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXdmcp-1.1.4.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2dce5cc317f8f0b484ec347d87d81d552cdbebb178bd13c5d8193b6b7cd6ad00"
+        }
+      ],
+      "cachedArchive": "libXdmcp-1.1.4.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-xcb-proto.spdx.json",
+      "name": "xcb-proto-source-1",
+      "downloadLocation": "https://xorg.freedesktop.org/archive/individual/proto/xcb-proto-1.16.0.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a75a1848ad2a89a82d841a51be56ce988ff3c63a8d6bf4383ae3219d8d915119"
+        }
+      ],
+      "cachedArchive": "xcb-proto-1.16.0.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxml2.spdx.json",
+      "name": "libxml2-source-1",
+      "downloadLocation": "https://download.gnome.org/sources//libxml2/2.12/libxml2-2.12.10.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c3d8c0c34aa39098f66576fe51969db12a5100b956233dc56506f7a8679be995"
+        }
+      ],
+      "cachedArchive": "libxml2-2.12.10.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxml2.spdx.json",
+      "name": "libxml2-source-2",
+      "downloadLocation": "http://www.w3.org/XML/Test/xmlts20130923.tar",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c6b2d42ee50b8b236e711a97d68e6c4b5c8d83e69a2be4722379f08702ea7273"
+        }
+      ],
+      "cachedArchive": "xmlts20130923.tar",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-wayland.spdx.json",
+      "name": "wayland-source-1",
+      "downloadLocation": "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.22.0/downloads/wayland-1.22.0.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1540af1ea698a471c2d8e9d288332c7e0fd360c8f1d12936ebb7e7cbc2425842"
+        }
+      ],
+      "cachedArchive": "wayland-1.22.0.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-wayland-native.spdx.json",
+      "name": "wayland-native-source-1",
+      "downloadLocation": "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.22.0/downloads/wayland-1.22.0.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1540af1ea698a471c2d8e9d288332c7e0fd360c8f1d12936ebb7e7cbc2425842"
+        }
+      ],
+      "cachedArchive": "wayland-1.22.0.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-wayland-protocols.spdx.json",
+      "name": "wayland-protocols-source-1",
+      "downloadLocation": "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.33/downloads/wayland-protocols-1.33.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "94f0c50b090d6e61a03f62048467b19abbe851be4e11ae7b36f65f8b98c3963a"
+        }
+      ],
+      "cachedArchive": "wayland-protocols-1.33.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-xkeyboard-config.spdx.json",
+      "name": "xkeyboard-config-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/data/xkeyboard-config/xkeyboard-config-2.41.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f02cd6b957295e0d50236a3db15825256c92f67ef1f73bf1c77a4b179edf728f"
+        }
+      ],
+      "cachedArchive": "xkeyboard-config-2.41.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxslt-native.spdx.json",
+      "name": "libxslt-native-source-1",
+      "downloadLocation": "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.43.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5a3d6b383ca5afc235b171118e90f5ff6aa27e9fea3303065231a6d403f0183a"
+        }
+      ],
+      "cachedArchive": "libxslt-1.1.43.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-jinja2-native.spdx.json",
+      "name": "python3-jinja2-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/j/jinja2/jinja2-3.1.6.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d"
+        }
+      ],
+      "cachedArchive": "jinja2-3.1.6.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-shadow.spdx.json",
+      "name": "shadow-source-1",
+      "downloadLocation": "https://github.com/shadow-maint/shadow/releases/download/4.14.2/shadow-4.14.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a305edf5d19bddbdf5e836d2d609fa8bff2d35458819de4d9f06306a1cf24342"
+        }
+      ],
+      "cachedArchive": "shadow-4.14.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libsemanage.spdx.json",
+      "name": "libsemanage-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-shadow-native.spdx.json",
+      "name": "shadow-native-source-1",
+      "downloadLocation": "https://github.com/shadow-maint/shadow/releases/download/4.14.2/shadow-4.14.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a305edf5d19bddbdf5e836d2d609fa8bff2d35458819de4d9f06306a1cf24342"
+        }
+      ],
+      "cachedArchive": "shadow-4.14.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libbsd-native.spdx.json",
+      "name": "libbsd-native-source-1",
+      "downloadLocation": "https://libbsd.freedesktop.org/releases/libbsd-0.12.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d7747f8ec1baa6ff5c096a9dd587c061233dec90da0f1aedd66d830f6db6996a"
+        }
+      ],
+      "cachedArchive": "libbsd-0.12.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libmd-native.spdx.json",
+      "name": "libmd-native-source-1",
+      "downloadLocation": "https://archive.hadrons.org/software/libmd/libmd-1.1.0.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1bd6aa42275313af3141c7cf2e5b964e8b1fd488025caf2f971f43b00776b332"
+        }
+      ],
+      "cachedArchive": "libmd-1.1.0.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-util-linux.spdx.json",
+      "name": "util-linux-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/linux/utils/util-linux/v2.39/util-linux-2.39.3.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7b6605e48d1a49f43cc4b4cfc59f313d0dd5402fa40b96810bd572e167dfed0f"
+        }
+      ],
+      "cachedArchive": "util-linux-2.39.3.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-zstd.spdx.json",
+      "name": "zstd-source-1",
+      "downloadLocation": "git+https://github.com/facebook/zstd.git@63779c798237346c2b245c546c40b72a5a5913fe",
+      "checksums": [],
+      "commit": "63779c798237346c2b245c546c40b72a5a5913fe",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.facebook.zstd.git"
+    },
+    {
+      "recipe": "recipe-softhsm.spdx.json",
+      "name": "softhsm-source-1",
+      "downloadLocation": "https://github.com/opendnssec/opendnssec/releases/download/2.1.14/softhsm-2.6.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "61249473054bcd1811519ef9a989a880a7bdcc36d317c9c25457fc614df475f2"
+        }
+      ],
+      "cachedArchive": "softhsm-2.6.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-p11-kit.spdx.json",
+      "name": "p11-kit-source-1",
+      "downloadLocation": "gitsm+https://github.com/p11-glue/p11-kit@917e02a3211dabbdea4b079cb598581dce84fda1",
+      "checksums": [],
+      "commit": "917e02a3211dabbdea4b079cb598581dce84fda1",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.p11-glue.p11-kit"
+    },
+    {
+      "recipe": "recipe-libtasn1.spdx.json",
+      "name": "libtasn1-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/libtasn1/libtasn1-4.20.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "92e0e3bd4c02d4aeee76036b2ddd83f0c732ba4cda5cb71d583272b23587a76c"
+        }
+      ],
+      "cachedArchive": "libtasn1-4.20.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libtasn1-native.spdx.json",
+      "name": "libtasn1-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/libtasn1/libtasn1-4.20.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "92e0e3bd4c02d4aeee76036b2ddd83f0c732ba4cda5cb71d583272b23587a76c"
+        }
+      ],
+      "cachedArchive": "libtasn1-4.20.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-aos-servicemanager.spdx.json",
+      "name": "aos-servicemanager-source-1",
+      "downloadLocation": "git+https://github.com/aosedge/aos_core_cpp.git@9eecb80c4994937b5c8cbe0464970f81e8ad4c2d",
+      "checksums": [],
+      "commit": "9eecb80c4994937b5c8cbe0464970f81e8ad4c2d",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.aosedge.aos_core_cpp.git"
+    },
+    {
+      "recipe": "recipe-crun.spdx.json",
+      "name": "crun-source-1",
+      "downloadLocation": "git+https://github.com/containers/crun.git@89d44467e3b410b73f2065756a12789be45b855b",
+      "checksums": [],
+      "commit": "89d44467e3b410b73f2065756a12789be45b855b",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.containers.crun.git"
+    },
+    {
+      "recipe": "recipe-crun.spdx.json",
+      "name": "crun-source-2",
+      "downloadLocation": "git+https://github.com/containers/libocispec.git@19c05670c37a42c217caa7b141bcaada7867cc15",
+      "checksums": [],
+      "commit": "19c05670c37a42c217caa7b141bcaada7867cc15",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.containers.libocispec.git"
+    },
+    {
+      "recipe": "recipe-crun.spdx.json",
+      "name": "crun-source-3",
+      "downloadLocation": "git+https://github.com/opencontainers/runtime-spec.git@720792f25ae6e9ee6b1332db698f37659e69ce8d",
+      "checksums": [],
+      "commit": "720792f25ae6e9ee6b1332db698f37659e69ce8d",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.opencontainers.runtime-spec.git"
+    },
+    {
+      "recipe": "recipe-crun.spdx.json",
+      "name": "crun-source-4",
+      "downloadLocation": "git+https://github.com/opencontainers/image-spec.git@9615142d016838b5dfe7453f80af0be74feb5c7c",
+      "checksums": [],
+      "commit": "9615142d016838b5dfe7453f80af0be74feb5c7c",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.opencontainers.image-spec.git"
+    },
+    {
+      "recipe": "recipe-crun.spdx.json",
+      "name": "crun-source-5",
+      "downloadLocation": "git+https://github.com/containers/yajl.git@f344d21280c3e4094919fd318bc5ce75da91fc06",
+      "checksums": [],
+      "commit": "f344d21280c3e4094919fd318bc5ce75da91fc06",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.containers.yajl.git"
+    },
+    {
+      "recipe": "recipe-go-md2man-native.spdx.json",
+      "name": "go-md2man-native-source-1",
+      "downloadLocation": "git+https://github.com/cpuguy83/go-md2man.git@f79a8a8ca69da163eee19ab442bedad7a35bba5a",
+      "checksums": [],
+      "commit": "f79a8a8ca69da163eee19ab442bedad7a35bba5a",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.cpuguy83.go-md2man.git"
+    },
+    {
+      "recipe": "recipe-go-binary-native.spdx.json",
+      "name": "go-binary-native-source-1",
+      "downloadLocation": "https://dl.google.com/go/go1.22.12.linux-arm64.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7"
+        }
+      ],
+      "cachedArchive": "go1.22.12.linux-arm64.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-yajl.spdx.json",
+      "name": "yajl-source-1",
+      "downloadLocation": "git+https://github.com/lloyd/yajl@a0ecdde0c042b9256170f2f8890dd9451a4240aa",
+      "checksums": [],
+      "commit": "a0ecdde0c042b9256170f2f8890dd9451a4240aa",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.lloyd.yajl"
+    },
+    {
+      "recipe": "recipe-efivar.spdx.json",
+      "name": "efivar-source-1",
+      "downloadLocation": "git+https://github.com/rhinstaller/efivar.git@c47820c37ac26286559ec004de07d48d05f3308c",
+      "checksums": [],
+      "commit": "c47820c37ac26286559ec004de07d48d05f3308c",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.rhinstaller.efivar.git"
+    },
+    {
+      "recipe": "recipe-libnl.spdx.json",
+      "name": "libnl-source-1",
+      "downloadLocation": "https://github.com/thom311/libnl/releases/download/libnl3_9_0/libnl-3.9.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "aed507004d728a5cf11eab48ca4bf9e6e1874444e33939b9d3dfed25018ee9bb"
+        }
+      ],
+      "cachedArchive": "libnl-3.9.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libcheck.spdx.json",
+      "name": "libcheck-source-1",
+      "downloadLocation": "https://github.com/libcheck/check/releases//download/0.15.2/check-0.15.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a8de4e0bacfb4d76dd1c618ded263523b53b85d92a146d8835eb1a52932fa20a"
+        }
+      ],
+      "cachedArchive": "check-0.15.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-dnsmasq.spdx.json",
+      "name": "dnsmasq-source-1",
+      "downloadLocation": "http://www.thekelleys.org.uk/dnsmasq/dnsmasq-2.90.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8f6666b542403b5ee7ccce66ea73a4a51cf19dd49392aaccd37231a2c51b303b"
+        }
+      ],
+      "cachedArchive": "dnsmasq-2.90.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-quota.spdx.json",
+      "name": "quota-source-1",
+      "downloadLocation": "https://downloads.sourceforge.net/project/linuxquota/quota-tools/4.09/quota-4.09.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9cdaca154bc92afc3117f0e5f5b3208dd5f84583af1cf061c39baa0a2bb142f9"
+        }
+      ],
+      "cachedArchive": "quota-4.09.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-dbus.spdx.json",
+      "name": "dbus-source-1",
+      "downloadLocation": "https://dbus.freedesktop.org/releases/dbus/dbus-1.14.10.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ba1f21d2bd9d339da2d4aa8780c09df32fea87998b73da24f49ab9df1e36a50f"
+        }
+      ],
+      "cachedArchive": "dbus-1.14.10.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-glib-2.0.spdx.json",
+      "name": "glib-2.0-source-1",
+      "downloadLocation": "https://download.gnome.org/sources//glib/2.78/glib-2.78.6.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "244854654dd82c7ebcb2f8e246156d2a05eb9cd1ad07ed7a779659b4602c9fae"
+        }
+      ],
+      "cachedArchive": "glib-2.78.6.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-dbus-native.spdx.json",
+      "name": "dbus-native-source-1",
+      "downloadLocation": "https://dbus.freedesktop.org/releases/dbus/dbus-1.14.10.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ba1f21d2bd9d339da2d4aa8780c09df32fea87998b73da24f49ab9df1e36a50f"
+        }
+      ],
+      "cachedArchive": "dbus-1.14.10.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libsm.spdx.json",
+      "name": "libsm-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libSM-1.2.4.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fdcbe51e4d1276b1183da77a8a4e74a137ca203e0bcfb20972dd5f3347e97b84"
+        }
+      ],
+      "cachedArchive": "libSM-1.2.4.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libice.spdx.json",
+      "name": "libice-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libICE-1.1.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "03e77afaf72942c7ac02ccebb19034e6e20f456dcf8dddadfeb572aa5ad3e451"
+        }
+      ],
+      "cachedArchive": "libICE-1.1.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-xtrans.spdx.json",
+      "name": "xtrans-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/xtrans-1.5.0.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1ba4b703696bfddbf40bacf25bce4e3efb2a0088878f017a50e9884b0c8fb1bd"
+        }
+      ],
+      "cachedArchive": "xtrans-1.5.0.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libx11.spdx.json",
+      "name": "libx11-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libX11-1.8.9.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "779d8f111d144ef93e2daa5f23a762ce9555affc99592844e71c4243d3bd3262"
+        }
+      ],
+      "cachedArchive": "libX11-1.8.9.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-xorgproto-native.spdx.json",
+      "name": "xorgproto-native-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/proto/xorgproto-2023.2.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b61fbc7db82b14ce2dc705ab590efc32b9ad800037113d1973811781d5118c2c"
+        }
+      ],
+      "cachedArchive": "xorgproto-2023.2.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-e2fsprogs.spdx.json",
+      "name": "e2fsprogs-source-1",
+      "downloadLocation": "git+https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git@f4c9cc4bedacde8408edda3520a32d3842290112",
+      "checksums": [],
+      "commit": "f4c9cc4bedacde8408edda3520a32d3842290112",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.fs.ext2.e2fsprogs.git"
+    },
+    {
+      "recipe": "recipe-bash.spdx.json",
+      "name": "bash-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/bash/bash-5.2.21.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c8e31bdc59b69aaffc5b36509905ba3e5cbb12747091d27b4b977f078560d5b8"
+        }
+      ],
+      "cachedArchive": "bash-5.2.21.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-lvm2.spdx.json",
+      "name": "lvm2-source-1",
+      "downloadLocation": "git+git://sourceware.org/git/lvm2.git@016e469caf856f1eb8dde39df0d1aa2e74225aed",
+      "checksums": [],
+      "commit": "016e469caf856f1eb8dde39df0d1aa2e74225aed",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/sourceware.org.git.lvm2.git"
+    },
+    {
+      "recipe": "recipe-libaio.spdx.json",
+      "name": "libaio-source-1",
+      "downloadLocation": "git+https://codeberg.org/jmoyer/libaio.git@1b18bfafc6a2f7b9fa2c6be77a95afed8b7be448",
+      "checksums": [],
+      "commit": "1b18bfafc6a2f7b9fa2c6be77a95afed8b7be448",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/codeberg.org.jmoyer.libaio.git"
+    },
+    {
+      "recipe": "recipe-binutils.spdx.json",
+      "name": "binutils-source-1",
+      "downloadLocation": "git+https://sourceware.org/git/binutils-gdb.git@f9488b0d92b591bdf3ff8cce485cb0e1b3727cc0",
+      "checksums": [],
+      "commit": "f9488b0d92b591bdf3ff8cce485cb0e1b3727cc0",
+      "cachedArchive": "gitshallow_sourceware.org.git.binutils-gdb.git_f9488b0-1_binutils-2_42-branch.tar.gz"
+    },
+    {
+      "recipe": "recipe-elfutils.spdx.json",
+      "name": "elfutils-source-1",
+      "downloadLocation": "https://sourceware.org/elfutils/ftp/0.191/elfutils-0.191.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "df76db71366d1d708365fc7a6c60ca48398f14367eb2b8954efc8897147ad871"
+        }
+      ],
+      "cachedArchive": "elfutils-0.191.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libarchive.spdx.json",
+      "name": "libarchive-source-1",
+      "downloadLocation": "http://libarchive.org/downloads/libarchive-3.7.9.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "aa90732c5a6bdda52fda2ad468ac98d75be981c15dde263d7b5cf6af66fd009f"
+        }
+      ],
+      "cachedArchive": "libarchive-3.7.9.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-e2fsprogs-native.spdx.json",
+      "name": "e2fsprogs-native-source-1",
+      "downloadLocation": "git+https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git@f4c9cc4bedacde8408edda3520a32d3842290112",
+      "checksums": [],
+      "commit": "f4c9cc4bedacde8408edda3520a32d3842290112",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.fs.ext2.e2fsprogs.git"
+    },
+    {
+      "recipe": "recipe-libmicrohttpd.spdx.json",
+      "name": "libmicrohttpd-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/libmicrohttpd/libmicrohttpd-1.0.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a89e09fc9b4de34dde19f4fcb4faaa1ce10299b9908db1132bbfa1de47882b94"
+        }
+      ],
+      "cachedArchive": "libmicrohttpd-1.0.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-file.spdx.json",
+      "name": "file-source-1",
+      "downloadLocation": "git+https://github.com/file/file.git@4cbd5c8f0851201d203755b76cb66ba991ffd8be",
+      "checksums": [],
+      "commit": "4cbd5c8f0851201d203755b76cb66ba991ffd8be",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.file.file.git"
+    },
+    {
+      "recipe": "recipe-file-native.spdx.json",
+      "name": "file-native-source-1",
+      "downloadLocation": "git+https://github.com/file/file.git@4cbd5c8f0851201d203755b76cb66ba991ffd8be",
+      "checksums": [],
+      "commit": "4cbd5c8f0851201d203755b76cb66ba991ffd8be",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.file.file.git"
+    },
+    {
+      "recipe": "recipe-lzlib-native.spdx.json",
+      "name": "lzlib-native-source-1",
+      "downloadLocation": "https://download.savannah.gnu.org/releases/lzip/lzlib/lzlib-1.14.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5acac8714ed4f306020bae660dddce706e5f8a795863679037da9fe6bf4dcf6f"
+        }
+      ],
+      "cachedArchive": "lzlib-1.14.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-lzlib.spdx.json",
+      "name": "lzlib-source-1",
+      "downloadLocation": "https://download.savannah.gnu.org/releases/lzip/lzlib/lzlib-1.14.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5acac8714ed4f306020bae660dddce706e5f8a795863679037da9fe6bf4dcf6f"
+        }
+      ],
+      "cachedArchive": "lzlib-1.14.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gnutls.spdx.json",
+      "name": "gnutls-source-1",
+      "downloadLocation": "https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.4.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2bea4e154794f3f00180fa2a5c51fe8b005ac7a31cd58bd44cdfa7f36ebc3a9b"
+        }
+      ],
+      "cachedArchive": "gnutls-3.8.4.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-nettle.spdx.json",
+      "name": "nettle-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/nettle/nettle-3.9.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ccfeff981b0ca71bbd6fbcb054f407c60ffb644389a5be80d6716d5b550c6ce3"
+        }
+      ],
+      "cachedArchive": "nettle-3.9.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libgcrypt.spdx.json",
+      "name": "libgcrypt-source-1",
+      "downloadLocation": "https://www.gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.10.4.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d6d2f835a79711ceba54b53d1081d388d24fb0341d79a268a6557e12908a90a0"
+        }
+      ],
+      "cachedArchive": "libgcrypt-1.10.4.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libgpg-error.spdx.json",
+      "name": "libgpg-error-source-1",
+      "downloadLocation": "https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.48.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "89ce1ae893e122924b858de84dc4f67aae29ffa610ebf668d5aa539045663d6f"
+        }
+      ],
+      "cachedArchive": "libgpg-error-1.48.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-busybox.spdx.json",
+      "name": "busybox-source-1",
+      "downloadLocation": "https://busybox.net/downloads/busybox-1.36.1.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314"
+        }
+      ],
+      "cachedArchive": "busybox-1.36.1.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-kern-tools-native.spdx.json",
+      "name": "kern-tools-native-source-1",
+      "downloadLocation": "git+https://git.yoctoproject.org/yocto-kernel-tools.git@7160ebe8b865dd6028aef278efa219433db93f7e",
+      "checksums": [],
+      "commit": "7160ebe8b865dd6028aef278efa219433db93f7e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.yocto-kernel-tools.git"
+    },
+    {
+      "recipe": "recipe-git-native.spdx.json",
+      "name": "git-native-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/software/scm/git/git-2.44.4.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "302ebe0f4b1c5d1ee477b5ee74f7f2f69efd8fa7f27481e45087ba9a4bb4851c"
+        }
+      ],
+      "cachedArchive": "git-2.44.4.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-ca-certificates-native.spdx.json",
+      "name": "ca-certificates-native-source-1",
+      "downloadLocation": "http://ftp.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20260816.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d939bcdd0cb058712cf4175bac76997676eb8b68fe9473765e1b40fb3d5b186a"
+        }
+      ],
+      "cachedArchive": "ca-certificates_20260816.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-curl-native.spdx.json",
+      "name": "curl-native-source-1",
+      "downloadLocation": "https://curl.se/download/curl-8.7.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6fea2aac6a4610fbd0400afb0bcddbe7258a64c63f1f68e5855ebc0c659710cd"
+        }
+      ],
+      "cachedArchive": "curl-8.7.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-ca-certificates.spdx.json",
+      "name": "ca-certificates-source-1",
+      "downloadLocation": "http://ftp.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20260816.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d939bcdd0cb058712cf4175bac76997676eb8b68fe9473765e1b40fb3d5b186a"
+        }
+      ],
+      "cachedArchive": "ca-certificates_20260816.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-ccid.spdx.json",
+      "name": "ccid-source-1",
+      "downloadLocation": "https://ccid.apdu.fr/files/ccid-1.5.5.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "194708f75fe369d45dd7c15e8b3e8a7db8b49cfc5557574ca2a2e76ef12ca0ca"
+        }
+      ],
+      "cachedArchive": "ccid-1.5.5.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libusb-compat.spdx.json",
+      "name": "libusb-compat-source-1",
+      "downloadLocation": "git+https://github.com/libusb/libusb-compat-0.1.git@c497eff1ae8c4cfd4fdff370f04c78fa0584f4f3",
+      "checksums": [],
+      "commit": "c497eff1ae8c4cfd4fdff370f04c78fa0584f4f3",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.libusb.libusb-compat-0.1.git"
+    },
+    {
+      "recipe": "recipe-libusb1.spdx.json",
+      "name": "libusb1-source-1",
+      "downloadLocation": "https://github.com/libusb/libusb/releases/download/v1.0.27/libusb-1.0.27.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ffaa41d741a8a3bee244ac8e54a72ea05bf2879663c098c82fc5757853441575"
+        }
+      ],
+      "cachedArchive": "libusb-1.0.27.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-pcsc-lite.spdx.json",
+      "name": "pcsc-lite-source-1",
+      "downloadLocation": "https://pcsclite.apdu.fr/files/pcsc-lite-2.0.3.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f42ee9efa489e9ff5d328baefa26f9c515be65021856e78d99ad1f0ead9ec85d"
+        }
+      ],
+      "cachedArchive": "pcsc-lite-2.0.3.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-coreutils.spdx.json",
+      "name": "coreutils-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/coreutils/coreutils-9.4.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ea613a4cf44612326e917201bbbcdfbd301de21ffc3b59b6e5c07e040b275e52"
+        }
+      ],
+      "cachedArchive": "coreutils-9.4.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cryptsetup.spdx.json",
+      "name": "cryptsetup-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/linux/utils/cryptsetup/v2.7/cryptsetup-2.7.5.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d2be4395b8f503b0ebf4b2d81db90c35a97050a358ee21fe62a0dfb66e5d5522"
+        }
+      ],
+      "cachedArchive": "cryptsetup-2.7.5.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-json-c.spdx.json",
+      "name": "json-c-source-1",
+      "downloadLocation": "https://s3.amazonaws.com/json-c_releases/releases/json-c-0.17.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7550914d58fb63b2c3546f3ccfbe11f1c094147bd31a69dcd23714d7956159e6"
+        }
+      ],
+      "cachedArchive": "json-c-0.17.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libdevmapper.spdx.json",
+      "name": "libdevmapper-source-1",
+      "downloadLocation": "git+git://sourceware.org/git/lvm2.git@016e469caf856f1eb8dde39df0d1aa2e74225aed",
+      "checksums": [],
+      "commit": "016e469caf856f1eb8dde39df0d1aa2e74225aed",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/sourceware.org.git.lvm2.git"
+    },
+    {
+      "recipe": "recipe-libssh.spdx.json",
+      "name": "libssh-source-1",
+      "downloadLocation": "git+https://git.libssh.org/projects/libssh.git@10e09e273f69e149389b3e0e5d44b8c221c2e7f6",
+      "checksums": [],
+      "commit": "10e09e273f69e149389b3e0e5d44b8c221c2e7f6",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.libssh.org.projects.libssh.git"
+    },
+    {
+      "recipe": "recipe-cmocka.spdx.json",
+      "name": "cmocka-source-1",
+      "downloadLocation": "git+https://git.cryptomilk.org/projects/cmocka.git@a01cc69ee9536f90e57c61a198f2d1944d3d4313",
+      "checksums": [],
+      "commit": "a01cc69ee9536f90e57c61a198f2d1944d3d4313",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.cryptomilk.org.projects.cmocka.git"
+    },
+    {
+      "recipe": "recipe-popt.spdx.json",
+      "name": "popt-source-1",
+      "downloadLocation": "http://ftp.rpm.org/popt/releases/popt-1.x/popt-1.19.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c25a4838fc8e4c1c8aacb8bd620edb3084a3d63bf8987fdad3ca2758c63240f9"
+        }
+      ],
+      "cachedArchive": "popt-1.19.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cuda-cudart.spdx.json",
+      "name": "cuda-cudart-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-cudart/cuda-cudart-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "54456ed3372670d6a6d7e19d5971ec234800fe620dfb822aa751bc7d80f2a516"
+        }
+      ],
+      "cachedArchive": "cuda-cudart-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cuda-cudart.spdx.json",
+      "name": "cuda-cudart-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-cudart/cuda-cudart-dev-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2ddcaeec93f2c508533f52bea7ad3f339d223d8724537e4695cf14a034b65193"
+        }
+      ],
+      "cachedArchive": "cuda-cudart-dev-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cuda-cudart.spdx.json",
+      "name": "cuda-cudart-source-3",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-documentation/cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa976b3f74f2fbfe0653ad1796d70fc0910950cca6c4b1eae758ddc26c33551e"
+        }
+      ],
+      "cachedArchive": "cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cuda-cccl.spdx.json",
+      "name": "cuda-cccl-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-cccl/cuda-cccl-12-6_12.6.37-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0518e4f42f59d8fcc9081c331cce28b87494f2d66ae3d88a6bec35aa4fdb89d1"
+        }
+      ],
+      "cachedArchive": "cuda-cccl-12-6_12.6.37-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cuda-cccl.spdx.json",
+      "name": "cuda-cccl-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-documentation/cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa976b3f74f2fbfe0653ad1796d70fc0910950cca6c4b1eae758ddc26c33551e"
+        }
+      ],
+      "cachedArchive": "cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cuda-crt.spdx.json",
+      "name": "cuda-crt-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-nvcc/cuda-crt-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b95d26f0e63f113e6e2f5b8578841644de549293679d65c70e112164d2080311"
+        }
+      ],
+      "cachedArchive": "cuda-crt-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cuda-crt.spdx.json",
+      "name": "cuda-crt-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-documentation/cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa976b3f74f2fbfe0653ad1796d70fc0910950cca6c4b1eae758ddc26c33551e"
+        }
+      ],
+      "cachedArchive": "cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cuda-driver.spdx.json",
+      "name": "cuda-driver-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-cudart/cuda-driver-dev-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0c453507da39a28ca214723c8980c5a4832d8ea3e8f28dfd8ac83a1b2055dda1"
+        }
+      ],
+      "cachedArchive": "cuda-driver-dev-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cuda-driver.spdx.json",
+      "name": "cuda-driver-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-documentation/cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa976b3f74f2fbfe0653ad1796d70fc0910950cca6c4b1eae758ddc26c33551e"
+        }
+      ],
+      "cachedArchive": "cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-cuda-utils.spdx.json",
+      "name": "tegra-cuda-utils-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-cuda-utils/nvidia-l4t-cuda-utils_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "809e6985cf445ce5f119eb926694175a60d71bd7da3bc14d50745e4f1bd41cb4"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-cuda-utils_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-libraries-cuda.spdx.json",
+      "name": "tegra-libraries-cuda-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-cuda/nvidia-l4t-cuda_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "88ea0b4e4da52ad4c8f7c1a68dd4040871bcdb88ce5e90856182f6bfd84cba5a"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-cuda_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-libraries-cuda.spdx.json",
+      "name": "tegra-libraries-cuda-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-3d-core/nvidia-l4t-3d-core_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "78944c0ca8a1f12f5bf890746f3920f7aed6d2e8fa883c996d7e4ebba6901996"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-3d-core_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-libraries-core.spdx.json",
+      "name": "tegra-libraries-core-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-core/nvidia-l4t-core_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "014265f2ccf8b412f85b13ec9198cdac7c152fb4cf69d146dd0ae17303cacfa4"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-core_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cuda-nvcc-headers.spdx.json",
+      "name": "cuda-nvcc-headers-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-nvcc/cuda-nvcc-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "89dbfa6e7f791221f9886de6a32871be825d0001f6c4ac5a8c12229fda39c598"
+        }
+      ],
+      "cachedArchive": "cuda-nvcc-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cuda-nvcc-headers.spdx.json",
+      "name": "cuda-nvcc-headers-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-documentation/cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa976b3f74f2fbfe0653ad1796d70fc0910950cca6c4b1eae758ddc26c33551e"
+        }
+      ],
+      "cachedArchive": "cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cudnn.spdx.json",
+      "name": "cudnn-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cudnn/libcudnn9-cuda-12_9.3.0.75-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0f3a869f4b9f5c20912acfb043c911f210304a554de27c71346638ac73c96377"
+        }
+      ],
+      "cachedArchive": "libcudnn9-cuda-12_9.3.0.75-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cudnn.spdx.json",
+      "name": "cudnn-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cudnn/libcudnn9-static-cuda-12_9.3.0.75-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8f951856fedc3b890b56109917e2877413c5c49a2d2cb81a4dd4d30269d2d565"
+        }
+      ],
+      "cachedArchive": "libcudnn9-static-cuda-12_9.3.0.75-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cudnn.spdx.json",
+      "name": "cudnn-source-3",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cudnn/libcudnn9-dev-cuda-12_9.3.0.75-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "749c910beca1b32216a0dbb2705aac261c3180437eb69922cb70932c2315ceff"
+        }
+      ],
+      "cachedArchive": "libcudnn9-dev-cuda-12_9.3.0.75-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libcublas.spdx.json",
+      "name": "libcublas-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/libc/libcublas/libcublas-12-6_12.6.1.4-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3ff5d9c20e8cf1b8fd36841271846f2d2de23aaca9bf2e9213d5dac8e6488693"
+        }
+      ],
+      "cachedArchive": "libcublas-12-6_12.6.1.4-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libcublas.spdx.json",
+      "name": "libcublas-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/libc/libcublas/libcublas-dev-12-6_12.6.1.4-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8125eeb5502d569a19f8bf8c54fd455c2a4a722f3c571e02bfe8c6bdd3d6e800"
+        }
+      ],
+      "cachedArchive": "libcublas-dev-12-6_12.6.1.4-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libcublas.spdx.json",
+      "name": "libcublas-source-3",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-documentation/cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa976b3f74f2fbfe0653ad1796d70fc0910950cca6c4b1eae758ddc26c33551e"
+        }
+      ],
+      "cachedArchive": "cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-jq.spdx.json",
+      "name": "jq-source-1",
+      "downloadLocation": "https://github.com/jqlang/jq/releases//download/jq-1.7.1/jq-1.7.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "478c9ca129fd2e3443fe27314b455e211e0d8c60bc8ff7df703873deeee580c2"
+        }
+      ],
+      "cachedArchive": "jq-1.7.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-onig.spdx.json",
+      "name": "onig-source-1",
+      "downloadLocation": "https://github.com/kkos/oniguruma/releases/download/v6.9.9/onig-6.9.9.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "60162bd3b9fc6f4886d4c7a07925ffd374167732f55dce8c491bfd9cd818a6cf"
+        }
+      ],
+      "cachedArchive": "onig-6.9.9.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-opensc.spdx.json",
+      "name": "opensc-source-1",
+      "downloadLocation": "git+https://github.com/OpenSC/OpenSC@0a4b772d6fdab9bfaaa3123775a48a7cb6c5e7c6",
+      "checksums": [],
+      "commit": "0a4b772d6fdab9bfaaa3123775a48a7cb6c5e7c6",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.OpenSC.OpenSC"
+    },
+    {
+      "recipe": "recipe-findutils.spdx.json",
+      "name": "findutils-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/findutils/findutils-4.9.0.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a2bfb8c09d436770edc59f50fa483e785b161a3b7b9d547573cb08065fd462fe"
+        }
+      ],
+      "cachedArchive": "findutils-4.9.0.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-grep.spdx.json",
+      "name": "grep-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/grep/grep-3.11.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1db2aedde89d0dea42b16d9528f894c8d15dae4e190b59aecc78f5a951276eab"
+        }
+      ],
+      "cachedArchive": "grep-3.11.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-update-rc.d-native.spdx.json",
+      "name": "update-rc.d-native-source-1",
+      "downloadLocation": "git+https://git.yoctoproject.org/update-rc.d@b8f950105010270a768aa12245d6abf166346015",
+      "checksums": [],
+      "commit": "b8f950105010270a768aa12245d6abf166346015",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.update-rc.d"
+    },
+    {
+      "recipe": "recipe-sudo.spdx.json",
+      "name": "sudo-source-1",
+      "downloadLocation": "https://www.sudo.ws/dist/sudo-1.9.17p2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4a38a1ab3adb1199257edc2a7c4a2bd714665eb605b04368843b06dada2cfcfb"
+        }
+      ],
+      "cachedArchive": "sudo-1.9.17p2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-kbd.spdx.json",
+      "name": "kbd-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/linux/utils/kbd/kbd-2.6.4.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "519f8d087aecca7e0a33cd084bef92c066eb19731666653dcc70c9d71aa40926"
+        }
+      ],
+      "cachedArchive": "kbd-2.6.4.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-linux-jammy-nvidia-tegra.spdx.json",
+      "name": "linux-jammy-nvidia-tegra-source-1",
+      "downloadLocation": "git+https://gitlab.com/nvidia/nv-tegra/3rdparty/canonical/linux-jammy.git@e6b364044e43d08ff6b908c87e136dbc4c3ccd2c",
+      "checksums": [],
+      "commit": "e6b364044e43d08ff6b908c87e136dbc4c3ccd2c",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/gitlab.com.nvidia.nv-tegra.3rdparty.canonical.linux-jammy.git"
+    },
+    {
+      "recipe": "recipe-bc-native.spdx.json",
+      "name": "bc-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/bc/bc-1.07.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "cda93857418655ea43590736fc3ca9fc"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "62adfca89b0a1c0164c2cdca59ca210c1d44c3ffc46daf9931cf4942664cb02a"
+        }
+      ],
+      "cachedArchive": "bc-1.07.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-readline-native.spdx.json",
+      "name": "readline-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/readline/readline-8.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3feb7171f16a84ee82ca18a36d7b9be109a52c04f492a053331d7d1095007c35"
+        }
+      ],
+      "cachedArchive": "readline-8.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-elfutils-native.spdx.json",
+      "name": "elfutils-native-source-1",
+      "downloadLocation": "https://sourceware.org/elfutils/ftp/0.191/elfutils-0.191.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "df76db71366d1d708365fc7a6c60ca48398f14367eb2b8954efc8897147ad871"
+        }
+      ],
+      "cachedArchive": "elfutils-0.191.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libarchive-native.spdx.json",
+      "name": "libarchive-native-source-1",
+      "downloadLocation": "http://libarchive.org/downloads/libarchive-3.7.9.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "aa90732c5a6bdda52fda2ad468ac98d75be981c15dde263d7b5cf6af66fd009f"
+        }
+      ],
+      "cachedArchive": "libarchive-3.7.9.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libmicrohttpd-native.spdx.json",
+      "name": "libmicrohttpd-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/libmicrohttpd/libmicrohttpd-1.0.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a89e09fc9b4de34dde19f4fcb4faaa1ce10299b9908db1132bbfa1de47882b94"
+        }
+      ],
+      "cachedArchive": "libmicrohttpd-1.0.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gnutls-native.spdx.json",
+      "name": "gnutls-native-source-1",
+      "downloadLocation": "https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.4.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2bea4e154794f3f00180fa2a5c51fe8b005ac7a31cd58bd44cdfa7f36ebc3a9b"
+        }
+      ],
+      "cachedArchive": "gnutls-3.8.4.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libidn2-native.spdx.json",
+      "name": "libidn2-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/libidn/libidn2-2.3.7.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4c21a791b610b9519b9d0e12b8097bf2f359b12f8dd92647611a929e6bfd7d64"
+        }
+      ],
+      "cachedArchive": "libidn2-2.3.7.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libunistring-native.spdx.json",
+      "name": "libunistring-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/libunistring/libunistring-1.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fd6d5662fa706487c48349a758b57bc149ce94ec6c30624ec9fdc473ceabbc8e"
+        }
+      ],
+      "cachedArchive": "libunistring-1.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-nettle-native.spdx.json",
+      "name": "nettle-native-source-1",
+      "downloadLocation": "https://ftpmirror.gnu.org/gnu/nettle/nettle-3.9.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ccfeff981b0ca71bbd6fbcb054f407c60ffb644389a5be80d6716d5b550c6ce3"
+        }
+      ],
+      "cachedArchive": "nettle-3.9.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libgcrypt-native.spdx.json",
+      "name": "libgcrypt-native-source-1",
+      "downloadLocation": "https://www.gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.10.4.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d6d2f835a79711ceba54b53d1081d388d24fb0341d79a268a6557e12908a90a0"
+        }
+      ],
+      "cachedArchive": "libgcrypt-1.10.4.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libcap-native.spdx.json",
+      "name": "libcap-native-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.69.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f311f8f3dad84699d0566d1d6f7ec943a9298b28f714cae3c931dfd57492d7eb"
+        }
+      ],
+      "cachedArchive": "libcap-2.69.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libgpg-error-native.spdx.json",
+      "name": "libgpg-error-native-source-1",
+      "downloadLocation": "https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.48.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "89ce1ae893e122924b858de84dc4f67aae29ffa610ebf668d5aa539045663d6f"
+        }
+      ],
+      "cachedArchive": "libgpg-error-1.48.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-kmod-native.spdx.json",
+      "name": "kmod-native-source-1",
+      "downloadLocation": "git+https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git@aff617ea871d0568cc491bd116c0be1e857463bb",
+      "checksums": [],
+      "commit": "aff617ea871d0568cc491bd116c0be1e857463bb",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.utils.kernel.kmod.kmod.git"
+    },
+    {
+      "recipe": "recipe-dtc-native.spdx.json",
+      "name": "dtc-native-source-1",
+      "downloadLocation": "git+https://git.kernel.org/pub/scm/utils/dtc/dtc.git@039a99414e778332d8f9c04cbd3072e1dcc62798",
+      "checksums": [],
+      "commit": "039a99414e778332d8f9c04cbd3072e1dcc62798",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.utils.dtc.dtc.git"
+    },
+    {
+      "recipe": "recipe-tegra-flashtools-native.spdx.json",
+      "name": "tegra-flashtools-native-source-1",
+      "downloadLocation": "https://developer.download.nvidia.com/embedded/L4T/r36_Release_v5.2/releases/Jetson_Linux_R36.5.2_aarch64.tbz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "752326264c5e16826d3044a78e59ae06109467d37705143b94e664c91a471f47"
+        }
+      ],
+      "cachedArchive": "Jetson_Linux_R36.5.2_aarch64.tbz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-pyyaml-native.spdx.json",
+      "name": "python3-pyyaml-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/P/PyYAML/PyYAML-6.0.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bfdf460b1736c775f2ba9f6a92bca30bc2095067b8a9d77876d1fad6cc3b4a43"
+        }
+      ],
+      "cachedArchive": "PyYAML-6.0.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-pyyaml-native.spdx.json",
+      "name": "python3-pyyaml-native-source-3",
+      "downloadLocation": "https://raw.githubusercontent.com/yaml/pyyaml/a98fd6088e81d7aca571220c966bbfe2ac43c335/tests/test_dump_load.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b6a8a2825d89fdc8aee226560f66b8196e872012a0ea7118cbef1a832359434a"
+        }
+      ],
+      "cachedArchive": "test_dump_load.py",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libyaml-native.spdx.json",
+      "name": "libyaml-native-source-1",
+      "downloadLocation": "https://pyyaml.org/download/libyaml/yaml-0.2.5.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "bb15429d8fb787e7d3f1c83ae129a999"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c642ae9b75fee120b2d96c712538bd2cf283228d2337df2cf2988e3c02678ef4"
+        }
+      ],
+      "cachedArchive": "yaml-0.2.5.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-cython-native.spdx.json",
+      "name": "python3-cython-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/C/Cython/Cython-3.0.8.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8333423d8fd5765e7cceea3a9985dd1e0a5dfeb2734629e1a2ed2d6233d39de6"
+        }
+      ],
+      "cachedArchive": "Cython-3.0.8.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libcudla.spdx.json",
+      "name": "libcudla-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/libc/libcudla/libcudla-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bc14ff94b6211e7536b54faa6a7f38bb67a919671869c22d13b2bcae2146887c"
+        }
+      ],
+      "cachedArchive": "libcudla-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libcudla.spdx.json",
+      "name": "libcudla-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/libc/libcudla/libcudla-dev-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1327073641f9ba48603338c271095940ca685997e22eda0583202733ad0800ba"
+        }
+      ],
+      "cachedArchive": "libcudla-dev-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libcudla.spdx.json",
+      "name": "libcudla-source-3",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/c/cuda-documentation/cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa976b3f74f2fbfe0653ad1796d70fc0910950cca6c4b1eae758ddc26c33551e"
+        }
+      ],
+      "cachedArchive": "cuda-documentation-12-6_12.6.68-1_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libselinux-python.spdx.json",
+      "name": "libselinux-python-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-python3-setuptools-scm-native.spdx.json",
+      "name": "python3-setuptools-scm-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/s/setuptools-scm/setuptools-scm-8.0.4.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b5f43ff6800669595193fd09891564ee9d1d7dcb196cab4b2506d53a2e1c95c7"
+        }
+      ],
+      "cachedArchive": "setuptools-scm-8.0.4.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-packaging-native.spdx.json",
+      "name": "python3-packaging-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/p/packaging/packaging-23.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "048fb0e9405036518eaaf48a55953c750c11e1a1b68e0dd1a9d62ed0c092cfc5"
+        }
+      ],
+      "cachedArchive": "packaging-23.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-tomli-native.spdx.json",
+      "name": "python3-tomli-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/t/tomli/tomli-2.0.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "de526c12914f0c550d15924c62d72abc48d6fe7364aa87328337a31007fe8a4f"
+        }
+      ],
+      "cachedArchive": "tomli-2.0.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-typing-extensions-native.spdx.json",
+      "name": "python3-typing-extensions-native-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/t/typing_extensions/typing_extensions-4.10.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b0abd7c89e8fb96f98db18d86106ff1d90ab692004eb746cf6eda2682f91b3cb"
+        }
+      ],
+      "cachedArchive": "typing_extensions-4.10.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-linux-firmware.spdx.json",
+      "name": "linux-firmware-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-20240909.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "943fbd19883cf8eadf89e0b22422549db056557b1ecd30a56400615971369671"
+        }
+      ],
+      "cachedArchive": "linux-firmware-20240909.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-netbase.spdx.json",
+      "name": "netbase-source-1",
+      "downloadLocation": "http://ftp.debian.org/debian/pool/main/n/netbase/netbase_6.4.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa6621826ff1150e581bd90bc3c8a4ecafe5df90404f207db6dcdf2c75f26ad7"
+        }
+      ],
+      "cachedArchive": "netbase_6.4.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-nfs-utils.spdx.json",
+      "name": "nfs-utils-source-1",
+      "downloadLocation": "https://cdn.kernel.org/pub/linux/utils/nfs-utils/2.6.4/nfs-utils-2.6.4.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "01b3b0fb9c7d0bbabf5114c736542030748c788ec2fd9734744201e9b0a1119d"
+        }
+      ],
+      "cachedArchive": "nfs-utils-2.6.4.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libevent.spdx.json",
+      "name": "libevent-source-1",
+      "downloadLocation": "https://github.com/libevent/libevent/releases//download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c"
+        }
+      ],
+      "cachedArchive": "libevent-2.1.13-stable.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-rpcbind.spdx.json",
+      "name": "rpcbind-source-1",
+      "downloadLocation": "https://downloads.sourceforge.net/rpcbind/rpcbind-1.2.6.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5613746489cae5ae23a443bb85c05a11741a5f12c8f55d2bb5e83b9defeee8de"
+        }
+      ],
+      "cachedArchive": "rpcbind-1.2.6.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-nvidia-kernel-oot.spdx.json",
+      "name": "nvidia-kernel-oot-source-1",
+      "downloadLocation": "https://developer.download.nvidia.com/embedded/L4T/r36_Release_v5.2/sources/public_sources.tbz2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4347a718e828edebee0d776d2110870d02a1d5766665d06c0abd3f325b1801d5"
+        }
+      ],
+      "cachedArchive": "Jetson-public_sources-36.5.2.tbz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-nv-tegra-release.spdx.json",
+      "name": "nv-tegra-release-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-core/nvidia-l4t-core_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "014265f2ccf8b412f85b13ec9198cdac7c152fb4cf69d146dd0ae17303cacfa4"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-core_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-openssh.spdx.json",
+      "name": "openssh-source-1",
+      "downloadLocation": "http://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-9.6p1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "910211c07255a8c5ad654391b40ee59800710dd8119dd5362de09385aa7a777c"
+        }
+      ],
+      "cachedArchive": "openssh-9.6p1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-pkcs11-provider.spdx.json",
+      "name": "pkcs11-provider-source-1",
+      "downloadLocation": "git+https://github.com/latchset/pkcs11-provider.git@8f6b94409d4872265076df310492da1e5f6abdf7",
+      "checksums": [],
+      "commit": "8f6b94409d4872265076df310492da1e5f6abdf7",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.latchset.pkcs11-provider.git"
+    },
+    {
+      "recipe": "recipe-policycoreutils.spdx.json",
+      "name": "policycoreutils-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-refpolicy-aos.spdx.json",
+      "name": "refpolicy-aos-source-1",
+      "downloadLocation": "git+https://github.com/aosedge/refpolicy.git@c8be82c7e62f69cb6530de8cc1da3beb389a6681",
+      "checksums": [],
+      "commit": "c8be82c7e62f69cb6530de8cc1da3beb389a6681",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.aosedge.refpolicy.git"
+    },
+    {
+      "recipe": "recipe-checkpolicy-native.spdx.json",
+      "name": "checkpolicy-native-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-libsepol-native.spdx.json",
+      "name": "libsepol-native-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-policycoreutils-native.spdx.json",
+      "name": "policycoreutils-native-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-libselinux-native.spdx.json",
+      "name": "libselinux-native-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-libsemanage-native.spdx.json",
+      "name": "libsemanage-native-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-semodule-utils-native.spdx.json",
+      "name": "semodule-utils-native-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-selinux-dbus.spdx.json",
+      "name": "selinux-dbus-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-selinux-gui.spdx.json",
+      "name": "selinux-gui-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-selinux-python.spdx.json",
+      "name": "selinux-python-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-selinux-sandbox.spdx.json",
+      "name": "selinux-sandbox-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-semodule-utils.spdx.json",
+      "name": "semodule-utils-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/selinux.git@2eb286bc0841791043567437ba5413f3014fb94e",
+      "checksums": [],
+      "commit": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git"
+    },
+    {
+      "recipe": "recipe-python3-decorator.spdx.json",
+      "name": "python3-decorator-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/d/decorator/decorator-5.1.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "637996211036b6385ef91435e4fae22989472f9d571faba8927ba8253acbc330"
+        }
+      ],
+      "cachedArchive": "decorator-5.1.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-distro.spdx.json",
+      "name": "python3-distro-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/d/distro/distro-1.9.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2fa77c6fd8940f116ee1d6b94a2f90b13b5ea8d019b98bc8bafdcabcdd9bdbed"
+        }
+      ],
+      "cachedArchive": "distro-1.9.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-ipy.spdx.json",
+      "name": "python3-ipy-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/I/IPy/IPy-1.01.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "d6cf83e7f418ebbd23324ba1c658b907"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "edeca741dea2d54aca568fa23740288c3fe86c0f3ea700344571e9ef14a7cc1a"
+        }
+      ],
+      "cachedArchive": "IPy-1.01.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-networkx.spdx.json",
+      "name": "python3-networkx-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/n/networkx/networkx-3.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "de346335408f84de0eada6ff9fafafff9bcda11f0a0dfaa931133debb146ab61"
+        }
+      ],
+      "cachedArchive": "networkx-3.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-python3-setuptools.spdx.json",
+      "name": "python3-setuptools-source-1",
+      "downloadLocation": "https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-69.1.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5c0806c7d9af348e6dd3777b4f4dbb42c7ad85b190104837488eab9a7c945cf8"
+        }
+      ],
+      "cachedArchive": "setuptools-69.1.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-setools.spdx.json",
+      "name": "setools-source-1",
+      "downloadLocation": "git+https://github.com/SELinuxProject/setools.git@659ec47aba0126e3a198362ed1659bf600c067eb",
+      "checksums": [],
+      "commit": "659ec47aba0126e3a198362ed1659bf600c067eb",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.setools.git"
+    },
+    {
+      "recipe": "recipe-tegra-eeprom-tool.spdx.json",
+      "name": "tegra-eeprom-tool-source-1",
+      "downloadLocation": "https://github.com/OE4T/tegra-eeprom-tool/releases/download/v2.0.2/tegra-eeprom-tool-2.0.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "56e8e3d73a23d919e80b5398903f68e60dda71c4f9ca289cecf043bb496989f3"
+        }
+      ],
+      "cachedArchive": "tegra-eeprom-tool-2.0.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-update-rc.d.spdx.json",
+      "name": "update-rc.d-source-1",
+      "downloadLocation": "git+https://git.yoctoproject.org/update-rc.d@b8f950105010270a768aa12245d6abf166346015",
+      "checksums": [],
+      "commit": "b8f950105010270a768aa12245d6abf166346015",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.update-rc.d"
+    },
+    {
+      "recipe": "recipe-tegra-configs.spdx.json",
+      "name": "tegra-configs-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-configs/nvidia-l4t-configs_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "141406dbf4da3f09ec4bb5a828ad874c96ec97119cd980c2bfb75212869a0ad9"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-configs_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-configs.spdx.json",
+      "name": "tegra-configs-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-init/nvidia-l4t-init_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "55a16fc44bfe69198a9bf7309a5bca270e96f1cebbead7eb4e3b70a75e605f45"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-init_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-configs.spdx.json",
+      "name": "tegra-configs-source-3",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-x11/nvidia-l4t-x11_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0cd1a6bc32d96ac938f13ced37b663977280ebf08ace262a84d6f66e19eaac06"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-x11_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-firmware.spdx.json",
+      "name": "tegra-firmware-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-firmware/nvidia-l4t-firmware_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "41ad327c9b40aa915b1dba40a6f7c2784aaeb9ea75e36ca736338e2721fb61fb"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-firmware_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-firmware.spdx.json",
+      "name": "tegra-firmware-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-xusb-firmware/nvidia-l4t-xusb-firmware_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f02f16b74f2f62d0122c05d44dfd12ba69276393511cc3da5e1fbb6c9e41be5f"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-xusb-firmware_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-libraries-dla-compiler.spdx.json",
+      "name": "tegra-libraries-dla-compiler-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/n/nvidia-l4t-dla-compiler/nvidia-l4t-dla-compiler_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "55e6998a952bb7fbc784518b20a6eeaa417325152151c3e849b1174b548f130a"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-dla-compiler_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-nvfancontrol.spdx.json",
+      "name": "tegra-nvfancontrol-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-nvfancontrol/nvidia-l4t-nvfancontrol_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f7e20c599f2ded7dd081b3d573c9ba958ac0700df4cb361e8e436decfcb56368"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-nvfancontrol_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-nvpower.spdx.json",
+      "name": "tegra-nvpower-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-core/nvidia-l4t-core_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "014265f2ccf8b412f85b13ec9198cdac7c152fb4cf69d146dd0ae17303cacfa4"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-core_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-nvpower.spdx.json",
+      "name": "tegra-nvpower-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-init/nvidia-l4t-init_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "55a16fc44bfe69198a9bf7309a5bca270e96f1cebbead7eb4e3b70a75e605f45"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-init_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-nvpower.spdx.json",
+      "name": "tegra-nvpower-source-3",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-tools/nvidia-l4t-tools_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0e2cf7edb611818bb45dac5826dc17b99bad3becfb1fbe9286819323f8d685e5"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-tools_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-nvphs-base.spdx.json",
+      "name": "tegra-nvphs-base-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-core/nvidia-l4t-core_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "014265f2ccf8b412f85b13ec9198cdac7c152fb4cf69d146dd0ae17303cacfa4"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-core_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-nvphs-base.spdx.json",
+      "name": "tegra-nvphs-base-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-init/nvidia-l4t-init_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "55a16fc44bfe69198a9bf7309a5bca270e96f1cebbead7eb4e3b70a75e605f45"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-init_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-nvpmodel-base.spdx.json",
+      "name": "tegra-nvpmodel-base-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-nvpmodel/nvidia-l4t-nvpmodel_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4ca0b229b0c6c2a348819cbfff9e3bec6c1603191f02cdfd85f401d9bebc1624"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-nvpmodel_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-nvs-base.spdx.json",
+      "name": "tegra-nvs-base-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-init/nvidia-l4t-init_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "55a16fc44bfe69198a9bf7309a5bca270e96f1cebbead7eb4e3b70a75e605f45"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-init_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-nvsciipc-base.spdx.json",
+      "name": "tegra-nvsciipc-base-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-tools/nvidia-l4t-tools_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0e2cf7edb611818bb45dac5826dc17b99bad3becfb1fbe9286819323f8d685e5"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-tools_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-nvsciipc-base.spdx.json",
+      "name": "tegra-nvsciipc-base-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-init/nvidia-l4t-init_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "55a16fc44bfe69198a9bf7309a5bca270e96f1cebbead7eb4e3b70a75e605f45"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-init_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-redundant-boot-base.spdx.json",
+      "name": "tegra-redundant-boot-base-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-tools/nvidia-l4t-tools_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0e2cf7edb611818bb45dac5826dc17b99bad3becfb1fbe9286819323f8d685e5"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-tools_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-tools.spdx.json",
+      "name": "tegra-tools-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-tools/nvidia-l4t-tools_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0e2cf7edb611818bb45dac5826dc17b99bad3becfb1fbe9286819323f8d685e5"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-tools_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-vim.spdx.json",
+      "name": "vim-source-1",
+      "downloadLocation": "git+https://github.com/vim/vim.git@b922b30cfe4c044c83bac3cc908084ed20a83598",
+      "checksums": [],
+      "commit": "b922b30cfe4c044c83bac3cc908084ed20a83598",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.vim.vim.git"
+    },
+    {
+      "recipe": "recipe-desktop-file-utils.spdx.json",
+      "name": "desktop-file-utils-source-1",
+      "downloadLocation": "http://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-0.27.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a0817df39ce385b6621880407c56f1f298168c040c2032cedf88d5b76affe836"
+        }
+      ],
+      "cachedArchive": "desktop-file-utils-0.27.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gtk+3.spdx.json",
+      "name": "gtk+3-source-1",
+      "downloadLocation": "http://ftp.gnome.org/pub/gnome/sources/gtk+/3.24/gtk+-3.24.41.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "47da61487af3087a94bc49296fd025ca0bc02f96ef06c556e7c8988bd651b6fa"
+        }
+      ],
+      "cachedArchive": "gtk+-3.24.41.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-at-spi2-core.spdx.json",
+      "name": "at-spi2-core-source-1",
+      "downloadLocation": "https://download.gnome.org/sources//at-spi2-core/2.50/at-spi2-core-2.50.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5727b5c0687ac57ba8040e79bd6731b714a36b8fcf32190f236b8fb3698789e7"
+        }
+      ],
+      "cachedArchive": "at-spi2-core-2.50.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gobject-introspection.spdx.json",
+      "name": "gobject-introspection-source-1",
+      "downloadLocation": "https://download.gnome.org/sources//gobject-introspection/1.78/gobject-introspection-1.78.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bd7babd99af7258e76819e45ba4a6bc399608fe762d83fde3cac033c50841bb4"
+        }
+      ],
+      "cachedArchive": "gobject-introspection-1.78.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gobject-introspection-native.spdx.json",
+      "name": "gobject-introspection-native-source-1",
+      "downloadLocation": "https://download.gnome.org/sources//gobject-introspection/1.78/gobject-introspection-1.78.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bd7babd99af7258e76819e45ba4a6bc399608fe762d83fde3cac033c50841bb4"
+        }
+      ],
+      "cachedArchive": "gobject-introspection-1.78.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxi.spdx.json",
+      "name": "libxi-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXi-1.8.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "89bfc0e814f288f784202e6e5f9b362b788ccecdeb078670145eacd8749656a7"
+        }
+      ],
+      "cachedArchive": "libXi-1.8.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxext.spdx.json",
+      "name": "libxext-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXext-1.3.6.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "edb59fa23994e405fdc5b400afdf5820ae6160b94f35e3dc3da4457a16e89753"
+        }
+      ],
+      "cachedArchive": "libXext-1.3.6.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxfixes.spdx.json",
+      "name": "libxfixes-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXfixes-6.0.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b695f93cd2499421ab02d22744458e650ccc88c1d4c8130d60200213abc02d58"
+        }
+      ],
+      "cachedArchive": "libXfixes-6.0.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxtst.spdx.json",
+      "name": "libxtst-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXtst-1.2.4.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "84f5f30b9254b4ffee14b5b0940e2622153b0d3aed8286a3c5b7eeb340ca33c8"
+        }
+      ],
+      "cachedArchive": "libXtst-1.2.4.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-cairo.spdx.json",
+      "name": "cairo-source-1",
+      "downloadLocation": "http://cairographics.org/releases/cairo-1.18.0.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "243a0736b978a33dee29f9cca7521733b78a65b5418206fef7bd1c3d4cf10b64"
+        }
+      ],
+      "cachedArchive": "cairo-1.18.0.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-fontconfig.spdx.json",
+      "name": "fontconfig-source-1",
+      "downloadLocation": "http://fontconfig.org/release/fontconfig-2.15.0.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f5f359d6332861bd497570848fcb42520964a9e83d5e3abe397b6b6db9bcaaf4"
+        }
+      ],
+      "cachedArchive": "fontconfig-2.15.0.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-freetype.spdx.json",
+      "name": "freetype-source-1",
+      "downloadLocation": "https://download.savannah.nongnu.org/releases/freetype/freetype-2.13.2.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "12991c4e55c506dd7f9b765933e62fd2be2e06d421505d7950a132e4f1bb484d"
+        }
+      ],
+      "cachedArchive": "freetype-2.13.2.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libpng.spdx.json",
+      "name": "libpng-source-1",
+      "downloadLocation": "https://downloads.sourceforge.net/project/libpng/libpng16/1.6.42/libpng-1.6.42.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c919dbc11f4c03b05aba3f8884d8eb7adfe3572ad228af972bb60057bdb48450"
+        }
+      ],
+      "cachedArchive": "libpng-1.6.42.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxrender.spdx.json",
+      "name": "libxrender-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXrender-0.9.11.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bc53759a3a83d1ff702fb59641b3d2f7c56e05051fa0cfa93501166fa782dc24"
+        }
+      ],
+      "cachedArchive": "libXrender-0.9.11.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-pixman.spdx.json",
+      "name": "pixman-source-1",
+      "downloadLocation": "https://www.cairographics.org/releases/pixman-0.42.2.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ea1480efada2fd948bc75366f7c349e1c96d3297d09a3fe62626e38e234a625e"
+        }
+      ],
+      "cachedArchive": "pixman-0.42.2.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gdk-pixbuf.spdx.json",
+      "name": "gdk-pixbuf-source-1",
+      "downloadLocation": "https://download.gnome.org/sources//gdk-pixbuf/2.42/gdk-pixbuf-2.42.12.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b9505b3445b9a7e48ced34760c3bcb73e966df3ac94c95a148cb669ab748e3c7"
+        }
+      ],
+      "cachedArchive": "gdk-pixbuf-2.42.12.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libjpeg-turbo.spdx.json",
+      "name": "libjpeg-turbo-source-1",
+      "downloadLocation": "https://downloads.sourceforge.net/libjpeg-turbo/libjpeg-turbo-3.0.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "22429507714ae147b3acacd299e82099fce5d9f456882fc28e252e4579ba2a75"
+        }
+      ],
+      "cachedArchive": "libjpeg-turbo-3.0.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-shared-mime-info.spdx.json",
+      "name": "shared-mime-info-source-1",
+      "downloadLocation": "git+https://gitlab.freedesktop.org/xdg/shared-mime-info.git@9a6d6b8e963935f145f3a1ef446552de6996dada",
+      "checksums": [],
+      "commit": "9a6d6b8e963935f145f3a1ef446552de6996dada",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.xdg.shared-mime-info.git"
+    },
+    {
+      "recipe": "recipe-shared-mime-info-native.spdx.json",
+      "name": "shared-mime-info-native-source-1",
+      "downloadLocation": "git+https://gitlab.freedesktop.org/xdg/shared-mime-info.git@9a6d6b8e963935f145f3a1ef446552de6996dada",
+      "checksums": [],
+      "commit": "9a6d6b8e963935f145f3a1ef446552de6996dada",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.xdg.shared-mime-info.git"
+    },
+    {
+      "recipe": "recipe-xmlto-native.spdx.json",
+      "name": "xmlto-native-source-1",
+      "downloadLocation": "git+https://codeberg.org/xmlto/xmlto.git@6fa6a0e07644f20abf2596f78a60112713e11cbe",
+      "checksums": [],
+      "commit": "6fa6a0e07644f20abf2596f78a60112713e11cbe",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/codeberg.org.xmlto.xmlto.git"
+    },
+    {
+      "recipe": "recipe-docbook-xml-dtd4-native.spdx.json",
+      "name": "docbook-xml-dtd4-native-source-1",
+      "downloadLocation": "https://archive.docbook.org/xml/4.1.2/docbkx412.zip",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "30f0644064e0ea71751438251940b1431f46acada814a062870f486c772e7772"
+        }
+      ],
+      "cachedArchive": "docbkx412.zip",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-docbook-xml-dtd4-native.spdx.json",
+      "name": "docbook-xml-dtd4-native-source-2",
+      "downloadLocation": "https://archive.docbook.org/xml/4.2/docbook-xml-4.2.zip",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "acc4601e4f97a196076b7e64b368d9248b07c7abf26b34a02cca40eeebe60fa2"
+        }
+      ],
+      "cachedArchive": "docbook-xml-4.2.zip",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-docbook-xml-dtd4-native.spdx.json",
+      "name": "docbook-xml-dtd4-native-source-3",
+      "downloadLocation": "https://archive.docbook.org/xml/4.3/docbook-xml-4.3.zip",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "23068a94ea6fd484b004c5a73ec36a66aa47ea8f0d6b62cc1695931f5c143464"
+        }
+      ],
+      "cachedArchive": "docbook-xml-4.3.zip",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-docbook-xml-dtd4-native.spdx.json",
+      "name": "docbook-xml-dtd4-native-source-4",
+      "downloadLocation": "https://archive.docbook.org/xml/4.4/docbook-xml-4.4.zip",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "02f159eb88c4254d95e831c51c144b1863b216d909b5ff45743a1ce6f5273090"
+        }
+      ],
+      "cachedArchive": "docbook-xml-4.4.zip",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-docbook-xml-dtd4-native.spdx.json",
+      "name": "docbook-xml-dtd4-native-source-5",
+      "downloadLocation": "https://archive.docbook.org/xml/4.5/docbook-xml-4.5.zip",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4e4e037a2b83c98c6c94818390d4bdd3f6e10f6ec62dd79188594e26190dc7b4"
+        }
+      ],
+      "cachedArchive": "docbook-xml-4.5.zip",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-docbook-xsl-stylesheets-native.spdx.json",
+      "name": "docbook-xsl-stylesheets-native-source-1",
+      "downloadLocation": "https://downloads.sourceforge.net/docbook/docbook-xsl-1.79.1.tar.bz2",
+      "checksums": [
+        {
+          "algorithm": "MD5",
+          "checksumValue": "b48cbf929a2ad85e6672f710777ca7bc"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "725f452e12b296956e8bfb876ccece71eeecdd14b94f667f3ed9091761a4a968"
+        }
+      ],
+      "cachedArchive": "docbook-xsl-1.79.1.tar.bz2",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-gdk-pixbuf-native.spdx.json",
+      "name": "gdk-pixbuf-native-source-1",
+      "downloadLocation": "https://download.gnome.org/sources//gdk-pixbuf/2.42/gdk-pixbuf-2.42.12.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b9505b3445b9a7e48ced34760c3bcb73e966df3ac94c95a148cb669ab748e3c7"
+        }
+      ],
+      "cachedArchive": "gdk-pixbuf-2.42.12.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libjpeg-turbo-native.spdx.json",
+      "name": "libjpeg-turbo-native-source-1",
+      "downloadLocation": "https://downloads.sourceforge.net/libjpeg-turbo/libjpeg-turbo-3.0.1.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "22429507714ae147b3acacd299e82099fce5d9f456882fc28e252e4579ba2a75"
+        }
+      ],
+      "cachedArchive": "libjpeg-turbo-3.0.1.tar.gz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libpng-native.spdx.json",
+      "name": "libpng-native-source-1",
+      "downloadLocation": "https://downloads.sourceforge.net/project/libpng/libpng16/1.6.42/libpng-1.6.42.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c919dbc11f4c03b05aba3f8884d8eb7adfe3572ad228af972bb60057bdb48450"
+        }
+      ],
+      "cachedArchive": "libpng-1.6.42.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libepoxy.spdx.json",
+      "name": "libepoxy-source-1",
+      "downloadLocation": "git+https://github.com/anholt/libepoxy@c84bc9459357a40e46e2fec0408d04fbdde2c973",
+      "checksums": [],
+      "commit": "c84bc9459357a40e46e2fec0408d04fbdde2c973",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/github.com.anholt.libepoxy"
+    },
+    {
+      "recipe": "recipe-libglvnd.spdx.json",
+      "name": "libglvnd-source-1",
+      "downloadLocation": "git+https://gitlab.freedesktop.org/glvnd/libglvnd.git@faa23f21fc677af5792825dc30cb1ccef4bf33a6",
+      "checksums": [],
+      "commit": "faa23f21fc677af5792825dc30cb1ccef4bf33a6",
+      "mirror": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.glvnd.libglvnd.git"
+    },
+    {
+      "recipe": "recipe-l4t-nvidia-glheaders.spdx.json",
+      "name": "l4t-nvidia-glheaders-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-graphics-demos/nvidia-l4t-graphics-demos_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9519eb66c25edef39716f6ef43b6083b7497a895eaf365d5aba424596bbf7559"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-graphics-demos_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxcomposite.spdx.json",
+      "name": "libxcomposite-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXcomposite-0.4.6.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fe40bcf0ae1a09070eba24088a5eb9810efe57453779ec1e20a55080c6dc2c87"
+        }
+      ],
+      "cachedArchive": "libXcomposite-0.4.6.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxcursor.spdx.json",
+      "name": "libxcursor-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXcursor-1.2.2.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "53d071bd2cc56e517a30998d5e685c8a74556ddada43c6985d14da9a023a88ee"
+        }
+      ],
+      "cachedArchive": "libXcursor-1.2.2.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxdamage.spdx.json",
+      "name": "libxdamage-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXdamage-1.1.6.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "52733c1f5262fca35f64e7d5060c6fcd81a880ba8e1e65c9621cf0727afb5d11"
+        }
+      ],
+      "cachedArchive": "libXdamage-1.1.6.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxrandr.spdx.json",
+      "name": "libxrandr-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXrandr-1.5.4.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1ad5b065375f4a85915aa60611cc6407c060492a214d7f9daf214be752c3b4d3"
+        }
+      ],
+      "cachedArchive": "libXrandr-1.5.4.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-pango.spdx.json",
+      "name": "pango-source-1",
+      "downloadLocation": "https://download.gnome.org/sources//pango/1.52/pango-1.52.1.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "58728a0a2d86f60761208df9493033d18ecb2497abac80ee1a274ad0c6e55f0f"
+        }
+      ],
+      "cachedArchive": "pango-1.52.1.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-fribidi.spdx.json",
+      "name": "fribidi-source-1",
+      "downloadLocation": "https://github.com/fribidi/fribidi/releases//download/v1.0.14/fribidi-1.0.14.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "76ae204a7027652ac3981b9fa5817c083ba23114340284c58e756b259cd2259a"
+        }
+      ],
+      "cachedArchive": "fribidi-1.0.14.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-harfbuzz.spdx.json",
+      "name": "harfbuzz-source-1",
+      "downloadLocation": "https://github.com/harfbuzz/harfbuzz/releases//download/8.3.0/harfbuzz-8.3.0.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "109501eaeb8bde3eadb25fab4164e993fbace29c3d775bcaa1c1e58e2f15f847"
+        }
+      ],
+      "cachedArchive": "harfbuzz-8.3.0.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-icu.spdx.json",
+      "name": "icu-source-1",
+      "downloadLocation": "https://github.com/unicode-org/icu/releases/download/release-74-2/icu4c-74_2-src.tgz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "68db082212a96d6f53e35d60f47d38b962e9f9d207a74cfac78029ae8ff5e08c"
+        }
+      ],
+      "cachedArchive": "icu4c-74_2-src.tgz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-icu.spdx.json",
+      "name": "icu-source-2",
+      "downloadLocation": "https://github.com/unicode-org/icu/releases/download/release-74-2/icu4c-74_2-data.zip",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c28c3ca5f4ba3384781797138a294ca360988d4322674ad4d51e52f5d9b0a2b6"
+        }
+      ],
+      "cachedArchive": "icu4c-74_2-data.zip",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-icu-native.spdx.json",
+      "name": "icu-native-source-1",
+      "downloadLocation": "https://github.com/unicode-org/icu/releases/download/release-74-2/icu4c-74_2-src.tgz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "68db082212a96d6f53e35d60f47d38b962e9f9d207a74cfac78029ae8ff5e08c"
+        }
+      ],
+      "cachedArchive": "icu4c-74_2-src.tgz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-icu-native.spdx.json",
+      "name": "icu-native-source-2",
+      "downloadLocation": "https://github.com/unicode-org/icu/releases/download/release-74-2/icu4c-74_2-data.zip",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c28c3ca5f4ba3384781797138a294ca360988d4322674ad4d51e52f5d9b0a2b6"
+        }
+      ],
+      "cachedArchive": "icu4c-74_2-data.zip",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxft.spdx.json",
+      "name": "libxft-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXft-2.3.8.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5e8c3c4bc2d4c0a40aef6b4b38ed2fb74301640da29f6528154b5009b1c6dd49"
+        }
+      ],
+      "cachedArchive": "libXft-2.3.8.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-libxt.spdx.json",
+      "name": "libxt-source-1",
+      "downloadLocation": "https://www.x.org/releases//individual/lib/libXt-1.3.0.tar.xz",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "52820b3cdb827d08dc90bdfd1b0022a3ad8919b57a39808b12591973b331bf91"
+        }
+      ],
+      "cachedArchive": "libXt-1.3.0.tar.xz",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-core.spdx.json",
+      "name": "tensorrt-core-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fabaad3ac8a50cf25da83a25938844808be4a3a43c2e76ea0b70b9cd2c6234bc"
+        }
+      ],
+      "cachedArchive": "libnvinfer10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-core.spdx.json",
+      "name": "tensorrt-core-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b24b0c9d09fda80b2b9d4fdee6f02deb513e3f876f94e4119caa538a68964e15"
+        }
+      ],
+      "cachedArchive": "libnvinfer-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-core.spdx.json",
+      "name": "tensorrt-core-source-3",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-headers-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "40a4fa566218f71176144a0eafa5aef8cf0af7ee9211b20487f1970d5344bbb8"
+        }
+      ],
+      "cachedArchive": "libnvinfer-headers-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-core.spdx.json",
+      "name": "tensorrt-core-source-4",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-dispatch10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0a39d0e37017d677ee05e122ae3bad500e7d819c4c11ea3c92197dcc62e322bc"
+        }
+      ],
+      "cachedArchive": "libnvinfer-dispatch10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-core.spdx.json",
+      "name": "tensorrt-core-source-5",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-dispatch-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a87c324e438bcc669c86c7e959ba9fb6827cd0d3122a1d730b2224f7ca82c91a"
+        }
+      ],
+      "cachedArchive": "libnvinfer-dispatch-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-core.spdx.json",
+      "name": "tensorrt-core-source-6",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-lean10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "27e2d97fd79f1a0a6f864d6a2ec234be72c173f48dbfa8788b38e89df49261de"
+        }
+      ],
+      "cachedArchive": "libnvinfer-lean10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-core.spdx.json",
+      "name": "tensorrt-core-source-7",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-lean-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3c8bba2c5a5fdac9e57ac13490ca42eb79ae9caf8ca1a07bd94a9f7ed10d370b"
+        }
+      ],
+      "cachedArchive": "libnvinfer-lean-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-libraries-multimedia.spdx.json",
+      "name": "tegra-libraries-multimedia-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-multimedia/nvidia-l4t-multimedia_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "933d023cb2a0a129102c50035664fcec9a7a03059dd16830905f0f3569c39bbd"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-multimedia_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-libraries-multimedia-utils.spdx.json",
+      "name": "tegra-libraries-multimedia-utils-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-multimedia-utils/nvidia-l4t-multimedia-utils_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9ccb48b11743bf69c3d43352b81f25b87b5613ebb69b43b1bf55e18f15867458"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-multimedia-utils_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tegra-libraries-nvsci.spdx.json",
+      "name": "tegra-libraries-nvsci-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/t234/pool/main/n/nvidia-l4t-nvsci/nvidia-l4t-nvsci_36.5.2-20260716114719_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "087c036e14dc15828ae3ef0a180639e3c4025906d9aa40fbf89479931663aa8d"
+        }
+      ],
+      "cachedArchive": "nvidia-l4t-nvsci_36.5.2-20260716114719_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-trtexec-prebuilt.spdx.json",
+      "name": "tensorrt-trtexec-prebuilt-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-bin_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "98494de17fc6596475141fa342ab34ce05f6c19d34769cf686628e16398484b7"
+        }
+      ],
+      "cachedArchive": "libnvinfer-bin_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-plugins-prebuilt.spdx.json",
+      "name": "tensorrt-plugins-prebuilt-source-1",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvonnxparsers10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "042e21f28a271934d3c497504b41533e25f044893474e7567e3042e803384950"
+        }
+      ],
+      "cachedArchive": "libnvonnxparsers10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-plugins-prebuilt.spdx.json",
+      "name": "tensorrt-plugins-prebuilt-source-2",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvonnxparsers-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8a6675f3d444dead0e0430fb4e7e6b546af9d9a72414ee8964b18edf1fb28756"
+        }
+      ],
+      "cachedArchive": "libnvonnxparsers-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-plugins-prebuilt.spdx.json",
+      "name": "tensorrt-plugins-prebuilt-source-3",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-plugin10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "709a8b3111e4d5966abaa806de3282c59586e175f3db9898f3f2a3bf93a5886b"
+        }
+      ],
+      "cachedArchive": "libnvinfer-plugin10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-plugins-prebuilt.spdx.json",
+      "name": "tensorrt-plugins-prebuilt-source-4",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-plugin-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d61e98f8f477143a5a211bc01b3f240875700af591cc117b77af44f18433a941"
+        }
+      ],
+      "cachedArchive": "libnvinfer-plugin-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-plugins-prebuilt.spdx.json",
+      "name": "tensorrt-plugins-prebuilt-source-5",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-headers-plugin-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ce43de06fdcaa65bb11378df10973bf726aa1c83f0ee53709d53b5b8c5a2d09f"
+        }
+      ],
+      "cachedArchive": "libnvinfer-headers-plugin-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-plugins-prebuilt.spdx.json",
+      "name": "tensorrt-plugins-prebuilt-source-6",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-vc-plugin10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "318238a61b8a434ed54d148c05b31bebca0ad072657721a596190177fc1306d5"
+        }
+      ],
+      "cachedArchive": "libnvinfer-vc-plugin10_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    },
+    {
+      "recipe": "recipe-tensorrt-plugins-prebuilt.spdx.json",
+      "name": "tensorrt-plugins-prebuilt-source-7",
+      "downloadLocation": "https://repo.download.nvidia.com/jetson/common/pool/main/t/tensorrt/libnvinfer-vc-plugin-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "86bc05dc389a94146c698e175505c7ca6b45d54d87f08865caf39fa92d0771c9"
+        }
+      ],
+      "cachedArchive": "libnvinfer-vc-plugin-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+      "sha256Verified": true
+    }
+  ],
+  "gitInputs": [
+    {
+      "name": "git.savannah.gnu.org.git.config.git--948ae97ca570",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.savannah.gnu.org.git.config.git",
+      "head": "948ae97ca5703224bd3eada06b7a69f40dd15a02",
+      "url": "https://git.savannah.gnu.org/git/config.git"
+    },
+    {
+      "name": "gitlab.freedesktop.org.pkg-config.pkg-config.git--d97db4fae4c1",
+      "path": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.pkg-config.pkg-config.git",
+      "head": "d97db4fae4c1cd099b506970b285dc2afd818ea2",
+      "url": "https://gitlab.freedesktop.org/pkg-config/pkg-config.git"
+    },
+    {
+      "name": "github.com.facebook.zstd.git--63779c798237",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.facebook.zstd.git",
+      "head": "63779c798237346c2b245c546c40b72a5a5913fe",
+      "url": "https://github.com/facebook/zstd.git"
+    },
+    {
+      "name": "sourceware.org.git.bzip2-tests.git--f9061c030a25",
+      "path": "/home/builder/jetson/cache/downloads/git2/sourceware.org.git.bzip2-tests.git",
+      "head": "f9061c030a25de5b6829e1abf373057309c734c0",
+      "url": "https://sourceware.org/git/bzip2-tests.git"
+    },
+    {
+      "name": "github.com.thomasdickey.ncurses-snapshots.git--1003914e200f",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.ThomasDickey.ncurses-snapshots.git",
+      "head": "1003914e200fd622a27237abca155ce6bf2e6030",
+      "url": "https://github.com/ThomasDickey/ncurses-snapshots.git"
+    },
+    {
+      "name": "github.com.ninja-build.ninja.git--a524bf3f6bac",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.ninja-build.ninja.git",
+      "head": "a524bf3f6bacd1b4ad85d719eed2737d8562f27a",
+      "url": "https://github.com/ninja-build/ninja.git"
+    },
+    {
+      "name": "git.netfilter.org.libnftnl--83dd4dc316b4",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.netfilter.org.libnftnl",
+      "head": "83dd4dc316b4189d16ead54cd30bfc89e5160cfd",
+      "url": "git://git.netfilter.org/libnftnl"
+    },
+    {
+      "name": "git.yoctoproject.org.opkg-utils--589880d01969",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.opkg-utils",
+      "head": "589880d01969eb9af1e66120e731d43193504718",
+      "url": "https://git.yoctoproject.org/opkg-utils"
+    },
+    {
+      "name": "github.com.thkukuk.libnsl--d4b22e54b5e6",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.thkukuk.libnsl",
+      "head": "d4b22e54b5e6637a69b26eab5faad2a326c9b182",
+      "url": "https://github.com/thkukuk/libnsl"
+    },
+    {
+      "name": "github.com.besser82.libxcrypt.git--f531a36aa916",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.besser82.libxcrypt.git",
+      "head": "f531a36aa916a22ef2ce7d270ba381e264250cbf",
+      "url": "https://github.com/besser82/libxcrypt.git"
+    },
+    {
+      "name": "github.com.aosedge.aos_core_cpp.git--9eecb80c4994",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.aosedge.aos_core_cpp.git",
+      "head": "9eecb80c4994937b5c8cbe0464970f81e8ad4c2d",
+      "url": "https://github.com/aosedge/aos_core_cpp.git"
+    },
+    {
+      "name": "github.com.grpc.grpc.git--e5ae3b6b44bf",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.grpc.grpc.git",
+      "head": "e5ae3b6b44bf3b64d24bfb4b4f82556239b986db",
+      "url": "https://github.com/grpc/grpc.git"
+    },
+    {
+      "name": "github.com.abseil.abseil-cpp--54fac219c4ef",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.abseil.abseil-cpp",
+      "head": "54fac219c4ef0bc379dfffb0b8098725d77ac81b",
+      "url": "https://github.com/abseil/abseil-cpp"
+    },
+    {
+      "name": "github.com.google.googletest.git--f8d7d77c0693",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.googletest.git",
+      "head": "f8d7d77c06936315286eb55f8de22cd23c188571",
+      "url": "https://github.com/google/googletest.git"
+    },
+    {
+      "name": "github.com.protocolbuffers.protobuf.git--a4cbdd3ed004",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.protocolbuffers.protobuf.git",
+      "head": "a4cbdd3ed0042e8f9b9c30e8b0634096d9532809",
+      "url": "https://github.com/protocolbuffers/protobuf.git"
+    },
+    {
+      "name": "github.com.google.re2.git--2d866a3d0753",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.re2.git",
+      "head": "2d866a3d0753f4f4fce93cccc6c59c4b052d7db4",
+      "url": "https://github.com/google/re2.git"
+    },
+    {
+      "name": "github.com.google.benchmark.git--344117638c8f",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.benchmark.git",
+      "head": "344117638c8ff7e239044fd0fa7085839fc03021",
+      "url": "https://github.com/google/benchmark.git"
+    },
+    {
+      "name": "github.com.pocoproject.poco.git--1d6fb3e1383e",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.pocoproject.poco.git",
+      "head": "1d6fb3e1383e559cacbada5e3f861c0dafaf5d30",
+      "url": "https://github.com/pocoproject/poco.git"
+    },
+    {
+      "name": "github.com.pcre2project.pcre2--50b3c0d7ceaf",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.PCRE2Project.pcre2",
+      "head": "50b3c0d7ceaf23578d04e644c02781c322ef6cb0",
+      "url": "https://github.com/PCRE2Project/pcre2"
+    },
+    {
+      "name": "github.com.systemd.systemd-stable.git--356c54394add",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.systemd.systemd-stable.git",
+      "head": "356c54394add8c6a1d52773852c23656590dc33b",
+      "url": "https://github.com/systemd/systemd-stable.git"
+    },
+    {
+      "name": "github.com.linux-audit.audit-userspace.git--4e6deae41d46",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.linux-audit.audit-userspace.git",
+      "head": "4e6deae41d4646d28bb3ba9524a8a227a38ccd0b",
+      "url": "https://github.com/linux-audit/audit-userspace.git"
+    },
+    {
+      "name": "github.com.stevegrubb.libcap-ng.git--f5d397026222",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.stevegrubb.libcap-ng.git",
+      "head": "f5d39702622208b3ada064d7b2eaeaf1454c9bd3",
+      "url": "https://github.com/stevegrubb/libcap-ng.git"
+    },
+    {
+      "name": "github.com.selinuxproject.selinux.git--2eb286bc0841",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git",
+      "head": "2eb286bc0841791043567437ba5413f3014fb94e",
+      "url": "https://github.com/SELinuxProject/selinux.git"
+    },
+    {
+      "name": "git.kernel.org.pub.scm.utils.kernel.kmod.kmod.git--aff617ea871d",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.utils.kernel.kmod.kmod.git",
+      "head": "aff617ea871d0568cc491bd116c0be1e857463bb",
+      "url": "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git"
+    },
+    {
+      "name": "github.com.seccomp.libseccomp.git--f0b04ab0b4fc",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.seccomp.libseccomp.git",
+      "head": "f0b04ab0b4fc0bc2cde6da1f407b4a487fe6d78f",
+      "url": "https://github.com/seccomp/libseccomp.git"
+    },
+    {
+      "name": "github.com.p11-glue.p11-kit--917e02a3211d",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.p11-glue.p11-kit",
+      "head": "917e02a3211dabbdea4b079cb598581dce84fda1",
+      "url": "https://github.com/p11-glue/p11-kit"
+    },
+    {
+      "name": "github.com.containers.crun.git--89d44467e3b4",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.containers.crun.git",
+      "head": "89d44467e3b410b73f2065756a12789be45b855b",
+      "url": "https://github.com/containers/crun.git"
+    },
+    {
+      "name": "github.com.containers.libocispec.git--19c05670c37a",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.containers.libocispec.git",
+      "head": "19c05670c37a42c217caa7b141bcaada7867cc15",
+      "url": "https://github.com/containers/libocispec.git"
+    },
+    {
+      "name": "github.com.opencontainers.runtime-spec.git--720792f25ae6",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.opencontainers.runtime-spec.git",
+      "head": "720792f25ae6e9ee6b1332db698f37659e69ce8d",
+      "url": "https://github.com/opencontainers/runtime-spec.git"
+    },
+    {
+      "name": "github.com.opencontainers.image-spec.git--9615142d0168",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.opencontainers.image-spec.git",
+      "head": "9615142d016838b5dfe7453f80af0be74feb5c7c",
+      "url": "https://github.com/opencontainers/image-spec.git"
+    },
+    {
+      "name": "github.com.containers.yajl.git--f344d21280c3",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.containers.yajl.git",
+      "head": "f344d21280c3e4094919fd318bc5ce75da91fc06",
+      "url": "https://github.com/containers/yajl.git"
+    },
+    {
+      "name": "github.com.cpuguy83.go-md2man.git--f79a8a8ca69d",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.cpuguy83.go-md2man.git",
+      "head": "f79a8a8ca69da163eee19ab442bedad7a35bba5a",
+      "url": "https://github.com/cpuguy83/go-md2man.git"
+    },
+    {
+      "name": "github.com.lloyd.yajl--a0ecdde0c042",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.lloyd.yajl",
+      "head": "a0ecdde0c042b9256170f2f8890dd9451a4240aa",
+      "url": "https://github.com/lloyd/yajl"
+    },
+    {
+      "name": "github.com.rhinstaller.efivar.git--c47820c37ac2",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.rhinstaller.efivar.git",
+      "head": "c47820c37ac26286559ec004de07d48d05f3308c",
+      "url": "https://github.com/rhinstaller/efivar.git"
+    },
+    {
+      "name": "git.kernel.org.pub.scm.fs.ext2.e2fsprogs.git--f4c9cc4bedac",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.fs.ext2.e2fsprogs.git",
+      "head": "f4c9cc4bedacde8408edda3520a32d3842290112",
+      "url": "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git"
+    },
+    {
+      "name": "sourceware.org.git.lvm2.git--016e469caf85",
+      "path": "/home/builder/jetson/cache/downloads/git2/sourceware.org.git.lvm2.git",
+      "head": "016e469caf856f1eb8dde39df0d1aa2e74225aed",
+      "url": "git://sourceware.org/git/lvm2.git"
+    },
+    {
+      "name": "codeberg.org.jmoyer.libaio.git--1b18bfafc6a2",
+      "path": "/home/builder/jetson/cache/downloads/git2/codeberg.org.jmoyer.libaio.git",
+      "head": "1b18bfafc6a2f7b9fa2c6be77a95afed8b7be448",
+      "url": "https://codeberg.org/jmoyer/libaio.git"
+    },
+    {
+      "name": "github.com.file.file.git--4cbd5c8f0851",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.file.file.git",
+      "head": "4cbd5c8f0851201d203755b76cb66ba991ffd8be",
+      "url": "https://github.com/file/file.git"
+    },
+    {
+      "name": "git.yoctoproject.org.yocto-kernel-tools.git--7160ebe8b865",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.yocto-kernel-tools.git",
+      "head": "7160ebe8b865dd6028aef278efa219433db93f7e",
+      "url": "https://git.yoctoproject.org/yocto-kernel-tools.git"
+    },
+    {
+      "name": "github.com.libusb.libusb-compat-0.1.git--c497eff1ae8c",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.libusb.libusb-compat-0.1.git",
+      "head": "c497eff1ae8c4cfd4fdff370f04c78fa0584f4f3",
+      "url": "https://github.com/libusb/libusb-compat-0.1.git"
+    },
+    {
+      "name": "git.libssh.org.projects.libssh.git--10e09e273f69",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.libssh.org.projects.libssh.git",
+      "head": "10e09e273f69e149389b3e0e5d44b8c221c2e7f6",
+      "url": "https://git.libssh.org/projects/libssh.git"
+    },
+    {
+      "name": "git.cryptomilk.org.projects.cmocka.git--a01cc69ee953",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.cryptomilk.org.projects.cmocka.git",
+      "head": "a01cc69ee9536f90e57c61a198f2d1944d3d4313",
+      "url": "https://git.cryptomilk.org/projects/cmocka.git"
+    },
+    {
+      "name": "github.com.opensc.opensc--0a4b772d6fda",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.OpenSC.OpenSC",
+      "head": "0a4b772d6fdab9bfaaa3123775a48a7cb6c5e7c6",
+      "url": "https://github.com/OpenSC/OpenSC"
+    },
+    {
+      "name": "git.yoctoproject.org.update-rc.d--b8f950105010",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.update-rc.d",
+      "head": "b8f950105010270a768aa12245d6abf166346015",
+      "url": "https://git.yoctoproject.org/update-rc.d"
+    },
+    {
+      "name": "gitlab.com.nvidia.nv-tegra.3rdparty.canonical.linux-jammy.git--e6b364044e43",
+      "path": "/home/builder/jetson/cache/downloads/git2/gitlab.com.nvidia.nv-tegra.3rdparty.canonical.linux-jammy.git",
+      "head": "e6b364044e43d08ff6b908c87e136dbc4c3ccd2c",
+      "url": "https://gitlab.com/nvidia/nv-tegra/3rdparty/canonical/linux-jammy.git"
+    },
+    {
+      "name": "git.kernel.org.pub.scm.utils.dtc.dtc.git--039a99414e77",
+      "path": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.utils.dtc.dtc.git",
+      "head": "039a99414e778332d8f9c04cbd3072e1dcc62798",
+      "url": "https://git.kernel.org/pub/scm/utils/dtc/dtc.git"
+    },
+    {
+      "name": "github.com.latchset.pkcs11-provider.git--8f6b94409d48",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.latchset.pkcs11-provider.git",
+      "head": "8f6b94409d4872265076df310492da1e5f6abdf7",
+      "url": "https://github.com/latchset/pkcs11-provider.git"
+    },
+    {
+      "name": "github.com.aosedge.refpolicy.git--c8be82c7e62f",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.aosedge.refpolicy.git",
+      "head": "c8be82c7e62f69cb6530de8cc1da3beb389a6681",
+      "url": "https://github.com/aosedge/refpolicy.git"
+    },
+    {
+      "name": "github.com.selinuxproject.setools.git--659ec47aba01",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.setools.git",
+      "head": "659ec47aba0126e3a198362ed1659bf600c067eb",
+      "url": "https://github.com/SELinuxProject/setools.git"
+    },
+    {
+      "name": "github.com.vim.vim.git--b922b30cfe4c",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.vim.vim.git",
+      "head": "b922b30cfe4c044c83bac3cc908084ed20a83598",
+      "url": "https://github.com/vim/vim.git"
+    },
+    {
+      "name": "gitlab.freedesktop.org.xdg.shared-mime-info.git--9a6d6b8e9639",
+      "path": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.xdg.shared-mime-info.git",
+      "head": "9a6d6b8e963935f145f3a1ef446552de6996dada",
+      "url": "https://gitlab.freedesktop.org/xdg/shared-mime-info.git"
+    },
+    {
+      "name": "codeberg.org.xmlto.xmlto.git--6fa6a0e07644",
+      "path": "/home/builder/jetson/cache/downloads/git2/codeberg.org.xmlto.xmlto.git",
+      "head": "6fa6a0e07644f20abf2596f78a60112713e11cbe",
+      "url": "https://codeberg.org/xmlto/xmlto.git"
+    },
+    {
+      "name": "github.com.anholt.libepoxy--c84bc9459357",
+      "path": "/home/builder/jetson/cache/downloads/git2/github.com.anholt.libepoxy",
+      "head": "c84bc9459357a40e46e2fec0408d04fbdde2c973",
+      "url": "https://github.com/anholt/libepoxy"
+    },
+    {
+      "name": "gitlab.freedesktop.org.glvnd.libglvnd.git--faa23f21fc67",
+      "path": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.glvnd.libglvnd.git",
+      "head": "faa23f21fc677af5792825dc30cb1ccef4bf33a6",
+      "url": "https://gitlab.freedesktop.org/glvnd/libglvnd.git"
+    }
+  ],
+  "unmapped": []
+}

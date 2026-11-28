@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "codename": "vision-assessment",
+  "version": "0.1.4",
+  "sourceRevision": "a10c6f354866e5d3e839ee59a18344bb7cad96df",
+  "upstream": "e7e5c614832f175f1f9f10a0d0c0df2559ff2c38",
+  "processProfile": "unix-only-seccomp-v1"
+}

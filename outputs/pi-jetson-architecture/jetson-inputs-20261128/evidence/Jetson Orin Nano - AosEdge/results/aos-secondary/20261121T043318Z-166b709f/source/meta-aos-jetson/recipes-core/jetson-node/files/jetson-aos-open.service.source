@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+[Unit]
+Description=Open the provisioned AosCore encrypted storage
+RequiresMountsFor=/var/aos /var/lib/softhsm
+Requires=jetson-aos-label.service
+After=var-aos.mount var-lib-softhsm.mount jetson-aos-label.service
+ConditionPathExists=/var/aos/.provisionstate
+
+[Service]
+Type=oneshot
+Environment=SOFTHSM2_CONF=/etc/jetson/softhsm2.conf
+ExecStart=/usr/sbin/jetson-aos-open
+RemainAfterExit=yes

@@ -1,0 +1,44 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# Install the qualified AosCore boot entry on the Jetson's existing SD.
+set -Eeuo pipefail
+test "$EUID" = 0
+test "$(cat /sys/class/net/enP8p1s0/address)" = ac:3a:e2:ab:f8:45
+case "$(findmnt -n -o SOURCE /)" in
+    /dev/mmcblk0p1) local_root=yes ;;
+    /dev/loop0)
+        grep -qw 'boot=jetson-nfs' /proc/cmdline
+        local_root=no
+        ;;
+    *) echo 'Unrecognized running Jetson root' >&2; exit 1 ;;
+esac
+test "$(lsblk -n -o PARTLABEL /dev/mmcblk0p1)" = APP
+source_dir=$(cd -- "$(dirname -- "$0")" && pwd)
+(cd "$source_dir" && sha256sum -c SHA256SUMS)
+SD=
+if [ "$local_root" = no ]; then
+    test -z "$(findmnt -rn -S /dev/mmcblk0p1)"
+    SD=$(mktemp -d /mnt/jetson-aos-boot.XXXXXX)
+    trap 'if mountpoint -q "$SD"; then umount "$SD"; fi; rmdir "$SD"' EXIT
+    mount -t ext4 /dev/mmcblk0p1 "$SD"
+fi
+cfg=$SD/boot/extlinux/extlinux.conf
+cmp "$source_dir/previous-extlinux.conf" "$cfg"
+test ! -e "$SD/boot/jetson-aos"
+install -d -m 755 "$SD/boot/jetson-aos"
+for asset in Image initrd tegra234-p3768-0000+p3767-0005-nv-super.dtb; do
+    install -m 644 "$source_dir/$asset" "$SD/boot/jetson-aos/$asset"
+done
+(cd "$SD/boot/jetson-aos" && sha256sum -c "$source_dir/SHA256SUMS")
+install -m 644 "$source_dir/previous-extlinux.conf" "$cfg.before-aos"
+install -m 644 "$source_dir/aos-extlinux.conf" "$cfg.aos-pending"
+mv -f "$cfg.aos-pending" "$cfg"
+sync -f "$cfg"
+if [ "$local_root" = no ]; then
+    umount "$SD"
+    rmdir "$SD"
+    trap - EXIT
+fi
+echo 'AosCore boot files installed. Rebooting the Jetson.'
+systemctl reboot

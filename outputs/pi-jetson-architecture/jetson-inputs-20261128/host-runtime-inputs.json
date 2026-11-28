@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "objects": [
+    {
+      "role": "upstream-model-runtime-input",
+      "source": "/Volumes/SDV-Dev/sdv/build/inputs/vision-pilot-cpu/vision-pilot-cpu-fp32.tar.gz",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/96/96de1b49b4efb1e733f30fcde65d7e22d3848a3895ef3662e04dc2af35d193f0.vision-pilot-cpu-fp32.tar.gz",
+        "bytes": 145774349,
+        "sha256": "96de1b49b4efb1e733f30fcde65d7e22d3848a3895ef3662e04dc2af35d193f0"
+      },
+      "mode": "0o644",
+      "recordedSha256": "96de1b49b4efb1e733f30fcde65d7e22d3848a3895ef3662e04dc2af35d193f0",
+      "matchesRecorded": true
+    }
+  ]
+}

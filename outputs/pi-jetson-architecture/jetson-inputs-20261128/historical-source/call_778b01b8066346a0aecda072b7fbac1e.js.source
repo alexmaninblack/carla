@@ -1,0 +1,146 @@
+text(await tools.exec_command({workdir:"/Volumes/SDV-Lab/sdv-carplay",cmd:`cat > tools/build/jetson/aos-nfs-root-script <<'EOF'
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# Attach Aos identity and payload partitions before early systemd mounts.
+. /scripts/jetson-nfs
+
+mountroot()
+{
+    system_root=$rootmnt
+    mkdir -p /run/jetson-nfs
+    rootmnt=/run/jetson-nfs
+    nfs_mount_root
+    rootmnt=$system_root
+    test -f /run/jetson-nfs/rootfs.ext4 || panic 'Aos NFS root image is unavailable'
+    test -f /run/jetson-nfs/aos-state.img || panic 'Aos NFS state image is unavailable'
+    modprobe loop
+    modprobe ext4
+    loop=$(/sbin/losetup --find --show /run/jetson-nfs/rootfs.ext4) || panic 'Aos root loop failed'
+    if /sbin/e2fsck -p "$loop"; then
+        :
+    else
+        result=$?
+        if [ "$result" -gt 1 ]; then panic 'Aos ext4 root requires filesystem repair'; fi
+    fi
+    mount -t ext4 -o rw "$loop" "$rootmnt" || panic 'Aos ext4 root mount failed'
+    state=$(/sbin/losetup --find --show --partscan /run/jetson-nfs/aos-state.img) || panic 'Aos storage loop failed'
+    for attempt in 1 2 3 4 5 6 7 8 9 10; do
+        if [ -b "\${state}p1" ] && [ -b "\${state}p2" ]; then return 0; fi
+        sleep 1
+    done
+    panic 'Aos storage partitions are unavailable'
+}
+EOF
+cat > tools/build/jetson/prepare-aos-nfs-guest.sh <<'EOF'
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# Execute inside the dedicated ARM64 builder, in a private mount namespace.
+set -Eeuo pipefail
+stage=$1
+image=$2
+control=$3
+test "$(uname -m)" = aarch64
+test "$(hostname)" = jetson-builder
+test "$EUID" = 0
+[[ "$stage" =~ ^/srv/sdv-netboot/jetson/aos-36[.]5[.]2/([0-9]{8}T[0-9]{6}Z-[0-9a-f]{8})$ ]]
+attempt=\${BASH_REMATCH[1]}
+test "$(dirname "$image")" = "/home/builder/jetson/attempts/$attempt/outputs"
+test -f "$image"
+test ! -e "$stage/root/rootfs.ext4"
+test ! -e "$stage/root/aos-state.img"
+test -f "$stage/root/jetson-aos-data.ext4"
+test "$(blkid -p -s LABEL -o value "$stage/root/jetson-aos-data.ext4")" = aos-data
+test "$(stat -c %s "$stage/root/jetson-aos-data.ext4")" = 1073741824
+test ! -e "/etc/exports.d/jetson-aos-$attempt.exports"
+umask 077
+work=$(mktemp -d /tmp/jetson-aos-stage.XXXXXX)
+trap 'mountpoint -q "$work/unpacked-proc" && umount "$work/unpacked-proc" || true; mountpoint -q /lib/modules && umount /lib/modules || true; mountpoint -q "$work/root" && umount "$work/root" || true; rm -rf -- "$work"' EXIT
+mkdir "$work/root"
+cp --sparse=always "$image" "$stage/root/rootfs.ext4"
+root_image=$stage/root/rootfs.ext4
+truncate -s 16G "$root_image"
+if e2fsck -p -f "$root_image"; then :; else test "$?" = 1; fi
+resize2fs "$root_image"
+e2label "$root_image" jetson-aos-root
+mount -o loop "$root_image" "$work/root"
+root=$work/root
+
+# Preserve the released kernel and matching NVIDIA DTB. The warm image build
+# changes the rootfs packages and does not swap the bootloader or kernel ABI.
+cmp "$root/boot/Image" "$stage/assets/Image"
+mapfile -t versions < <(find "$root/lib/modules" -mindepth 1 -maxdepth 1 -type d -printf '%f\\n')
+test "\${#versions[@]}" = 1
+version=\${versions[0]}
+test "$(modinfo -b "$root" -k "$version" -F vermagic r8168 | cut -d' ' -f1)" = "$version"
+test "$(grep -c '^/dev/aosvg/' "$root/etc/fstab")" = 3
+! grep -q '^main:' "$root/etc/fstab"
+grep -q 'disk=/dev/disk/by-partlabel/aos-store' "$root/etc/aos/iam.cfg"
+grep -q '^SELINUX=enforcing' "$root/etc/selinux/config"
+test ! -s "$root/etc/machine-id"
+test ! -e "$root/var/aos/.provisionstate"
+sed -i 's|^/dev/root[[:space:]].*|LABEL=jetson-aos-root / ext4 defaults 0 0|' "$root/etc/fstab"
+cat >"$root/etc/systemd/network/20-jetson-ethernet.network" <<'NETWORK'
+[Match]
+MACAddress=ac:3a:e2:ab:f8:45
+
+[Link]
+# Keep the address and route assigned by the initramfs throughout NFS use.
+Unmanaged=yes
+NETWORK
+mkdir -p "$root/etc/systemd/resolved.conf.d"
+printf '[Resolve]\\nDNS=192.168.247.254\\nDomains=~.\\n' >"$root/etc/systemd/resolved.conf.d/90-jetson-lab.conf"
+rm -f -- "$root/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service"
+systemd-id128 new >"$root/etc/machine-id"
+ssh-keygen -q -t ed25519 -N '' -f "$root/etc/ssh/ssh_host_ed25519_key"
+install -m 644 "$root/etc/ssh/ssh_host_ed25519_key.pub" "$stage/assets/ssh_host_ed25519_key.pub"
+install -m 644 "$root/etc/machine-id" "$stage/assets/node-id"
+context=/etc/selinux/aos/contexts/files/file_contexts
+setfiles=$(find "$root" -maxdepth 5 -type f -name setfiles -printf '/%P\\n' | head -1)
+test -n "$setfiles"
+chroot "$root" "$setfiles" "$context" /etc/fstab /etc/machine-id /etc/ssh \\
+    /etc/systemd/network/20-jetson-ethernet.network /etc/systemd/resolved.conf.d
+
+config=$work/config
+cp -a /etc/initramfs-tools "$config"
+mkdir -p "$config/hooks" "$config/scripts"
+printf 'BOOT=jetson-aos-nfs\\nMODULES=netboot\\n' >"$config/conf.d/jetson-aos"
+printf '\\nphy-tegra194-p2u\\npcie-tegra194\\nr8168\\n' >>"$config/modules"
+install -m 755 "$control/nfs-mount-helper" "$config/hooks/jetson-nfs"
+cp -a /usr/share/initramfs-tools/scripts/nfs "$config/scripts/nfs"
+cat "$control/nfs-mount-wrapper.sh" >>"$config/scripts/nfs"
+install -m 755 "$control/nfs-root-script" "$config/scripts/jetson-nfs"
+install -m 755 "$control/aos-nfs-root-script" "$config/scripts/jetson-aos-nfs"
+mount --bind "$root/lib/modules" /lib/modules
+mkinitramfs -d "$config" -o "$stage/assets/initrd" "$version"
+umount /lib/modules
+lsinitramfs "$stage/assets/initrd" >"$stage/assets/initrd-files.txt"
+for name in etc/protocols etc/netconfig scripts/nfs scripts/jetson-aos-nfs; do
+    grep -Fx "$name" "$stage/assets/initrd-files.txt"
+done
+grep -E '/r8168[.]ko([.]|$)' "$stage/assets/initrd-files.txt"
+unmkinitramfs "$stage/assets/initrd" "$work/unpacked"
+unpacked=$work/unpacked
+if test -d "$unpacked/main"; then unpacked=$unpacked/main; fi
+install -m 755 /usr/bin/getent "$unpacked/usr/bin/getent"
+chroot "$unpacked" /usr/bin/getent protocols tcp | grep -E '^tcp +6( |$)'
+chroot "$unpacked" /sbin/losetup --version
+
+# Compose isolated GPT storage so the stock Aos provisioning and mount units
+# see their exact partition labels. The payload is initially unallocated.
+state=$stage/root/aos-state.img
+truncate -s 66G "$state"
+sgdisk --clear --new=1:2048:+1G --change-name=1:aos-data \\
+    --new=2:0:+64G --change-name=2:aos-store "$state"
+dd if="$stage/root/jetson-aos-data.ext4" of="$state" bs=1M seek=1 conv=sparse,notrunc status=none
+sgdisk --verify "$state"
+sgdisk --print "$state" | grep -E 'aos-(data|store)'
+sync "$state" "$root_image"
+umount "$root"
+chmod 600 "$stage/root/"*.img "$root_image"
+(cd "$stage/assets" && sha256sum Image initrd tegra234-p3768-0000+p3767-0005-nv-super.dtb > SHA256SUMS)
+printf '%s\\n' "$version" >"$stage/assets/kernel-release"
+printf '%s\\n' 'JETSON_AOS_NFS_CANDIDATE_READY'
+EOF
+bash -n tools/build/jetson/{aos-nfs-root-script,prepare-aos-nfs-guest.sh}`,max_output_tokens:1300}));

@@ -1,0 +1,9 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# Same token-store reset as meta-aos-vm b13320898a2ed1cce504f90f70451638232d6a83,
+# scoped to this node's dedicated persistent SoftHSM directory.
+set -eu
+test "$(readlink -f /var/aos/softhsm/tokens)" = /var/aos/softhsm/tokens
+test -d /var/aos/softhsm/tokens
+find /var/aos/softhsm/tokens -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +

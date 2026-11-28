@@ -1,0 +1,36 @@
+{
+  "$comment": "SPDX-License-Identifier: Apache-2.0; Copyright (C) 2026 EPAM Systems, Inc.",
+  "schema": 1,
+  "platform": "Jetson Orin Nano Super Developer Kit, NVMe",
+  "machine": "jetson-orin-nano-devkit-nvme",
+  "yocto_series": "scarthgap",
+  "l4t": "36.5.2",
+  "jetpack": "6.2.3",
+  "reference_distribution": {
+    "url": "https://github.com/OE4T/tegra-demo-distro.git",
+    "revision": "1df1e376683b5945b28367fa7b547b8b7e0e7cc2"
+  },
+  "sources": [
+    {"name": "poky", "url": "https://git.yoctoproject.org/poky", "revision": "9517df0a9af21f1e0f9d6ba5a78c5ae1d7c83184"},
+    {"name": "meta-openembedded", "url": "https://git.openembedded.org/meta-openembedded", "revision": "2db6aece32c7f8ebf6015b468e1b4e21de072e3b"},
+    {"name": "meta-tegra", "url": "https://github.com/OE4T/meta-tegra.git", "revision": "e7d217e24ca9943e959e80da78a6025fe1373908"},
+    {"name": "meta-tegra-community", "url": "https://github.com/OE4T/meta-tegra-community.git", "revision": "7bb9a44281367129a5c21e722f6fa1cf192b0827"},
+    {"name": "meta-virtualization", "url": "https://git.yoctoproject.org/meta-virtualization", "revision": "6e8e75775f1c73c7d5e8ffa9b1eb6040f7d10819"},
+    {"name": "meta-security", "url": "https://git.yoctoproject.org/meta-security", "revision": "97e482b71688b62ac1109d16e89368122f039cbf"},
+    {"name": "meta-selinux", "url": "https://git.yoctoproject.org/meta-selinux", "revision": "536df5a4fbce3c9fd63f51580f43d248a0d1b0ef"},
+    {"name": "meta-aos", "url": "https://github.com/aosedge/meta-aos.git", "revision": "176da6346b1199f854106dede4cc49604174619c"}
+  ],
+  "builder": {
+    "architecture": "aarch64",
+    "uuid": "50ccb7da-b7b2-45b5-8c21-c5e8f7a6e5ef",
+    "name": "jetson-orin-nano-arm64-builder",
+    "memory_mib": 8192,
+    "vcpus": 4,
+    "disk_gib": 512,
+    "ssh_port": 10029,
+    "minimum_free_gib": 60,
+    "base_url": "https://cloud-images.ubuntu.com/releases/jammy/release-20261020/ubuntu-22.04-server-cloudimg-arm64.img",
+    "base_sha256": "e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed",
+    "base_reference": "/Volumes/SDV-Lab/Raspberry Pi 5 - SDV Cockpit/builds/vm/cache/ubuntu-22.04-server-cloudimg-arm64.img"
+  }
+}

@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Attach one preparation phase to the retained Jetson NFS provider VM.
+
+No VM start/stop, target service control, Cloud mutation or media write occurs.
+Each immutable source generation and bounded phase has its own evidence.
+"""
+import argparse
+import hashlib
+import gzip
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import sys
+import tarfile
+
+import jetson_builder as vm
+from artifact_lifecycle import atomic
+
+
+def probe_helpers(ssh, remote):
+    """Qualify the portable ARM64 signature tool against owned regular files."""
+    script = r'''
+import hashlib,json,os,struct,subprocess
+from pathlib import Path
+work=Path(WORK)
+packet=work/'outputs'
+manifest=json.loads((packet/'nvme-manifest.json').read_text())
+helpers=packet/'signature-probe'
+hashes={}
+for row in manifest['signature_helpers']:
+ p=helpers/row['name']
+ assert p.is_file() and not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256']
+ hashes[row['name']]=row['sha256']
+proof=work/'evidence/portable-probe.json'
+if proof.exists():
+ value=json.loads(proof.read_text())
+ assert value['status']=='PASS' and value['helpers']==hashes
+ print('Portable ARM64 probe proof reused')
+else:
+ scratch=work/'scratch/portable-probe'
+ scratch.mkdir(parents=True,exist_ok=False)
+ blank=scratch/'blank.img'; mbr=scratch/'partitioned.img'
+ for p in (blank,mbr):
+  with p.open('xb') as f: f.truncate(1024*1024)
+ sector=bytearray(512);sector[450]=0x83
+ struct.pack_into('<II',sector,454,1,2047);sector[510:512]=b'\x55\xaa'
+ with mbr.open('r+b') as f: f.write(sector)
+ command=[str(helpers/'ld-linux-aarch64.so.1'),'--library-path',str(helpers),str(helpers/'wipefs'),'--no-act','--json']
+ observations=[]
+ for p in (blank,mbr):
+  result=subprocess.run(command+[str(p)],capture_output=True,text=True,check=True,timeout=15)
+  observations.append(json.loads(result.stdout).get('signatures',[]))
+ assert not observations[0] and any(s.get('type')=='dos' for s in observations[1])
+ value={'status':'PASS','helpers':hashes,'blank_accepted':True,'existing_signature_detected':True,'physical_media_accessed':False}
+ proof.write_text(json.dumps(value,indent=2)+'\n')
+ print('Portable ARM64 probe: blank and existing-signature cases PASS')
+'''
+    subprocess.run(ssh + ['python3 -B -'], input='WORK=' + repr(str(remote)) + '\n' + script,
+                   text=True, check=True, timeout=60)
+
+
+def export(ssh, remote, out):
+    """Verify immutable guest outputs once at their host transfer boundary."""
+    def read(name):
+        return json.loads(subprocess.check_output(ssh + ['cat -- ' + shlex.quote(str(remote / name))], text=True))
+    artifacts = read('artifacts.json')
+    proof = read('candidate-source.json')
+    if not re.fullmatch(r'g[0-9]{3}', proof['generation']):
+        raise ValueError('Candidate generation differs')
+    assembled = read('evidence/' + proof['generation'] + '/assemble/result.json')
+    if assembled['status'] != 'PASS' or assembled['candidate']['status'] != 'PASS_STATIC_CANDIDATE':
+        raise RuntimeError('Candidate assembly has not passed')
+    config = subprocess.check_output(ssh + ['cat -- ' + shlex.quote(
+        str(remote / 'outputs/jetson-kernel.config'))], text=True)
+    # Preserve the retained builder's capability gates, including built-in NFS
+    # for the existing development path. Preparation does not select netboot.
+    builtin = ('CGROUP_DEVICE', 'NF_TABLES_INET', 'SECURITY_SELINUX', 'NFS_FS', 'NFS_V3', 'QUOTA')
+    modular = ('NFT_CT', 'NFT_COUNTER', 'NFT_NAT', 'NFT_MASQ', 'VLAN_8021Q', 'IFB',
+               'NET_SCH_TBF', 'NET_SCH_INGRESS', 'NET_ACT_MIRRED', 'NET_CLS_MATCHALL',
+               'BLK_DEV_NVME', 'PCIE_TEGRA194')
+    if (any('CONFIG_' + name + '=y\n' not in config for name in builtin)
+            or any(not any('CONFIG_' + name + '=' + mode + '\n' in config
+                           for mode in ('y', 'm')) for name in modular)):
+        raise ValueError('Delivered kernel lost a retained platform capability')
+    atomic(out / 'kernel-capabilities.json', {'status': 'PASS', 'builtin': list(builtin),
+           'builtin_or_module': list(modular), 'source': 'sealed candidate kernel configuration'})
+    probe_helpers(ssh, remote)
+    output = out / 'outputs'
+    output.mkdir(mode=0o700, exist_ok=True)
+    if not 1 <= len(artifacts['files']) <= 100:
+        raise ValueError('Unexpected candidate file count')
+    for item in artifacts['files']:
+        name = Path(item['name'])
+        if (name.is_absolute() or '..' in name.parts or len(name.parts) > 2
+                or any(not re.fullmatch(r'[A-Za-z0-9_.+-]+', p) for p in name.parts)
+                or not 0 < item['bytes'] <= 20 * 1024**3
+                or not re.fullmatch(r'[a-f0-9]{64}', item['sha256'])):
+            raise ValueError('Guest output escaped its owner')
+        destination = output / name
+        destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if destination.resolve() != destination:
+            raise ValueError('Host candidate path is symlinked')
+        if destination.exists():
+            digest = hashlib.sha256()
+            with destination.open('rb') as stream:
+                for block in iter(lambda: stream.read(4 * 1024**2), b''):
+                    digest.update(block)
+            if destination.stat().st_size != item['bytes'] or digest.hexdigest() != item['sha256']:
+                raise ValueError('Existing host output differs; reconcile it')
+            destination.chmod(0o500 if name.parts[0] == 'signature-probe' else 0o400)
+            continue
+        partial = destination.with_name(destination.name + '.partial')
+        process = subprocess.Popen(ssh + ['cat -- ' + shlex.quote(str(remote / 'outputs' / name))],
+                                   stdout=subprocess.PIPE)
+        digest, count = hashlib.sha256(), 0
+        try:
+            with partial.open('xb') as stream:
+                for block in iter(lambda: process.stdout.read(4 * 1024**2), b''):
+                    count += len(block)
+                    if count > item['bytes']:
+                        raise ValueError('Transfer exceeds its declared length')
+                    stream.write(block)
+                    digest.update(block)
+                stream.flush()
+                os.fsync(stream.fileno())
+            if process.wait() or count != item['bytes'] or digest.hexdigest() != item['sha256']:
+                raise ValueError('Host transfer differs from the guest seal')
+            partial.chmod(0o500 if name.parts[0] == 'signature-probe' else 0o400)
+            partial.rename(destination)
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                process.wait(timeout=10)
+        print(json.dumps({'exported': str(name), 'bytes': count}), flush=True)
+    atomic(out / 'artifacts.json', artifacts)
+    atomic(out / 'candidate-source.json', proof)
+    result = {'schema': 1, 'status': 'PASS', 'stage': 'NVME_BASE_PREPARED_NOT_ACTIVATED',
+              'generation': proof['generation'], 'host_transfer_verified': True,
+              'stand_switched': False, 'media_written': False, 'private_state_copied': False,
+              'hardware_boot': 'NOT_RUN', 'aos_delivery': 'NOT_RUN'}
+    script = ('import sys,json\nfrom pathlib import Path\nsys.path.insert(0,' +
+        repr(str(remote / 'sources' / proof['generation'] / 'integration/tools/lab')) + ')\n'
+        'from artifact_lifecycle import atomic\n'
+        'atomic(Path(' + repr(str(remote / 'result.json')) + '),' + repr(result) + ')\n')
+    subprocess.run(ssh + ['python3 -B -'], input=script, text=True, check=True)
+    atomic(out / 'result.json', result)
+    atomic(out / 'progress.json', result)
+    print('Candidate transfer verified; hardware remains unchanged', flush=True)
+
+
+def snapshot(roots):
+    stream = io.BytesIO()
+    files = []
+    with tarfile.open(fileobj=stream, mode='w') as archive:
+        for label, root, selections in roots:
+            paths = set()
+            for selection in selections:
+                p = root / selection
+                paths.update(x for x in p.rglob('*') if x.is_file()) if p.is_dir() else paths.add(p)
+            for p in sorted(paths):
+                if p.is_symlink() or not p.is_file() or '__pycache__' in p.parts:
+                    continue
+                if p.stat().st_size > 4 * 1024**2:
+                    raise ValueError('Unexpected large source input: ' + str(p))
+                raw = p.read_bytes()
+                name = label + '/' + str(p.relative_to(root))
+                item = tarfile.TarInfo(name)
+                item.size, item.mode = len(raw), p.stat().st_mode & 0o777
+                archive.addfile(item, io.BytesIO(raw))
+                files.append({'path': name, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
+    return gzip.compress(stream.getvalue(), mtime=0), files
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--platform', type=Path, required=True)
+    parser.add_argument('--vision', type=Path, required=True)
+    parser.add_argument('--generation', type=int, required=True)
+    parser.add_argument('--phase', choices=('parse-fetch', 'compile', 'image', 'assemble', 'export', 'candidate', 'finish'), required=True)
+    args = parser.parse_args()
+    if args.phase in ('candidate', 'finish'):
+        if not os.environ.get('SDV_QUALIFICATION_EVIDENCE'):
+            raise RuntimeError('Run the complete candidate scenario through lab qualify')
+        integration = Path(__file__).resolve().parents[1] / 'integration'
+        if args.phase == 'candidate':
+            subprocess.run([sys.executable, '-B', str(integration / 'qualify-jetson-nvme.py')], check=True)
+        # One named normal sequence. Failure stops at its original stage;
+        # diagnostics and a changed-source generation precede any retry.
+        phases = ('parse-fetch', 'image', 'assemble', 'export') if args.phase == 'candidate' else ('image', 'assemble', 'export')
+        for phase in phases:
+            if phase == 'image' and args.phase == 'candidate':
+                subprocess.run([sys.executable, '-B', str(integration / 'qualify-jetson-nvme-ordering.py'),
+                    '--out', str(args.out), '--generation', str(args.generation)], check=True)
+            command = [sys.executable, '-u', '-B', str(Path(__file__).resolve()),
+                '--out', str(args.out), '--platform', str(args.platform),
+                '--vision', str(args.vision), '--generation', str(args.generation), '--phase', phase]
+            subprocess.run(command, check=True)
+        return
+    vm.preflight()
+    out = args.out.resolve(strict=True)
+    if out.parent != vm.ROOT / 'results/nvme-preparation' or not 1 <= args.generation <= 100:
+        raise ValueError('Preparation/source owner differs')
+    baseline = json.loads((out / 'baseline.json').read_text())
+    state = json.loads((vm.ROOT / 'builds/nfs-provider.json').read_text())
+    if state['status'] != 'SERVING':
+        raise RuntimeError('Attach requires the existing retained NFS provider')
+    lock = vm.configuration()
+    vm.qmp(['query-status'], lock['builder'])
+    remote = Path('/home/builder/jetson/nvme-preparation') / out.name
+    source = remote / 'sources' / ('g%03d' % args.generation)
+    ssh = vm.ssh_args(lock['builder'], vm.ROOT / 'builds/vm')
+    if args.phase == 'export':
+        export(ssh, remote, out)
+        return
+    # BitBake can return before its own zero-timeout server finishes exiting.
+    # Wait briefly for an idle builder; never terminate a live owner.
+    drain = '''import subprocess,time
+for attempt in range(21):
+ p=subprocess.run(['pgrep','-af','[b]itbake(-server)?'],capture_output=True)
+ if p.returncode==1: break
+ if p.returncode!=0 or attempt==20: raise RuntimeError('A BitBake owner remains active')
+ time.sleep(0.5)
+'''
+    subprocess.run(ssh + ['python3 -B -'], input=drain, text=True, check=True)
+    access = out / 'source-inputs/public-access'
+    access.mkdir(mode=0o700, exist_ok=True)
+    public_key = (vm.ROOT / 'inputs/target-access/id_ed25519.pub').read_bytes()
+    admitted_key = access / 'authorized_keys'
+    if admitted_key.exists() and admitted_key.read_bytes() != public_key:
+        raise RuntimeError('The admitted development public key changed')
+    if not admitted_key.exists():
+        admitted_key.write_bytes(public_key)
+    archive, files = snapshot([
+        ('integration', vm.REPO, ['platform/jetson', 'tools/build/jetson_nvme_guest.py',
+            'tools/build/jetson_delivery.py', 'tools/build/jetson_nvme_candidate.py',
+            'tools/build/jetson_nvme_media.py', 'tools/lab/artifact_lifecycle.py',
+            'tools/lab/run_qualification.py', 'tools/integration/jetson-vision-perception']),
+        ('platform', args.platform.resolve(strict=True), ['meta-aos-vehicle-platform/recipes-aos/aos-servicemanager',
+            'meta-aos-vehicle-platform/recipes-aos/aos-camera-access-platform',
+            'meta-aos-vehicle-platform/recipes-security/refpolicy/files',
+            'tests/fixtures/vision-native-exchange', 'contracts/camera-access']),
+        ('vision', args.vision.resolve(strict=True), ['apps/common/launcher.c']),
+        ('access', access, ['authorized_keys'])])
+    source_manifest = {'files': files, 'archive_sha256': hashlib.sha256(archive).hexdigest()}
+    local = out / 'source-inputs' / source.name
+    if local.exists():
+        if json.loads((local / 'manifest.json').read_text()) != source_manifest:
+            raise RuntimeError('Source generation changed; allocate a new generation')
+    else:
+        local.mkdir(mode=0o700)
+        (local / 'source.tar.gz').write_bytes(archive)
+        atomic(local / 'manifest.json', source_manifest)
+        receiver = f'''import hashlib,io,pathlib,sys,tarfile
+p=pathlib.Path({str(source)!r})
+raw=sys.stdin.buffer.read()
+assert hashlib.sha256(raw).hexdigest()=={source_manifest['archive_sha256']!r}
+p.mkdir(parents=True,exist_ok=False)
+with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as ar:
+ for m in ar.getmembers():
+  assert m.isfile() and not pathlib.PurePosixPath(m.name).is_absolute() and '..' not in pathlib.PurePosixPath(m.name).parts
+ ar.extractall(p,filter='data')
+'''
+        result = subprocess.run(ssh + ['python3 -B -c ' + shlex.quote(receiver)], input=archive)
+        if result.returncode:
+            raise RuntimeError('Source transfer failed; reconcile the generation')
+    worker = source / 'integration/tools/build/jetson_nvme_guest.py'
+    command = ['python3', '-u', '-B', str(worker), '--work', str(remote), '--source', str(source),
+               '--phase', args.phase, '--node-id', baseline['jetson_node_id']]
+    log = out / ('g%03d-%s.log' % (args.generation, args.phase))
+    if log.exists():
+        raise RuntimeError('Phase evidence exists; inspect it before retrying')
+    print('Preparing attached candidate; no VM lifecycle or target changes', flush=True)
+    with log.open('wb') as stream:
+        child = subprocess.Popen(ssh + [shlex.join(command)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        for line in iter(child.stdout.readline, b''):
+            stream.write(line)
+            stream.flush()
+            print(line.decode(errors='replace'), end='', flush=True)
+        code = child.wait()
+    if code:
+        raise RuntimeError('Guest phase failed; inspect ' + str(log))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Observe the retained node after its first local NVMe boot."""
+import json
+import os
+import subprocess
+import struct
+from pathlib import Path
+
+EFI=Path('/sys/firmware/efi/efivars')
+SUFFIX='-8be4df61-93ca-11d2-aa0d-00e098032b8c'
+UNITS=('aos-iam.service','aos-sm.service','aos-camera-access.service')
+ROLES={'4e9f7033-2bcb-3ecc-abb3-3a5dea029492':'Perception',
+       '97e35045-a7e3-35de-a29b-307eb9e56eec':'Assessment'}
+
+
+def value(*args):
+    command=subprocess.run(args,capture_output=True,text=True,timeout=8)
+    return command.stdout.strip()
+
+
+def efi_boot():
+    p=EFI/('BootCurrent'+SUFFIX)
+    if not p.is_file():
+        return {}
+    current=struct.unpack('<H',p.read_bytes()[4:6])[0]
+    data=(EFI/(f'Boot{current:04X}'+SUFFIX)).read_bytes()
+    return {'option':f'{current:04X}',
+            'description':data[10:].decode('utf-16le',errors='replace').split(chr(0),1)[0]}
+
+
+def service_instances():
+    try:
+        instances=json.loads(value('crun','list','-f','json') or '[]')
+    except ValueError:
+        return {}
+    rows={}
+    for row in instances:
+        if row['status']!='running' or row['id'] not in ROLES:
+            continue
+        app=Path('/proc')/str(row['pid'])/'root/app/service-manifest.json'
+        try:
+            manifest=json.loads(app.read_text())
+        except (OSError,ValueError):
+            continue
+        rows[ROLES[row['id']]]={'version':manifest['version'],'inference':manifest.get('inferenceBackend'),
+                               'pid':row['pid']}
+    return rows
+
+
+def main():
+    cmdline=Path('/proc/cmdline').read_text().split()
+    mapper=Path('/dev/mapper/aos')
+    backing=mapper.resolve()
+    slave=Path('/sys/class/block')/backing.name/'slaves'
+    paths=('/','/var/aos','/var/lib/softhsm','/var/aos/workdirs',
+           '/var/aos/storages','/var/aos/states')
+    proof={'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
+           'machine_id':Path('/etc/machine-id').read_text().strip(),
+           'kernel':os.uname().release,'efi':efi_boot(),
+           'root_selection':[x for x in cmdline if x.startswith(('root=','boot='))],
+           'mounts':{p:value('findmnt','-n','-o','SOURCE,FSTYPE','--mountpoint',p) for p in paths},
+           'encrypted_backing_device':sorted(p.name for p in slave.iterdir()) if slave.is_dir() else [],
+           'nfs_mounts':value('findmnt','-rn','-t','nfs,nfs4','-o','TARGET').splitlines(),
+           'selinux':value('getenforce'),'units':{s:value('systemctl','is-active',s) for s in UNITS},
+           'provisioned':Path('/var/aos/.provisionstate').is_file(),
+           'vision':service_instances(),
+           'failed_units':value('systemctl','--failed','--no-legend','--plain').splitlines()}
+    print(json.dumps(proof))
+
+
+if __name__=='__main__':
+    main()

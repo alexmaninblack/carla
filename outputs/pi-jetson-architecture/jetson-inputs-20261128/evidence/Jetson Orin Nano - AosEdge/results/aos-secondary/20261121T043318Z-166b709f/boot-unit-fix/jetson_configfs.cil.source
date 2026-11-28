@@ -1,0 +1,1 @@
+(allow mount_t configfs_t (dir (getattr)))

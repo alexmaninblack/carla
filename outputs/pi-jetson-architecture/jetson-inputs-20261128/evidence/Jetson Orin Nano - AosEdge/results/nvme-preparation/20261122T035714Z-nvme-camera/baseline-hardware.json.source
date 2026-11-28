@@ -1,0 +1,25 @@
+{
+  "tools": {
+    "python3": "/usr/bin/python3",
+    "lsblk": "/usr/bin/lsblk",
+    "wipefs": null,
+    "efibootmgr": null,
+    "nvbootctrl": "/usr/sbin/nvbootctrl",
+    "sgdisk": null
+  },
+  "hardware": {
+    "/sys/class/dmi/id/bios_version": "36.4.7-gcid-42132812",
+    "/sys/class/dmi/id/board_name": "Jetson",
+    "/proc/device-tree/model": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super"
+  },
+  "lsblk": {
+    "exit": 0,
+    "stdout": "lsblk from util-linux 2.39.3\n",
+    "stderr": ""
+  },
+  "nvbootctrl": {
+    "exit": 0,
+    "stdout": "Current version: 36.4.7\nCapsule update status: 0\nCurrent bootloader slot: A\nActive bootloader slot: A\nnum_slots: 2\nslot: 0,             status: normal\nslot: 1,             status: normal\n",
+    "stderr": ""
+  }
+}

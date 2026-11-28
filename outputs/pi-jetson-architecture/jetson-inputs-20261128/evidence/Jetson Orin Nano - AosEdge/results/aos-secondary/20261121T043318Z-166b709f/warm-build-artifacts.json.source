@@ -1,0 +1,35 @@
+{
+  "image": "jetson-image-aos",
+  "files": [
+    {
+      "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-kernel.config",
+      "bytes": 263058,
+      "sha256": "6c349b704085b94c8a27a92e554688d30cc68fff8ef180491c8c834164c04c2e"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.ext4",
+      "bytes": 2590867456,
+      "sha256": "821a7f3fc97fabec84963f725094bb356632398a3c033f2fb5f5f942c68dc0a2"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.manifest",
+      "bytes": 137182,
+      "sha256": "39fce3666271a1e531bce02fcdf5b2b914c327b8d55e4ba9b362e5c73639317d"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.spdx.tar.zst",
+      "bytes": 2637727,
+      "sha256": "06c710f0ba226ecf93e977e02d7397dfc26503d3f3bceaae1d447a7cd98d1864"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.tegraflash.tar.gz",
+      "bytes": 1131002240,
+      "sha256": "3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.testdata.json",
+      "bytes": 454546,
+      "sha256": "dcbf82337efe1564614e3e20819101a67323561693c322cc1e0af13032906de0"
+    }
+  ]
+}

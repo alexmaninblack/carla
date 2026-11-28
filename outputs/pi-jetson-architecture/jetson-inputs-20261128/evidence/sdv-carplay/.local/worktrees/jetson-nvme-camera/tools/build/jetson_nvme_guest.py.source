@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Build an offline NVMe candidate without owning or stopping the NFS VM.
+
+The caller admits the existing provider/VM. This worker holds a build-only
+lease, reuses the warm TMPDIR/cache, and never accesses a physical disk.
+"""
+import argparse
+from datetime import datetime, timezone
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+import time
+
+ROOT = Path('/home/builder/jetson')
+
+
+def native_units(evidence):
+    """Run the compiled ARM64 runtime suite against the recipe's target libc."""
+    matches = list((ROOT / 'build/tmp/work').glob('*/aos-servicemanager/git'))
+    if len(matches) != 1:
+        raise RuntimeError('Ambiguous native runtime build directory')
+    recipe = matches[0]
+    executable = recipe / ('build/src/sm/launcher/runtimes/systemd-slot-component/tests/'
+                           'aos_sm_runtimes_systemdslotcomponent_test')
+    loader = recipe / 'recipe-sysroot/usr/lib/ld-linux-aarch64.so.1'
+    libraries = ':'.join(str(recipe / ('recipe-sysroot/' + p)) for p in ('lib', 'usr/lib'))
+    command = ['sudo', '-n', str(loader), '--library-path', libraries, str(executable),
+        '--gtest_filter=-*RealProviderFirstInstallThroughProductionProfile:'
+        '*RealProviderUpdateAndRollbackThroughProductionProfile',
+        '--gtest_output=json:' + str(evidence / 'native-unit.json')]
+    result = subprocess.run(command, capture_output=True, timeout=240)
+    (evidence / 'native-unit.log').write_bytes(result.stdout + result.stderr)
+    tests = json.loads((evidence / 'native-unit.json').read_text())
+    cases = [case for suite in tests['testsuites'] for case in suite['testsuite']]
+    if (result.returncode or tests['failures'] or len(cases) != 87
+            or any(case['result'] != 'COMPLETED' for case in cases)
+            or not any(case['name'] == 'JetsonCameraKeepsItsExactPhysicalTarget' for case in cases)):
+        raise RuntimeError('Native runtime qualification failed; preserve its evidence')
+    return {'tests': len(cases), 'failures': 0,
+            'executable_sha256': hashlib.sha256(executable.read_bytes()).hexdigest()}
+
+
+def seal_image(work, source):
+    """Retain one immutable package at the successful image creation boundary."""
+    from artifact_lifecycle import atomic
+    machine = 'jetson-orin-nano-devkit-nvme'
+    deploy = ROOT / 'build/tmp/deploy/images' / machine
+    package = (deploy / ('jetson-image-aos-' + machine + '.rootfs.tegraflash.tar.gz')).resolve(strict=True)
+    sealed = work / 'image-inputs' / source.name
+    sealed.mkdir(parents=True, exist_ok=False)
+    items = [package, ROOT / ('build/tmp/work-shared/' + machine + '/kernel-build-artifacts/.config'),
+             (deploy / ('tegra-minimal-initramfs-' + machine + '.cpio.gz')).resolve(strict=True),
+             (deploy / ('jetson-image-aos-' + machine + '.rootfs.manifest')).resolve(strict=True)]
+    manifest = []
+    for index, item in enumerate(items):
+        name = 'jetson-kernel.config' if index == 1 else 'jetson-rootfs.manifest' if index == 3 else item.name
+        destination = sealed / name
+        digest = hashlib.sha256()
+        with item.open('rb') as stream, destination.open('xb') as output:
+            for block in iter(lambda: stream.read(4 * 1024**2), b''):
+                output.write(block)
+                digest.update(block)
+        destination.chmod(0o400)
+        manifest.append({'name': destination.name, 'bytes': destination.stat().st_size,
+                         'sha256': digest.hexdigest()})
+    atomic(sealed / 'manifest.json', {'source': str(source), 'files': manifest})
+
+
+def policy_gate(work, source, evidence):
+    """Link the two existing Vision CIL modules in an isolated policy store."""
+    from jetson_delivery import policy_version, target_path
+    matches = list((ROOT / 'build/tmp/work').glob('*/refpolicy-aos/*/image'))
+    if len(matches) != 1:
+        raise RuntimeError('Ambiguous compiled policy image')
+    recipe = matches[0].parent
+    scratch = work / 'scratch' / ('policy-' + source.name)
+    scratch.mkdir(parents=True, exist_ok=False)
+    for relative in ('etc/selinux', 'var/lib/selinux'):
+        shutil.copytree(matches[0] / relative, scratch / relative, symlinks=True)
+    native = recipe / 'recipe-sysroot-native'
+    config = scratch / 'etc/selinux/semanage.conf'
+    config.write_text('module-store = direct\npolicy-version = 33\n'
+        '[setfiles]\npath = ' + str(native / 'sbin/setfiles') + '\nargs = -q -c $@ $<\n[end]\n'
+        '[sefcontext_compile]\npath = ' + str(native / 'usr/sbin/sefcontext_compile') + '\nargs = $@\n[end]\n')
+    files = source / 'integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-vision-platform/files'
+    gpu = source / 'integration/tools/integration/jetson-vision-perception/policy.cil'
+    inputs = scratch / 'input-cil'
+    inputs.mkdir()
+    gpu_input = inputs / 'jetson_vision_perception_gpu.cil'
+    shutil.copyfile(gpu, gpu_input)
+    command = [str(native / 'sbin/semodule'), '-n', '-s', 'aos', '-p', str(scratch),
+               '-X', '300', '-i', str(files / 'jetson_vision_consumer.cil'), str(gpu_input)]
+    result = subprocess.run(command, capture_output=True, timeout=180)
+    (evidence / 'policy-link.log').write_bytes(result.stdout + result.stderr)
+    if result.returncode:
+        raise RuntimeError('Isolated policy link failed; preserve its store')
+    policies = list(target_path(scratch, '/etc/selinux/aos/policy').glob('policy.*'))
+    if len(policies) != 1:
+        raise RuntimeError('Policy link did not produce exactly one policy')
+    version = policy_version(policies[0].read_bytes()[:64])
+    return {'status': 'PASS', 'kernel_policy_version': version,
+            'policy_sha256': hashlib.sha256(policies[0].read_bytes()).hexdigest()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--phase', choices=('parse-fetch', 'compile', 'image', 'assemble'), required=True)
+    parser.add_argument('--node-id', required=True)
+    args = parser.parse_args()
+    if os.uname().machine != 'aarch64' or os.getuid() == 0:
+        raise RuntimeError('Ordinary ARM64 builder required')
+    if not re.fullmatch('[0-9a-f]{32}', args.node_id):
+        raise ValueError('Retained node identity required')
+    work, source = args.work.resolve(strict=True), args.source.resolve(strict=True)
+    if work.parent != ROOT / 'nvme-preparation' or source.parent != work / 'sources':
+        raise ValueError('Foreign build/source owner')
+    sys_path = source / 'integration/tools/lab'
+    import sys
+    sys.path.insert(0, str(sys_path))
+    from artifact_lifecycle import atomic, declare
+    declare(ROOT / 'control/artifact-catalog', work, 'jetson-nvme-preparation',
+            ('result.json', 'status', 'PASS'), temporary=('scratch',), outputs=('outputs', 'image-inputs'),
+            inputs=(ROOT / 'sources', ROOT / 'cache', ROOT / 'build'))
+    # The normal host build lease remains held by the NFS provider. There are
+    # no VM lifecycle calls here. Serialize attached preparation separately.
+    with (ROOT / 'build/.nvme-preparation.lock').open('a') as lease:
+        fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        process = subprocess.run(['pgrep', '-af', '[b]itbake(-server)?'], capture_output=True, text=True)
+        if process.returncode == 0 and process.stdout.strip():
+            raise RuntimeError('Another BitBake owner is active; preserve it')
+        build = work / 'build'
+        conf = build / 'conf'
+        conf.mkdir(parents=True, exist_ok=True)
+        original = (ROOT / 'build/conf/local.conf').read_text()
+        layers = (ROOT / 'build/conf/bblayers.conf').read_text()
+        old = str(ROOT / 'meta-aos-jetson')
+        selected = str(source / 'integration/platform/jetson/meta-aos-jetson')
+        if layers.count(old) != 1:
+            raise RuntimeError('Warm Jetson layer binding differs')
+        (conf / 'bblayers.conf').write_text(layers.replace(old, selected))
+        (conf / 'local.conf').write_text(original + '\n' +
+            'TMPDIR = "' + str(ROOT / 'build/tmp') + '"\n' +
+            'JETSON_CAMERA_PLATFORM_SOURCE = "' + str(source / 'platform') + '"\n' +
+            'JETSON_INTEGRATION_SOURCE = "' + str(source / 'integration') + '"\n' +
+            'JETSON_VISION_SOURCE = "' + str(source / 'vision') + '"\n' +
+            'JETSON_RETAINED_NODE_ID = "' + args.node_id + '"\n' +
+            'FILESEXTRAPATHS:prepend:pn-jetson-node = "' + str(source / 'access') + ':"\n' +
+            'AOS_VISION_NATIVE_SERVICES = "1"\nAOS_VISION_CAMERA_INGRESS = "1"\n' +
+            # These dependency-ordered C++ recipes fit the admitted four-vCPU,
+            # eight-GiB VM. Keep the canonical builder configuration untouched.
+            'PARALLEL_MAKE:pn-grpc = "-j 4"\n' +
+            'PARALLEL_MAKE:pn-grpc-native = "-j 4"\n' +
+            'PARALLEL_MAKE:pn-aos-servicemanager = "-j 4"\n' +
+            'PARALLEL_MAKE:pn-rust-llvm-native = "-j 4"\n' +
+            'BB_SERVER_TIMEOUT = "0"\n')
+        offline = conf / 'offline.conf'
+        offline.write_text('BB_NO_NETWORK = "1"\n')
+        prefix = 'source ' + shlex.quote(str(ROOT / 'sources/poky/oe-init-build-env'))
+        prefix += ' ' + shlex.quote(str(build)) + ' >/dev/null && '
+        environment = {**os.environ, 'LANG': 'en_US.UTF-8', 'LC_ALL': 'en_US.UTF-8'}
+        evidence = work / 'evidence' / source.name / args.phase
+        evidence.mkdir(parents=True, exist_ok=False)
+        record = {'status': 'RUNNING', 'phase': args.phase, 'source': str(source),
+                  'started_utc': datetime.now(timezone.utc).isoformat(), 'steps': [],
+                  'vm_lifecycle_changed': False, 'media_written': False, 'stand_switched': False}
+
+        def run(name, arguments, timeout, offline_build=True):
+            if shutil.disk_usage(ROOT).free < 60 * 1024**3:
+                raise RuntimeError('Builder is below the 60 GiB reserve')
+            options = ['-R', str(offline)] if offline_build else []
+            command = prefix + shlex.join(['bitbake', *options, *arguments])
+            started = time.monotonic()
+            print(json.dumps({'step': name, 'status': 'RUNNING'}), flush=True)
+            with (evidence / (name + '.log')).open('wb') as log:
+                result = subprocess.run(['bash', '-e', '-c', command], env=environment,
+                                        stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
+            record['steps'].append({'name': name, 'exit': result.returncode,
+                                    'seconds': round(time.monotonic() - started, 2)})
+            atomic(evidence / 'result.json', record)
+            if result.returncode:
+                print((evidence / (name + '.log')).read_text(errors='replace')[-9000:], flush=True)
+                raise RuntimeError('Preparation failed at ' + name)
+            print(json.dumps({'step': name, 'status': 'PASS'}), flush=True)
+
+        try:
+            if args.phase == 'parse-fetch':
+                run('parse', ['-p'], 300)
+                # Explicit pinned fetch is separated from the network-disabled
+                # compile/image stages; it does not synchronize any source tree.
+                run('fetch-native-inputs', ['-c', 'fetch', 'aos-servicemanager',
+                    'aos-camera-access-platform', 'jetson-vision-platform',
+                    'tensorrt-plugins-prebuilt', 'libcublas', 'util-linux'], 900, False)
+            elif args.phase == 'compile':
+                run('compile', ['-c', 'compile', 'aos-servicemanager',
+                    'aos-camera-access-platform', 'jetson-vision-platform', 'refpolicy-aos'], 7200)
+                run('package-qa', ['-c', 'package_qa', 'aos-servicemanager', 'aos-camera-access-platform',
+                    'jetson-vision-platform', 'refpolicy-aos'], 3600)
+            elif args.phase == 'image':
+                run('candidate-prerequisites', ['-c', 'package_qa', 'aos-servicemanager', 'aos-camera-access-platform',
+                    'jetson-vision-platform', 'refpolicy-aos'], 7200)
+                record['native_units'] = native_units(evidence)
+                record['policy'] = policy_gate(work, source, evidence)
+                # A first pinned OP-TEE cryptography toolchain includes native
+                # Rust/LLVM. Keep its cache and allow that cold build to finish.
+                run('image', ['jetson-image-aos'], 14400)
+                seal_image(work, source)
+            else:
+                from jetson_nvme_candidate import assemble
+                record['candidate'] = assemble(work, source, args.node_id, evidence)
+            record['status'] = 'PASS'
+        except BaseException as error:
+            record.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+            raise
+        finally:
+            atomic(evidence / 'result.json', record)
+            print(json.dumps(record), flush=True)
+
+
+if __name__ == '__main__':
+    main()

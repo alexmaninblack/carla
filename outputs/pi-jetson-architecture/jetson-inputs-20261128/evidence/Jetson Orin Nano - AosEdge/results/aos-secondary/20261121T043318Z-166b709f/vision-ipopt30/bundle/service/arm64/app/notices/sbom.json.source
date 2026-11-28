@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "kind": "vision-service-runtime-sbom",
+  "yoctoPackages": {
+    "python3-core": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-misc": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-pickle": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-numbers": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-io": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-datetime": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-threading": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-asyncio": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-netclient": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-debugger": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-profile": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-netserver": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-audio": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-shell": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-image": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-compile": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-crypt": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-ctypes": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-curses": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-db": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-difflib": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-doctest": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-email": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-unixadmin": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-compression": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-html": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-json": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-xml": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-gdbm": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-codecs": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-multiprocessing": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-math": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-sqlite3": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-statistics": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-zoneinfo": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-fcntl": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-mmap": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-resource": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-syslog": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-2to3": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-logging": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-mailbox": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-plistlib": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-pprint": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-terminal": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-pydoc": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-mime": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-stringold": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-tomllib": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-unittest": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-venv": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "python3-xmlrpc": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    },
+    "glibc": {
+      "recipe": "glibc",
+      "version": "2.39+git",
+      "license": "GPL-2.0-only & LGPL-2.1-or-later"
+    },
+    "libstdc++": {
+      "recipe": "gcc-runtime",
+      "version": "13.4.0",
+      "license": "GPL-3.0-with-GCC-exception"
+    },
+    "libgcc": {
+      "recipe": "libgcc",
+      "version": "13.4.0",
+      "license": "GPL-3.0-with-GCC-exception"
+    },
+    "zlib": {
+      "recipe": "zlib",
+      "version": "1.3.1",
+      "license": "Zlib"
+    },
+    "liblzma": {
+      "recipe": "xz",
+      "version": "5.4.7",
+      "license": "PD"
+    },
+    "libedit": {
+      "recipe": "libedit",
+      "version": "20230828-3.1",
+      "license": "BSD-3-Clause"
+    },
+    "ncurses-libncurses": {
+      "recipe": "ncurses",
+      "version": "6.4",
+      "license": "MIT"
+    },
+    "ncurses-libtinfo": {
+      "recipe": "ncurses",
+      "version": "6.4",
+      "license": "MIT"
+    },
+    "expat": {
+      "recipe": "expat",
+      "version": "2.6.4",
+      "license": "MIT"
+    },
+    "libnsl2": {
+      "recipe": "libnsl2",
+      "version": "2.0.1",
+      "license": "LGPL-2.1-only"
+    },
+    "libtirpc": {
+      "recipe": "libtirpc",
+      "version": "1.3.4",
+      "license": "BSD-3-Clause"
+    },
+    "util-linux-libuuid": {
+      "recipe": "util-linux-libuuid",
+      "version": "2.39.3",
+      "license": "BSD-3-Clause"
+    },
+    "libssl": {
+      "recipe": "openssl",
+      "version": "3.2.6",
+      "license": "Apache-2.0"
+    },
+    "libcrypto": {
+      "recipe": "openssl",
+      "version": "3.2.6",
+      "license": "Apache-2.0"
+    },
+    "libsqlite3": {
+      "recipe": "sqlite3",
+      "version": "3.45.3",
+      "license": "PD"
+    },
+    "gdbm": {
+      "recipe": "gdbm",
+      "version": "1.23",
+      "license": "GPL-3.0-only"
+    },
+    "gdbm-compat": {
+      "recipe": "gdbm",
+      "version": "1.23",
+      "license": "GPL-3.0-only"
+    },
+    "ncurses-libpanelw": {
+      "recipe": "ncurses",
+      "version": "6.4",
+      "license": "MIT"
+    },
+    "ncurses-libncursesw": {
+      "recipe": "ncurses",
+      "version": "6.4",
+      "license": "MIT"
+    },
+    "libffi": {
+      "recipe": "libffi",
+      "version": "3.4.6",
+      "license": "MIT"
+    },
+    "libxcrypt": {
+      "recipe": "libxcrypt",
+      "version": "4.4.36",
+      "license": "LGPL-2.1-only"
+    },
+    "libbz2": {
+      "recipe": "bzip2",
+      "version": "1.0.8",
+      "license": "bzip2-1.0.6"
+    },
+    "libpython3": {
+      "recipe": "python3",
+      "version": "3.12.12",
+      "license": "PSF-2.0"
+    }
+  },
+  "builderDebs": {
+    "libopencv-core4.5d:arm64": {
+      "version": "4.5.4+dfsg-9ubuntu4"
+    },
+    "coinor-libipopt1v5": {
+      "version": "3.11.9-2.2build5"
+    },
+    "liblapack3:arm64": {
+      "version": "3.10.0-2ubuntu1"
+    },
+    "libblas3:arm64": {
+      "version": "3.10.0-2ubuntu1"
+    },
+    "libmumps-seq-5.4:arm64": {
+      "version": "5.4.1-2"
+    },
+    "libgfortran5:arm64": {
+      "version": "12.3.0-1ubuntu1~22.04.3"
+    },
+    "libscotch-6.1:arm64": {
+      "version": "6.1.3-1"
+    },
+    "libbz2-1.0:arm64": {
+      "version": "1.0.8-5ubuntu0.1"
+    },
+    "libtbb2:arm64": {
+      "version": "2020.3-1ubuntu3"
+    }
+  },
+  "headerBuildDependencies": {
+    "libeigen3-dev": {
+      "version": "3.4.0-2ubuntu2",
+      "noticeSha256": "d86a43829b598ef251601455af9c6a05027aec31f6380266890ea016c7ba5fb7"
+    },
+    "libcppad-dev": {
+      "version": "2021.00.00.8-1",
+      "noticeSha256": "5b01eb8d1d841c3f0b36efd00c0765a7e4bc3d0ad960cbb1ded78c790cc6460d"
+    }
+  },
+  "serviceSourceLicense": "Apache-2.0",
+  "modelRuntimeInput": null,
+  "note": "Recipe notices, Debian copyright and wheel/upstream license files are retained; this is not a safety/accuracy qualification"
+}

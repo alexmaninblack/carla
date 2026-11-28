@@ -1,0 +1,18 @@
+{
+  "perception": {
+    "service": "vision-perception-jetson-tensorrt",
+    "baselineVersion": "0.2.0",
+    "version": "0.2.2",
+    "baselineDMIPS": 7000,
+    "cpuLimitDMIPS": 7000,
+    "identicalPayloadFiles": 1237
+  },
+  "assessment": {
+    "service": "vision-assessment-jetson-cpu",
+    "baselineVersion": "0.1.1",
+    "version": "0.1.2",
+    "baselineDMIPS": 250,
+    "cpuLimitDMIPS": 2000,
+    "identicalPayloadFiles": 122
+  }
+}

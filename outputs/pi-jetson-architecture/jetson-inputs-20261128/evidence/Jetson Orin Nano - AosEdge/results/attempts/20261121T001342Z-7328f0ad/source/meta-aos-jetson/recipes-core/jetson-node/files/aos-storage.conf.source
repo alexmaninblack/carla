@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+[Unit]
+RequiresMountsFor=/var/aos /var/lib/softhsm
+Requires=jetson-aos-label.service
+After=jetson-aos-label.service
+
+[Service]
+Environment=SOFTHSM2_CONF=/etc/jetson/softhsm2.conf

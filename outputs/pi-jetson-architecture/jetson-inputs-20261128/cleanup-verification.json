@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-11-28T08:53:25.325757+00:00",
+  "tcpPortsClosed": {
+    "10024": true,
+    "10027": true,
+    "10028": true,
+    "10029": true
+  },
+  "qmpAbsent": "/tmp/sdv-jetson-builder-501.qmp",
+  "ownedBuilderProcesses": [],
+  "derivedArchiveScratchRemoved": true,
+  "standAccessed": false
+}

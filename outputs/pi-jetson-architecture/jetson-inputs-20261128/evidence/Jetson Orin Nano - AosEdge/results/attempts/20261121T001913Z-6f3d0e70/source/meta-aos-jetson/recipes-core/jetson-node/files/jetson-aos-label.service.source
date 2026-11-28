@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+[Unit]
+Description=Label the persistent AosCore filesystems
+RequiresMountsFor=/var/aos /var/lib/softhsm
+After=var-aos.mount var-lib-softhsm.mount
+Before=aos-iam.service aos-iam-prov.service aos-sm.service
+ConditionPathExists=/sys/fs/selinux/enforce
+
+[Service]
+Type=oneshot
+ExecStart=/sbin/restorecon -RF /var/aos
+ExecStart=/sbin/restorecon -RF /var/lib/softhsm
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

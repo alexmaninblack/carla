@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+require recipes-core/images/jetson-image-base.bb
+
+SUMMARY = "Jetson Orin Nano Linux with an AosCore Secondary Node"
+DESCRIPTION = "Development image with persistent identity and encrypted Aos storage"
+LICENSE = "MIT"
+inherit ${@bb.utils.contains('DISTRO_FEATURES', 'selinux', 'selinux-image', '', d)}
+
+IMAGE_INSTALL:append = " aos-iamanager aos-servicemanager aos-target aos-deprov aos-provfirewall \
+    aos-setupdisk softhsm jetson-node python3-core sudo curl ca-certificates \
+    cuda-cudart tensorrt-core tensorrt-trtexec-prebuilt cudnn \
+    e2fsprogs-resize2fs util-linux-blkid aos-nftables \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'selinux', 'packagegroup-selinux-minimal packagegroup-selinux-policycoreutils selinux-autorelabel auditd', '', d)}"
+
+JETSON_LAYOUT_SCRIPT := "${THISDIR}/files/jetson-layout.py"
+do_image_tegraflash[file-checksums] += "${JETSON_LAYOUT_SCRIPT}:True"
+do_image_tegraflash[depends] += "e2fsprogs-native:do_populate_sysroot"
+
+tegraflash_custom_post:append() {
+    python3 ${JETSON_LAYOUT_SCRIPT} external-flash.xml.in
+    install -d ${WORKDIR}/aos-data-seed/iam ${WORKDIR}/aos-data-seed/softhsm/tokens \
+        ${WORKDIR}/aos-data-seed/workdirs ${WORKDIR}/aos-data-seed/storages ${WORKDIR}/aos-data-seed/states
+    chmod 0700 ${WORKDIR}/aos-data-seed/iam ${WORKDIR}/aos-data-seed/softhsm
+    truncate -s 1024M jetson-aos-data.ext4
+    mkfs.ext4 -F -L aos-data -d ${WORKDIR}/aos-data-seed jetson-aos-data.ext4
+}
+
+ROOTFS_POSTPROCESS_COMMAND += "jetson_secondary_rootfs; "
+python jetson_secondary_rootfs() {
+    from pathlib import Path
+    import os
+    root = Path(d.getVar('IMAGE_ROOTFS'))
+    volumes = ('workdirs', 'storages', 'states')
+    mountpoints = {'/var/aos/' + name for name in volumes}
+    fstab = root / 'etc/fstab'
+    # Keep one authoritative entry per volume. The upstream secondary entries
+    # point storage and state to NFS on Main, while this board owns its LUKS disk.
+    lines = [line for line in fstab.read_text().splitlines()
+             if line.lstrip().startswith('#') or len(line.split()) < 2
+             or line.split()[1] not in mountpoints]
+    lines += ['/dev/aosvg/' + name + ' /var/aos/' + name +
+              ' ext4 defaults,noauto 0 0' for name in volumes]
+    fstab.write_text('\n'.join(lines) + '\n')
+    with (root / 'etc/hosts').open('a') as stream:
+        stream.write('\n127.0.1.1 jetson-secondary\n192.168.247.3 main\n')
+    (root / 'etc/machine-id').write_text('')
+    # Scarthgap packages networkd/resolved in systemd itself, not separate
+    # packages. Enable the delivered units explicitly for the DHCP profile.
+    wants = root / 'etc/systemd/system/multi-user.target.wants'
+    wants.mkdir(parents=True, exist_ok=True)
+    for name in ('systemd-networkd.service', 'systemd-resolved.service'):
+        target = d.getVar('systemd_system_unitdir') + '/' + name
+        if not (root / target.lstrip('/')).is_file():
+            bb.fatal('Required network unit is absent: ' + name)
+        link = wants / name
+        if not link.is_symlink():
+            os.symlink(target, link)
+}

@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Capture the retained Jetson's public identities and storage metadata only.
+
+This observer performs no package, service, Cloud or block-device mutation.
+Protected files are described by lstat metadata, never read or hashed.
+"""
+import argparse
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+
+import jetson_builder as vm
+import jetson_nfs
+
+
+TARGET = r'''
+from pathlib import Path
+import glob, gzip, hashlib, json, os, platform, subprocess
+
+def command(args):
+    value = subprocess.run(args, capture_output=True, text=True, timeout=15)
+    if value.returncode:
+        raise RuntimeError('Observation failed: ' + args[0])
+    return value.stdout
+
+def metadata(path):
+    p = Path(path)
+    if not os.path.lexists(p):
+        return {'exists': False}
+    s = p.lstat()
+    value = dict(exists=True, mode=oct(s.st_mode & 0o7777), uid=s.st_uid,
+                 gid=s.st_gid, bytes=s.st_size, device=s.st_dev,
+                 inode=s.st_ino, mtime_ns=s.st_mtime_ns)
+    if p.is_symlink():
+        value['target'] = os.readlink(p)
+    try:
+        value['selinux'] = os.getxattr(p, 'security.selinux').rstrip(b'\0').decode()
+    except OSError:
+        pass
+    return value
+
+result = {'kernel': platform.release(), 'machine_id': Path('/etc/machine-id').read_text().strip(),
+          'selinux': command(['getenforce']).strip(),
+          'block_devices': json.loads(command(['lsblk', '-b', '-J', '-o',
+              'NAME,TYPE,SIZE,MODEL,SERIAL,TRAN,FSTYPE,LABEL,UUID,PARTUUID,MOUNTPOINT'])),
+          'mounts': command(['findmnt', '-rn', '-o', 'SOURCE,TARGET,FSTYPE,OPTIONS']),
+          'usage': command(['df', '-B1', '/', '/var/aos', '/var/aos/workdirs',
+                            '/var/aos/storages', '/var/aos/states']),
+          'nvme_controllers': glob.glob('/sys/class/nvme/nvme*')}
+result['protected_file_metadata'] = {str(p): metadata(p) for pattern in (
+    '/etc/ssh/ssh_host_*_key', '/var/aos/.provisionstate',
+    '/var/aos/iam/.usrpin', '/var/aos/softhsm/tokens/*') for p in glob.glob(pattern)}
+result['loop_backing'] = {Path(p).parents[1].name: Path(p).read_text().strip()
+                         for p in glob.glob('/sys/class/block/loop*/loop/backing_file')}
+result['config'] = {}
+for name in ('sm.cfg', 'iam.cfg'):
+    value = json.loads((Path('/etc/aos') / name).read_text())
+    allowed = ('nodeInfo', 'runtimes', 'workingDir', 'stateDir', 'storageDir',
+               'cmServerUrl', 'iamPublicServerUrl', 'iamProtectedServerUrl',
+               'mainIamPublicServerUrl', 'mainIamProtectedServerUrl')
+    result['config'][name] = {k: v for k, v in value.items() if k in allowed}
+result['resources'] = json.loads(Path('/etc/aos/resources.cfg').read_text())
+result['service_state'] = {}
+for name in ('aos-sm', 'aos-iam', 'aos-camera-access', 'aos-vision-exchange'):
+    result['service_state'][name] = command(['systemctl', 'show', name, '--no-pager',
+        '--property=LoadState,ActiveState,SubState,MainPID,NRestarts,ExecMainStartTimestamp'])
+result['public_file_digests'] = {}
+for path in ('/usr/bin/aos_sm_app', '/etc/aos/resources.cfg', '/etc/fstab',
+             '/etc/systemd/network/20-jetson-ethernet.network'):
+    p = Path(path)
+    if p.is_file():
+        result['public_file_digests'][path] = hashlib.sha256(p.read_bytes()).hexdigest()
+result['component_metadata'] = {}
+for name in ('component.json', 'config/camera.json'):
+    p = Path('/usr/lib/aos-jetson-camera/active') / name
+    if p.is_file():
+        result['component_metadata'][name] = json.loads(p.read_text())
+if Path('/proc/config.gz').exists():
+    names = ('CONFIG_BLK_DEV_NVME=', 'CONFIG_NVME_CORE=', 'CONFIG_PCIE_TEGRA194=',
+             'CONFIG_EXT4_FS=', 'CONFIG_BLK_DEV_DM=', 'CONFIG_DM_CRYPT=')
+    result['kernel_storage_config'] = [line for line in gzip.decompress(
+        Path('/proc/config.gz').read_bytes()).decode().splitlines() if line.startswith(names)]
+print(json.dumps(result))
+'''
+
+
+def target_ssh(identity_work):
+    """Use the already admitted Aos identity without changing known_hosts."""
+    identity_work = Path(identity_work).resolve(strict=True)
+    if identity_work.parent != vm.ROOT / 'results/aos-secondary':
+        raise ValueError('Identity owner differs from the retained Aos node')
+    hosts = identity_work / 'outputs/aos-known-hosts'
+    if hosts.is_symlink() or not hosts.is_file():
+        raise ValueError('Missing admitted Aos host identity')
+    entries = [line.split() for line in hosts.read_text().splitlines() if line.strip()]
+    if len(entries) != 1 or entries[0][0] != 'jetson-aos-' + identity_work.name:
+        raise ValueError('Ambiguous Aos SSH host alias')
+    args = jetson_nfs.target_ssh()
+    old = next(x for x in args if x.startswith('UserKnownHostsFile='))
+    args[args.index(old)] = 'UserKnownHostsFile="' + str(hosts) + '"'
+    args[1:1] = ['-o', 'HostKeyAlias=' + entries[0][0], '-o', 'UpdateHostKeys=no']
+    return args
+
+
+def public(value):
+    """Keep only explicitly public Cloud identity/status fields."""
+    allowed = {'id', 'uid', 'title', 'name', 'version', 'status', 'online_status',
+               'node_id', 'node_type', 'is_main', 'is_primary', 'runState',
+               'nodeId', 'instanceId', 'instance_id', 'run_state', 'version_id',
+               'num_instance', 'pending_num_instance', 'priority',
+               'service_id', 'system_uid', 'is_validation_set'}
+    containers = {'service', 'services', 'nodes', 'unit_sets', 'instances',
+                  'unit_update_components', 'assigned_subjects', 'reported_subjects',
+                  'installed_version', 'component', 'subject', 'node', 'service_versions',
+                  'installed_service_version', 'pending_service_version'}
+    if isinstance(value, list):
+        return [public(x) for x in value]
+    if isinstance(value, dict):
+        return {k: public(v) if isinstance(v, (dict, list)) else v
+                for k, v in value.items() if k in allowed or k in containers}
+    return value
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--identity-work', type=Path, required=True)
+    args = parser.parse_args()
+    vm.preflight()
+    out = args.out.resolve(strict=True)
+    if out.parent != vm.ROOT / 'results/nvme-preparation':
+        raise ValueError('Observation output owner differs')
+    proof = out / 'baseline.json'
+    if proof.exists():
+        raise RuntimeError('Baseline exists: compare or resume, never overwrite')
+    result = subprocess.run(target_ssh(args.identity_work) + ['sudo -n python3 -B -'],
+                            input=TARGET, capture_output=True, text=True, timeout=90)
+    if result.returncode:
+        raise RuntimeError('Read-only target observation failed: ' + result.stderr[-1200:])
+    target = json.loads(result.stdout)
+    expected_node = (args.identity_work / 'outputs/node-id').read_text().strip()
+    if target['machine_id'] != expected_node:
+        raise RuntimeError('Live machine identity differs from the admitted node')
+    sys.path.insert(0, '/Volumes/SDV-Dev/sdv/source/apps/demo-orchestrator/src')
+    from aosedge_demo_orchestrator.unit_cloud import Cloud
+    enrollment = runpy.run_path(str(vm.REPO / 'tools/integration/jetson-aos-secondary-enrollment.py'))
+    system_id, main_id, registered = enrollment['main_identity'](expected_node)
+    cloud = Cloud({'credential': str(Path.home() / '.aos/security/aos-user-oem.p12'),
+                   'cloudDomain': 'aoscloud.io'})
+    cloud.require('units_read', 'units_nodes_list', 'units_subjects_services_list')
+    unit_id = enrollment['UNIT']
+    unit = cloud.unit(unit_id)
+    if not registered or unit['system_uid'] != system_id or unit['status'] != 'provisioned':
+        raise RuntimeError('Retained Unit/Main/provisioning differs')
+    node = [n for n in unit['nodes'] if n['node_id'] == expected_node]
+    if len(node) != 1 or node[0]['status'] != 'provisioned':
+        raise RuntimeError('Retained Secondary provisioning differs')
+    summary = cloud.call('units/' + unit_id + '/')
+    services = cloud.pages('units/' + unit_id + '/subjects-services/')
+    details = []
+    for row in services:
+        service = row.get('service') or {}
+        identity = service.get('id') or row.get('id')
+        if identity:
+            details += cloud.pages('units/' + unit_id + '/subjects-services/' + str(identity) + '/')
+    baseline = {'schema': 1, 'observed_utc': datetime.now(timezone.utc).isoformat(),
+                'unit': unit, 'main_node_id': main_id, 'jetson_node_id': expected_node,
+                'cloud': public(summary), 'service_assignments': public(services),
+                'service_details': public(details), 'target': target,
+                'mutations': [], 'private_state_copied': False}
+    from artifact_lifecycle import atomic
+    atomic(proof, baseline)
+    print(json.dumps({'baseline': str(proof), 'unit_status': unit['status'],
+                      'secondary_status': node[0]['status'], 'selinux': target['selinux'],
+                      'nvme_controllers': len(target['nvme_controllers']),
+                      'service_assignments': len(services), 'private_state_copied': False}))
+
+
+if __name__ == '__main__':
+    main()

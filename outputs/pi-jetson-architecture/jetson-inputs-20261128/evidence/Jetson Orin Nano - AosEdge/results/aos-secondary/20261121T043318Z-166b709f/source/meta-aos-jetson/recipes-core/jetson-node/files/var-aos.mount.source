@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+[Unit]
+Description=Persistent AosCore identity and SoftHSM storage
+Before=aos-iam.service aos-iam-prov.service aos-sm.service
+
+[Mount]
+What=/dev/disk/by-partlabel/aos-data
+Where=/var/aos
+Type=ext4
+Options=defaults
+
+[Install]
+WantedBy=local-fs.target

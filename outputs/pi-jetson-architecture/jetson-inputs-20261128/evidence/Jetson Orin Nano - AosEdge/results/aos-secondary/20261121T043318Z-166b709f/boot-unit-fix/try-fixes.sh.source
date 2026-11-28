@@ -1,0 +1,22 @@
+set -eu
+test "$(getenforce)" = Enforcing
+grep -qw 'boot=jetson-aos-nfs' /proc/cmdline
+test "$(findmnt -n -o SOURCE,FSTYPE / | xargs)" = '/dev/loop0 ext4'
+grep -Fx 'Unmanaged=yes' /etc/systemd/network/20-jetson-ethernet.network
+test ! -e /etc/tmpfiles.d/jetson-network-generator.conf
+test ! -e /etc/systemd/system/systemd-network-generator.service.d/20-jetson-network-directory.conf
+# Only allow the metadata access reported by the boot AVC.
+semodule -s aos -i /home/developer/jetson-boot-unit-fix/jetson_configfs.cil
+systemctl start sys-kernel-config.mount
+test "$(findmnt -n -o FSTYPE --mountpoint /sys/kernel/config)" = configfs
+install -D -m 644 /home/developer/jetson-boot-unit-fix/jetson-network-generator.conf /etc/tmpfiles.d/jetson-network-generator.conf
+install -D -m 644 /home/developer/jetson-boot-unit-fix/20-jetson-network-directory.conf /etc/systemd/system/systemd-network-generator.service.d/20-jetson-network-directory.conf
+restorecon -F /etc/tmpfiles.d/jetson-network-generator.conf /etc/systemd/system/systemd-network-generator.service.d/20-jetson-network-directory.conf
+systemctl daemon-reload
+systemctl start systemd-network-generator.service
+systemctl is-active sys-kernel-config.mount systemd-network-generator.service aos-iam.service aos-sm.service
+ls -Zd /run/systemd/network /run/systemd/network/*
+ip -4 -o addr show dev enP8p1s0
+ip -4 route show default
+findmnt -n -o SOURCE,FSTYPE,OPTIONS --mountpoint /sys/kernel/config
+cat /proc/sys/kernel/random/boot_id

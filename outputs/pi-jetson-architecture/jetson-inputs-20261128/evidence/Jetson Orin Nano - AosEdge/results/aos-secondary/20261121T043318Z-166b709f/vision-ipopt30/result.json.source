@@ -1,0 +1,75 @@
+{
+  "status": "CHECKED",
+  "perceptionVersion": "0.2.2",
+  "assessmentVersion": "0.1.4",
+  "assessmentDMIPS": 2000,
+  "assessmentCpuMax": "20000 100000",
+  "recordingPairs": 8,
+  "exchangeExpiryMs": 1000,
+  "assessmentMedianAt15Ms": 85.49184799994691,
+  "assessmentMedianAt30Ms": 92.26215050148312,
+  "originalValidPlans": 1,
+  "validPlans": 6,
+  "availableComputed": 6,
+  "availableAccepted": 6,
+  "validPlansAccepted": 6,
+  "solverStatuses": {
+    "SUCCESS": 6
+  },
+  "rows": [
+    {
+      "frame": 397,
+      "planAt15Ms": false,
+      "planAt30Ms": true,
+      "solverStatus": "SUCCESS",
+      "exchangeAccepted": true,
+      "assessmentMs": 161.01688500202727,
+      "perceptionAgeMs": 186.61845799942967
+    },
+    {
+      "frame": 401,
+      "planAt15Ms": false,
+      "planAt30Ms": true,
+      "solverStatus": "SUCCESS",
+      "exchangeAccepted": true,
+      "assessmentMs": 94.30299800442299,
+      "perceptionAgeMs": 192.5261540018255
+    },
+    {
+      "frame": 405,
+      "planAt15Ms": true,
+      "planAt30Ms": true,
+      "solverStatus": "SUCCESS",
+      "exchangeAccepted": true,
+      "assessmentMs": 84.99602299707476,
+      "perceptionAgeMs": 97.68528799759224
+    },
+    {
+      "frame": 397,
+      "planAt15Ms": false,
+      "planAt30Ms": true,
+      "solverStatus": "SUCCESS",
+      "exchangeAccepted": true,
+      "assessmentMs": 32.291814997734036,
+      "perceptionAgeMs": 134.41468300152337
+    },
+    {
+      "frame": 401,
+      "planAt15Ms": false,
+      "planAt30Ms": true,
+      "solverStatus": "SUCCESS",
+      "exchangeAccepted": true,
+      "assessmentMs": 90.22130299854325,
+      "perceptionAgeMs": 110.9520079990034
+    },
+    {
+      "frame": 405,
+      "planAt15Ms": false,
+      "planAt30Ms": true,
+      "solverStatus": "SUCCESS",
+      "exchangeAccepted": true,
+      "assessmentMs": 123.14042999787489,
+      "perceptionAgeMs": 144.28273000521585
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+$ ssh -p 10029 -i '/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/builds/vm/local/id_ed25519' -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o 'UserKnownHostsFile="/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/builds/vm/local/known_hosts"' -o ConnectTimeout=5 builder@127.0.0.1 'cloud-init status --wait && test "$(uname -m)" = aarch64'

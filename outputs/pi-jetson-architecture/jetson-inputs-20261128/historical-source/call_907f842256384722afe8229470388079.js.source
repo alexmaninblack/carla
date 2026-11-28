@@ -1,0 +1,68 @@
+text(await tools.apply_patch(`*** Begin Patch
+*** Update File: /Volumes/SDV-Lab/sdv-carplay/tools/build/jetson/nfs-root-script
+@@
+-mountroot()
++jetson_mount_nfs_root()
+@@
+ }
++
++mountroot()
++{
++    jetson_mount_nfs_root
++}
+*** Update File: /Volumes/SDV-Lab/sdv-carplay/tools/build/jetson/aos-nfs-root-script
+@@
+ mountroot()
+ {
+-    system_root=$rootmnt
+-    mkdir -p /run/jetson-nfs
+-    rootmnt=/run/jetson-nfs
+-    nfs_mount_root
+-    rootmnt=$system_root
+-    test -f /run/jetson-nfs/rootfs.ext4 || panic 'Aos NFS root image is unavailable'
++    jetson_mount_nfs_root
+     test -f /run/jetson-nfs/aos-state.img || panic 'Aos NFS state image is unavailable'
+-    modprobe loop
+-    modprobe ext4
+-    loop=$(/sbin/losetup --find --show /run/jetson-nfs/rootfs.ext4) || panic 'Aos root loop failed'
+-    if /sbin/e2fsck -p "$loop"; then
+-        :
+-    else
+-        result=$?
+-        if [ "$result" -gt 1 ]; then panic 'Aos ext4 root requires filesystem repair'; fi
+-    fi
+-    mount -t ext4 -o rw "$loop" "$rootmnt" || panic 'Aos ext4 root mount failed'
+*** Update File: /Volumes/SDV-Lab/sdv-carplay/tools/build/jetson/prepare-aos-nfs-guest.sh
+@@
+ work=$(mktemp -d /tmp/jetson-aos-stage.XXXXXX)
+-trap 'mountpoint -q "$work/unpacked-proc" && umount "$work/unpacked-proc" || true; mountpoint -q /lib/modules && umount /lib/modules || true; mountpoint -q "$work/root" && umount "$work/root" || true; rm -rf -- "$work"' EXIT
++cleanup() {
++    for point in /lib/modules "$work/root"; do
++        if mountpoint -q "$point" && ! umount "$point"; then
++            echo "Retaining scratch because $point could not be unmounted" >&2
++            return 1
++        fi
++    done
++    rm -rf -- "$work"
++}
++trap cleanup EXIT
+@@
+-mkdir -p "$root/etc/systemd/resolved.conf.d"
++install -d -m 755 "$root/etc/systemd/resolved.conf.d"
+ printf '[Resolve]\\nDNS=192.168.247.254\\nDomains=~.\\n' >"$root/etc/systemd/resolved.conf.d/90-jetson-lab.conf"
++chmod 644 "$root/etc/systemd/resolved.conf.d/90-jetson-lab.conf"
+@@
+ sync "$state" "$root_image"
+ umount "$root"
+ chmod 600 "$stage/root/"*.img "$root_image"
++install -d -m 700 "$stage/inputs"
++mv "$stage/root/jetson-aos-data.ext4" "$stage/root/jetson-image-aos.ext4" "$stage/inputs/"
+*** End Patch`));
+text(await tools.exec_command({workdir:"/Volumes/SDV-Lab/sdv-carplay",cmd:`python3 -B - <<'PY'
+import json
+from pathlib import Path
+r=Path('/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/builds/aos-secondary-latest.json')
+p=Path(json.loads(r.read_text())['attempt'])
+print(json.loads((p/'result.json').read_text()))
+print('\\n'.join((p/'warm-build.log').read_text().splitlines()[-9:]))
+PY`,max_output_tokens:1800}));

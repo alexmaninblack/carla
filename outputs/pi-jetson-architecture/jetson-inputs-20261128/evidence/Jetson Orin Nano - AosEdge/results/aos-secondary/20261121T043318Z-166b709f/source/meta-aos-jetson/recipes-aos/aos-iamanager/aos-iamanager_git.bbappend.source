@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+RDEPENDS:${PN}:append = " aos-setupdisk softhsm jetson-node"
+
+python do_update_config:append() {
+    import json
+    path = oe.path.join(d.getVar('D'), d.getVar('sysconfdir'), 'aos', 'iam.cfg')
+    with open(path) as stream:
+        value = json.load(stream)
+    value['nodeInfo']['nodeName'] = 'Jetson Orin Nano'
+    value['nodeInfo'].setdefault('attrs', {}).pop('MainNode', None)
+    value['nodeInfo']['attrs']['AosComponents'] = 'iam,sm'
+    value['certModules'] = [m for m in value['certModules'] if m['id'] != 'cm']
+    value['diskEncryptionCmdArgs'] = [
+        '/bin/sh', '-ec',
+        'disk=/dev/disk/by-partlabel/aos-store; test -b "$disk"; '
+        'exec /opt/aos/setupdisk.sh create "$disk" '
+        '-m /usr/lib/softhsm/libsofthsm2.so -p "$(cat /var/aos/iam/.usrpin)"',
+    ]
+    with open(path, 'w') as stream:
+        json.dump(value, stream, indent=4)
+}

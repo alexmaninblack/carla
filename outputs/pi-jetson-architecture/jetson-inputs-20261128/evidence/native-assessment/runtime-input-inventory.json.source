@@ -1,0 +1,9 @@
+{
+  "cleanRootfs": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/build-main/tmp/work/qemuarm64-aos-linux/aos-image-vision/1.0/rootfs",
+  "pythonBytes": 67560,
+  "pythonStdlibFiles": 3349,
+  "pythonStdlibBytes": 60273505,
+  "pythonNeeded": "\nDynamic section at offset 0xfd80 contains 29 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libpython3.12.so.1.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x848\n 0x000000000000000d (FINI)               0xa58\n 0x0000000000000019 (INIT_ARRAY)         0x1fd70\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x1fd78\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x330\n 0x0000000000000005 (STRTAB)             0x5b0\n 0x0000000000000006 (SYMTAB)             0x3b8\n 0x000000000000000a (STRSZ)              261 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x1ff90\n 0x0000000000000002 (PLTRELSZ)           120 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x7d0\n 0x0000000000000007 (RELA)               0x710\n 0x0000000000000008 (RELASZ)             192 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x0000000070000001 (AARCH64_BTI_PLT)    \n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x6e0\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0x6b6\n 0x000000006ffffff9 (RELACOUNT)          4\n 0x0000000000000000 (NULL)               0x0\n",
+  "modelsExecuted": false,
+  "imageTasks": false
+}

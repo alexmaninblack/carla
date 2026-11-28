@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# Appended to the installed initramfs-tools NFS script, retaining its retry logic.
+# mount.nfs understands explicit NFS and mountd ports without host rpcbind.
+nfsmount()
+{
+    /sbin/mount.nfs -n "$@"
+}

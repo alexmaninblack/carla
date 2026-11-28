@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Prepare and build the pinned Tegra BSP natively in the owned ARM64 guest."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import shlex
+import shutil
+import subprocess
+import sys
+import time
+
+
+ROOT = Path('/home/builder/jetson')
+
+
+def run(args, **kwargs):
+    print('$ ' + shlex.join(map(str, args)), flush=True)
+    return subprocess.run(list(map(str, args)), check=True, **kwargs)
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(value)
+
+
+def retry_wget(args, *, runner=subprocess.run, wait=time.sleep):
+    """Retry wget's network-error status; preserve HTTP and TLS failures."""
+    for attempt in range(1, 6):
+        result = runner(['/usr/bin/wget', *args])
+        if result.returncode != 4 or attempt == 5:
+            return result.returncode
+        print('Transient wget network failure; retry ' + str(attempt) + '/5', flush=True)
+        wait(5)
+
+
+def network_ready(out):
+    """Wait for the guest resolver and record the actual preflight outcome."""
+    deadline = time.monotonic() + 60
+    names = ('github.com', 'archive.docbook.org', 'downloads.sourceforge.net',
+             'downloads.yoctoproject.org')
+    while True:
+        resolved = {}
+        for name in names:
+            try:
+                probe = subprocess.run(['getent', 'ahostsv4', name], capture_output=True, timeout=5)
+                resolved[name] = probe.returncode == 0 and bool(probe.stdout.strip())
+            except subprocess.TimeoutExpired:
+                resolved[name] = False
+        write(out / 'network-preflight.json', json.dumps(resolved, indent=2) + '\n')
+        if all(resolved.values()):
+            print('Guest DNS preflight passed: ' + ', '.join(names), flush=True)
+            return
+        print('Waiting for guest DNS: ' + json.dumps(resolved), flush=True)
+        if time.monotonic() >= deadline:
+            raise RuntimeError('Guest DNS is unavailable; inspect network-preflight.json')
+        time.sleep(3)
+
+
+def sources(lock):
+    """Resume exact source retrieval without resetting a modified checkout."""
+    root = ROOT / 'sources'
+    root.mkdir(parents=True, exist_ok=True)
+    for item in lock['sources']:
+        work = root / item['name']
+        if not work.exists():
+            work.mkdir()
+            run(['git', 'init', str(work)])
+        status = subprocess.check_output(['git', '-C', str(work), 'status', '--porcelain'], text=True)
+        if status:
+            raise RuntimeError('Modified source checkout must be reconciled: ' + str(work))
+        revision = item['revision']
+        exists = subprocess.run(['git', '-C', str(work), 'cat-file', '-e', revision + '^{commit}'],
+                                capture_output=True).returncode == 0
+        if not exists:
+            run(['git', '-C', str(work), 'fetch', '--depth=1', item['url'], revision])
+        run(['git', '-C', str(work), 'checkout', '--detach', revision])
+        actual = subprocess.check_output(['git', '-C', str(work), 'rev-parse', 'HEAD'], text=True).strip()
+        if actual != revision:
+            raise RuntimeError('Source revision differs: ' + item['name'])
+
+
+def configure(lock, stage='base', *, build_root=None, layer_root=None):
+    build = Path(build_root) if build_root is not None else ROOT / 'build'
+    conf = build / 'conf'
+    conf.mkdir(parents=True, exist_ok=True)
+    write(ROOT / 'control/wget-retry.py', '''#!/usr/bin/python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+import sys
+from jetson_guest import retry_wget
+sys.exit(retry_wget(sys.argv[1:]))
+''')
+    source = ROOT / 'sources'
+    layers = [source / 'poky/meta', source / 'poky/meta-poky', source / 'meta-tegra',
+              source / 'meta-openembedded/meta-oe', source / 'meta-openembedded/meta-python',
+              source / 'meta-openembedded/meta-networking',
+              source / 'meta-openembedded/meta-filesystems',
+              source / 'meta-openembedded/meta-perl', source / 'meta-virtualization',
+              source / 'meta-security', source / 'meta-selinux', source / 'meta-aos',
+              Path(layer_root) if layer_root is not None else ROOT / 'meta-aos-jetson']
+    bblayers = 'POKY_BBLAYERS_CONF_VERSION = "2"\nBBPATH = "${TOPDIR}"\nBBFILES ?= ""\n'
+    bblayers += 'BBLAYERS = "' + ' '.join(map(str, layers)) + '"\n'
+    write(conf / 'bblayers.conf', bblayers)
+    write(conf / 'local.conf', f'''# Owned by the Jetson ARM64 build scenario.
+MACHINE = "{lock['machine']}"
+DISTRO = "poky"
+PACKAGE_CLASSES = "package_ipk"
+INIT_MANAGER = "systemd"
+INHERIT:append = " create-spdx"
+SPDX_INCLUDE_SOURCES = "0"
+SPDX_ARCHIVE_PACKAGED = "0"
+DISTRO_FEATURES:append = " security seccomp virtualization"
+AOS_MAIN_NODE = "0"
+AOS_ARCHITECTURE = "arm64"
+AOS_NODE_HOSTNAME = "jetson-secondary"
+BB_NUMBER_THREADS = "4"
+PARALLEL_MAKE = "-j 2"
+BBMASK = "uutils-coreutils"
+FETCHCMD_wget = "/usr/bin/python3 {ROOT}/control/wget-retry.py -t 2 -T 100"
+DL_DIR = "{ROOT}/cache/downloads"
+SSTATE_DIR = "{ROOT}/cache/sstate"
+BB_DISKMON_DIRS = "STOPTASKS,${{TMPDIR}},60G,100K STOPTASKS,${{DL_DIR}},60G,100K HALT,${{TMPDIR}},10G,1K"
+CONF_VERSION = "2"
+''')
+    if stage == 'aos':
+        with (conf / 'local.conf').open('a') as stream:
+            stream.write('''
+DISTRO_FEATURES:append = " acl xattr pam selinux"
+PREFERRED_PROVIDER_virtual/refpolicy = "refpolicy-aos"
+AOS_NODE_TYPE = "jetson-orin-nano-secondary"
+AOS_MAIN_NODE_HOSTNAME = "main"
+AOS_OS = "linux"
+AOS_ROOTFS_IMAGE_VERSION = "0.1.0-jetson-dev"
+hostname:pn-base-files = "jetson-secondary"
+ROOTFSPART_SIZE = "17179869184"
+TEGRA_EXTERNAL_DEVICE_SECTORS = "268435456"
+KERNEL_ARGS:append = " opendisk.target=/dev/disk/by-partlabel/aos-store security=selinux enforcing=1"
+''')
+    return build
+
+
+def prepare(lock):
+    if platform.machine() != 'aarch64' or os.getuid() == 0:
+        raise RuntimeError('Expected an ordinary builder in the ARM64 guest')
+    packages = ('gawk wget git diffstat unzip texinfo gcc build-essential chrpath socat cpio '
+                'python3 python3-pip python3-pexpect xz-utils debianutils iputils-ping '
+                'python3-git python3-jinja2 python3-subunit zstd liblz4-tool file '
+                'locales lsof libssl-dev libelf-dev bc bison flex rsync ninja-build '
+                'device-tree-compiler gdisk udisks2 bmap-tools dosfstools').split()
+    installed = ROOT / 'control/host-packages.json'
+    if not installed.exists() or json.loads(installed.read_text()).get('packages') != packages:
+        run(['sudo', '-n', 'apt-get', 'update'])
+        run(['sudo', '-n', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', *packages])
+        run(['sudo', '-n', 'locale-gen', 'en_US.UTF-8'])
+        write(installed, json.dumps({'packages': packages}) + '\n')
+    for folder in ('cache/downloads', 'cache/sstate', 'attempts', 'control'):
+        (ROOT / folder).mkdir(parents=True, exist_ok=True)
+    sources(lock)
+    build = configure(lock)
+    # Parsing is the first real combined-layer gate; no product build on failure.
+    command = 'source ' + shlex.quote(str(ROOT / 'sources/poky/oe-init-build-env'))
+    command += ' ' + shlex.quote(str(build)) + ' >/dev/null && bitbake -p'
+    run(['bash', '-c', command], env={**os.environ, 'LANG': 'en_US.UTF-8', 'LC_ALL': 'en_US.UTF-8'})
+
+
+def build_image(lock, out, stage='base'):
+    build = configure(lock, stage)
+    target = 'jetson-image-aos' if stage == 'aos' else 'jetson-image-base'
+    environment = {**os.environ, 'LANG': 'en_US.UTF-8', 'LC_ALL': 'en_US.UTF-8'}
+    prefix = 'source ' + shlex.quote(str(ROOT / 'sources/poky/oe-init-build-env'))
+    prefix += ' ' + shlex.quote(str(build)) + ' >/dev/null && '
+    run(['bash', '-c', prefix + 'bitbake tegra-flashtools-native -c populate_sysroot'], env=environment)
+    tools = list((build / 'tmp/sysroots-components').glob(
+        '*/tegra-flashtools-native/usr/bin/tegra-flash/tegrarcm_v2'))
+    if len(tools) != 1:
+        raise RuntimeError('Expected exactly one staged NVIDIA flash-tool owner')
+    file_type = subprocess.check_output(['file', '-L', str(tools[0])], text=True)
+    write(out / 'vendor-tool-architecture.txt', file_type)
+    print(file_type, flush=True)
+    vendor_files = sorted(p for p in tools[0].parent.iterdir() if p.is_file() and not p.is_symlink())
+    all_types = subprocess.check_output(['file', '-L', *map(str, vendor_files)], text=True)
+    write(out / 'vendor-tools-architectures.txt', all_types)
+    if 'x86-64' in file_type or 'Intel 80386' in file_type:
+        run(['sudo', '-n', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y',
+             'qemu-user-static', 'binfmt-support', 'libc6-amd64-cross',
+             'libstdc++6-amd64-cross', 'libgcc-s1-amd64-cross'])
+        run(['sudo', '-n', 'update-binfmts', '--enable', 'qemu-x86_64'])
+        run(['sudo', '-n', 'update-binfmts', '--enable', 'qemu-i386'])
+        # Only NVIDIA's closed host utilities use translation. Compilers and
+        # Linux itself remain native ARM64, as in the selected builder route.
+        environment['QEMU_LD_PREFIX'] = '/usr/x86_64-linux-gnu'
+        with (build / 'conf/local.conf').open('a') as stream:
+            stream.write('\nexport QEMU_LD_PREFIX = "/usr/x86_64-linux-gnu"\n')
+    # This vendor CLI returns 4 for help/usage; --version is a protocol option,
+    # not a normal zero-exit version query. Do not confuse usage with a build.
+    probe = subprocess.run([str(tools[0]), '--help'], env=environment, capture_output=True, text=True)
+    write(out / 'vendor-tool-probe.txt', probe.stdout + probe.stderr)
+    if probe.returncode not in (0, 4) or 'usage' not in (probe.stdout + probe.stderr).lower():
+        raise RuntimeError('Vendor helper could not execute its help path; inspect vendor-tool-probe.txt')
+    command = 'source ' + shlex.quote(str(ROOT / 'sources/poky/oe-init-build-env'))
+    command += ' ' + shlex.quote(str(build)) + ' >/dev/null && bitbake ' + target
+    run(['bash', '-c', command], env=environment)
+    deploy = build / 'tmp/deploy/images' / lock['machine']
+    files = []
+    exports = out / 'outputs'
+    exports.mkdir()
+    config = build / 'tmp/work-shared' / lock['machine'] / 'kernel-build-artifacts/.config'
+    kernel_config = config.read_text()
+    required_builtin = ('NAMESPACES', 'USER_NS', 'PID_NS', 'NET_NS', 'CGROUPS',
+                        'MEMCG', 'SECCOMP', 'SECCOMP_FILTER', 'SECURITY_SELINUX',
+                        'EXT4_FS_SECURITY', 'BLK_DEV_DM', 'DM_CRYPT', 'NFS_FS', 'NFS_V3')
+    required_drivers = ('OVERLAY_FS', 'SQUASHFS', 'BRIDGE', 'VETH', 'VXLAN',
+                        'NF_TABLES', 'NF_CONNTRACK', 'NF_NAT', 'CRYPTO_AES', 'CRYPTO_XTS')
+    for option in required_builtin:
+        if 'CONFIG_' + option + '=y\n' not in kernel_config:
+            raise RuntimeError('Required built-in kernel option is missing: ' + option)
+    for option in required_drivers:
+        if not any('CONFIG_' + option + '=' + mode + '\n' in kernel_config for mode in ('y', 'm')):
+            raise RuntimeError('Required kernel capability is missing: ' + option)
+    kernel_export = exports / 'jetson-kernel.config'
+    shutil.copyfile(config, kernel_export)
+    files.append({'path': str(kernel_export), 'bytes': kernel_export.stat().st_size,
+                  'sha256': hashlib.sha256(kernel_export.read_bytes()).hexdigest()})
+    for path in sorted(deploy.glob(target + '*')):
+        if path.is_symlink() or not path.is_file():
+            continue
+        if path.name.endswith(('.ext4', '.tegraflash.tar.zst', '.tegraflash.tar.gz',
+                               '.tegraflash-tar.zst', '.manifest', '.testdata.json',
+                               '.spdx.json', '.spdx.index.json', '.spdx.tar.zst')):
+            exported = exports / path.name
+            shutil.copyfile(path, exported)
+            digest = hashlib.sha256()
+            with exported.open('rb') as stream:
+                for block in iter(lambda: stream.read(4 * 1024**2), b''):
+                    digest.update(block)
+            files.append({'path': str(exported), 'bytes': exported.stat().st_size, 'sha256': digest.hexdigest()})
+    if not any('.tegraflash' in item['path'] for item in files):
+        raise RuntimeError('BitBake exited without a real tegraflash package')
+    write(out / 'artifacts.json', json.dumps({'image': target, 'files': files}, indent=2) + '\n')
+
+
+def _collect_guest_outputs():
+    """Use the existing Lab collector for superseded guest exports and scratch."""
+    from artifact_lifecycle import collect, declare
+    catalog = ROOT / 'control/artifact-catalog'
+    for work in sorted((ROOT / 'attempts').glob('*')):
+        receipt = work / 'result.json'
+        if work.is_symlink() or receipt.is_symlink() or not receipt.is_file():
+            continue
+        value = json.loads(receipt.read_text())
+        if value.get('component') not in ('jetson-bootstrap', 'jetson-base-image', 'jetson-aos-image'):
+            raise RuntimeError('Unknown guest artifact owner')
+        declare(catalog, work, value['component'], ('result.json', 'status', 'PASS'),
+                temporary=('scratch',), outputs=('outputs',),
+                inputs=(ROOT / 'sources', ROOT / 'cache', ROOT / 'build'))
+        if value['component'] == 'jetson-aos-image' and value['status'] == 'PASS':
+            declare(catalog, work, 'jetson-base-image', ('result.json', 'status', 'PASS'),
+                    temporary=('scratch',), outputs=('outputs',),
+                    inputs=(ROOT / 'sources', ROOT / 'cache', ROOT / 'build'))
+    result = collect(catalog, allow_superseded=True)
+    if result['removed']:
+        run(['sync', '-f', ROOT])
+        run(['sudo', '-n', 'fstrim', '-v', '/'])
+    return result
+
+
+def cleanup():
+    """Elevate only collection so its Linux mount-namespace checks can run."""
+    if os.geteuid() != 0:
+        result = run(['sudo', '-n', sys.executable, '-B', str(Path(__file__).resolve()), 'cleanup'],
+                     capture_output=True, text=True)
+        prefix = 'JETSON_CLEANUP '
+        proofs = [line[len(prefix):] for line in result.stdout.splitlines() if line.startswith(prefix)]
+        if len(proofs) != 1:
+            raise RuntimeError('Privileged collector did not return one cleanup receipt')
+        for line in result.stdout.splitlines():
+            if not line.startswith(prefix):
+                print(line, flush=True)
+        if result.stderr:
+            print(result.stderr, file=sys.stderr, end='', flush=True)
+        return json.loads(proofs[0])
+    with (ROOT / 'build.lock').open('a') as lease:
+        fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return _collect_guest_outputs()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage', choices=('bootstrap', 'base', 'aos', 'delivery', 'cleanup'))
+    parser.add_argument('--run-id')
+    parser.add_argument('--source-run-id')
+    args = parser.parse_args()
+    if args.stage == 'cleanup':
+        if args.run_id or args.source_run_id:
+            parser.error('Cleanup does not create a build attempt')
+        print('JETSON_CLEANUP ' + json.dumps(cleanup()), flush=True)
+        return
+    import re
+    if not re.fullmatch(r'[0-9]{8}T[0-9]{6}Z-[a-f0-9]{8}', args.run_id or ''):
+        parser.error('Invalid attempt identity')
+    lock = json.loads((ROOT / 'control/build-lock.json').read_text())
+    out = ROOT / 'attempts' / args.run_id
+    out.mkdir(parents=True, exist_ok=False)
+    receipt = {'schema': 1, 'status': 'RUNNING', 'stage': args.stage,
+               'architecture': platform.machine(), 'run_id': args.run_id,
+               'component': {'bootstrap': 'jetson-bootstrap', 'base': 'jetson-base-image',
+                             'aos': 'jetson-aos-image', 'delivery': 'jetson-aos-image'}[args.stage]}
+    write(out / 'result.json', json.dumps(receipt, indent=2) + '\n')
+    try:
+        if shutil.disk_usage(ROOT).free < 60 * 1024**3:
+            raise RuntimeError('Guest build filesystem is below the 60 GiB reserve')
+        with (ROOT / 'build.lock').open('a') as lease:
+            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if args.stage == 'bootstrap':
+                prepare(lock)
+            elif args.stage == 'delivery':
+                from jetson_delivery import build
+                build(lock, out, args.source_run_id)
+            else:
+                if platform.machine() != 'aarch64':
+                    raise RuntimeError('Native ARM64 build required')
+                network_ready(out)
+                build_image(lock, out, args.stage)
+        receipt['status'] = 'PASS'
+    except BaseException as error:
+        receipt.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+        raise
+    finally:
+        write(out / 'result.json', json.dumps(receipt, indent=2) + '\n')
+        print('JETSON_RESULT ' + json.dumps(receipt), flush=True)
+    print('JETSON_CLEANUP ' + json.dumps(cleanup()), flush=True)
+
+
+if __name__ == '__main__':
+    main()

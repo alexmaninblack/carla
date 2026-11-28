@@ -1,0 +1,10 @@
+{
+  "status": "SIGNED",
+  "version": "0.1.4",
+  "quotaDMIPS": 2000,
+  "ipoptMaxCpuSeconds": 0.03,
+  "optionsSha256": "708e63adc2b4df11a8468a76e58cd215a13d1beda8a8308fd9d65edcd4bce356",
+  "nativeSha256": "51be95bb9ea68f8f4f8ed494e156b844c2b954092f9cb7f8c44a8507a3c56d66",
+  "identicalPayloadEntries": 852,
+  "bundleSha256": "a6175fe14b338b8f9abcfd58e70b01b734eaef4bcbd8f8e461b2c9544f543781"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "RESTART_REQUESTED",
+  "request_utc": "2026-11-21T05:18:15.063602+00:00",
+  "before": {
+    "boot_id": "3ac66646-50fa-4dbb-9f56-a67400c40eaa",
+    "node_id": "4bbfbb0b4c2b443ead8e9089dd081e56",
+    "selinux": "Enforcing",
+    "root": "/dev/loop0 ext4",
+    "transport": "192.168.247.1:/srv/sdv-netboot/jetson/aos-36.5.2/20261121T043318Z-166b709f/root nfs",
+    "address": "2: enP8p1s0    inet 192.168.247.5/24 brd 192.168.247.255 scope global enP8p1s0\\       valid_lft forever preferred_lft forever",
+    "route": "default via 192.168.247.254 dev enP8p1s0 ",
+    "target": "multi-user.target",
+    "configfs": "configfs configfs rw,nosuid,nodev,noexec,relatime",
+    "mount_unit": "active",
+    "generator": "inactive",
+    "generator_condition": "no",
+    "generator_evaluated": "468179304",
+    "iam": "active",
+    "sm": "active",
+    "failed_count": "0",
+    "targeted_denials": "6",
+    "provisioned_storage": "yes",
+    "workdirs": "/dev/mapper/aosvg-workdirs ext4",
+    "storages": "/dev/mapper/aosvg-storages ext4",
+    "states": "/dev/mapper/aosvg-states ext4",
+    "cm_connected": "yes"
+  },
+  "unit": {
+    "unit_id": "3d1cc8ac-791d-4465-ac5f-dad7aab13c78",
+    "main_node_id": "2a404071f9274b14aa3f2b1d416a1478",
+    "node_id": "4bbfbb0b4c2b443ead8e9089dd081e56",
+    "iam_registered": true,
+    "cloud_status": "provisioned"
+  }
+}

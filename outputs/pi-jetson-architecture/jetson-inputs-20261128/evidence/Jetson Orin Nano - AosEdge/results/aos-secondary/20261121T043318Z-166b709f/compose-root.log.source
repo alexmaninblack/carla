@@ -1,0 +1,37 @@
+tune2fs 1.47.0 (5-Feb-2023)
+/tmp/jetson-aos-stage.TuQsmO/rootfs.ext4: 10584/632640 files (0.2% non-contiguous), 531303/632536 blocks
+Resizing the filesystem on /tmp/jetson-aos-stage.TuQsmO/rootfs.ext4 to 4194304 (4k) blocks.
+The filesystem on /tmp/jetson-aos-stage.TuQsmO/rootfs.ext4 is now 4194304 (4k) blocks long.
+
+etc/protocols
+etc/netconfig
+scripts/nfs
+scripts/jetson-aos-nfs
+usr/lib/modules/5.15.199-l4t-r36.5-1050.50+ge6b364044e43/updates/drivers/net/ethernet/realtek/r8168/r8168.ko
+tcp                   6 TCP
+losetup from util-linux 2.37.2
+Creating new GPT entries in memory.
+Setting name!
+partNum is 0
+Setting name!
+partNum is 1
+Warning: The kernel is still using the old partition table.
+The new table will be used at the next reboot or after you
+run partprobe(8) or kpartx(8)
+The operation has completed successfully.
+
+No problems found. 2097085 free sectors (1024.0 MiB) available in 2
+segments, the largest of which is 2095071 (1023.0 MiB) in size.
+   1            2048         2099199   1024.0 MiB  8300  aos-data
+   2         2099200       136316927   64.0 GiB    8300  aos-store
+JETSON_AOS_NFS_CANDIDATE_READY
+resize2fs 1.46.5 (30-Dec-2021)
+W: Possible missing firmware /lib/firmware/microchip/mscc_vsc8574_revb_int8051_29e8.bin for built-in driver mscc
+W: Possible missing firmware /lib/firmware/microchip/mscc_vsc8584_revb_int8051_fb48.bin for built-in driver mscc
+W: Possible missing firmware /lib/firmware/r8a779x_usb3_v3.dlmem for built-in driver xhci_plat_hcd
+W: Possible missing firmware /lib/firmware/r8a779x_usb3_v2.dlmem for built-in driver xhci_plat_hcd
+W: Possible missing firmware /lib/firmware/r8a779x_usb3_v1.dlmem for built-in driver xhci_plat_hcd
+W: Possible missing firmware /lib/firmware/nvidia/tegra194/xusb.bin for built-in driver xhci_tegra
+W: Possible missing firmware /lib/firmware/nvidia/tegra186/xusb.bin for built-in driver xhci_tegra
+W: Possible missing firmware /lib/firmware/nvidia/tegra210/xusb.bin for built-in driver xhci_tegra
+W: Possible missing firmware /lib/firmware/nvidia/tegra124/xusb.bin for built-in driver xhci_tegra

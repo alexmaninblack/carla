@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# The klibc helper lacks mountport; include the full NFS client for our VM ports.
+set -eu
+case ${1:-} in prereqs) exit 0 ;; esac
+. /usr/share/initramfs-tools/hook-functions
+copy_exec /sbin/mount.nfs /sbin/mount.nfs
+copy_exec /sbin/losetup /sbin/losetup
+copy_exec /sbin/e2fsck /sbin/e2fsck
+copy_file config /etc/netconfig
+# mount.nfs resolves the NFS and mountd protocol names through libc.
+copy_file config /etc/protocols
+manual_add_modules loop ext4

@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "scope": "NVMe operation, original Unit registration and recorded Vision replay after Main returned",
+  "checked_utc": "2026-11-22T11:12:16.580368+00:00",
+  "retained_boot_id": "e6d0a174-b625-4757-a276-3d07c8b71d4d",
+  "local_root": "/dev/nvme0n1p1 ext4",
+  "nfs_mounts": [],
+  "aos_cloud": {
+    "unit": "3d1cc8ac-791d-4465-ac5f-dad7aab13c78",
+    "online": "Online",
+    "provisioning": "provisioned",
+    "services": {
+      "Assessment": {
+        "instances": [
+          {
+            "version": "0.1.4",
+            "state": "active",
+            "node": "4bbfbb0b4c2b443ead8e9089dd081e56",
+            "error": false
+          }
+        ],
+        "installed_id": "7d8121c0-1ed7-418d-aec3-6fa3aaed8d6b",
+        "active_expected": true
+      },
+      "Perception": {
+        "instances": [
+          {
+            "version": "0.2.5",
+            "state": "active",
+            "node": "4bbfbb0b4c2b443ead8e9089dd081e56",
+            "error": false
+          }
+        ],
+        "installed_id": "eea76eb4-8977-4908-97fd-5a0dbc437530",
+        "active_expected": true
+      }
+    }
+  },
+  "vision_recorded_replay": {
+    "status": "PASS",
+    "recordingSha256": "a66ebce7df6901e621d3d17a206980a082c61620fb8ccbf07741863c70bbb18e",
+    "frames_admitted": 50,
+    "perception_results": 30,
+    "perception_valid_model_results": 30,
+    "assessment_results_accepted": 27,
+    "assessment_states": {
+      "WARMING": 1,
+      "AVAILABLE": 26
+    },
+    "valid_plans_accepted": 26,
+    "assessment_rejections": 2,
+    "temporary_fixture_removed": true,
+    "scope": "Recorded JPEG Camera/Exchange test on the migrated stand",
+    "recorded_fixture_reference_pairs": 25,
+    "eligible_adjacent_pairs_at_100_ms": 45,
+    "assessment_rejection_reasons": [
+      "ASSESSMENT_INPUT_UNAVAILABLE",
+      "ASSESSMENT_INPUT_UNAVAILABLE"
+    ]
+  },
+  "sm_recovery": {
+    "previous_sm_pid": 3205,
+    "new_sm_pid": 3532,
+    "boot_id": "e6d0a174-b625-4757-a276-3d07c8b71d4d",
+    "root": "/dev/nvme0n1p1",
+    "status": "active"
+  },
+  "remaining_issue": "Persistent PKCS#11 handshake failure after Main was unreachable required one manual Jetson SM restart. Automatic reconnection was not verified.",
+  "live_rtsp_pipeline_inference": "NOT_RUN"
+}

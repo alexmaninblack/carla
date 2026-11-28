@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+[Unit]
+Description=Persistent SoftHSM storage at its reference policy path
+Requires=var-aos.mount
+After=var-aos.mount
+Before=jetson-aos-label.service
+
+[Mount]
+What=/var/aos/softhsm
+Where=/var/lib/softhsm
+Type=none
+Options=bind
+
+[Install]
+WantedBy=local-fs.target

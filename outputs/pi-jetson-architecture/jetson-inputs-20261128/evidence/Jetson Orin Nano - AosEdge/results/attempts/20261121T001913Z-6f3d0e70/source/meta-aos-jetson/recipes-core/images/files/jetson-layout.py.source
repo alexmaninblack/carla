@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Add Aos identity and encrypted-work partitions to the Tegra NVMe layout."""
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+
+def customize(path):
+    tree = ET.parse(path)
+    devices = [d for d in tree.getroot().iter('device') if d.get('type') in ('nvme', 'sdcard', 'external')]
+    if len(devices) != 1:
+        raise ValueError('Expected exactly one external Tegra storage device')
+    device = devices[0]
+    partitions = list(device.findall('partition'))
+    if any(p.get('name') in ('aos-data', 'aos-store') for p in partitions):
+        raise ValueError('Aos partitions are already present')
+    tail = next((p for p in partitions if p.get('name') in ('UDA', 'secondary_gpt')), None)
+    if tail is None:
+        raise ValueError('No bounded insertion point before external storage tail')
+    index = list(device).index(tail)
+    for offset, (name, size, filename) in enumerate((
+            ('aos-data', 1024**3, 'jetson-aos-data.ext4'),
+            ('aos-store', 64 * 1024**3, None))):
+        partition = ET.Element('partition', {'name': name, 'type': 'data'})
+        for tag, value in [('allocation_policy', 'sequential'), ('filesystem_type', 'basic'),
+                           ('size', str(size)), ('file_system_attribute', '0'),
+                           ('allocation_attribute', '0x8'), ('align_boundary', '4096'),
+                           ('percent_reserved', '0'), ('description', 'AosCore ' + name)]:
+            ET.SubElement(partition, tag).text = value
+        if filename:
+            ET.SubElement(partition, 'filename').text = filename
+        device.insert(index + offset, partition)
+    ET.indent(tree, space='    ')
+    tree.write(path, encoding='utf-8', xml_declaration=True)
+
+
+if __name__ == '__main__':
+    customize(Path(sys.argv[1]))

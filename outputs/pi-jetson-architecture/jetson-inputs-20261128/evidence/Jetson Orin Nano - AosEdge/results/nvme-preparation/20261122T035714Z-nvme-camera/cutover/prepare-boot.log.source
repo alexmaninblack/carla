@@ -1,0 +1,15 @@
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+jetson-aos-root: 12619/4048896 files (0.3% non-contiguous), 1007588/4194304 blocks
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+aos-data: 75/65536 files (1.3% non-contiguous), 13064/262144 blocks
+{"boot_files": "PASS", "retained_node": true, "provision_state": true, "luks": true}

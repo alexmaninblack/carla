@@ -1,0 +1,48 @@
+{
+  "outcome": "PASS_SSD_ARM64_ASSESSMENT_TARGET",
+  "sourceRevision": "cd924e2120dcd3578274829f68995366a7e042d1",
+  "sourceArchiveSha256": "3d3903c3d9ebc11faa22d11be77400f5e5b7884b3f48929b2926179418f7cc46",
+  "library": {
+    "bytes": 481416,
+    "sha256": "51be95bb9ea68f8f4f8ed494e156b844c2b954092f9cb7f8c44a8507a3c56d66"
+  },
+  "dependencies": {
+    "libopencv_core.so.4.5d": "/lib/aarch64-linux-gnu/libopencv_core.so.4.5d",
+    "libipopt.so.1": "/lib/libipopt.so.1",
+    "libm.so.6": "/lib/aarch64-linux-gnu/libm.so.6",
+    "libstdc++.so.6": "/lib/aarch64-linux-gnu/libstdc++.so.6",
+    "libgcc_s.so.1": "/lib/aarch64-linux-gnu/libgcc_s.so.1",
+    "libc.so.6": "/lib/aarch64-linux-gnu/libc.so.6",
+    "libz.so.1": "/lib/aarch64-linux-gnu/libz.so.1",
+    "libtbb.so.2": "/lib/aarch64-linux-gnu/libtbb.so.2",
+    "liblapack.so.3": "/lib/aarch64-linux-gnu/liblapack.so.3",
+    "libblas.so.3": "/lib/aarch64-linux-gnu/libblas.so.3",
+    "libdmumps_seq-5.4.so": "/lib/aarch64-linux-gnu/libdmumps_seq-5.4.so",
+    "libgfortran.so.5": "/lib/aarch64-linux-gnu/libgfortran.so.5",
+    "libmumps_common_seq-5.4.so": "/lib/aarch64-linux-gnu/libmumps_common_seq-5.4.so",
+    "libmpiseq_seq-5.4.so": "/lib/aarch64-linux-gnu/libmpiseq_seq-5.4.so",
+    "libpord_seq-5.4.so": "/lib/aarch64-linux-gnu/libpord_seq-5.4.so",
+    "libesmumps-6.1.so": "/lib/aarch64-linux-gnu/libesmumps-6.1.so",
+    "libscotch-6.1.so": "/lib/aarch64-linux-gnu/libscotch-6.1.so",
+    "libscotcherr-6.1.so": "/lib/aarch64-linux-gnu/libscotcherr-6.1.so",
+    "libbz2.so.1.0": "/lib/aarch64-linux-gnu/libbz2.so.1.0",
+    "liblzma.so.5": "/lib/aarch64-linux-gnu/liblzma.so.5"
+  },
+  "units": {
+    "outcome": "PASS_TARGETED_ARM64_UPSTREAM_ALGORITHM_UNITS",
+    "cases": [
+      "FREE_ROAD_SENTINEL_IS_ABSENCE",
+      "REAL_UPSTREAM_PATH_AND_STATIONARY_SHADOW_PLAN",
+      "STATIONARY_PLAN_NO_ACTUATOR",
+      "EXPLICIT_DELTA_AND_BOUNDS",
+      "FUSION_WITHOUT_FABRICATED_DYNAMICS_OR_PLAN",
+      "RAW_AUTOSTEER_HEIGHT_MASK_IS_NOT_PROBABILITY",
+      "DETERMINISTIC_REFERENCE_FILTER_SEQUENCE"
+    ],
+    "nativeAos": "NOT_RUN",
+    "models": "NOT_RUN",
+    "liveCalibration": "NOT_RUN"
+  },
+  "imageTasks": false,
+  "seconds": 6.09
+}

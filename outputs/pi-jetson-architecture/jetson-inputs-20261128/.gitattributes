@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: MIT
+# Preserve exact captured source and notice bytes, including CRLF.
+evidence/** -text
+historical-source/** -text
+*.source -text

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "component": "jetson-aos-image",
+  "status": "PASS",
+  "stage": "aos",
+  "run_id": "20261121T001342Z-7328f0ad",
+  "lock_sha256": "7fe40abbad51175d7fff43d9e559220365de6a9c3c4d477b9337e569086f02c1",
+  "started_utc": "2026-11-21T00:13:42.128684+00:00",
+  "owned_vm_stopped": true,
+  "elapsed_seconds": 251.556
+}

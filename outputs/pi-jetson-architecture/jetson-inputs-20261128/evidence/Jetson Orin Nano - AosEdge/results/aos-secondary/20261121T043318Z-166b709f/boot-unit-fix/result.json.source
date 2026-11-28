@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-11-21T05:19:38.489841+00:00",
+  "boot_id": "5b8387fe-a2e9-4da1-9674-64ba52f3422a",
+  "checks": {
+    "new_boot": true,
+    "same_identity": true,
+    "selinux_enforcing": true,
+    "headless_nfs_root": true,
+    "static_network": true,
+    "configfs": true,
+    "network_generator_skipped": true,
+    "no_failed_units": true,
+    "no_fresh_targeted_selinux_denials": true,
+    "aos_runtime": true,
+    "persistent_storage": true
+  },
+  "unit": {
+    "unit_id": "3d1cc8ac-791d-4465-ac5f-dad7aab13c78",
+    "main_node_id": "2a404071f9274b14aa3f2b1d416a1478",
+    "node_id": "4bbfbb0b4c2b443ead8e9089dd081e56",
+    "iam_registered": true,
+    "cloud_status": "provisioned"
+  }
+}

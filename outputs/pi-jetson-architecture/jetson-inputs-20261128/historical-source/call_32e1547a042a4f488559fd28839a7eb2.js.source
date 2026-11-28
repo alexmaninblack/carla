@@ -1,0 +1,29 @@
+text(await tools.exec_command({workdir:"/Volumes/SDV-Lab/sdv-carplay",cmd:`python3 -B -u - <<'PY'
+import sys,subprocess,shlex,json
+from pathlib import Path
+sys.path.insert(0,'tools/build')
+import jetson_nfs as n
+from artifact_lifecycle import atomic
+state=json.loads((n.ROOT/'builds/aos-secondary-latest.json').read_text())
+out=Path(state['attempt'])
+stage=state['guest_stage']
+manifest=json.loads((out/'warm-build-artifacts.json').read_text())
+images=[row for row in manifest['files'] if row['path'].endswith('.rootfs.ext4')]
+assert len(images)==1,manifest
+image=images[0]
+ssh=n.vm.ssh_args(n.vm.configuration()['builder'],n.ROOT/'builds/vm')
+control='/home/builder/jetson/nfs-development/'+out.name
+q=shlex.quote
+subprocess.run(ssh+['mkdir -m 700 -p '+q(control)],check=True)
+for f in ['nfs-mount-helper','nfs-mount-wrapper.sh','nfs-root-script','aos-nfs-root-script','prepare-aos-nfs-guest.sh']:
+    with Path('tools/build/jetson',f).open('rb') as stream:
+        subprocess.run(ssh+['umask 077; cat > '+q(control+'/'+f)],stdin=stream,check=True)
+verify='test "$(sha256sum '+q(image['path'])+' | cut -d" " -f1)" = '+q(image['sha256'])
+subprocess.run(ssh+[verify],check=True,timeout=80)
+command=shlex.join(['sudo','-n','unshare','--mount','--propagation','private','bash',control+'/prepare-aos-nfs-guest.sh',stage,image['path'],control])
+p=subprocess.run(ssh+[command],capture_output=True,text=True,timeout=130)
+(out/'compose-root.log').write_text(p.stdout+p.stderr)
+print(p.stdout,p.stderr,sep='\\n')
+assert p.returncode==0,p.returncode
+atomic(out/'result.json',{'schema':1,'attempt':out.name,'guest_stage':stage,'status':'COMPOSED'})
+PY`,yield_time_ms:1000,max_output_tokens:1900}));

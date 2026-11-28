@@ -1,0 +1,31 @@
+{
+  "unit": "3d1cc8ac-791d-4465-ac5f-dad7aab13c78",
+  "online": "Online",
+  "provisioning": "provisioned",
+  "services": {
+    "Assessment": {
+      "instances": [
+        {
+          "version": "0.1.4",
+          "state": "active",
+          "node": "4bbfbb0b4c2b443ead8e9089dd081e56",
+          "error": false
+        }
+      ],
+      "installed_id": "7d8121c0-1ed7-418d-aec3-6fa3aaed8d6b",
+      "active_expected": true
+    },
+    "Perception": {
+      "instances": [
+        {
+          "version": "0.2.5",
+          "state": "active",
+          "node": "4bbfbb0b4c2b443ead8e9089dd081e56",
+          "error": false
+        }
+      ],
+      "installed_id": "eea76eb4-8977-4908-97fd-5a0dbc437530",
+      "active_expected": true
+    }
+  }
+}

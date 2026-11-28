@@ -1,0 +1,62 @@
+{
+  "status": "PREPARED",
+  "scope": "Offline boot files for the existing NFS root and state migration",
+  "boot_archive": {
+    "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.tegraflash.tar.gz",
+    "bytes": 1131002240,
+    "sha256": "3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6"
+  },
+  "base_disk_image": "/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/results/attempts/20261121T001913Z-6f3d0e70/outputs/jetson-orin-nano-aoscore-nvme.img.zst",
+  "base_disk_sha256": "33d90aea8673f7822a8ccff7ceb28d73229cc6543c693ceeb0f807f9d6a0e450",
+  "selected_root_partuuid": "f4b942da-4616-4f76-a9b1-27da45ce5eab",
+  "app_capacity_bytes": 55361240576,
+  "aos_identity_bytes": 1073741824,
+  "aos_encrypted_state_bytes": 68719476736,
+  "kernel_matches_live_boot_assets": true,
+  "nvme_initramfs_modules": [
+    "nvme.ko",
+    "nvme-core.ko",
+    "pcie-tegra194.ko",
+    "phy-tegra194-p2u.ko"
+  ],
+  "hardware_boot": "NOT_RUN",
+  "stand_switched": false,
+  "physical_media_written": false,
+  "private_state_copied": false,
+  "files": {
+    "20-jetson-ethernet.network": "36bd3b636c6275ead5f09ea72f2de9244a613d8f3aff9d5f89712f3ba75e433d",
+    "Image": "c0e234e26dc8e1b2512df233620a0a5cb077a926ef9734cbcba008027f43d3ef",
+    "extlinux.conf": "fed5767b03a89f521ea4e09b880f7a868f9a36f60512864188a3fb9417cdc40b",
+    "fstab-root.entry": "590f0332b1d9236b9f974c94e7e6a53f2e339783340b984c84271563c7254f96",
+    "initrd": "4a9e4dc1cbba927d56a4346e5816af7c7a5441f992ea668d73dfc21cd622700c",
+    "tegra234-p3768-0000+p3767-0005-nv-super.dtb": "60d07abb4642e14006faae30125737939b463e17bbae2d4129239778cc37866f",
+    "README.md": "12d2e31cf6ec5d7b8962a1454ef413760c7c48a87904222670a377cee73cd7c8"
+  },
+  "extlinux_root_device": "/dev/nvme0n1p1",
+  "device_path_precondition": "The admitted SSD must enumerate as /dev/nvme0n1 and its APP must be p1. Render again if enumeration differs.",
+  "preboot_selection_test": {
+    "status": "PASS",
+    "scope": "Extracted preboot script, fixture with an SD and an NVMe APP and an inherited SD root argument",
+    "unqualified_app": "/dev/mmcblk0p1",
+    "explicit_nvme": "/dev/nvme0n1p1",
+    "boot_slot_arg": "_a",
+    "retained_fstab": "PARTUUID of actual NVMe APP"
+  },
+  "migration_inputs": {
+    "rootfs_bytes": 17179869184,
+    "state_image_sectors": {
+      "aos-data": [
+        2048,
+        2097152
+      ],
+      "aos-store": [
+        2099200,
+        134217728
+      ]
+    },
+    "logical_sector_bytes": 512,
+    "copy_condition": "Source is cleanly shut down and has no writer"
+  },
+  "physical_install_ready": true,
+  "live_nvme_devices": 0
+}

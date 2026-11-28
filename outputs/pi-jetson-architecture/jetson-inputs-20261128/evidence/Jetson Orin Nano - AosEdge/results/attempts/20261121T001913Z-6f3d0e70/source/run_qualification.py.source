@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Run a Lab qualification with private, automatically retired scratch."""
+import argparse
+from datetime import datetime, timezone
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+
+
+BUILDER_RUNS = Path('/srv/sdv/control/agl/qualification-runs')
+AAOS_CHECK_RUNS = Path('/home/builder/sdv-carplay/qualification-runs')
+SDK439_WORK = Path('/home/builder/rcar-gen5-sdv-sdk439')
+SDK439_RUNS = SDK439_WORK / '.qualification-runs'
+SDK439_UUID = 'd9c5fa70-7dfb-4467-8999-2a26f57a8482'
+RUN_NAME = re.compile(r'\d{8}T\d{6}Z-[a-z0-9_]{8}')
+
+
+def recorded_component(work, record):
+    """Import the two older HAR harnesses using their unambiguous proof markers."""
+    if record.get('component'):
+        return record['component']
+    names = {'PASS_HAR_REGIONAL_NATIVE_ACTIVATION_AND_ROLLBACK': 'qualify_har_regional_runtime.py',
+             'PASS_NATIVE_HAR_STATUS_OEM_MTLS': 'qualify_har_oem_status.py',
+             'PASS_SIGNED_HAR_STATUS_OEM_MTLS': 'qualify_har_oem_status.py'}
+    for path in (work / 'evidence').glob('*.json'):
+        if path.is_symlink() or path.stat().st_size > 1024**2:
+            continue
+        try:
+            proof = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(proof, dict):
+            marker = proof.get('result') or proof.get('status')
+            if isinstance(marker, str) and marker in names:
+                return str(Path(__file__).resolve().parent / names[marker])
+    for filename, source in (('regional-har.log', 'qualify_har_regional_runtime.py'),
+                             ('exact-har-status.log', 'qualify_har_oem_status.py')):
+        if (work / 'scratch' / filename).is_file():
+            return str(Path(__file__).resolve().parent / source)
+    return None
+
+
+def available(path):
+    info = os.statvfs(path)
+    return info.f_bavail * info.f_frsize
+
+
+def retire(scratch, *, measure=False, plan_callback=None):
+    """Remove only an idle scratch tree on the filesystem that owns it."""
+    info = scratch.lstat()
+    if (not stat.S_ISDIR(info.st_mode) or scratch.resolve() != scratch
+            or os.path.ismount(scratch) or not shutil.rmtree.avoids_symlink_attacks):
+        raise RuntimeError('Unsafe qualification scratch root')
+
+    def failed_scan(error):
+        raise error
+
+    files = []
+    for parent, directories, names in os.walk(scratch, onerror=failed_scan, followlinks=False):
+        for name in sorted(directories + names):
+            path = Path(parent) / name
+            entry = path.lstat()
+            if entry.st_dev != info.st_dev or os.path.ismount(path):
+                raise RuntimeError('Qualification scratch has a mounted filesystem')
+            if stat.S_ISREG(entry.st_mode):
+                if entry.st_nlink != 1:
+                    raise RuntimeError('Qualification scratch has a shared file')
+                files.append({'path': str(path.relative_to(scratch)),
+                              'allocated_bytes': entry.st_blocks * 512})
+    linux = sys.platform == 'linux'
+    if linux:
+        # A bind mount can share st_dev with its parent.
+        with Path('/proc/self/mountinfo').open() as mounts:
+            for line in mounts:
+                target = line.split()[4].replace(r'\040', ' ').replace(r'\011', '\t')
+                if Path(target).is_relative_to(scratch):
+                    raise RuntimeError('Qualification scratch has a bind mount')
+    lsof = '/usr/bin/lsof' if linux else '/usr/sbin/lsof'
+    usage = subprocess.run([lsof, '-nP', '+D', str(scratch)],
+                           capture_output=True, timeout=45)
+    if usage.returncode != 1 or usage.stdout or usage.stderr:
+        raise RuntimeError('Qualification scratch is still in use or overlaps an unknown owner')
+    free_before = available(scratch)
+    if plan_callback is not None:
+        plan_callback({'path': str(scratch), 'removed': files,
+                       'allocated_bytes': sum(row['allocated_bytes'] for row in files),
+                       'filesystem_free_before': free_before})
+    shutil.rmtree(scratch)
+    if measure and linux:
+        subprocess.run(['sync', '-f', str(scratch.parent)], check=True, timeout=20)
+    free_after = available(scratch.parent)
+    return {'removed': files, 'allocated_bytes': sum(row['allocated_bytes'] for row in files),
+            'filesystem_free_before': free_before, 'filesystem_free_after': free_after}
+
+
+def retry_older_cleanup(directory, current=None, *, owner_uid=None):
+    """Recheck scratch from a passing scenario whose owner was busy."""
+    if not directory.exists():
+        return []
+    if owner_uid is None:
+        owner_uid = os.getuid()
+    elif os.getuid() != 0 and owner_uid != os.getuid():
+        raise ValueError('Only the installed root worker may reconcile another owner')
+    if directory.resolve() != directory or directory.stat().st_uid != owner_uid:
+        raise RuntimeError('Qualification output is outside the selected owner')
+    completed_runs = []
+    successful = {}
+    for proof in directory.glob('*/result.json'):
+        if proof.is_symlink():
+            continue
+        try:
+            record = json.loads(proof.read_text())
+            component = recorded_component(proof.parent, record)
+            if component and record.get('exit_code') == 0 and record.get('result') in ('PASS', 'CLEANUP_BLOCKED'):
+                successful[component] = max(successful.get(component, 0), proof.stat().st_mtime_ns)
+        except (OSError, ValueError):
+            continue
+    for work in sorted(directory.iterdir()):
+        if not RUN_NAME.fullmatch(work.name) or (current and work.name >= current.name):
+            continue
+        if work.is_symlink() or not work.is_dir() or work.stat().st_uid != owner_uid:
+            continue
+        receipt = work / 'result.json'
+        retirement = work / 'retirement.json'
+        scratch = work / 'scratch'
+        if (receipt.is_symlink() or not receipt.is_file() or not scratch.is_dir()
+                or os.path.lexists(retirement)):
+            continue
+        try:
+            fd = os.open(receipt, os.O_RDONLY | os.O_NOFOLLOW)
+            with os.fdopen(fd) as record_file:
+                fcntl.flock(record_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                record = json.load(record_file)
+                if not isinstance(record, dict):
+                    continue
+                component = recorded_component(work, record)
+                superseded = (component
+                              and successful.get(component, 0) > os.fstat(record_file.fileno()).st_mtime_ns
+                              and record.get('result') in ('FAILED', 'INTERRUPTED', 'START_FAILED'))
+                passed = (record.get('result'), record.get('exit_code')) == ('CLEANUP_BLOCKED', 0)
+                if not passed and not superseded:
+                    continue
+                removed = retire(scratch)
+                with retirement.open('x') as completed:
+                    json.dump({'result': 'REMOVED',
+                               'reason': 'superseded failure' if superseded else 'successful run',
+                               **removed}, completed)
+                    completed.write('\n')
+                completed_runs.append(work.name)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+            print('Retained older qualification scratch:', work.name, type(error).__name__,
+                  file=sys.stderr, flush=True)
+    return completed_runs
+
+
+def sdk439_volume():
+    identity = subprocess.check_output(
+        ['findmnt', '-n', '-o', 'UUID', '--mountpoint', str(SDK439_WORK)],
+        text=True, timeout=10).strip()
+    if identity != SDK439_UUID:
+        raise RuntimeError('SDK 4.39 build volume identity mismatch')
+
+
+def trim_sdk439():
+    sdk439_volume()
+    return subprocess.check_output(
+        ['sudo', '-n', '/usr/sbin/fstrim', '-v', str(SDK439_WORK)],
+        text=True, timeout=90).strip()
+
+
+def retry_sdk439_cleanup():
+    """Return deferred SDK retirement to the SSD as well as its ext4 volume."""
+    if not SDK439_RUNS.is_dir():
+        return {'retired_runs': []}
+    retired = retry_older_cleanup(SDK439_RUNS, owner_uid=SDK439_RUNS.stat().st_uid)
+    result = {'retired_runs': retired}
+    if retired:
+        result['discard'] = trim_sdk439()
+    return result
+
+
+def run_command(command, env):
+    # Preserve cancellation of a command wrapped by an SSH or build deadline.
+    with subprocess.Popen(command, env=env) as child:
+        signals = (signal.SIGTERM, signal.SIGHUP)
+        def forward(signum, _frame):
+            child.send_signal(signum)
+        previous = {sig: signal.signal(sig, forward) for sig in signals}
+        try:
+            return child.wait()
+        finally:
+            for sig, handler in previous.items():
+                signal.signal(sig, handler)
+
+
+def command_component(command):
+    """Use a named producer, leaving ambiguous stdin and shell expressions ungrouped."""
+    explicit = os.environ.get('SDV_QUALIFICATION_COMPONENT')
+    if explicit:
+        if not re.fullmatch(r'[a-zA-Z0-9_.:/-]{1,240}', explicit):
+            raise ValueError('Invalid qualification component')
+        return explicit
+    for arg in command:
+        if '\n' not in arg and Path(arg).suffix in ('.py', '.sh') and Path(arg).is_file():
+            return str(Path(arg).resolve())
+    return None
+
+
+def run(directory, command, *, builder=False, trim=None):
+    if directory.parent.resolve(strict=True) != directory.parent:
+        raise RuntimeError('Qualification output parent is symlinked')
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if directory.resolve() != directory or directory.stat().st_uid != os.getuid():
+        raise RuntimeError('Qualification output is outside the selected owner')
+    prefix = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ-')
+    work = Path(tempfile.mkdtemp(prefix=prefix, dir=directory))
+    scratch = work / 'scratch'
+    evidence = work / 'evidence'
+    scratch.mkdir(mode=0o700)
+    evidence.mkdir(mode=0o700)
+    env = dict(os.environ, TMPDIR=str(scratch), SDV_QUALIFICATION_SCRATCH=str(scratch),
+               SDV_QUALIFICATION_EVIDENCE=str(evidence))
+    print('Qualification evidence:', evidence, flush=True,
+          file=sys.stderr if builder else sys.stdout)
+    record = {'result': 'START_FAILED', 'scratch_retained': True,
+              'component': command_component(command)}
+    try:
+        exit_code = run_command(command, env)
+        record.update(result='FAILED', exit_code=exit_code)
+        if exit_code == 0:
+            record['result'] = 'CLEANUP_BLOCKED'
+            try:
+                removed = retire(scratch, measure=builder)
+            except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+                print('Build completed with retained scratch:', type(error).__name__,
+                      file=sys.stderr, flush=True)
+            else:
+                record.update(result='PASS', scratch_retained=False, **removed)
+    except KeyboardInterrupt:
+        if record['result'] == 'START_FAILED':
+            record['result'] = 'INTERRUPTED'
+        raise
+    finally:
+        with (work / 'result.json').open('x') as receipt:
+            json.dump(record, receipt, indent=2)
+            receipt.write('\n')
+    if exit_code == 0:
+        retired = retry_older_cleanup(directory)
+        if trim and (record.get('allocated_bytes') or retired):
+            try:
+                record['discard'] = trim()
+            except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+                record['discard_error'] = type(error).__name__
+            with (work / 'result.json').open('w') as receipt:
+                json.dump(record, receipt, indent=2)
+                receipt.write('\n')
+        if builder and directory == BUILDER_RUNS:
+            helper = Path(__file__).with_name('artifact_lifecycle.py')
+            if helper.is_file():
+                subprocess.run(['sudo', '-n', 'python3', '-B', str(helper),
+                                '--catalog', str(directory.parent / 'artifact-catalog'),
+                                '--collect'], check=False, timeout=150)
+    return exit_code if exit_code >= 0 else 128 - exit_code
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--builder', action='store_true', help=argparse.SUPPRESS)
+    mode.add_argument('--aaos-check', action='store_true', help=argparse.SUPPRESS)
+    mode.add_argument('--sdk439', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('command', nargs=argparse.REMAINDER,
+                        help='qualification command after --')
+    args = parser.parse_args(argv)
+    command = args.command[1:] if args.command[:1] == ['--'] else args.command
+    if not command:
+        parser.error('qualification command required')
+    if args.builder:
+        if sys.platform != 'linux' or os.environ.get('SDV_BUILD_LOCKED') != '1':
+            parser.error('builder mode requires the shared Linux build lease')
+        directory = BUILDER_RUNS
+    elif args.aaos_check:
+        if sys.platform != 'linux' or Path(__file__).resolve().parent != AAOS_CHECK_RUNS.parent:
+            parser.error('AAOS qualification driver is outside its worker')
+        directory = AAOS_CHECK_RUNS
+    elif args.sdk439:
+        if sys.platform != 'linux' or os.environ.get('SDV_SDK439_BUILD_LOCKED') != '1':
+            parser.error('SDK 4.39 mode requires both Linux build leases')
+        sdk439_volume()
+        directory = SDK439_RUNS
+    else:
+        from client_common import REPO, volume
+        volume()
+        directory = REPO / '.local/qualification-runs'
+    raise SystemExit(run(directory, command,
+                         builder=args.builder or args.aaos_check or args.sdk439,
+                         trim=trim_sdk439 if args.sdk439 else None))
+
+
+if __name__ == '__main__':
+    main()

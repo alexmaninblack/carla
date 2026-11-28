@@ -1,0 +1,11 @@
+[1/7] Building CXX object CMakeFiles/vision_assessment.dir/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-build/.tmp/run-ofyzniwb/data/source/third_party/vision_pilot/VisionPilot/modules/safety_guardian/planning/src/planning.cpp.o
+[2/7] Building CXX object CMakeFiles/vision_assessment.dir/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-build/.tmp/run-ofyzniwb/data/source/third_party/vision_pilot/VisionPilot/modules/safety_guardian/fusion/src/longitudinal_fusion.cpp.o
+[3/7] Building CXX object CMakeFiles/vision_assessment.dir/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-build/.tmp/run-ofyzniwb/data/source/third_party/vision_pilot/VisionPilot/modules/safety_guardian/planning/src/longitudinal_planning.cpp.o
+[4/7] Building CXX object CMakeFiles/vision_assessment.dir/assessment.cpp.o
+[5/7] Building CXX object CMakeFiles/vision_assessment.dir/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-build/.tmp/run-ofyzniwb/data/source/third_party/vision_pilot/VisionPilot/modules/safety_guardian/fusion/src/lateral_fusion.cpp.o
+/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-build/.tmp/run-ofyzniwb/data/source/third_party/vision_pilot/VisionPilot/modules/safety_guardian/fusion/src/lateral_fusion.cpp: In static member function ‘static std::pair<float, float> visionpilot::fusion::LateralFusion::project_world(const cv::Mat&, float, float)’:
+/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-build/.tmp/run-ofyzniwb/data/source/third_party/vision_pilot/VisionPilot/modules/safety_guardian/fusion/src/lateral_fusion.cpp:204:64: note: parameter passing for argument of type ‘std::pair<float, float>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+  204 | LateralFusion::project_world(const cv::Mat& H, float u, float v)
+      |                                                                ^
+[6/7] Building CXX object CMakeFiles/vision_assessment.dir/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-build/.tmp/run-ofyzniwb/data/source/third_party/vision_pilot/VisionPilot/modules/safety_guardian/planning/src/lateral_planning.cpp.o
+[7/7] Linking CXX shared library libvision_assessment.so

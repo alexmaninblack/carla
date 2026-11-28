@@ -1,0 +1,150 @@
+{
+  "files": [
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson/aos-nfs-root-script",
+      "retainedPath": "evidence/sdv-carplay/tools/build/jetson/aos-nfs-root-script.source",
+      "bytes": 635,
+      "mode": "0o644",
+      "sha256": "dffd21d06aaeeb3620b37e00afb5eddbfed3a0fd7606441d127b243f6aabe160"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson/install-aos-nfs-boot.sh",
+      "retainedPath": "evidence/sdv-carplay/tools/build/jetson/install-aos-nfs-boot.sh.source",
+      "bytes": 1623,
+      "mode": "0o644",
+      "sha256": "8dec200440947a3e7e4af4d17f2902ca28b15478c5fc5a6cd22380e2a7b87214"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson/nfs-mount-helper",
+      "retainedPath": "evidence/sdv-carplay/tools/build/jetson/nfs-mount-helper.source",
+      "bytes": 549,
+      "mode": "0o755",
+      "sha256": "4dfaa2d6f05e166de0c500ceebaa5e727a77131c89a78a77d29be49832177416"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson/nfs-mount-wrapper.sh",
+      "retainedPath": "evidence/sdv-carplay/tools/build/jetson/nfs-mount-wrapper.sh.source",
+      "bytes": 290,
+      "mode": "0o644",
+      "sha256": "bf4495c5a8017e6efedf81bd3f63a835c3fff799f4b587be1da0019290a305a3"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson/nfs-root-script",
+      "retainedPath": "evidence/sdv-carplay/tools/build/jetson/nfs-root-script.source",
+      "bytes": 955,
+      "mode": "0o755",
+      "sha256": "c62a1ae43d4c6d983a83c30bad5ba9df8194cff4fab7caecda772c8bffaaaa80"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson/prepare-aos-nfs-guest.sh",
+      "retainedPath": "evidence/sdv-carplay/tools/build/jetson/prepare-aos-nfs-guest.sh.source",
+      "bytes": 6244,
+      "mode": "0o644",
+      "sha256": "c532a2873fed26dd26cd3fe5840fd98c7e6d33d98acc40f2fdbb34213faaae02"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson/prepare-vision-nfs-guest.sh",
+      "retainedPath": "evidence/sdv-carplay/tools/build/jetson/prepare-vision-nfs-guest.sh.source",
+      "bytes": 5571,
+      "mode": "0o644",
+      "sha256": "e88184cb2326b816e703baa2cc79b991e87212fe29664e64339102d27ac3f528"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson/target-nfs-setup.sh",
+      "retainedPath": "evidence/sdv-carplay/tools/build/jetson/target-nfs-setup.sh.source",
+      "bytes": 8667,
+      "mode": "0o755",
+      "sha256": "a1c184b03c999e68c1a4b707637a42e4e6845c67e1f845d37c9656b1dc68552d"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson_nfs.py",
+      "retainedPath": "evidence/sdv-carplay/tools/build/jetson_nfs.py.source",
+      "bytes": 10522,
+      "mode": "0o644",
+      "sha256": "2205a4173d85e77ba2bb8fda66d989197d6c3992781b07649360edf6a775ec10"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson_nfs_guest.py",
+      "retainedPath": "evidence/sdv-carplay/tools/build/jetson_nfs_guest.py.source",
+      "bytes": 2981,
+      "mode": "0o644",
+      "sha256": "d2baa75cfd1ebb62599f0de14dd8befef7fb8f65c82558e77d5bd8f0fa346d4e"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/integration/jetson-aos-secondary-enrollment.py",
+      "retainedPath": "evidence/sdv-carplay/tools/integration/jetson-aos-secondary-enrollment.py.source",
+      "bytes": 6700,
+      "mode": "0o644",
+      "sha256": "54ae36d5e872473e56c39d3e65077e5c30b3e6fe674a675b6732cf4e2018422e"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/jetson-nvme-camera/tools/build/jetson_nvme_prepare.py",
+      "retainedPath": "evidence/sdv-carplay/.local/worktrees/jetson-nvme-camera/tools/build/jetson_nvme_prepare.py.source",
+      "bytes": 15618,
+      "mode": "0o644",
+      "sha256": "19818832f7e368de3464df32a7bee682045ce6c31e5c0fd7379754b594a86f31"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/jetson-nvme-camera/tools/build/jetson_nvme_candidate.py",
+      "retainedPath": "evidence/sdv-carplay/.local/worktrees/jetson-nvme-camera/tools/build/jetson_nvme_candidate.py.source",
+      "bytes": 12083,
+      "mode": "0o644",
+      "sha256": "95f25625097f33030c5ccf03c310d956baa94b690776e7e5c163eb0891ff05bd"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/jetson-nvme-camera/tools/build/jetson_nvme_guest.py",
+      "retainedPath": "evidence/sdv-carplay/.local/worktrees/jetson-nvme-camera/tools/build/jetson_nvme_guest.py.source",
+      "bytes": 13225,
+      "mode": "0o644",
+      "sha256": "ed1ba1950208a70ec45e02f9a637e76f7b4ab91feeec5cb5f016b65700adecc2"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/jetson-nvme-camera/tools/build/jetson_nvme_baseline.py",
+      "retainedPath": "evidence/sdv-carplay/.local/worktrees/jetson-nvme-camera/tools/build/jetson_nvme_baseline.py.source",
+      "bytes": 9404,
+      "mode": "0o644",
+      "sha256": "6c729c284a9a0f23d18b940fa5d9824b33bdefb31a2f7e5669ce2773d814bfb9"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/jetson-nvme-camera/tools/build/jetson_nvme_media.py",
+      "retainedPath": "evidence/sdv-carplay/.local/worktrees/jetson-nvme-camera/tools/build/jetson_nvme_media.py.source",
+      "bytes": 14195,
+      "mode": "0o644",
+      "sha256": "22200383a490a186afa6b2db3a1296c104c889df93d5e3cfc6dd7ab610ab1a7b"
+    }
+  ],
+  "historicalCommands": [
+    {
+      "timestamp": "2026-11-21T04:38:48.309Z",
+      "callId": "call_778b01b8066346a0aecda072b7fbac1e",
+      "sourceThread": "01a1f972-bcad-7bd3-96ac-09b5e18382da",
+      "path": "historical-source/call_778b01b8066346a0aecda072b7fbac1e.js.source",
+      "bytes": 6959,
+      "sha256": "d02ac875404995ffdc4650a3a89c3698eff72a843215b2b439552aec0fe89f3a"
+    },
+    {
+      "timestamp": "2026-11-21T04:39:20.191Z",
+      "callId": "call_907f842256384722afe8229470388079",
+      "sourceThread": "01a1f972-bcad-7bd3-96ac-09b5e18382da",
+      "path": "historical-source/call_907f842256384722afe8229470388079.js.source",
+      "bytes": 2652,
+      "sha256": "1b2e72a26689a08152d1479fa0348e58273f74e3b926dd65209e5423da91854a"
+    },
+    {
+      "timestamp": "2026-11-21T04:40:38.202Z",
+      "callId": "call_32e1547a042a4f488559fd28839a7eb2",
+      "sourceThread": "01a1f972-bcad-7bd3-96ac-09b5e18382da",
+      "path": "historical-source/call_32e1547a042a4f488559fd28839a7eb2.js.source",
+      "bytes": 1688,
+      "sha256": "f6f0e8302b4a3b5d02b6e6f34684b02b7f94d7c59c5f6209e3a7095f5d7d6cc9"
+    },
+    {
+      "timestamp": "2026-11-21T04:40:53.262Z",
+      "callId": "call_d1a6052593d54a32bc52ff43202cb419",
+      "sourceThread": "01a1f972-bcad-7bd3-96ac-09b5e18382da",
+      "path": "historical-source/call_d1a6052593d54a32bc52ff43202cb419.js.source",
+      "bytes": 1754,
+      "sha256": "395efa1f7b059db455676278390c16277e236497aa5598ba270af63b2b104c11"
+    }
+  ]
+}

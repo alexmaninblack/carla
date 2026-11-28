@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "stage": "delivery",
+  "architecture": "aarch64",
+  "run_id": "20261121T001913Z-6f3d0e70",
+  "component": "jetson-aos-image"
+}

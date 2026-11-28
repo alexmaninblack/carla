@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "PASS_STATIC_DELIVERY_VALIDATION",
+  "source_run_id": "20261121T001342Z-7328f0ad",
+  "machine": "jetson-orin-nano-devkit-nvme",
+  "l4t": "36.5.2",
+  "jetpack": "6.2.3",
+  "source_archive": {
+    "bytes": 1130815594,
+    "sha256": "58106221c6bf347ecd537bdf4ba63111410df7e93e8f982dce3c33d31a158a20"
+  },
+  "hardware_boot": "NOT_RUN",
+  "checks": {
+    "aos_iam_app": "ARM64 ELF; shared libraries resolve",
+    "aos_sm_app": "ARM64 ELF; shared libraries resolve",
+    "trtexec": "ARM64 ELF; shared libraries resolve",
+    "file_labels": "Delivered Aos binaries and configuration have SELinux labels",
+    "secondary": "IAM/SM only; Main endpoints; no VM boot/rootfs handlers",
+    "identity": {
+      "machine_id": "EMPTY_FACTORY_ID",
+      "model": "aos-unit",
+      "version": "1.0"
+    },
+    "selinux": "Enforcing Aos policy; kernel-compatible policy format 33",
+    "network": "Wired DHCP without a static address; services enabled",
+    "development_access": "Public key installed; private key stays on the Mac",
+    "storage": "Persistent identity and encrypted work/state mount contracts",
+    "boot_arguments": "Tegra boot arguments include persistent storage and enforcing SELinux",
+    "kernel_release": "5.15.199-l4t-r36.5-1050.50+ge6b364044e43",
+    "gpu_module": "usr/lib/modules/5.15.199-l4t-r36.5-1050.50+ge6b364044e43/updates/nvgpu.ko",
+    "gpu_vermagic": "5.15.199-l4t-r36.5-1050.50+ge6b364044e43 SMP preempt mod_unload modversions aarch64",
+    "nvidia_release": "# R36 (release), REVISION: 5.2, GCID: 46426093, BOARD: generic, EABI: aarch64, DATE: Thu Jul 16 18:56:22 UTC 2026",
+    "identity_seed": "Root-owned private empty IAM and SoftHSM stores; no enrollment",
+    "gpt": "Verified APP, persistent Aos identity and encrypted storage partitions",
+    "kernel_features": "Verified cgroup devices, SELinux, NFSv3, quota, nftables and traffic shaping"
+  },
+  "raw_nvme_image": {
+    "bytes": 126720000000,
+    "sha256": "efa3a207b77f1230582442f2d2c01a6958fa654dbe1e036d0307591d42c18ee4"
+  }
+}

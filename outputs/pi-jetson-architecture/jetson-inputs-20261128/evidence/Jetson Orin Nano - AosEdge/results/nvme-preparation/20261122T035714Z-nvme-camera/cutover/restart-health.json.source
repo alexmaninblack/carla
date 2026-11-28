@@ -1,0 +1,49 @@
+{
+  "boot_id": "e6d0a174-b625-4757-a276-3d07c8b71d4d",
+  "machine_id": "4bbfbb0b4c2b443ead8e9089dd081e56",
+  "kernel": "5.15.199-l4t-r36.5-1050.50+ge6b364044e43",
+  "efi": {
+    "option": "0008",
+    "description": "UEFI KBG50ZNS256G KIOXIA Z2NPG4SLQMYK 1"
+  },
+  "root_selection": [
+    "root=/dev/nvme0n1p1"
+  ],
+  "mounts": {
+    "/": "/dev/nvme0n1p1 ext4",
+    "/var/aos": "/dev/nvme0n1p14 ext4",
+    "/var/lib/softhsm": "/dev/nvme0n1p14[/softhsm] ext4",
+    "/var/aos/workdirs": "/dev/mapper/aosvg-workdirs ext4",
+    "/var/aos/storages": "/dev/mapper/aosvg-storages ext4",
+    "/var/aos/states": "/dev/mapper/aosvg-states ext4"
+  },
+  "encrypted_backing_device": [
+    "nvme0n1p15"
+  ],
+  "nfs_mounts": [],
+  "selinux": "Enforcing",
+  "units": {
+    "aos-iam.service": "active",
+    "aos-sm.service": "active",
+    "aos-camera-access.service": "active"
+  },
+  "provisioned": true,
+  "vision": {
+    "Perception": {
+      "version": "0.2.5",
+      "inference": "TensorRT-10.3.0-FP32",
+      "pid": 1134
+    },
+    "Assessment": {
+      "version": "0.1.4",
+      "inference": null,
+      "pid": 1132
+    }
+  },
+  "firewall": [
+    "Result=success",
+    "ExecMainStartTimestampMonotonic=13957927",
+    "ExecMainStatus=0"
+  ],
+  "failed_units": []
+}

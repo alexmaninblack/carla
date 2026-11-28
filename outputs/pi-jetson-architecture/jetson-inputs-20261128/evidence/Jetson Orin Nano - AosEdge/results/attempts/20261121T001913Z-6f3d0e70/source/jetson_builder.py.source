@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Own the isolated Jetson ARM64 VM, build campaign and artifact lifecycle."""
+import argparse
+import ctypes
+from datetime import datetime, timezone
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import select
+import shlex
+import shutil
+import socket
+import subprocess
+import sys
+import time
+import uuid
+
+
+REPO = Path(__file__).resolve().parents[2]
+ROOT = Path('/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge')
+LOCK_FILE = REPO / 'platform/manifests/jetson-orin-nano-build.json'
+FIRMWARE = Path('/opt/homebrew/share/qemu/edk2-aarch64-code.fd')
+VOLUME_UUID = 'A9523BCA-821F-4A69-B71B-514D4EC85458'
+QMP = Path('/tmp') / ('sdv-jetson-builder-' + str(os.getuid()) + '.qmp')
+sys.path.insert(0, str(REPO / 'tools/lab'))
+from artifact_lifecycle import atomic
+from cleanup_sites import jetson
+
+
+def volume_uuid(path):
+    """Read the filesystem UUID without requiring Disk Arbitration services."""
+    class Attributes(ctypes.Structure):
+        _fields_ = [('count', ctypes.c_ushort), ('reserved', ctypes.c_ushort),
+                    ('common', ctypes.c_uint), ('volume', ctypes.c_uint),
+                    ('directory', ctypes.c_uint), ('file', ctypes.c_uint), ('fork', ctypes.c_uint)]
+    # Darwin sys/attr.h: ATTR_VOL_INFO | ATTR_VOL_UUID, bitmap count 5.
+    attributes = Attributes(5, 0, 0, 0x80040000, 0, 0, 0)
+    result = ctypes.create_string_buffer(128)
+    libc = ctypes.CDLL(None, use_errno=True)
+    libc.getattrlist.argtypes = [ctypes.c_char_p, ctypes.POINTER(Attributes),
+                                ctypes.c_void_p, ctypes.c_size_t, ctypes.c_ulong]
+    if libc.getattrlist(os.fsencode(path), ctypes.byref(attributes), result, len(result), 0):
+        number = ctypes.get_errno()
+        raise OSError(number, os.strerror(number))
+    return str(uuid.UUID(bytes=result.raw[4:20])).upper()
+
+
+def configuration():
+    value = json.loads(LOCK_FILE.read_text())
+    if value.get('schema') != 1 or value['builder']['architecture'] != 'aarch64':
+        raise RuntimeError('Unsupported Jetson build configuration')
+    for source in value['sources']:
+        if (not re.fullmatch(r'[a-z0-9-]+', source['name'])
+                or not re.fullmatch(r'[a-f0-9]{40}', source['revision'])
+                or not source['url'].startswith('https://')):
+            raise RuntimeError('Unpinned or unsafe source declaration')
+    return value
+
+
+def digest(path):
+    checksum = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for block in iter(lambda: stream.read(4 * 1024**2), b''):
+            checksum.update(block)
+    return checksum.hexdigest()
+
+
+def preflight():
+    mount = Path('/Volumes/SDV-Lab')
+    if not os.path.ismount(mount) or volume_uuid(mount) != VOLUME_UUID:
+        raise RuntimeError('External SDV-Lab SSD identity mismatch')
+    if ROOT.resolve() != ROOT or (ROOT.exists() and ROOT.is_symlink()):
+        raise RuntimeError('Jetson data path is not canonical')
+    if shutil.disk_usage(mount).free < 60 * 1024**3:
+        raise RuntimeError('Host SSD is below the 60 GiB reserve')
+    if os.uname().machine != 'arm64':
+        raise RuntimeError('Apple Silicon host required')
+
+
+def command(args, **kwargs):
+    print('$ ' + shlex.join(map(str, args)), flush=True)
+    return subprocess.run(list(map(str, args)), check=True, **kwargs)
+
+
+def qmp(commands, builder):
+    """Admit only the selected VM UUID before sending even a power request."""
+    with socket.socket(socket.AF_UNIX) as connection:
+        connection.settimeout(10)
+        connection.connect(str(QMP))
+        stream = connection.makefile('rwb', buffering=0)
+        json.loads(stream.readline())
+
+        def request(name):
+            stream.write((json.dumps({'execute': name}) + '\n').encode())
+            while True:
+                answer = json.loads(stream.readline())
+                if 'error' in answer:
+                    raise RuntimeError('QMP failed: ' + str(answer['error']))
+                if 'return' in answer:
+                    return answer['return']
+
+        request('qmp_capabilities')
+        if (request('query-name').get('name') != builder['name']
+                or request('query-uuid').get('UUID') != builder['uuid']):
+            raise RuntimeError('QMP belongs to a different VM')
+        return [request(name) for name in commands]
+
+
+def prepare(lock):
+    preflight()
+    vm = ROOT / 'builds/vm'
+    local = vm / 'local'
+    for path in (local, ROOT / 'inputs', ROOT / 'results/attempts', ROOT / 'builds'):
+        path.mkdir(mode=0o700, parents=True, exist_ok=True)
+    (ROOT / 'builds/build.lock').touch(exist_ok=True)
+    disk = local / 'ubuntu22-arm64.qcow2'
+    provenance = vm / 'provenance.json'
+    builder = lock['builder']
+    if disk.exists():
+        if not provenance.is_file():
+            raise RuntimeError('Existing VM disk has no provenance; preserve and inspect')
+        existing = json.loads(provenance.read_text())
+        if existing.get('builder') != builder or existing.get('firmware_sha256') != digest(FIRMWARE):
+            raise RuntimeError('VM identity or firmware changed; preserve the existing disk')
+        return vm
+    base = ROOT / 'inputs/ubuntu-22.04-server-cloudimg-arm64.img'
+    if not base.exists():
+        source = Path(builder['base_reference'])
+        if digest(source) != builder['base_sha256']:
+            raise RuntimeError('Pinned Ubuntu input does not match its receipt')
+        shutil.copyfile(source, base)
+    if digest(base) != builder['base_sha256']:
+        raise RuntimeError('Copied Ubuntu base identity mismatch')
+    base.chmod(0o444)
+    key = local / 'id_ed25519'
+    if not key.exists():
+        command(['ssh-keygen', '-q', '-t', 'ed25519', '-N', '', '-C', builder['name'], '-f', key])
+    key.chmod(0o600)
+    public = key.with_suffix('.pub').read_text().strip()
+    seed = local / 'seed'
+    seed.mkdir(mode=0o700, exist_ok=True)
+    (seed / 'meta-data').write_text('instance-id: ' + builder['uuid'] + '\nlocal-hostname: jetson-builder\n')
+    (seed / 'user-data').write_text('''#cloud-config
+users:
+  - name: builder
+    gecos: SDV Jetson ARM64 builder
+    groups: [adm, sudo]
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ''' + json.dumps(public) + '''
+ssh_pwauth: false
+disable_root: true
+growpart:
+  mode: auto
+  devices: ['/']
+resize_rootfs: true
+final_message: JETSON_BUILDER_CLOUD_INIT_COMPLETE
+''')
+    command(['hdiutil', 'makehybrid', '-quiet', '-iso', '-joliet', '-default-volume-name',
+             'cidata', '-o', local / 'seed.iso', seed])
+    command(['qemu-img', 'create', '-f', 'qcow2', '-F', 'qcow2', '-b', base,
+             '-o', 'preallocation=off', disk, str(builder['disk_gib']) + 'G'])
+    atomic(provenance, {'schema': 1, 'builder': builder, 'volume_uuid': VOLUME_UUID,
+                        'base_sha256': builder['base_sha256'], 'firmware_sha256': digest(FIRMWARE),
+                        'created_utc': datetime.now(timezone.utc).isoformat()})
+    return vm
+
+
+def ssh_args(builder, vm):
+    return ['ssh', '-p', str(builder['ssh_port']), '-i', str(vm / 'local/id_ed25519'),
+            '-o', 'IdentitiesOnly=yes', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes',
+            '-o', 'UserKnownHostsFile="' + str(vm / 'local/known_hosts') + '"',
+            '-o', 'ConnectTimeout=5', 'builder@127.0.0.1']
+
+
+def start(builder, vm, out):
+    if QMP.exists():
+        raise RuntimeError('QMP already exists; reconcile its VM owner before starting')
+    pressure = subprocess.check_output(['memory_pressure', '-Q'], text=True)
+    match = re.search(r'free percentage:\s*(\d+)%', pressure)
+    if not match or int(match[1]) < 20:
+        raise RuntimeError('Host memory pressure does not permit another VM')
+    with socket.socket() as check:
+        check.bind(('127.0.0.1', builder['ssh_port']))
+    local = vm / 'local'
+    serial = out / 'serial.log'
+    args = ['qemu-system-aarch64', '-name', builder['name'], '-uuid', builder['uuid'],
+            '-machine', 'virt-11.0', '-accel', 'hvf', '-cpu', 'host',
+            '-smp', str(builder['vcpus']), '-m', str(builder['memory_mib']),
+            '-bios', str(FIRMWARE),
+            '-drive', f'if=none,file={local / "ubuntu22-arm64.qcow2"},format=qcow2,id=rootdisk,discard=unmap',
+            '-device', 'virtio-blk-pci,drive=rootdisk',
+            '-drive', f'if=none,file={local / "seed.iso"},format=raw,readonly=on,id=seed',
+            '-device', 'virtio-blk-pci,drive=seed',
+            '-netdev', f'user,id=net0,hostfwd=tcp:127.0.0.1:{builder["ssh_port"]}-:22',
+            '-device', 'virtio-net-pci,netdev=net0,mac=52:54:00:17:00:29',
+            '-device', 'virtio-rng-pci', '-display', 'none', '-serial', 'file:' + str(serial),
+            '-qmp', f'unix:{QMP},server=on,wait=off']
+    log = (out / 'qemu.log').open('ab')
+    proc = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+    log.close()
+    atomic(vm / 'owner.json', {'pid': proc.pid, 'uuid': builder['uuid'], 'qmp': str(QMP)})
+    return proc
+
+
+def connect(builder, vm, out, proc):
+    known = vm / 'local/known_hosts'
+    deadline = time.monotonic() + 240
+    while time.monotonic() < deadline:
+        if proc.poll() is not None:
+            raise RuntimeError('QEMU exited; inspect qemu.log and serial.log')
+        serial = (out / 'serial.log').read_text(errors='replace') if (out / 'serial.log').exists() else ''
+        ready = 'JETSON_BUILDER_CLOUD_INIT_COMPLETE' in serial or known.is_file()
+        if ready:
+            if not known.exists():
+                scan = subprocess.run(['ssh-keyscan', '-T', '2', '-p', str(builder['ssh_port']),
+                                       '-t', 'ed25519', '127.0.0.1'], capture_output=True, text=True)
+                if scan.returncode == 0 and scan.stdout.strip():
+                    candidate = vm / 'local/known_hosts.candidate'
+                    candidate.write_text(scan.stdout)
+                    fingerprint = subprocess.check_output(['ssh-keygen', '-lf', str(candidate)], text=True).split()[1]
+                    if fingerprint not in serial:
+                        raise RuntimeError('SSH identity differs from the local VM console')
+                    candidate.replace(known)
+            if known.exists():
+                test = subprocess.run(ssh_args(builder, vm) + ['true'], capture_output=True)
+                if test.returncode == 0:
+                    qmp(['query-status'], builder)
+                    command(ssh_args(builder, vm) + ['cloud-init status --wait && test "$(uname -m)" = aarch64'])
+                    return
+        time.sleep(2)
+    raise RuntimeError('ARM64 VM did not reach authenticated SSH readiness')
+
+
+def transfer(builder, vm, out):
+    ssh = ssh_args(builder, vm)
+    command(ssh + ['mkdir -p /home/builder/jetson/control'])
+    files = [(out / 'build-lock.json', '/home/builder/jetson/control/build-lock.json'),
+             (out / 'source/jetson_guest.py', '/home/builder/jetson/control/jetson_guest.py'),
+             (out / 'source/jetson_delivery.py', '/home/builder/jetson/control/jetson_delivery.py')]
+    files += [(out / 'source' / name, '/home/builder/jetson/control/' + name)
+              for name in ('artifact_lifecycle.py', 'run_qualification.py')]
+    access = ROOT / 'inputs/target-access'
+    access.mkdir(mode=0o700, exist_ok=True)
+    key = access / 'id_ed25519'
+    if not key.exists():
+        command(['ssh-keygen', '-q', '-t', 'ed25519', '-N', '', '-C',
+                 'jetson-lab-development-access', '-f', key])
+    key.chmod(0o600)
+    target_keys = '/home/builder/jetson/meta-aos-jetson/recipes-core/jetson-node/files/authorized_keys'
+    command(ssh + ['mkdir -p ' + shlex.quote(str(Path(target_keys).parent))])
+    files.append((key.with_suffix('.pub'), target_keys))
+    for source, target in files:
+        with source.open('rb') as stream:
+            command(ssh + ['cat > ' + shlex.quote(target)], stdin=stream)
+    layer = out / 'source/meta-aos-jetson'
+    for source in sorted(layer.rglob('*')):
+        if not source.is_file():
+            continue
+        target = Path('/home/builder/jetson/meta-aos-jetson') / source.relative_to(layer)
+        command(ssh + ['mkdir -p ' + shlex.quote(str(target.parent))])
+        with source.open('rb') as stream:
+            command(ssh + ['cat > ' + shlex.quote(str(target))], stdin=stream)
+
+
+def export(builder, vm, out, run_id):
+    remote_root = Path('/home/builder/jetson/attempts') / run_id
+    value = subprocess.check_output(ssh_args(builder, vm) + [
+        'cat ' + str(remote_root / 'artifacts.json')], text=True)
+    manifest = json.loads(value)
+    outputs = out / 'outputs'
+    outputs.mkdir()
+    for item in manifest['files']:
+        source = Path(item['path'])
+        if (source.parent != remote_root / 'outputs'
+                or not re.fullmatch(r'[A-Za-z0-9_.+-]+', source.name)
+                or item['bytes'] <= 0 or not re.fullmatch(r'[a-f0-9]{64}', item['sha256'])):
+            raise RuntimeError('Guest artifact escaped its declared output owner')
+        target = outputs / source.name
+        args = ssh_args(builder, vm)
+        scp = ['scp', '-P', str(builder['ssh_port']), '-i', str(vm / 'local/id_ed25519'),
+               '-o', 'IdentitiesOnly=yes', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes',
+               '-o', 'UserKnownHostsFile="' + str(vm / 'local/known_hosts') + '"']
+        command(scp + [args[-1] + ':' + str(source), str(target)])
+        if target.stat().st_size != item['bytes'] or digest(target) != item['sha256']:
+            raise RuntimeError('Exported artifact differs from its guest seal')
+    atomic(out / 'artifacts.json', manifest)
+
+
+def stop(builder, vm, proc):
+    if proc.poll() is None:
+        qmp(['system_powerdown'], builder)
+        try:
+            proc.wait(timeout=90)
+        except subprocess.TimeoutExpired as error:
+            raise RuntimeError('Owned VM did not power down; preserved without forced termination') from error
+    if QMP.exists():
+        # The child has exited; this socket was created exclusively by this run.
+        QMP.unlink()
+    with socket.socket() as check:
+        check.settimeout(1)
+        if check.connect_ex(('127.0.0.1', builder['ssh_port'])) == 0:
+            raise RuntimeError('SSH listener remains after the owned VM exited')
+    (vm / 'owner.json').unlink(missing_ok=True)
+
+
+def campaign(lock, stage, source_run_id=None):
+    if stage == 'delivery' and not re.fullmatch(r'[0-9]{8}T[0-9]{6}Z-[a-f0-9]{8}', source_run_id or ''):
+        raise ValueError('Delivery requires an exact successful Aos source attempt')
+    vm = prepare(lock)
+    with (ROOT / 'builds/build.lock').open('r') as lease:
+        fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8]
+        out = ROOT / 'results/attempts' / run_id
+        out.mkdir(mode=0o700)
+        record = {'schema': 1, 'component': {'bootstrap': 'jetson-bootstrap', 'base': 'jetson-base-image',
+                                           'aos': 'jetson-aos-image', 'delivery': 'jetson-aos-image'}[stage],
+                  'status': 'RUNNING', 'stage': stage, 'run_id': run_id,
+                  'lock_sha256': digest(LOCK_FILE), 'started_utc': datetime.now(timezone.utc).isoformat()}
+        atomic(out / 'result.json', record)
+        raw_lock = LOCK_FILE.read_bytes()
+        if json.loads(raw_lock) != lock:
+            raise RuntimeError('Build lock changed while preparing the campaign')
+        (out / 'build-lock.json').write_bytes(raw_lock)
+        snapshot = out / 'source'
+        snapshot.mkdir()
+        shutil.copyfile(Path(__file__), snapshot / 'jetson_builder.py')
+        shutil.copyfile(Path(__file__).with_name('jetson_guest.py'), snapshot / 'jetson_guest.py')
+        shutil.copyfile(Path(__file__).with_name('jetson_delivery.py'), snapshot / 'jetson_delivery.py')
+        for name in ('artifact_lifecycle.py', 'run_qualification.py', 'cleanup_sites.py'):
+            shutil.copyfile(REPO / 'tools/lab' / name, snapshot / name)
+        shutil.copytree(REPO / 'platform/jetson/meta-aos-jetson', snapshot / 'meta-aos-jetson')
+        atomic(ROOT / 'builds/latest.json', {'attempt': str(out), **record})
+        proc = None
+        awake = None
+        began = time.monotonic()
+        try:
+            proc = start(lock['builder'], vm, out)
+            awake = subprocess.Popen(['/usr/bin/caffeinate', '-i', '-w', str(proc.pid)])
+            connect(lock['builder'], vm, out, proc)
+            transfer(lock['builder'], vm, out)
+            remote = 'python3 -u /home/builder/jetson/control/jetson_guest.py '
+            remote += shlex.join([stage, '--run-id', run_id])
+            if source_run_id is not None:
+                remote += ' ' + shlex.join(['--source-run-id', source_run_id])
+            with (out / 'commands.log').open('wb') as log:
+                child = subprocess.Popen(ssh_args(lock['builder'], vm) + [remote],
+                                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                heartbeat = time.monotonic()
+                while True:
+                    if select.select([child.stdout], [], [], 1)[0]:
+                        block = os.read(child.stdout.fileno(), 65536)
+                        if not block:
+                            break
+                        log.write(block)
+                        log.flush()
+                        sys.stdout.buffer.write(block)
+                        sys.stdout.buffer.flush()
+                    if time.monotonic() - heartbeat > 20:
+                        print('Jetson campaign running; evidence: ' + str(out), flush=True)
+                        if shutil.disk_usage(ROOT).free < 60 * 1024**3:
+                            raise RuntimeError('Host disk reserve reached; preserve and reconcile the guest worker')
+                        heartbeat = time.monotonic()
+                if child.wait() != 0:
+                    raise RuntimeError('Guest stage failed; inspect the retained commands.log')
+            receipt = subprocess.check_output(ssh_args(lock['builder'], vm) + [
+                'cat /home/builder/jetson/attempts/' + run_id + '/result.json'], text=True)
+            atomic(out / 'guest-result.json', json.loads(receipt))
+            if json.loads(receipt).get('status') != 'PASS':
+                raise RuntimeError('Guest did not seal a successful result')
+            if stage in ('base', 'aos', 'delivery'):
+                export(lock['builder'], vm, out, run_id)
+            record['status'] = 'PASS'
+        except BaseException as error:
+            record.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+            raise
+        finally:
+            try:
+                if proc is not None:
+                    stop(lock['builder'], vm, proc)
+                if awake is not None:
+                    awake.wait(timeout=5)
+                record['owned_vm_stopped'] = True
+            except BaseException as error:
+                record.update(status='FAILED', shutdown_error=str(error))
+                raise
+            finally:
+                record['elapsed_seconds'] = round(time.monotonic() - began, 3)
+                atomic(out / 'result.json', record)
+                atomic(ROOT / 'builds/latest.json', {'attempt': str(out), **record})
+                print(json.dumps({'attempt': str(out), **record}), flush=True)
+    return jetson(ROOT / 'results/artifact-catalog', ROOT)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('prepare', 'campaign', 'status', 'cleanup'))
+    parser.add_argument('--stage', choices=('bootstrap', 'base', 'aos', 'delivery'), default='bootstrap')
+    parser.add_argument('--source-run-id', help='Exact sealed Aos source attempt for the delivery stage')
+    parser.add_argument('--dry-run', action='store_true')
+    args = parser.parse_args()
+    lock = configuration()
+    preflight()
+    if args.action == 'prepare':
+        print(prepare(lock))
+    elif args.action == 'campaign':
+        print(json.dumps(campaign(lock, args.stage, args.source_run_id)))
+    elif args.action == 'cleanup':
+        print(json.dumps(jetson(ROOT / 'results/artifact-catalog', ROOT, dry_run=args.dry_run)))
+    else:
+        latest = ROOT / 'builds/latest.json'
+        state = json.loads(latest.read_text()) if latest.exists() else {'status': 'NOT_PREPARED'}
+        state['vm'] = qmp(['query-status'], lock['builder']) if QMP.exists() else 'STOPPED'
+        print(json.dumps(state, indent=2))
+
+
+if __name__ == '__main__':
+    main()

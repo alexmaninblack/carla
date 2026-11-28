@@ -1,0 +1,116 @@
+{
+  "autodrive": {
+    "sha256": "196a82289ba7d96f574cc4dfa8815dadb9f104397c7c2bec7c98333e5ee8762d",
+    "inputs": [
+      {
+        "name": "image_prev",
+        "shape": [
+          "batch_size",
+          3,
+          512,
+          1024
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "image_curr",
+        "shape": [
+          "batch_size",
+          3,
+          512,
+          1024
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "distance",
+        "shape": [
+          "batch_size",
+          1
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "curvature",
+        "shape": [
+          "batch_size",
+          1
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "flag_logit",
+        "shape": [
+          "batch_size",
+          1
+        ],
+        "type": "tensor(float)"
+      }
+    ]
+  },
+  "autosteer": {
+    "sha256": "770d26f431467bbcc7fe3e794411cac36d8dfbd1658e4eb4a37d48342db7cbf6",
+    "inputs": [
+      {
+        "name": "input",
+        "shape": [
+          "batch_size",
+          3,
+          512,
+          1024
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "lane_value",
+        "shape": [
+          "batch_size",
+          1,
+          64,
+          1
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "height",
+        "shape": [
+          "batch_size",
+          1,
+          64,
+          1
+        ],
+        "type": "tensor(float)"
+      }
+    ]
+  },
+  "autospeed": {
+    "sha256": "adff7dd9fa9c2d306d9228a87edcf2ae256edbdc9e4b9541fd471880aa5c1451",
+    "inputs": [
+      {
+        "name": "input",
+        "shape": [
+          "batch_size",
+          3,
+          512,
+          1024
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output",
+        "shape": [
+          "batch_size",
+          8,
+          10752
+        ],
+        "type": "tensor(float)"
+      }
+    ]
+  }
+}

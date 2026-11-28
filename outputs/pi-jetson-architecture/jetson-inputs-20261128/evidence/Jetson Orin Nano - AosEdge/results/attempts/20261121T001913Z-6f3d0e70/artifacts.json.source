@@ -1,0 +1,75 @@
+{
+  "image": "jetson-aoscore-nvme-delivery",
+  "files": [
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/README.txt",
+      "bytes": 3735,
+      "sha256": "182c550be48b4800898b503d182b29608cbf96224597e1d39f2b221b22f9edd9"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/aos_iam_app-libraries.txt",
+      "bytes": 8529,
+      "sha256": "baf94670bcc3eb2d64ef086062696d9281447eafc5391cc38849acba977c377a"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/aos_sm_app-libraries.txt",
+      "bytes": 9673,
+      "sha256": "420d4851515430c088e797d78544ba3ed376b8a46f046751110b94a641ec79bc"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121001413.manifest",
+      "bytes": 137079,
+      "sha256": "6cef602d9f03b7bed259f778be2301bda59932391bda18de9ada20aaba8b51b3"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121001413.spdx.tar.zst",
+      "bytes": 2636046,
+      "sha256": "b5d2828182fd0c9622ec8dd836507f3573c5847b4439c1eca7a97a1ba1c94c9a"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121001413.tegraflash.tar.gz",
+      "bytes": 1130815594,
+      "sha256": "58106221c6bf347ecd537bdf4ba63111410df7e93e8f982dce3c33d31a158a20"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121001413.testdata.json",
+      "bytes": 454406,
+      "sha256": "2b105308f9a6bb70b6126324c4cb4941a58e760b713d46648fc57dfdb8bb900f"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/jetson-kernel.config",
+      "bytes": 263058,
+      "sha256": "6c349b704085b94c8a27a92e554688d30cc68fff8ef180491c8c834164c04c2e"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/jetson-linux-Image",
+      "bytes": 42719744,
+      "sha256": "c0e234e26dc8e1b2512df233620a0a5cb077a926ef9734cbcba008027f43d3ef"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/jetson-orin-nano-aoscore-nvme.img.zst",
+      "bytes": 898901256,
+      "sha256": "33d90aea8673f7822a8ccff7ceb28d73229cc6543c693ceeb0f807f9d6a0e450"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/jetson-validation.json",
+      "bytes": 2041,
+      "sha256": "f6064dfe0be624b4bf15ba67b0fb986d6ff4f17e90c08993b099301eb4b21dbe"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/partition-table.json",
+      "bytes": 5868,
+      "sha256": "b052867f0329215f15e456ea63a5f68b068592cfe41189fa4ee65f9a979d1b23"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/trtexec-libraries.txt",
+      "bytes": 305,
+      "sha256": "42a8427871f28e57d7dcc0b050ebe0eef6be33a952dd6e7e1c0ab2b21ca75959"
+    },
+    {
+      "path": "/home/builder/jetson/attempts/20261121T001913Z-6f3d0e70/outputs/SHA256SUMS",
+      "bytes": 1390,
+      "sha256": "60603cdefd07221f8d2314152cb007be3b98cd1855db23d7ba3a0dbc030945db"
+    }
+  ]
+}

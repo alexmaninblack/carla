@@ -1,0 +1,3957 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-11-28T08:26:11.094809+00:00",
+  "objects": [
+    {
+      "name": "jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.spdx.tar.zst",
+      "kind": "file",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/06/06c710f0ba226ecf93e977e02d7397dfc26503d3f3bceaae1d447a7cd98d1864.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.spdx.tar.zst",
+        "bytes": 2637727,
+        "sha256": "06c710f0ba226ecf93e977e02d7397dfc26503d3f3bceaae1d447a7cd98d1864"
+      },
+      "members": [
+        {
+          "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.spdx.tar.zst",
+          "sha256": "06c710f0ba226ecf93e977e02d7397dfc26503d3f3bceaae1d447a7cd98d1864",
+          "bytes": 2637727
+        }
+      ],
+      "source": null,
+      "head": null,
+      "tree": null
+    },
+    {
+      "name": "jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.manifest",
+      "kind": "file",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/39/39fce3666271a1e531bce02fcdf5b2b914c327b8d55e4ba9b362e5c73639317d.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.manifest",
+        "bytes": 137182,
+        "sha256": "39fce3666271a1e531bce02fcdf5b2b914c327b8d55e4ba9b362e5c73639317d"
+      },
+      "members": [
+        {
+          "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.manifest",
+          "sha256": "39fce3666271a1e531bce02fcdf5b2b914c327b8d55e4ba9b362e5c73639317d",
+          "bytes": 137182
+        }
+      ],
+      "source": null,
+      "head": null,
+      "tree": null
+    },
+    {
+      "name": "jetson-kernel.config",
+      "kind": "file",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/6c/6c349b704085b94c8a27a92e554688d30cc68fff8ef180491c8c834164c04c2e.jetson-kernel.config",
+        "bytes": 263058,
+        "sha256": "6c349b704085b94c8a27a92e554688d30cc68fff8ef180491c8c834164c04c2e"
+      },
+      "members": [
+        {
+          "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-kernel.config",
+          "sha256": "6c349b704085b94c8a27a92e554688d30cc68fff8ef180491c8c834164c04c2e",
+          "bytes": 263058
+        }
+      ],
+      "source": null,
+      "head": null,
+      "tree": null
+    },
+    {
+      "name": "jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.testdata.json",
+      "kind": "file",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/dc/dcbf82337efe1564614e3e20819101a67323561693c322cc1e0af13032906de0.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.testdata.json",
+        "bytes": 454546,
+        "sha256": "dcbf82337efe1564614e3e20819101a67323561693c322cc1e0af13032906de0"
+      },
+      "members": [
+        {
+          "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.testdata.json",
+          "sha256": "dcbf82337efe1564614e3e20819101a67323561693c322cc1e0af13032906de0",
+          "bytes": 454546
+        }
+      ],
+      "source": null,
+      "head": null,
+      "tree": null
+    },
+    {
+      "name": "jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.tegraflash.tar.gz",
+      "kind": "file",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/3e/3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.tegraflash.tar.gz",
+        "bytes": 1131002240,
+        "sha256": "3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6"
+      },
+      "members": [
+        {
+          "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.tegraflash.tar.gz",
+          "sha256": "3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6",
+          "bytes": 1131002240
+        }
+      ],
+      "source": null,
+      "head": null,
+      "tree": null
+    },
+    {
+      "name": "jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.ext4",
+      "kind": "file",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/82/821a7f3fc97fabec84963f725094bb356632398a3c033f2fb5f5f942c68dc0a2.jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.ext4",
+        "bytes": 2590867456,
+        "sha256": "821a7f3fc97fabec84963f725094bb356632398a3c033f2fb5f5f942c68dc0a2"
+      },
+      "members": [
+        {
+          "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.ext4",
+          "sha256": "821a7f3fc97fabec84963f725094bb356632398a3c033f2fb5f5f942c68dc0a2",
+          "bytes": 2590867456
+        }
+      ],
+      "source": null,
+      "head": null,
+      "tree": null
+    },
+    {
+      "name": "fetch-files",
+      "kind": "archive",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/a9/a97661fb6b762ccb95ce85da4d01264119ac612c8ea38e30c4e61d992b6ba7ca.fetch-inputs.tar",
+        "bytes": 5844162560,
+        "sha256": "a97661fb6b762ccb95ce85da4d01264119ac612c8ea38e30c4e61d992b6ba7ca"
+      },
+      "members": [
+        {
+          "path": "Cython-3.0.8.tar.gz",
+          "sha256": "8333423d8fd5765e7cceea3a9985dd1e0a5dfeb2734629e1a2ed2d6233d39de6",
+          "bytes": 2744096,
+          "mode": "0o644"
+        },
+        {
+          "path": "IPy-1.01.tar.gz",
+          "sha256": "edeca741dea2d54aca568fa23740288c3fe86c0f3ea700344571e9ef14a7cc1a",
+          "bytes": 33641,
+          "mode": "0o644"
+        },
+        {
+          "path": "Jetson-public_sources-36.5.2.tbz2",
+          "sha256": "4347a718e828edebee0d776d2110870d02a1d5766665d06c0abd3f325b1801d5",
+          "bytes": 232402561,
+          "mode": "0o644"
+        },
+        {
+          "path": "Jetson_Linux_R36.5.2_aarch64.tbz2",
+          "sha256": "752326264c5e16826d3044a78e59ae06109467d37705143b94e664c91a471f47",
+          "bytes": 749742254,
+          "mode": "0o644"
+        },
+        {
+          "path": "Linux-PAM-1.5.3.tar.xz",
+          "sha256": "7ac4b50feee004a9fa88f1dfd2d2fa738a82896763050cd773b3c54b0a818283",
+          "bytes": 1020076,
+          "mode": "0o644"
+        },
+        {
+          "path": "MarkupSafe-2.1.5.tar.gz",
+          "sha256": "d283d37a890ba4c1ae73ffadf8046435c76e7bc2247bbb63c00bd1a709c6544b",
+          "bytes": 19384,
+          "mode": "0o644"
+        },
+        {
+          "path": "PyYAML-6.0.1.tar.gz",
+          "sha256": "bfdf460b1736c775f2ba9f6a92bca30bc2095067b8a9d77876d1fad6cc3b4a43",
+          "bytes": 125201,
+          "mode": "0o644"
+        },
+        {
+          "path": "Python-3.12.16.tar.xz",
+          "sha256": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+          "bytes": 20839652,
+          "mode": "0o644"
+        },
+        {
+          "path": "acl-2.3.2.tar.gz",
+          "sha256": "5f2bdbad629707aa7d85c623f994aa8a1d2dec55a73de5205bac0bf6058a2f7c",
+          "bytes": 555754,
+          "mode": "0o644"
+        },
+        {
+          "path": "adler-1.0.2.crate",
+          "sha256": "f26201604c87b1e01bd3d98f8d5d9a8fcbb815e8cedb41ffccbeb4bf593a35fe",
+          "bytes": 12778,
+          "mode": "0o644"
+        },
+        {
+          "path": "adwaita-icon-theme-45.0.tar.xz",
+          "sha256": "2442bfb06f4e6cc95bf6e2682fdff98fa5eddc688751b9d6215c623cb4e42ff1",
+          "bytes": 4296512,
+          "mode": "0o644"
+        },
+        {
+          "path": "aho-corasick-1.1.2.crate",
+          "sha256": "b2969dcb958b36655471fc61f7e416fa76033bdd4bfed0678d8fee1e2d07a1f0",
+          "bytes": 183136,
+          "mode": "0o644"
+        },
+        {
+          "path": "android-tzdata-0.1.1.crate",
+          "sha256": "e999941b234f3131b00bc13c22d06e8c5ff726d1b6318ac7eb276997bbb4fef0",
+          "bytes": 7674,
+          "mode": "0o644"
+        },
+        {
+          "path": "android_system_properties-0.1.5.crate",
+          "sha256": "819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311",
+          "bytes": 5243,
+          "mode": "0o644"
+        },
+        {
+          "path": "anes-0.1.6.crate",
+          "sha256": "4b46cbb362ab8752921c97e041f5e366ee6297bd428a31275b9fcf1e380f7299",
+          "bytes": 23857,
+          "mode": "0o644"
+        },
+        {
+          "path": "anstream-0.6.5.crate",
+          "sha256": "d664a92ecae85fd0a7392615844904654d1d5f5514837f471ddef4a057aba1b6",
+          "bytes": 30004,
+          "mode": "0o644"
+        },
+        {
+          "path": "anstyle-1.0.4.crate",
+          "sha256": "7079075b41f533b8c61d2a4d073c4676e1f8b249ff94a393b0595db304e0dd87",
+          "bytes": 13998,
+          "mode": "0o644"
+        },
+        {
+          "path": "anstyle-parse-0.2.3.crate",
+          "sha256": "c75ac65da39e5fe5ab759307499ddad880d724eed2f6ce5b5e8a26f4f387928c",
+          "bytes": 24699,
+          "mode": "0o644"
+        },
+        {
+          "path": "anstyle-query-1.0.2.crate",
+          "sha256": "e28923312444cdd728e4738b3f9c9cac739500909bb3d3c94b43551b16517648",
+          "bytes": 8739,
+          "mode": "0o644"
+        },
+        {
+          "path": "anstyle-wincon-3.0.2.crate",
+          "sha256": "1cd54b81ec8d6180e24654d0b371ad22fc3dd083b6ff8ba325b72e00c87660a7",
+          "bytes": 11272,
+          "mode": "0o644"
+        },
+        {
+          "path": "anyhow-1.0.75.crate",
+          "sha256": "a4668cab20f66d8d020e1fbc0ebe47217433c1b6c8f2040faf858554e394ace6",
+          "bytes": 43901,
+          "mode": "0o644"
+        },
+        {
+          "path": "approx-0.5.1.crate",
+          "sha256": "cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6",
+          "bytes": 15100,
+          "mode": "0o644"
+        },
+        {
+          "path": "asn1-0.15.5.crate",
+          "sha256": "ae3ecbce89a22627b5e8e6e11d69715617138290289e385cde773b1fe50befdb",
+          "bytes": 34375,
+          "mode": "0o644"
+        },
+        {
+          "path": "asn1_derive-0.15.5.crate",
+          "sha256": "861af988fac460ac69a09f41e6217a8fb9178797b76fcc9478444be6a59be19c",
+          "bytes": 6095,
+          "mode": "0o644"
+        },
+        {
+          "path": "assert_cmd-2.0.12.crate",
+          "sha256": "88903cb14723e4d4003335bb7f8a14f27691649105346a0f0957466c096adfe6",
+          "bytes": 25347,
+          "mode": "0o644"
+        },
+        {
+          "path": "at-spi2-core-2.50.1.tar.xz",
+          "sha256": "5727b5c0687ac57ba8040e79bd6731b714a36b8fcf32190f236b8fb3698789e7",
+          "bytes": 567836,
+          "mode": "0o644"
+        },
+        {
+          "path": "atomicwrites-1.4.1.tar.gz",
+          "sha256": "81b2c9071a49367a7f770170e5eec8cb66567cfbbc8c73d20ce5ca4a8d71cf11",
+          "bytes": 14227,
+          "mode": "0o644"
+        },
+        {
+          "path": "attr-2.5.1.tar.gz",
+          "sha256": "bae1c6949b258a0d68001367ce0c741cebdacdd3b62965d17e5eb23cd78adaf8",
+          "bytes": 465714,
+          "mode": "0o644"
+        },
+        {
+          "path": "attrs-23.2.0.tar.gz",
+          "sha256": "935dc3b529c262f6cf76e50877d35a4bd3c1de194fd41f47a2b7ae8f19971f30",
+          "bytes": 780820,
+          "mode": "0o644"
+        },
+        {
+          "path": "autocfg-1.1.0.crate",
+          "sha256": "d468802bab17cbc0cc575e9b053f41e72aa36bfa6b7f55e3529ffa43161b97fa",
+          "bytes": 13272,
+          "mode": "0o644"
+        },
+        {
+          "path": "autoconf-2.72e.tar.gz",
+          "sha256": "f3478d3b597d51f5d61596fb2f6f6aba49cdd974b4b05ff0bac57f56b5cfdb39",
+          "bytes": 2139828,
+          "mode": "0o644"
+        },
+        {
+          "path": "autoconf-archive-2023.02.20.tar.xz",
+          "sha256": "71d4048479ae28f1f5794619c3d72df9c01df49b1c628ef85fde37596dc31a33",
+          "bytes": 678184,
+          "mode": "0o644"
+        },
+        {
+          "path": "automake-1.16.5.tar.gz",
+          "sha256": "07bd24ad08a64bc17250ce09ec56e921d6343903943e99ccf63bbf0705e34605",
+          "bytes": 2389045,
+          "mode": "0o644"
+        },
+        {
+          "path": "base-passwd_3.6.8.tar.xz",
+          "sha256": "fab3d0e6e8b641e116bda9bd5f7a7ed24482384c1513f6a369b506327fbc8dde",
+          "bytes": 61840,
+          "mode": "0o644"
+        },
+        {
+          "path": "base64-0.21.7.crate",
+          "sha256": "9d297deb1925b89f2ccc13d7635fa0714f12c87adce1c75356b39ca9b7178567",
+          "bytes": 82576,
+          "mode": "0o644"
+        },
+        {
+          "path": "bash-5.2.21.tar.gz",
+          "sha256": "c8e31bdc59b69aaffc5b36509905ba3e5cbb12747091d27b4b977f078560d5b8",
+          "bytes": 10952391,
+          "mode": "0o644"
+        },
+        {
+          "path": "bash-completion-2.12.0.tar.xz",
+          "sha256": "3eb05b1783c339ef59ed576afb0f678fa4ef49a6de8a696397df3148f8345af9",
+          "bytes": 417272,
+          "mode": "0o644"
+        },
+        {
+          "path": "bc-1.07.1.tar.gz",
+          "sha256": "62adfca89b0a1c0164c2cdca59ca210c1d44c3ffc46daf9931cf4942664cb02a",
+          "bytes": 419850,
+          "mode": "0o644"
+        },
+        {
+          "path": "bison-3.8.2.tar.xz",
+          "sha256": "9bba0214ccf7f1079c5d59210045227bcf619519840ebfa80cd3849cff5a5bf2",
+          "bytes": 2817324,
+          "mode": "0o644"
+        },
+        {
+          "path": "bit-set-0.5.3.crate",
+          "sha256": "0700ddab506f33b20a03b13996eccd309a48e5ff77d0d95926aa0210fb4e95f1",
+          "bytes": 14470,
+          "mode": "0o644"
+        },
+        {
+          "path": "bit-vec-0.6.3.crate",
+          "sha256": "349f9b6a179ed607305526ca489b34ad0a41aed5f7980fa90eb03160b69598fb",
+          "bytes": 19927,
+          "mode": "0o644"
+        },
+        {
+          "path": "bitflags-1.3.2.crate",
+          "sha256": "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a",
+          "bytes": 23021,
+          "mode": "0o644"
+        },
+        {
+          "path": "bitflags-2.4.1.crate",
+          "sha256": "327762f6e5a765692301e5bb513e0d9fef63be86bbc14528052b1cd3e6f03e07",
+          "bytes": 37043,
+          "mode": "0o644"
+        },
+        {
+          "path": "bitflags-2.4.2.crate",
+          "sha256": "ed570934406eb16438a4e976b1b4500774099c13b8cb96eec99f620f05090ddf",
+          "bytes": 42602,
+          "mode": "0o644"
+        },
+        {
+          "path": "block-0.1.6.crate",
+          "sha256": "0d8c1fef690941d3e7788d328517591fecc684c084084702d6ff1641e993699a",
+          "bytes": 4077,
+          "mode": "0o644"
+        },
+        {
+          "path": "bstr-1.8.0.crate",
+          "sha256": "542f33a8835a0884b006a0c3df3dadd99c0c3f296ed26c2fdc8028e01ad6230c",
+          "bytes": 380176,
+          "mode": "0o644"
+        },
+        {
+          "path": "build-1.1.1.tar.gz",
+          "sha256": "8eea65bb45b1aac2e734ba2cc8dad3a6d97d97901a395bd0ed3e7b46953d2a31",
+          "bytes": 44711,
+          "mode": "0o644"
+        },
+        {
+          "path": "bumpalo-3.14.0.crate",
+          "sha256": "7f30e7476521f6f8af1a1c4c0b8cc94f0bee37d91763d0ca2665f299b6cd8aec",
+          "bytes": 82400,
+          "mode": "0o644"
+        },
+        {
+          "path": "busybox-1.36.1.tar.bz2",
+          "sha256": "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314",
+          "bytes": 2525473,
+          "mode": "0o644"
+        },
+        {
+          "path": "bytemuck-1.14.0.crate",
+          "sha256": "374d28ec25809ee0e23827c2ab573d729e293f281dfe393500e7ad618baa61c6",
+          "bytes": 44933,
+          "mode": "0o644"
+        },
+        {
+          "path": "byteorder-1.5.0.crate",
+          "sha256": "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b",
+          "bytes": 23288,
+          "mode": "0o644"
+        },
+        {
+          "path": "bzip2-1.0.8.tar.gz",
+          "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+          "bytes": 810029,
+          "mode": "0o644"
+        },
+        {
+          "path": "c-ares-1.27.0.tar.gz",
+          "sha256": "0a72be66959955c43e2af2fbd03418e82a2bd5464604ec9a62147e37aceb420b",
+          "bytes": 1301440,
+          "mode": "0o644"
+        },
+        {
+          "path": "ca-certificates_20260816.tar.xz",
+          "sha256": "d939bcdd0cb058712cf4175bac76997676eb8b68fe9473765e1b40fb3d5b186a",
+          "bytes": 271796,
+          "mode": "0o644"
+        },
+        {
+          "path": "cairo-1.18.0.tar.xz",
+          "sha256": "243a0736b978a33dee29f9cca7521733b78a65b5418206fef7bd1c3d4cf10b64",
+          "bytes": 33761148,
+          "mode": "0o644"
+        },
+        {
+          "path": "cairo-rs-0.18.3.crate",
+          "sha256": "f33613627f0dea6a731b0605101fad59ba4f193a52c96c4687728d822605a8a1",
+          "bytes": 54190,
+          "mode": "0o644"
+        },
+        {
+          "path": "cairo-sys-rs-0.18.2.crate",
+          "sha256": "685c9fa8e590b8b3d678873528d83411db17242a73fccaed827770ea0fedda51",
+          "bytes": 11855,
+          "mode": "0o644"
+        },
+        {
+          "path": "cantarell-fonts-0.303.1.tar.xz",
+          "sha256": "f9463a0659c63e57e381fdd753cf1929225395c5b49135989424761830530411",
+          "bytes": 338316,
+          "mode": "0o644"
+        },
+        {
+          "path": "cargo-1.74.0-aarch64-unknown-linux-gnu.tar.xz",
+          "sha256": "a18dc9132cf76ccba90bcbb53b56a4d37ebfb34845f61e79f7b5d4710a269647",
+          "bytes": 8240316,
+          "mode": "0o644"
+        },
+        {
+          "path": "cast-0.3.0.crate",
+          "sha256": "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5",
+          "bytes": 11452,
+          "mode": "0o644"
+        },
+        {
+          "path": "cc-1.0.83.crate",
+          "sha256": "f1174fb0b6ec23863f8b971027804a42614e347eafb0a95bf0b12cdae21fc4d0",
+          "bytes": 68343,
+          "mode": "0o644"
+        },
+        {
+          "path": "ccid-1.5.5.tar.bz2",
+          "sha256": "194708f75fe369d45dd7c15e8b3e8a7db8b49cfc5557574ca2a2e76ef12ca0ca",
+          "bytes": 708374,
+          "mode": "0o644"
+        },
+        {
+          "path": "cffi-1.16.0.tar.gz",
+          "sha256": "bcb3ef43e58665bbda2fb198698fcae6776483e0c4a631aa5647806c25e02cc0",
+          "bytes": 512873,
+          "mode": "0o644"
+        },
+        {
+          "path": "cfg-expr-0.15.5.crate",
+          "sha256": "03915af431787e6ffdcc74c645077518c6b6e01f80b761e0fbbfa288536311b3",
+          "bytes": 41639,
+          "mode": "0o644"
+        },
+        {
+          "path": "cfg-if-1.0.0.crate",
+          "sha256": "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd",
+          "bytes": 7934,
+          "mode": "0o644"
+        },
+        {
+          "path": "check-0.15.2.tar.gz",
+          "sha256": "a8de4e0bacfb4d76dd1c618ded263523b53b85d92a146d8835eb1a52932fa20a",
+          "bytes": 774985,
+          "mode": "0o644"
+        },
+        {
+          "path": "chrono-0.4.31.crate",
+          "sha256": "7f2c685bad3eb3d45a01354cedb7d5faa66194d1d58ba6e267a8de788f79db38",
+          "bytes": 214513,
+          "mode": "0o644"
+        },
+        {
+          "path": "ciborium-0.2.1.crate",
+          "sha256": "effd91f6c78e5a4ace8a5d3c0b6bfaec9e2baaef55f3efc00e45fb2e477ee926",
+          "bytes": 34974,
+          "mode": "0o644"
+        },
+        {
+          "path": "ciborium-io-0.2.1.crate",
+          "sha256": "cdf919175532b369853f5d5e20b26b43112613fd6fe7aee757e35f7a44642656",
+          "bytes": 6679,
+          "mode": "0o644"
+        },
+        {
+          "path": "ciborium-ll-0.2.1.crate",
+          "sha256": "defaa24ecc093c77630e6c15e17c51f5e187bf35ee514f4e2d67baaa96dae22b",
+          "bytes": 14649,
+          "mode": "0o644"
+        },
+        {
+          "path": "clap-4.4.11.crate",
+          "sha256": "bfaff671f6b22ca62406885ece523383b9b64022e341e53e009a62ebc47a45f2",
+          "bytes": 54782,
+          "mode": "0o644"
+        },
+        {
+          "path": "clap_builder-4.4.11.crate",
+          "sha256": "a216b506622bb1d316cd51328dce24e07bdff4a6128a47c7e7fad11878d5adbb",
+          "bytes": 163317,
+          "mode": "0o644"
+        },
+        {
+          "path": "clap_complete-4.4.4.crate",
+          "sha256": "bffe91f06a11b4b9420f62103854e90867812cd5d01557f853c5ee8e791b12ae",
+          "bytes": 37405,
+          "mode": "0o644"
+        },
+        {
+          "path": "clap_derive-4.4.7.crate",
+          "sha256": "cf9804afaaf59a91e75b022a30fb7229a7901f60c755489cc61c9b423b836442",
+          "bytes": 29046,
+          "mode": "0o644"
+        },
+        {
+          "path": "clap_lex-0.6.0.crate",
+          "sha256": "702fc72eb24e5a1e48ce58027a675bc24edd52096d5397d4aea7c6dd9eca0bd1",
+          "bytes": 12272,
+          "mode": "0o644"
+        },
+        {
+          "path": "cmake-3.28.3.tar.gz",
+          "sha256": "72b7570e5c8593de6ac4ab433b73eab18c5fb328880460c86ce32608141ad5c1",
+          "bytes": 11067653,
+          "mode": "0o644"
+        },
+        {
+          "path": "colorchoice-1.0.0.crate",
+          "sha256": "acbf1af155f9b9ef647e42cdc158db4b64a1b61f743629225fde6f3e0be2a7c7",
+          "bytes": 6857,
+          "mode": "0o644"
+        },
+        {
+          "path": "const-cstr-0.3.0.crate",
+          "sha256": "ed3d0b5ff30645a68f35ece8cea4556ca14ef8a1651455f789a099a0513532a6",
+          "bytes": 7497,
+          "mode": "0o644"
+        },
+        {
+          "path": "core-foundation-sys-0.8.6.crate",
+          "sha256": "06ea2b9bc92be3c2baa9334a323ebca2d6f074ff852cd1d7b11064035cd3868f",
+          "bytes": 37629,
+          "mode": "0o644"
+        },
+        {
+          "path": "coreutils-9.4.tar.xz",
+          "sha256": "ea613a4cf44612326e917201bbbcdfbd301de21ffc3b59b6e5c07e040b275e52",
+          "bytes": 5979200,
+          "mode": "0o644"
+        },
+        {
+          "path": "cpio-2.15.tar.gz",
+          "sha256": "efa50ef983137eefc0a02fdb51509d624b5e3295c980aa127ceee4183455499e",
+          "bytes": 2277589,
+          "mode": "0o644"
+        },
+        {
+          "path": "crc32fast-1.3.2.crate",
+          "sha256": "b540bd8bc810d3885c6ea91e2018302f68baba2129ab3e88f32389ee9370880d",
+          "bytes": 38661,
+          "mode": "0o644"
+        },
+        {
+          "path": "criterion-0.5.1.crate",
+          "sha256": "f2b12d017a929603d80db1831cd3a24082f8137ce19c69e6447f54f5fc8d692f",
+          "bytes": 110088,
+          "mode": "0o644"
+        },
+        {
+          "path": "criterion-plot-0.5.0.crate",
+          "sha256": "6b50826342786a51a89e2da3a28f1c32b06e387201bc2d19791f622c673706b1",
+          "bytes": 22706,
+          "mode": "0o644"
+        },
+        {
+          "path": "crossbeam-deque-0.8.4.crate",
+          "sha256": "fca89a0e215bab21874660c67903c5f143333cab1da83d041c7ded6053774751",
+          "bytes": 21752,
+          "mode": "0o644"
+        },
+        {
+          "path": "crossbeam-epoch-0.9.16.crate",
+          "sha256": "2d2fe95351b870527a5d09bf563ed3c97c0cffb87cf1c78a591bf48bb218d9aa",
+          "bytes": 47037,
+          "mode": "0o644"
+        },
+        {
+          "path": "crossbeam-utils-0.8.17.crate",
+          "sha256": "c06d96137f14f244c37f989d9fff8f95e6c18b918e71f36638f8c49112e4c78f",
+          "bytes": 42324,
+          "mode": "0o644"
+        },
+        {
+          "path": "cryptography-42.0.5.tar.gz",
+          "sha256": "6fe07eec95dfd477eb9530aef5bead34fec819b3aaf6c5bd6d20565da607bfe1",
+          "bytes": 671025,
+          "mode": "0o644"
+        },
+        {
+          "path": "cryptsetup-2.7.5.tar.xz",
+          "sha256": "d2be4395b8f503b0ebf4b2d81db90c35a97050a358ee21fe62a0dfb66e5d5522",
+          "bytes": 11697476,
+          "mode": "0o644"
+        },
+        {
+          "path": "cssparser-0.31.2.crate",
+          "sha256": "5b3df4f93e5fbbe73ec01ec8d3f68bba73107993a5b1e7519273c32db9b0d5be",
+          "bytes": 60602,
+          "mode": "0o644"
+        },
+        {
+          "path": "cssparser-macros-0.6.1.crate",
+          "sha256": "13b588ba4ac1a99f7f2964d24b3d896ddc6bf847ee3855dbd4366f058cfcd331",
+          "bytes": 7914,
+          "mode": "0o644"
+        },
+        {
+          "path": "cstr-0.2.11.crate",
+          "sha256": "8aa998c33a6d3271e3678950a22134cd7dd27cef86dee1b611b5b14207d1d90b",
+          "bytes": 5867,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-cccl-12-6_12.6.37-1_arm64.deb",
+          "sha256": "0518e4f42f59d8fcc9081c331cce28b87494f2d66ae3d88a6bec35aa4fdb89d1",
+          "bytes": 974324,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-crt-12-6_12.6.68-1_arm64.deb",
+          "sha256": "b95d26f0e63f113e6e2f5b8578841644de549293679d65c70e112164d2080311",
+          "bytes": 77346,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-cudart-12-6_12.6.68-1_arm64.deb",
+          "sha256": "54456ed3372670d6a6d7e19d5971ec234800fe620dfb822aa751bc7d80f2a516",
+          "bytes": 181586,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-cudart-dev-12-6_12.6.68-1_arm64.deb",
+          "sha256": "2ddcaeec93f2c508533f52bea7ad3f339d223d8724537e4695cf14a034b65193",
+          "bytes": 1065140,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-cuobjdump-12-6_12.6.68-1_arm64.deb",
+          "sha256": "906f876946be37bd67bad65b2a01aad5b1f63e85a1547f13d19c547a8e8ebc10",
+          "bytes": 199594,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-cuxxfilt-12-6_12.6.68-1_arm64.deb",
+          "sha256": "abdb3b1f96722e9115a699ae02b795b7d67e127fe879612cbfb65ed86ebd6605",
+          "bytes": 172846,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-documentation-12-6_12.6.68-1_arm64.deb",
+          "sha256": "fa976b3f74f2fbfe0653ad1796d70fc0910950cca6c4b1eae758ddc26c33551e",
+          "bytes": 50044,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-driver-dev-12-6_12.6.68-1_arm64.deb",
+          "sha256": "0c453507da39a28ca214723c8980c5a4832d8ea3e8f28dfd8ac83a1b2055dda1",
+          "bytes": 30244,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-nvcc-12-6_12.6.68-1_arm64.deb",
+          "sha256": "89dbfa6e7f791221f9886de6a32871be825d0001f6c4ac5a8c12229fda39c598",
+          "bytes": 28788220,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-nvml-dev-12-6_12.6.68-1_arm64.deb",
+          "sha256": "2a1050aff1a8297dc1bab6cdce2c35daf47eb6e77412d544b35e809e75f2746b",
+          "bytes": 151046,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-nvprune-12-6_12.6.68-1_arm64.deb",
+          "sha256": "fe39e03cf8ef59ca1dc5cc88f08c1e615776b0f9a574a770f85863bc6f34a68e",
+          "bytes": 53216,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-nvrtc-12-6_12.6.68-1_arm64.deb",
+          "sha256": "b8189ac22bb781b1dcccc61a902fb623238cd4e65cf456dcd95f8f319eb346be",
+          "bytes": 16121836,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-nvrtc-dev-12-6_12.6.68-1_arm64.deb",
+          "sha256": "a0a1596466507b8fb5fa0bfad848ec7c601c927d5f51db72a78135979e5c5423",
+          "bytes": 17164844,
+          "mode": "0o644"
+        },
+        {
+          "path": "cuda-nvvm-12-6_12.6.68-1_arm64.deb",
+          "sha256": "32ba801d719a593cb35abd4aeb93c672c0a02d47539455b5780c6004f03462cd",
+          "bytes": 17091136,
+          "mode": "0o644"
+        },
+        {
+          "path": "curl-8.7.1.tar.xz",
+          "sha256": "6fea2aac6a4610fbd0400afb0bcddbe7258a64c63f1f68e5855ebc0c659710cd",
+          "bytes": 2707016,
+          "mode": "0o644"
+        },
+        {
+          "path": "cwautomacros-20110201.tar.bz2",
+          "sha256": "3115603b891f3a163c0bbb5fea2f3742113a183fa6745ee5e89e5f6d0e9f6121",
+          "bytes": 29613,
+          "mode": "0o644"
+        },
+        {
+          "path": "data-url-0.3.1.crate",
+          "sha256": "5c297a1c74b71ae29df00c3e22dd9534821d60eb9af5a0192823fa2acea70c2a",
+          "bytes": 21109,
+          "mode": "0o644"
+        },
+        {
+          "path": "dbus-1.14.10.tar.xz",
+          "sha256": "ba1f21d2bd9d339da2d4aa8780c09df32fea87998b73da24f49ab9df1e36a50f",
+          "bytes": 1372328,
+          "mode": "0o644"
+        },
+        {
+          "path": "dbus-python-1.3.2.tar.gz",
+          "sha256": "ad67819308618b5069537be237f8e68ca1c7fcc95ee4a121fe6845b1418248f8",
+          "bytes": 605495,
+          "mode": "0o644"
+        },
+        {
+          "path": "decorator-5.1.1.tar.gz",
+          "sha256": "637996211036b6385ef91435e4fae22989472f9d571faba8927ba8253acbc330",
+          "bytes": 35016,
+          "mode": "0o644"
+        },
+        {
+          "path": "deranged-0.3.10.crate",
+          "sha256": "8eb30d70a07a3b04884d2677f06bec33509dc67ca60d92949e5535352d3191dc",
+          "bytes": 17803,
+          "mode": "0o644"
+        },
+        {
+          "path": "derive_more-0.99.17.crate",
+          "sha256": "4fb810d30a7c1953f91334de7244731fc3f3c10d7fe163338a35b9f640960321",
+          "bytes": 55771,
+          "mode": "0o644"
+        },
+        {
+          "path": "desktop-file-utils-0.27.tar.xz",
+          "sha256": "a0817df39ce385b6621880407c56f1f298168c040c2032cedf88d5b76affe836",
+          "bytes": 80808,
+          "mode": "0o644"
+        },
+        {
+          "path": "difflib-0.4.0.crate",
+          "sha256": "6184e33543162437515c2e2b48714794e37845ec9851711914eec9d308f6ebe8",
+          "bytes": 7638,
+          "mode": "0o644"
+        },
+        {
+          "path": "diffutils-3.10.tar.xz",
+          "sha256": "90e5e93cc724e4ebe12ede80df1634063c7a855692685919bfe60b556c9bd09e",
+          "bytes": 1624240,
+          "mode": "0o644"
+        },
+        {
+          "path": "distro-1.9.0.tar.gz",
+          "sha256": "2fa77c6fd8940f116ee1d6b94a2f90b13b5ea8d019b98bc8bafdcabcdd9bdbed",
+          "bytes": 60722,
+          "mode": "0o644"
+        },
+        {
+          "path": "dlib-0.5.2.crate",
+          "sha256": "330c60081dcc4c72131f8eb70510f1ac07223e5d4163db481a04a0befcffa412",
+          "bytes": 5806,
+          "mode": "0o644"
+        },
+        {
+          "path": "dnsmasq-2.90.tar.gz",
+          "sha256": "8f6666b542403b5ee7ccce66ea73a4a51cf19dd49392aaccd37231a2c51b303b",
+          "bytes": 841075,
+          "mode": "0o644"
+        },
+        {
+          "path": "doc-comment-0.3.3.crate",
+          "sha256": "fea41bba32d969b513997752735605054bc0dfa92b4c56bf1189f2e174be7a10",
+          "bytes": 4123,
+          "mode": "0o644"
+        },
+        {
+          "path": "docbkx412.zip",
+          "sha256": "30f0644064e0ea71751438251940b1431f46acada814a062870f486c772e7772",
+          "bytes": 75683,
+          "mode": "0o644"
+        },
+        {
+          "path": "docbook-xml-4.2.zip",
+          "sha256": "acc4601e4f97a196076b7e64b368d9248b07c7abf26b34a02cca40eeebe60fa2",
+          "bytes": 78428,
+          "mode": "0o644"
+        },
+        {
+          "path": "docbook-xml-4.3.zip",
+          "sha256": "23068a94ea6fd484b004c5a73ec36a66aa47ea8f0d6b62cc1695931f5c143464",
+          "bytes": 83865,
+          "mode": "0o644"
+        },
+        {
+          "path": "docbook-xml-4.4.zip",
+          "sha256": "02f159eb88c4254d95e831c51c144b1863b216d909b5ff45743a1ce6f5273090",
+          "bytes": 96107,
+          "mode": "0o644"
+        },
+        {
+          "path": "docbook-xml-4.5.zip",
+          "sha256": "4e4e037a2b83c98c6c94818390d4bdd3f6e10f6ec62dd79188594e26190dc7b4",
+          "bytes": 98497,
+          "mode": "0o644"
+        },
+        {
+          "path": "docbook-xsl-1.79.1.tar.bz2",
+          "sha256": "725f452e12b296956e8bfb876ccece71eeecdd14b94f667f3ed9091761a4a968",
+          "bytes": 21967928,
+          "mode": "0o644"
+        },
+        {
+          "path": "docutils-0.20.1.tar.gz",
+          "sha256": "f08a4e276c3a1583a86dce3e34aba3fe04d02bba2dd51ed16106244e8a923e3b",
+          "bytes": 2058365,
+          "mode": "0o644"
+        },
+        {
+          "path": "dosfstools-4.2.tar.gz",
+          "sha256": "64926eebf90092dca21b14259a5301b7b98e7b1943e8a201c7d726084809b527",
+          "bytes": 320917,
+          "mode": "0o644"
+        },
+        {
+          "path": "dtoa-1.0.9.crate",
+          "sha256": "dcbb2bf8e87535c23f7a8a321e364ce21462d0ff10cb6407820e8e96dfff6653",
+          "bytes": 17002,
+          "mode": "0o644"
+        },
+        {
+          "path": "dtoa-short-0.3.4.crate",
+          "sha256": "dbaceec3c6e4211c79e7b1800fb9680527106beb2f9c51904a3210c03a448c74",
+          "bytes": 8276,
+          "mode": "0o644"
+        },
+        {
+          "path": "editables-0.5.tar.gz",
+          "sha256": "309627d9b5c4adc0e668d8c6fa7bac1ba7c8c5d415c2d27f60f081f8e80d1de2",
+          "bytes": 14744,
+          "mode": "0o644"
+        },
+        {
+          "path": "either-1.9.0.crate",
+          "sha256": "a26ae43d7bcc3b814de94796a5e736d4029efb0ee900c12e2d54c993ad1a1e07",
+          "bytes": 16660,
+          "mode": "0o644"
+        },
+        {
+          "path": "elfutils-0.191.tar.bz2",
+          "sha256": "df76db71366d1d708365fc7a6c60ca48398f14367eb2b8954efc8897147ad871",
+          "bytes": 9310088,
+          "mode": "0o644"
+        },
+        {
+          "path": "encoding_rs-0.8.33.crate",
+          "sha256": "7268b386296a025e474d5140678f75d6de9493ae55a5d709eeb9dd08149945e1",
+          "bytes": 1370071,
+          "mode": "0o644"
+        },
+        {
+          "path": "equivalent-1.0.1.crate",
+          "sha256": "5443807d6dff69373d433ab9ef5378ad8df50ca6298caf15de6e52e24aaf54d5",
+          "bytes": 6615,
+          "mode": "0o644"
+        },
+        {
+          "path": "errno-0.3.8.crate",
+          "sha256": "a258e46cdc063eb8519c00b9fc845fc47bcfca4130e2f08e88665ceda8474245",
+          "bytes": 10645,
+          "mode": "0o644"
+        },
+        {
+          "path": "expat-2.8.3.tar.bz2",
+          "sha256": "b4cc2483927d5e90bf8c40b44a6b95b368b42a8a96e25883fce188b48a92b670",
+          "bytes": 663048,
+          "mode": "0o644"
+        },
+        {
+          "path": "fastrand-2.0.1.crate",
+          "sha256": "25cbce373ec4653f1a01a31e8a5e5ec0c622dc27ff9c4e6606eefef5cbbed4a5",
+          "bytes": 14664,
+          "mode": "0o644"
+        },
+        {
+          "path": "fdeflate-0.3.1.crate",
+          "sha256": "64d6dafc854908ff5da46ff3f8f473c6984119a2876a383a860246dd7841a868",
+          "bytes": 26143,
+          "mode": "0o644"
+        },
+        {
+          "path": "findutils-4.9.0.tar.xz",
+          "sha256": "a2bfb8c09d436770edc59f50fa483e785b161a3b7b9d547573cb08065fd462fe",
+          "bytes": 2046252,
+          "mode": "0o644"
+        },
+        {
+          "path": "flate2-1.0.28.crate",
+          "sha256": "46303f565772937ffe1d394a4fac6f411c6013172fadde9dcdb1e147a086940e",
+          "bytes": 73690,
+          "mode": "0o644"
+        },
+        {
+          "path": "flex-2.6.4.tar.gz",
+          "sha256": "e87aae032bf07c26f85ac0ed3250998c37621d95f8bd748b31f15b33c45ee995",
+          "bytes": 1419096,
+          "mode": "0o644"
+        },
+        {
+          "path": "flit-3.9.0.tar.gz",
+          "sha256": "d75edf5eb324da20d53570a6a6f87f51e606eee8384925cd66a90611140844c7",
+          "bytes": 141104,
+          "mode": "0o644"
+        },
+        {
+          "path": "float-cmp-0.9.0.crate",
+          "sha256": "98de4bbd547a563b716d8dfa9aad1cb19bfab00f4fa09a6a4ed21dbcf44ce9c4",
+          "bytes": 10102,
+          "mode": "0o644"
+        },
+        {
+          "path": "fnv-1.0.7.crate",
+          "sha256": "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1",
+          "bytes": 11266,
+          "mode": "0o644"
+        },
+        {
+          "path": "fontconfig-2.15.0.tar.gz",
+          "sha256": "f5f359d6332861bd497570848fcb42520964a9e83d5e3abe397b6b6db9bcaaf4",
+          "bytes": 2131834,
+          "mode": "0o644"
+        },
+        {
+          "path": "foreign-types-0.3.2.crate",
+          "sha256": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1",
+          "bytes": 7504,
+          "mode": "0o644"
+        },
+        {
+          "path": "foreign-types-shared-0.1.1.crate",
+          "sha256": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b",
+          "bytes": 5672,
+          "mode": "0o644"
+        },
+        {
+          "path": "form_urlencoded-1.2.1.crate",
+          "sha256": "e13624c2627564efccf4934284bdd98cbaa14e79b0b5a141218e507b3a823456",
+          "bytes": 8969,
+          "mode": "0o644"
+        },
+        {
+          "path": "freetype-2.13.2.tar.xz",
+          "sha256": "12991c4e55c506dd7f9b765933e62fd2be2e06d421505d7950a132e4f1bb484d",
+          "bytes": 2501764,
+          "mode": "0o644"
+        },
+        {
+          "path": "fribidi-1.0.14.tar.xz",
+          "sha256": "76ae204a7027652ac3981b9fa5817c083ba23114340284c58e756b259cd2259a",
+          "bytes": 1175648,
+          "mode": "0o644"
+        },
+        {
+          "path": "futf-0.1.5.crate",
+          "sha256": "df420e2e84819663797d1ec6544b13c5be84629e7bb00dc960d6917db2987843",
+          "bytes": 11344,
+          "mode": "0o644"
+        },
+        {
+          "path": "futures-channel-0.3.29.crate",
+          "sha256": "ff4dd66668b557604244583e3e1e1eada8c5c2e96a6d0d6653ede395b78bbacb",
+          "bytes": 32432,
+          "mode": "0o644"
+        },
+        {
+          "path": "futures-core-0.3.29.crate",
+          "sha256": "eb1d22c66e66d9d72e1758f0bd7d4fd0bee04cad842ee34587d68c07e45d088c",
+          "bytes": 14808,
+          "mode": "0o644"
+        },
+        {
+          "path": "futures-executor-0.3.29.crate",
+          "sha256": "0f4fb8693db0cf099eadcca0efe2a5a22e4550f98ed16aba6c48700da29597bc",
+          "bytes": 17745,
+          "mode": "0o644"
+        },
+        {
+          "path": "futures-io-0.3.29.crate",
+          "sha256": "8bf34a163b5c4c52d0478a4d757da8fb65cabef42ba90515efee0f6f9fa45aaa",
+          "bytes": 8908,
+          "mode": "0o644"
+        },
+        {
+          "path": "futures-macro-0.3.29.crate",
+          "sha256": "53b153fd91e4b0147f4aced87be237c98248656bb01050b96bf3ee89220a8ddb",
+          "bytes": 11278,
+          "mode": "0o644"
+        },
+        {
+          "path": "futures-task-0.3.29.crate",
+          "sha256": "efd193069b0ddadc69c46389b740bbccdd97203899b48d09c5f7969591d6bae2",
+          "bytes": 11853,
+          "mode": "0o644"
+        },
+        {
+          "path": "futures-util-0.3.29.crate",
+          "sha256": "a19526d624e703a3179b3d322efec918b6246ea0fa51d41124525f00f1cc8104",
+          "bytes": 160207,
+          "mode": "0o644"
+        },
+        {
+          "path": "fxhash-0.2.1.crate",
+          "sha256": "c31b6d751ae2c7f11320402d34e41349dd1016f8d5d45e48c4312bc8625af50c",
+          "bytes": 4102,
+          "mode": "0o644"
+        },
+        {
+          "path": "gawk-5.3.0.tar.gz",
+          "sha256": "378f8864ec21cfceaa048f7e1869ac9b4597b449087caf1eb55e440d30273336",
+          "bytes": 6254035,
+          "mode": "0o644"
+        },
+        {
+          "path": "gcc-13.2.0.tar.xz",
+          "sha256": "e275e76442a6067341a27f04c5c6b83d8613144004c0413528863dc6b5c743da",
+          "bytes": 87858592,
+          "mode": "0o644"
+        },
+        {
+          "path": "gcc-13.5.0.tar.xz",
+          "sha256": "ec3df0015ed01411f91f9a9cd5b4da3070eb1222b02fadf4133c30c090399855",
+          "bytes": 90977816,
+          "mode": "0o644"
+        },
+        {
+          "path": "gdbm-1.23.tar.gz",
+          "sha256": "74b1081d21fff13ae4bd7c16e5d6e504a4c26f7cde1dca0d963a484174bbcacd",
+          "bytes": 1115854,
+          "mode": "0o644"
+        },
+        {
+          "path": "gdk-pixbuf-0.18.3.crate",
+          "sha256": "446f32b74d22c33b7b258d4af4ffde53c2bf96ca2e29abdf1a785fe59bd6c82c",
+          "bytes": 18174,
+          "mode": "0o644"
+        },
+        {
+          "path": "gdk-pixbuf-2.42.12.tar.xz",
+          "sha256": "b9505b3445b9a7e48ced34760c3bcb73e966df3ac94c95a148cb669ab748e3c7",
+          "bytes": 6525072,
+          "mode": "0o644"
+        },
+        {
+          "path": "gdk-pixbuf-sys-0.18.0.crate",
+          "sha256": "3f9839ea644ed9c97a34d129ad56d38a25e6756f99f3a88e15cd39c20629caf7",
+          "bytes": 9674,
+          "mode": "0o644"
+        },
+        {
+          "path": "getrandom-0.2.11.crate",
+          "sha256": "fe9006bed769170c11f845cf00c7c1e9092aeb3f268e007c3e760ac68008070f",
+          "bytes": 35391,
+          "mode": "0o644"
+        },
+        {
+          "path": "gettext-0.22.5.tar.gz",
+          "sha256": "ec1705b1e969b83a9f073144ec806151db88127f5e40fe5a94cb6c8fa48996a0",
+          "bytes": 26861674,
+          "mode": "0o644"
+        },
+        {
+          "path": "gio-0.18.4.crate",
+          "sha256": "d4fc8f532f87b79cbc51a79748f16a6828fb784be93145a322fa14d06d354c73",
+          "bytes": 206027,
+          "mode": "0o644"
+        },
+        {
+          "path": "gio-sys-0.18.1.crate",
+          "sha256": "37566df850baf5e4cb0dfb78af2e4b9898d817ed9263d1090a2df958c64737d2",
+          "bytes": 81369,
+          "mode": "0o644"
+        },
+        {
+          "path": "git-2.44.4.tar.gz",
+          "sha256": "302ebe0f4b1c5d1ee477b5ee74f7f2f69efd8fa7f27481e45087ba9a4bb4851c",
+          "bytes": 11036931,
+          "mode": "0o644"
+        },
+        {
+          "path": "gitshallow_sourceware.org.git.binutils-gdb.git_f9488b0-1_binutils-2_42-branch.tar.gz",
+          "sha256": "db6afedbc1764860629546a7297fa3d603c0ca8b21036772fcacf0e37a513011",
+          "bytes": 72029984,
+          "mode": "0o644"
+        },
+        {
+          "path": "gitshallow_sourceware.org.git.glibc.git_b7a0de2-1_release.2.39.master.tar.gz",
+          "sha256": "9d4590f14b097084afb1086fbd9b4468c6622aa2a97cb4a8dd99277de2f9f9f1",
+          "bytes": 38694245,
+          "mode": "0o644"
+        },
+        {
+          "path": "glib-0.18.4.crate",
+          "sha256": "951bbd7fdc5c044ede9f05170f05a3ae9479239c3afdfe2d22d537a3add15c4e",
+          "bytes": 267653,
+          "mode": "0o644"
+        },
+        {
+          "path": "glib-2.78.6.tar.xz",
+          "sha256": "244854654dd82c7ebcb2f8e246156d2a05eb9cd1ad07ed7a779659b4602c9fae",
+          "bytes": 5344808,
+          "mode": "0o644"
+        },
+        {
+          "path": "glib-macros-0.18.3.crate",
+          "sha256": "72793962ceece3863c2965d7f10c8786323b17c7adea75a515809fa20ab799a5",
+          "bytes": 50850,
+          "mode": "0o644"
+        },
+        {
+          "path": "glib-sys-0.18.1.crate",
+          "sha256": "063ce2eb6a8d0ea93d2bf8ba1957e78dbab6be1c2220dd3daca57d5a9d869898",
+          "bytes": 60464,
+          "mode": "0o644"
+        },
+        {
+          "path": "gmp-6.3.0.tar.bz2",
+          "sha256": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb",
+          "bytes": 2643888,
+          "mode": "0o644"
+        },
+        {
+          "path": "gnutls-3.8.4.tar.xz",
+          "sha256": "2bea4e154794f3f00180fa2a5c51fe8b005ac7a31cd58bd44cdfa7f36ebc3a9b",
+          "bytes": 6487520,
+          "mode": "0o644"
+        },
+        {
+          "path": "go1.22.12.linux-arm64.tar.gz",
+          "sha256": "fd017e647ec28525e86ae8203236e0653242722a7436929b1f775744e26278e7",
+          "bytes": 65924318,
+          "mode": "0o644"
+        },
+        {
+          "path": "gobject-introspection-1.78.1.tar.xz",
+          "sha256": "bd7babd99af7258e76819e45ba4a6bc399608fe762d83fde3cac033c50841bb4",
+          "bytes": 1060296,
+          "mode": "0o644"
+        },
+        {
+          "path": "gobject-sys-0.18.0.crate",
+          "sha256": "0850127b514d1c4a4654ead6dedadb18198999985908e6ffe4436f53c785ce44",
+          "bytes": 18699,
+          "mode": "0o644"
+        },
+        {
+          "path": "gperf-3.1.tar.gz",
+          "sha256": "588546b945bba4b70b6a3a616e80b4ab466e3f33024a352fc2198112cdbb3ae2",
+          "bytes": 1215925,
+          "mode": "0o644"
+        },
+        {
+          "path": "gptfdisk-1.0.9.tar.gz",
+          "sha256": "dafead2693faeb8e8b97832b23407f6ed5b3219bc1784f482dd855774e2d50c2",
+          "bytes": 215065,
+          "mode": "0o644"
+        },
+        {
+          "path": "grep-3.11.tar.xz",
+          "sha256": "1db2aedde89d0dea42b16d9528f894c8d15dae4e190b59aecc78f5a951276eab",
+          "bytes": 1703776,
+          "mode": "0o644"
+        },
+        {
+          "path": "gsettings-desktop-schemas-46.0.tar.xz",
+          "sha256": "493a46a1161b6388d57aa72f632a79ce96c42d5ffbd1d0b00f496ec5876f8575",
+          "bytes": 767460,
+          "mode": "0o644"
+        },
+        {
+          "path": "gtk+-3.24.41.tar.xz",
+          "sha256": "47da61487af3087a94bc49296fd025ca0bc02f96ef06c556e7c8988bd651b6fa",
+          "bytes": 13188312,
+          "mode": "0o644"
+        },
+        {
+          "path": "gtk-doc-1.33.2.tar.xz",
+          "sha256": "cc1b709a20eb030a278a1f9842a362e00402b7f834ae1df4c1998a723152bf43",
+          "bytes": 507852,
+          "mode": "0o644"
+        },
+        {
+          "path": "half-1.8.2.crate",
+          "sha256": "eabb4a44450da02c90444cf74558da904edde8fb4e9035a9a6a4e15445af0bd7",
+          "bytes": 41874,
+          "mode": "0o644"
+        },
+        {
+          "path": "harfbuzz-8.3.0.tar.xz",
+          "sha256": "109501eaeb8bde3eadb25fab4164e993fbace29c3d775bcaa1c1e58e2f15f847",
+          "bytes": 19002808,
+          "mode": "0o644"
+        },
+        {
+          "path": "hashbrown-0.14.3.crate",
+          "sha256": "290f1a1d9242c78d09ce40a5e87e7554ee637af1351968159f4952f028f75604",
+          "bytes": 141425,
+          "mode": "0o644"
+        },
+        {
+          "path": "hatch_fancy_pypi_readme-24.1.0.tar.gz",
+          "sha256": "44dd239f1a779b9dcf8ebc9401a611fd7f7e3e14578dcf22c265dfaf7c1514b8",
+          "bytes": 28683,
+          "mode": "0o644"
+        },
+        {
+          "path": "hatch_vcs-0.4.0.tar.gz",
+          "sha256": "093810748fe01db0d451fabcf2c1ac2688caefd232d4ede967090b1c1b07d9f7",
+          "bytes": 10917,
+          "mode": "0o644"
+        },
+        {
+          "path": "hatchling-1.21.1.tar.gz",
+          "sha256": "bba440453a224e7d4478457fa2e8d8c3633765bafa02975a6b53b9bf917980bc",
+          "bytes": 58059,
+          "mode": "0o644"
+        },
+        {
+          "path": "heck-0.4.1.crate",
+          "sha256": "95505c38b4572b2d910cecb0281560f54b440a19336cbbcb27bf6ce6adc6f5a8",
+          "bytes": 11567,
+          "mode": "0o644"
+        },
+        {
+          "path": "hermit-abi-0.3.3.crate",
+          "sha256": "d77f7ec81a6d05a3abb01ab6eb7590f6083d08449fe5a1c8b1e620283546ccb7",
+          "bytes": 14253,
+          "mode": "0o644"
+        },
+        {
+          "path": "hicolor-icon-theme-0.17.tar.xz",
+          "sha256": "317484352271d18cbbcfac3868eab798d67fff1b8402e740baa6ff41d588a9d8",
+          "bytes": 53016,
+          "mode": "0o644"
+        },
+        {
+          "path": "hypothesis-6.98.15.tar.gz",
+          "sha256": "1e31210951511b24ce8b3b6e04d791c466385a30ac3af571bf2223954b025d77",
+          "bytes": 388568,
+          "mode": "0o644"
+        },
+        {
+          "path": "iana-time-zone-0.1.58.crate",
+          "sha256": "8326b86b6cff230b97d0d312a6c40a60726df3332e721f72a1b035f451663b20",
+          "bytes": 27020,
+          "mode": "0o644"
+        },
+        {
+          "path": "iana-time-zone-haiku-0.1.2.crate",
+          "sha256": "f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f",
+          "bytes": 7185,
+          "mode": "0o644"
+        },
+        {
+          "path": "icu4c-74_2-data.zip",
+          "sha256": "c28c3ca5f4ba3384781797138a294ca360988d4322674ad4d51e52f5d9b0a2b6",
+          "bytes": 19382024,
+          "mode": "0o644"
+        },
+        {
+          "path": "icu4c-74_2-src.tgz",
+          "sha256": "68db082212a96d6f53e35d60f47d38b962e9f9d207a74cfac78029ae8ff5e08c",
+          "bytes": 26529443,
+          "mode": "0o644"
+        },
+        {
+          "path": "idna-0.5.0.crate",
+          "sha256": "634d9b1461af396cad843f47fdba5597a4f9e6ddd4bfb6ff5d85028c25cb12f6",
+          "bytes": 271940,
+          "mode": "0o644"
+        },
+        {
+          "path": "importlib_metadata-7.0.1.tar.gz",
+          "sha256": "f238736bb06590ae52ac1fab06a3a9ef1d8dce2b7a35b5ab329371d6c8f5d2cc",
+          "bytes": 50537,
+          "mode": "0o644"
+        },
+        {
+          "path": "indexmap-2.1.0.crate",
+          "sha256": "d530e1a18b1cb4c484e6e34556a0d948706958449fca0cab753d649f2bce3d1f",
+          "bytes": 68224,
+          "mode": "0o644"
+        },
+        {
+          "path": "indoc-2.0.4.crate",
+          "sha256": "1e186cfbae8084e513daff4240b4797e342f988cecda4fb6c939150f96315fd8",
+          "bytes": 14311,
+          "mode": "0o644"
+        },
+        {
+          "path": "iniconfig-2.0.0.tar.gz",
+          "sha256": "2d91e135bf72d31a410b17c16da610a82cb55f6b0477d1a902134b24a455b8b3",
+          "bytes": 4646,
+          "mode": "0o644"
+        },
+        {
+          "path": "installer-0.7.0.tar.gz",
+          "sha256": "a26d3e3116289bb08216e0d0f7d925fcef0b0194eedfa0c944bcaaa106c4b631",
+          "bytes": 474349,
+          "mode": "0o644"
+        },
+        {
+          "path": "iproute2-6.7.0.tar.xz",
+          "sha256": "ff942dd9828d7d1f867f61fe72ce433078c31e5d8e4a78e20f02cb5892e8841d",
+          "bytes": 919800,
+          "mode": "0o644"
+        },
+        {
+          "path": "is-terminal-0.4.9.crate",
+          "sha256": "cb0889898416213fab133e1d33a0e5858a48177452750691bde3666d0fdbaf8b",
+          "bytes": 8109,
+          "mode": "0o644"
+        },
+        {
+          "path": "itertools-0.10.5.crate",
+          "sha256": "b0fd2260e829bddf4cb6ea802289de2f86d6a7a690192fbe91b3f46e0f2c8473",
+          "bytes": 115354,
+          "mode": "0o644"
+        },
+        {
+          "path": "itertools-0.11.0.crate",
+          "sha256": "b1c173a5686ce8bfa551b3563d0c2170bf24ca44da99c7ca4bfdab5418c3fe57",
+          "bytes": 125074,
+          "mode": "0o644"
+        },
+        {
+          "path": "itoa-1.0.10.crate",
+          "sha256": "b1a46d1a171d865aa5f83f92695765caa047a9b4cbae2cbf37dbd613a793fd4c",
+          "bytes": 10534,
+          "mode": "0o644"
+        },
+        {
+          "path": "jansson-2.14.tar.bz2",
+          "sha256": "fba956f27c6ae56ce6dfd52fbf9d20254aad42821f74fa52f83957625294afb9",
+          "bytes": 434481,
+          "mode": "0o644"
+        },
+        {
+          "path": "jinja2-3.1.6.tar.gz",
+          "sha256": "0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d",
+          "bytes": 245115,
+          "mode": "0o644"
+        },
+        {
+          "path": "jq-1.7.1.tar.gz",
+          "sha256": "478c9ca129fd2e3443fe27314b455e211e0d8c60bc8ff7df703873deeee580c2",
+          "bytes": 1950645,
+          "mode": "0o644"
+        },
+        {
+          "path": "js-sys-0.3.66.crate",
+          "sha256": "cee9c64da59eae3b50095c18d3e74f8b73c0b86d2792824ff01bbce68ba229ca",
+          "bytes": 80765,
+          "mode": "0o644"
+        },
+        {
+          "path": "json-c-0.17.tar.gz",
+          "sha256": "7550914d58fb63b2c3546f3ccfbe11f1c094147bd31a69dcd23714d7956159e6",
+          "bytes": 390045,
+          "mode": "0o644"
+        },
+        {
+          "path": "kbd-2.6.4.tar.xz",
+          "sha256": "519f8d087aecca7e0a33cd084bef92c066eb19731666653dcc70c9d71aa40926",
+          "bytes": 1504584,
+          "mode": "0o644"
+        },
+        {
+          "path": "kconfiglib-14.1.0.tar.gz",
+          "sha256": "bed2cc2216f538eca4255a83a4588d8823563cdd50114f86cf1a2674e602c93c",
+          "bytes": 162613,
+          "mode": "0o644"
+        },
+        {
+          "path": "language-tags-0.3.2.crate",
+          "sha256": "d4345964bb142484797b161f473a503a434de77149dd8c7427788c6e13379388",
+          "bytes": 53420,
+          "mode": "0o644"
+        },
+        {
+          "path": "lazy_static-1.4.0.crate",
+          "sha256": "e2abad23fbc42b3700f2f279844dc832adb2b2eb069b2df918f455c4e18cc646",
+          "bytes": 10443,
+          "mode": "0o644"
+        },
+        {
+          "path": "libICE-1.1.1.tar.xz",
+          "sha256": "03e77afaf72942c7ac02ccebb19034e6e20f456dcf8dddadfeb572aa5ad3e451",
+          "bytes": 335960,
+          "mode": "0o644"
+        },
+        {
+          "path": "libSM-1.2.4.tar.xz",
+          "sha256": "fdcbe51e4d1276b1183da77a8a4e74a137ca203e0bcfb20972dd5f3347e97b84",
+          "bytes": 306944,
+          "mode": "0o644"
+        },
+        {
+          "path": "libX11-1.8.9.tar.xz",
+          "sha256": "779d8f111d144ef93e2daa5f23a762ce9555affc99592844e71c4243d3bd3262",
+          "bytes": 1811900,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXau-1.0.11.tar.xz",
+          "sha256": "f3fa3282f5570c3f6bd620244438dbfbdd580fc80f02f549587a0f8ab329bbeb",
+          "bytes": 274108,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXcomposite-0.4.6.tar.xz",
+          "sha256": "fe40bcf0ae1a09070eba24088a5eb9810efe57453779ec1e20a55080c6dc2c87",
+          "bytes": 265596,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXcursor-1.2.2.tar.xz",
+          "sha256": "53d071bd2cc56e517a30998d5e685c8a74556ddada43c6985d14da9a023a88ee",
+          "bytes": 289536,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXdamage-1.1.6.tar.xz",
+          "sha256": "52733c1f5262fca35f64e7d5060c6fcd81a880ba8e1e65c9621cf0727afb5d11",
+          "bytes": 257532,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXdmcp-1.1.4.tar.xz",
+          "sha256": "2dce5cc317f8f0b484ec347d87d81d552cdbebb178bd13c5d8193b6b7cd6ad00",
+          "bytes": 295184,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXext-1.3.6.tar.xz",
+          "sha256": "edb59fa23994e405fdc5b400afdf5820ae6160b94f35e3dc3da4457a16e89753",
+          "bytes": 341092,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXfixes-6.0.1.tar.xz",
+          "sha256": "b695f93cd2499421ab02d22744458e650ccc88c1d4c8130d60200213abc02d58",
+          "bytes": 265636,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXft-2.3.8.tar.xz",
+          "sha256": "5e8c3c4bc2d4c0a40aef6b4b38ed2fb74301640da29f6528154b5009b1c6dd49",
+          "bytes": 311664,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXi-1.8.1.tar.xz",
+          "sha256": "89bfc0e814f288f784202e6e5f9b362b788ccecdeb078670145eacd8749656a7",
+          "bytes": 404252,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXrandr-1.5.4.tar.xz",
+          "sha256": "1ad5b065375f4a85915aa60611cc6407c060492a214d7f9daf214be752c3b4d3",
+          "bytes": 282928,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXrender-0.9.11.tar.xz",
+          "sha256": "bc53759a3a83d1ff702fb59641b3d2f7c56e05051fa0cfa93501166fa782dc24",
+          "bytes": 302900,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXt-1.3.0.tar.xz",
+          "sha256": "52820b3cdb827d08dc90bdfd1b0022a3ad8919b57a39808b12591973b331bf91",
+          "bytes": 688084,
+          "mode": "0o644"
+        },
+        {
+          "path": "libXtst-1.2.4.tar.xz",
+          "sha256": "84f5f30b9254b4ffee14b5b0940e2622153b0d3aed8286a3c5b7eeb340ca33c8",
+          "bytes": 287636,
+          "mode": "0o644"
+        },
+        {
+          "path": "libarchive-3.7.9.tar.gz",
+          "sha256": "aa90732c5a6bdda52fda2ad468ac98d75be981c15dde263d7b5cf6af66fd009f",
+          "bytes": 7757174,
+          "mode": "0o644"
+        },
+        {
+          "path": "libbsd-0.12.1.tar.xz",
+          "sha256": "d7747f8ec1baa6ff5c096a9dd587c061233dec90da0f1aedd66d830f6db6996a",
+          "bytes": 444048,
+          "mode": "0o644"
+        },
+        {
+          "path": "libc-0.2.151.crate",
+          "sha256": "302d7ab3130588088d277783b1e2d2e10c9e9e4a16dd9050e6ec93fb3e7048f4",
+          "bytes": 736640,
+          "mode": "0o644"
+        },
+        {
+          "path": "libc-0.2.152.crate",
+          "sha256": "13e3bf6590cbc649f4d1a3eefc9d5d6eb746f5200ffb04e5e142700b8faa56e7",
+          "bytes": 740278,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcap-2.69.tar.xz",
+          "sha256": "f311f8f3dad84699d0566d1d6f7ec943a9298b28f714cae3c931dfd57492d7eb",
+          "bytes": 189200,
+          "mode": "0o644"
+        },
+        {
+          "path": "libconfig-1.7.3.tar.gz",
+          "sha256": "545166d6cac037744381d1e9cc5a5405094e7bfad16a411699bcff40bbb31ee7",
+          "bytes": 730800,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcublas-12-6_12.6.1.4-1_arm64.deb",
+          "sha256": "3ff5d9c20e8cf1b8fd36841271846f2d2de23aaca9bf2e9213d5dac8e6488693",
+          "bytes": 218073004,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcublas-dev-12-6_12.6.1.4-1_arm64.deb",
+          "sha256": "8125eeb5502d569a19f8bf8c54fd455c2a4a722f3c571e02bfe8c6bdd3d6e800",
+          "bytes": 227758312,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcudla-12-6_12.6.68-1_arm64.deb",
+          "sha256": "bc14ff94b6211e7536b54faa6a7f38bb67a919671869c22d13b2bcae2146887c",
+          "bytes": 29296,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcudla-dev-12-6_12.6.68-1_arm64.deb",
+          "sha256": "1327073641f9ba48603338c271095940ca685997e22eda0583202733ad0800ba",
+          "bytes": 27252,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcudnn9-cuda-12_9.3.0.75-1_arm64.deb",
+          "sha256": "0f3a869f4b9f5c20912acfb043c911f210304a554de27c71346638ac73c96377",
+          "bytes": 404674760,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcudnn9-dev-cuda-12_9.3.0.75-1_arm64.deb",
+          "sha256": "749c910beca1b32216a0dbb2705aac261c3180437eb69922cb70932c2315ceff",
+          "bytes": 34102,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcudnn9-static-cuda-12_9.3.0.75-1_arm64.deb",
+          "sha256": "8f951856fedc3b890b56109917e2877413c5c49a2d2cb81a4dd4d30269d2d565",
+          "bytes": 408979816,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcufft-12-6_11.2.6.59-1_arm64.deb",
+          "sha256": "68c95fdae59bde441a6ea9fc7d94eebb064f50e41fc51c4aeb4175cf098705e7",
+          "bytes": 151935828,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcufft-dev-12-6_11.2.6.59-1_arm64.deb",
+          "sha256": "e4322f0712961be4b4bba58015e28dde0c30224cad27561cc73d4756463531f4",
+          "bytes": 304793192,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcufile-12-6_1.11.1.6-1_arm64.deb",
+          "sha256": "d48aadaf52731f2e058a976581e55f0ad18a24dafb020a1324a8c7a293cba5ef",
+          "bytes": 724222,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcufile-dev-12-6_1.11.1.6-1_arm64.deb",
+          "sha256": "a8e59753cab9e361454df3d4408b589e36659fe074ddb249ba6f36a2bfbeeaf7",
+          "bytes": 2002270,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcurand-12-6_10.3.7.68-1_arm64.deb",
+          "sha256": "7b8e1c2ce01db9539e92439859b3fb72ca95ff9da4424c9b8cd711934e7c7265",
+          "bytes": 42490516,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcurand-dev-12-6_10.3.7.68-1_arm64.deb",
+          "sha256": "cee52e65f17de85e798130a7a201e3eb8cc127586f636aac6f145db91a00fb9d",
+          "bytes": 42886032,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcusolver-12-6_11.6.4.69-1_arm64.deb",
+          "sha256": "c4301dc5e91369e3eefd326f4552febdf7daceb232712c72b8094f8b92809fdd",
+          "bytes": 87613556,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcusolver-dev-12-6_11.6.4.69-1_arm64.deb",
+          "sha256": "e58aca1de60ae405e597e1b4c748372c230416b53067afbc4841dc4d80530fd2",
+          "bytes": 57420500,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcusparse-12-6_12.5.3.3-1_arm64.deb",
+          "sha256": "c665700c6aae6a4aace16a7b1ff833fd73850a6fdafb41ed04f2e328a2769b9b",
+          "bytes": 127094472,
+          "mode": "0o644"
+        },
+        {
+          "path": "libcusparse-dev-12-6_12.5.3.3-1_arm64.deb",
+          "sha256": "e7f4a85c4fcd99c236be4c336db1a6f985168a98bd8f1e94609e8db9232560cc",
+          "bytes": 132688504,
+          "mode": "0o644"
+        },
+        {
+          "path": "libdrm-2.4.120.tar.xz",
+          "sha256": "3bf55363f76c7250946441ab51d3a6cc0ae518055c0ff017324ab76cdefb327a",
+          "bytes": 479564,
+          "mode": "0o644"
+        },
+        {
+          "path": "libedit-20230828-3.1.tar.gz",
+          "sha256": "4ee8182b6e569290e7d1f44f0f78dac8716b35f656b76528f699c69c98814dad",
+          "bytes": 534072,
+          "mode": "0o644"
+        },
+        {
+          "path": "liberation-fonts-ttf-2.1.5.tar.gz",
+          "sha256": "7191c669bf38899f73a2094ed00f7b800553364f90e2637010a69c0e268f25d0",
+          "bytes": 2385008,
+          "mode": "0o644"
+        },
+        {
+          "path": "libevent-2.1.13-stable.tar.gz",
+          "sha256": "f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c",
+          "bytes": 1126525,
+          "mode": "0o644"
+        },
+        {
+          "path": "libffi-3.4.6.tar.gz",
+          "sha256": "b0dea9df23c863a7a50e825440f3ebffabd65df1497108e5d437747843895a4e",
+          "bytes": 1391684,
+          "mode": "0o644"
+        },
+        {
+          "path": "libgcrypt-1.10.4.tar.bz2",
+          "sha256": "d6d2f835a79711ceba54b53d1081d388d24fb0341d79a268a6557e12908a90a0",
+          "bytes": 3784904,
+          "mode": "0o644"
+        },
+        {
+          "path": "libgpg-error-1.48.tar.bz2",
+          "sha256": "89ce1ae893e122924b858de84dc4f67aae29ffa610ebf668d5aa539045663d6f",
+          "bytes": 1080417,
+          "mode": "0o644"
+        },
+        {
+          "path": "libidn2-2.3.7.tar.gz",
+          "sha256": "4c21a791b610b9519b9d0e12b8097bf2f359b12f8dd92647611a929e6bfd7d64",
+          "bytes": 2155214,
+          "mode": "0o644"
+        },
+        {
+          "path": "libjpeg-turbo-3.0.1.tar.gz",
+          "sha256": "22429507714ae147b3acacd299e82099fce5d9f456882fc28e252e4579ba2a75",
+          "bytes": 2800900,
+          "mode": "0o644"
+        },
+        {
+          "path": "libloading-0.8.1.crate",
+          "sha256": "c571b676ddfc9a8c12f1f3d3085a7b163966a8fd8098a90640953ce5f6170161",
+          "bytes": 27893,
+          "mode": "0o644"
+        },
+        {
+          "path": "libm-0.2.8.crate",
+          "sha256": "4ec2a862134d2a7d32d7983ddcdd1c4923530833c9f2ea1a44fc5fa473989058",
+          "bytes": 113450,
+          "mode": "0o644"
+        },
+        {
+          "path": "libmd-1.1.0.tar.xz",
+          "sha256": "1bd6aa42275313af3141c7cf2e5b964e8b1fd488025caf2f971f43b00776b332",
+          "bytes": 271228,
+          "mode": "0o644"
+        },
+        {
+          "path": "libmicrohttpd-1.0.1.tar.gz",
+          "sha256": "a89e09fc9b4de34dde19f4fcb4faaa1ce10299b9908db1132bbfa1de47882b94",
+          "bytes": 2239593,
+          "mode": "0o644"
+        },
+        {
+          "path": "libmnl-1.0.5.tar.bz2",
+          "sha256": "274b9b919ef3152bfb3da3a13c950dd60d6e2bcd54230ffeca298d03b40d0525",
+          "bytes": 314791,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnl-3.9.0.tar.gz",
+          "sha256": "aed507004d728a5cf11eab48ca4bf9e6e1874444e33939b9d3dfed25018ee9bb",
+          "bytes": 1074117,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnpp-12-6_12.3.1.54-1_arm64.deb",
+          "sha256": "65284b80a1fdbfe7fe3ee4e53720a71e4496df37b4702b5a2559f4bc15614b0f",
+          "bytes": 102432276,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnpp-dev-12-6_12.3.1.54-1_arm64.deb",
+          "sha256": "7ca13092a34005bda3b82a8e61a156dee2b0c04c729d265501a1d2827783a258",
+          "bytes": 101687322,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvfatbin-12-6_12.6.68-1_arm64.deb",
+          "sha256": "2dd434eafdb320bcc59465abb1eafa951fdd57ddd00afc4b1b5f1e2082d12330",
+          "bytes": 611890,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvfatbin-dev-12-6_12.6.68-1_arm64.deb",
+          "sha256": "925e2735799bfdcd3c36e2b4005d013fd0bffe4113d7f3142f1a624a5c31d8e1",
+          "bytes": 587262,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-bin_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "98494de17fc6596475141fa342ab34ce05f6c19d34769cf686628e16398484b7",
+          "bytes": 414926,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "b24b0c9d09fda80b2b9d4fdee6f02deb513e3f876f94e4119caa538a68964e15",
+          "bytes": 112075468,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-dispatch-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "a87c324e438bcc669c86c7e959ba9fb6827cd0d3122a1d730b2224f7ca82c91a",
+          "bytes": 113938,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-dispatch10_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "0a39d0e37017d677ee05e122ae3bad500e7d819c4c11ea3c92197dcc62e322bc",
+          "bytes": 215918,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-headers-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "40a4fa566218f71176144a0eafa5aef8cf0af7ee9211b20487f1970d5344bbb8",
+          "bytes": 108390,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-headers-plugin-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "ce43de06fdcaa65bb11378df10973bf726aa1c83f0ee53709d53b5b8c5a2d09f",
+          "bytes": 6056,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-lean-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "3c8bba2c5a5fdac9e57ac13490ca42eb79ae9caf8ca1a07bd94a9f7ed10d370b",
+          "bytes": 16929620,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-lean10_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "27e2d97fd79f1a0a6f864d6a2ec234be72c173f48dbfa8788b38e89df49261de",
+          "bytes": 5884990,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-plugin-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "d61e98f8f477143a5a211bc01b3f240875700af591cc117b77af44f18433a941",
+          "bytes": 5128686,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-plugin10_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "709a8b3111e4d5966abaa806de3282c59586e175f3db9898f3f2a3bf93a5886b",
+          "bytes": 4950578,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-vc-plugin-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "86bc05dc389a94146c698e175505c7ca6b45d54d87f08865caf39fa92d0771c9",
+          "bytes": 77724,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer-vc-plugin10_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "318238a61b8a434ed54d148c05b31bebca0ad072657721a596190177fc1306d5",
+          "bytes": 211702,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvinfer10_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "fabaad3ac8a50cf25da83a25938844808be4a3a43c2e76ea0b70b9cd2c6234bc",
+          "bytes": 101481228,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvjitlink-12-6_12.6.68-1_arm64.deb",
+          "sha256": "98c811d3fa81a1e55cc6c4fe3dc4fa0cb3b10a26b7ed23341418333b65b832a0",
+          "bytes": 13979072,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvjitlink-dev-12-6_12.6.68-1_arm64.deb",
+          "sha256": "c97e77cef8833c13207ddaed119201434b643267be7c08f7e7f735467f7ec15b",
+          "bytes": 14266680,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvonnxparsers-dev_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "8a6675f3d444dead0e0430fb4e7e6b546af9d9a72414ee8964b18edf1fb28756",
+          "bytes": 1848782,
+          "mode": "0o644"
+        },
+        {
+          "path": "libnvonnxparsers10_10.3.0.30-1+cuda12.5_arm64.deb",
+          "sha256": "042e21f28a271934d3c497504b41533e25f044893474e7567e3042e803384950",
+          "bytes": 815430,
+          "mode": "0o644"
+        },
+        {
+          "path": "libpciaccess-0.18.tar.xz",
+          "sha256": "5461b0257d495254346f52a9c329b44b346262663675d3fecdb204a7e7c262a9",
+          "bytes": 64452,
+          "mode": "0o644"
+        },
+        {
+          "path": "libpng-1.6.42.tar.xz",
+          "sha256": "c919dbc11f4c03b05aba3f8884d8eb7adfe3572ad228af972bb60057bdb48450",
+          "bytes": 1035484,
+          "mode": "0o644"
+        },
+        {
+          "path": "libpthread-stubs-0.5.tar.xz",
+          "sha256": "59da566decceba7c2a7970a4a03b48d9905f1262ff94410a649224e33d2442bc",
+          "bytes": 56980,
+          "mode": "0o644"
+        },
+        {
+          "path": "librsvg-2.57.1.tar.xz",
+          "sha256": "074671a3ed6fbcd67cae2a40e539107f4f097ca8a4ab1a894c05e2524ff340ef",
+          "bytes": 5687532,
+          "mode": "0o644"
+        },
+        {
+          "path": "libssh2-1.11.1.tar.gz",
+          "sha256": "d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7",
+          "bytes": 1093012,
+          "mode": "0o644"
+        },
+        {
+          "path": "libtasn1-4.20.0.tar.gz",
+          "sha256": "92e0e3bd4c02d4aeee76036b2ddd83f0c732ba4cda5cb71d583272b23587a76c",
+          "bytes": 1783873,
+          "mode": "0o644"
+        },
+        {
+          "path": "libtirpc-1.3.4.tar.bz2",
+          "sha256": "1e0b0c7231c5fa122e06c0609a76723664d068b0dba3b8219b63e6340b347860",
+          "bytes": 563292,
+          "mode": "0o644"
+        },
+        {
+          "path": "libtool-2.4.7.tar.gz",
+          "sha256": "04e96c2404ea70c590c546eba4202a4e12722c640016c12b9b2f1ce3d481e9a8",
+          "bytes": 1938886,
+          "mode": "0o644"
+        },
+        {
+          "path": "libunistring-1.2.tar.gz",
+          "sha256": "fd6d5662fa706487c48349a758b57bc149ce94ec6c30624ec9fdc473ceabbc8e",
+          "bytes": 4469574,
+          "mode": "0o644"
+        },
+        {
+          "path": "libusb-1.0.27.tar.bz2",
+          "sha256": "ffaa41d741a8a3bee244ac8e54a72ea05bf2879663c098c82fc5757853441575",
+          "bytes": 643680,
+          "mode": "0o644"
+        },
+        {
+          "path": "libxcb-1.16.tar.xz",
+          "sha256": "4348566aa0fbf196db5e0a576321c65966189210cb51328ea2bb2be39c711d71",
+          "bytes": 452964,
+          "mode": "0o644"
+        },
+        {
+          "path": "libxkbcommon-1.6.0.tar.xz",
+          "sha256": "0edc14eccdd391514458bc5f5a4b99863ed2d651e4dd761a90abf4f46ef99c2b",
+          "bytes": 510456,
+          "mode": "0o644"
+        },
+        {
+          "path": "libxml2-2.12.10.tar.xz",
+          "sha256": "c3d8c0c34aa39098f66576fe51969db12a5100b956233dc56506f7a8679be995",
+          "bytes": 2483708,
+          "mode": "0o644"
+        },
+        {
+          "path": "libxslt-1.1.43.tar.xz",
+          "sha256": "5a3d6b383ca5afc235b171118e90f5ff6aa27e9fea3303065231a6d403f0183a",
+          "bytes": 1518364,
+          "mode": "0o644"
+        },
+        {
+          "path": "linked-hash-map-0.5.6.crate",
+          "sha256": "0717cef1bc8b636c6e1c1bbdefc09e6322da8a9321966e8928ef80d20f7f770f",
+          "bytes": 15049,
+          "mode": "0o644"
+        },
+        {
+          "path": "linux-6.6.tar.xz",
+          "sha256": "d926a06c63dd8ac7df3f86ee1ffc2ce2a3b81a2d168484e76b5b389aba8e56d0",
+          "bytes": 140064536,
+          "mode": "0o644"
+        },
+        {
+          "path": "linux-firmware-20240909.tar.xz",
+          "sha256": "943fbd19883cf8eadf89e0b22422549db056557b1ecd30a56400615971369671",
+          "bytes": 383099276,
+          "mode": "0o644"
+        },
+        {
+          "path": "linux-raw-sys-0.4.12.crate",
+          "sha256": "c4cd1a83af159aa67994778be9070f0ae1bd732942279cabb14f86f986a21456",
+          "bytes": 1465800,
+          "mode": "0o644"
+        },
+        {
+          "path": "locale_config-0.3.0.crate",
+          "sha256": "08d2c35b16f4483f6c26f0e4e9550717a2f6575bcd6f12a53ff0c490a94a6934",
+          "bytes": 20808,
+          "mode": "0o644"
+        },
+        {
+          "path": "lock_api-0.4.11.crate",
+          "sha256": "3c168f8615b12bc01f9c17e2eb0cc07dcae1940121185446edc3744920e8ef45",
+          "bytes": 27487,
+          "mode": "0o644"
+        },
+        {
+          "path": "log-0.4.20.crate",
+          "sha256": "b5e6163cb8c49088c2c36f57875e58ccd8c87c7427f7fbd50ea6710b2f3f2e8f",
+          "bytes": 38307,
+          "mode": "0o644"
+        },
+        {
+          "path": "lopdf-0.31.0.crate",
+          "sha256": "07c8e1b6184b1b32ea5f72f572ebdc40e5da1d2921fa469947ff7c480ad1f85a",
+          "bytes": 6983532,
+          "mode": "0o644"
+        },
+        {
+          "path": "lua-5.4.4-tests.tar.gz",
+          "sha256": "04d28355cd67a2299dfe5708b55a0ff221ccb1a3907a3113cc103ccc05ac6aad",
+          "bytes": 134094,
+          "mode": "0o644"
+        },
+        {
+          "path": "lua-5.4.6.tar.gz",
+          "sha256": "7d5ea1b9cb6aa0b59ca3dde1c6adcb57ef83a1ba8e5432c0ecd06bf439b3ad88",
+          "bytes": 363329,
+          "mode": "0o644"
+        },
+        {
+          "path": "lzlib-1.14.tar.gz",
+          "sha256": "5acac8714ed4f306020bae660dddce706e5f8a795863679037da9fe6bf4dcf6f",
+          "bytes": 131624,
+          "mode": "0o644"
+        },
+        {
+          "path": "lzo-2.10.tar.gz",
+          "sha256": "c0f892943208266f9b6543b3ae308fab6284c5c90e627931446fb49b4221a072",
+          "bytes": 600622,
+          "mode": "0o644"
+        },
+        {
+          "path": "m4-1.4.19.tar.gz",
+          "sha256": "3be4a26d825ffdfda52a56fc43246456989a3630093cced3fbddf4771ee58a70",
+          "bytes": 2953876,
+          "mode": "0o644"
+        },
+        {
+          "path": "mac-0.1.1.crate",
+          "sha256": "c41e0c4fef86961ac6d6f8a82609f55f31b05e4fce149ac5710e439df7619ba4",
+          "bytes": 4838,
+          "mode": "0o644"
+        },
+        {
+          "path": "make-4.4.1.tar.gz",
+          "sha256": "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3",
+          "bytes": 2348200,
+          "mode": "0o644"
+        },
+        {
+          "path": "malloc_buf-0.0.6.crate",
+          "sha256": "62bb907fe88d54d8d9ce32a3cceab4218ed2f6b7d35617cafe9adf84e43919cb",
+          "bytes": 1239,
+          "mode": "0o644"
+        },
+        {
+          "path": "markup5ever-0.11.0.crate",
+          "sha256": "7a2629bb1404f3d34c2e921f21fd34ba00b206124c81f65c50b43b6aaefeb016",
+          "bytes": 34667,
+          "mode": "0o644"
+        },
+        {
+          "path": "matches-0.1.10.crate",
+          "sha256": "2532096657941c2fea9c289d370a250971c689d4f143798ff67113ec042024a5",
+          "bytes": 2592,
+          "mode": "0o644"
+        },
+        {
+          "path": "matrixmultiply-0.3.8.crate",
+          "sha256": "7574c1cf36da4798ab73da5b215bbf444f50718207754cb522201d78d1cd0ff2",
+          "bytes": 57530,
+          "mode": "0o644"
+        },
+        {
+          "path": "md5-0.7.0.crate",
+          "sha256": "490cc448043f947bae3cbee9c203358d62dbee0db12107a74be5c30ccfd09771",
+          "bytes": 6671,
+          "mode": "0o644"
+        },
+        {
+          "path": "memchr-2.6.4.crate",
+          "sha256": "f665ee40bc4a3c5590afb1e9677db74a508659dfd71e126420da8274909a0167",
+          "bytes": 94439,
+          "mode": "0o644"
+        },
+        {
+          "path": "memoffset-0.9.0.crate",
+          "sha256": "5a634b1c61a95585bd15607c6ab0c4e5b226e695ff2800ba0cdccddf208c406c",
+          "bytes": 9033,
+          "mode": "0o644"
+        },
+        {
+          "path": "meson-1.3.1.tar.gz",
+          "sha256": "6020568bdede1643d4fb41e28215be38eff5d52da28ac7d125457c59e0032ad7",
+          "bytes": 2222386,
+          "mode": "0o644"
+        },
+        {
+          "path": "minimal-lexical-0.2.1.crate",
+          "sha256": "68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a",
+          "bytes": 94841,
+          "mode": "0o644"
+        },
+        {
+          "path": "miniz_oxide-0.7.1.crate",
+          "sha256": "e7810e0be55b428ada41041c41f32c9f1a42817901b4ccf45fa3d4b6561e74c7",
+          "bytes": 55194,
+          "mode": "0o644"
+        },
+        {
+          "path": "more-itertools-10.2.0.tar.gz",
+          "sha256": "8fccb480c43d3e99a00087634c06dd02b0d50fbf088b380de5a41a015ec239e1",
+          "bytes": 114449,
+          "mode": "0o644"
+        },
+        {
+          "path": "mpc-1.3.1.tar.gz",
+          "sha256": "ab642492f5cf882b74aa0cb730cd410a81edcdbec895183ce930e706c1c759b8",
+          "bytes": 773573,
+          "mode": "0o644"
+        },
+        {
+          "path": "mpfr-4.2.1.tar.xz",
+          "sha256": "277807353a6726978996945af13e52829e3abd7a9a5b7fb2793894e18f1fcbb2",
+          "bytes": 1493608,
+          "mode": "0o644"
+        },
+        {
+          "path": "mtools-4.0.49.tar.bz2",
+          "sha256": "6fe5193583d6e7c59da75e63d7234f76c0b07caf33b103894f46f66a871ffc9f",
+          "bytes": 471539,
+          "mode": "0o644"
+        },
+        {
+          "path": "nalgebra-0.32.3.crate",
+          "sha256": "307ed9b18cc2423f29e83f84fd23a8e73628727990181f18641a8b5dc2ab1caa",
+          "bytes": 374117,
+          "mode": "0o644"
+        },
+        {
+          "path": "nalgebra-macros-0.2.1.crate",
+          "sha256": "91761aed67d03ad966ef783ae962ef9bbaca728d2dd7ceb7939ec110fffad998",
+          "bytes": 6378,
+          "mode": "0o644"
+        },
+        {
+          "path": "netbase_6.4.tar.xz",
+          "sha256": "fa6621826ff1150e581bd90bc3c8a4ecafe5df90404f207db6dcdf2c75f26ad7",
+          "bytes": 32712,
+          "mode": "0o644"
+        },
+        {
+          "path": "nettle-3.9.1.tar.gz",
+          "sha256": "ccfeff981b0ca71bbd6fbcb054f407c60ffb644389a5be80d6716d5b550c6ce3",
+          "bytes": 2396741,
+          "mode": "0o644"
+        },
+        {
+          "path": "networkx-3.1.tar.gz",
+          "sha256": "de346335408f84de0eada6ff9fafafff9bcda11f0a0dfaa931133debb146ab61",
+          "bytes": 2021691,
+          "mode": "0o644"
+        },
+        {
+          "path": "new_debug_unreachable-1.0.4.crate",
+          "sha256": "e4a24736216ec316047a1fc4252e27dabb04218aa4a3f37c6e7ddbf1f9782b54",
+          "bytes": 2561,
+          "mode": "0o644"
+        },
+        {
+          "path": "nfs-utils-2.6.4.tar.xz",
+          "sha256": "01b3b0fb9c7d0bbabf5114c736542030748c788ec2fd9734744201e9b0a1119d",
+          "bytes": 728280,
+          "mode": "0o644"
+        },
+        {
+          "path": "nftables-1.0.9.tar.xz",
+          "sha256": "a3c304cd9ba061239ee0474f9afb938a9bb99d89b960246f66f0c3a0a85e14cd",
+          "bytes": 971968,
+          "mode": "0o644"
+        },
+        {
+          "path": "nom-7.1.3.crate",
+          "sha256": "d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a",
+          "bytes": 117570,
+          "mode": "0o644"
+        },
+        {
+          "path": "normalize-line-endings-0.3.0.crate",
+          "sha256": "61807f77802ff30975e01f4f071c8ba10c022052f98b3294119f3e615d13e5be",
+          "bytes": 5737,
+          "mode": "0o644"
+        },
+        {
+          "path": "num-complex-0.4.4.crate",
+          "sha256": "1ba157ca0885411de85d6ca030ba7e2a83a28636056c7c699b07c8b6f7383214",
+          "bytes": 29564,
+          "mode": "0o644"
+        },
+        {
+          "path": "num-integer-0.1.45.crate",
+          "sha256": "225d3389fb3509a24c93f5c29eb6bde2586b98d9f016636dff58d7c6f7569cd9",
+          "bytes": 22529,
+          "mode": "0o644"
+        },
+        {
+          "path": "num-rational-0.4.1.crate",
+          "sha256": "0638a1c9d0a3c0914158145bc76cff373a75a627e6ecbfb71cbe6f453a5a19b0",
+          "bytes": 27889,
+          "mode": "0o644"
+        },
+        {
+          "path": "num-traits-0.2.17.crate",
+          "sha256": "39e3200413f237f41ab11ad6d161bc7239c84dcb631773ccd7de3dfe4b5c267c",
+          "bytes": 50190,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-3d-core_36.5.2-20260716114719_arm64.deb",
+          "sha256": "78944c0ca8a1f12f5bf890746f3920f7aed6d2e8fa883c996d7e4ebba6901996",
+          "bytes": 89326954,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-configs_36.5.2-20260716114719_arm64.deb",
+          "sha256": "141406dbf4da3f09ec4bb5a828ad874c96ec97119cd980c2bfb75212869a0ad9",
+          "bytes": 1454378,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-core_36.5.2-20260716114719_arm64.deb",
+          "sha256": "014265f2ccf8b412f85b13ec9198cdac7c152fb4cf69d146dd0ae17303cacfa4",
+          "bytes": 3687912,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-cuda-utils_36.5.2-20260716114719_arm64.deb",
+          "sha256": "809e6985cf445ce5f119eb926694175a60d71bd7da3bc14d50745e4f1bd41cb4",
+          "bytes": 54772,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-cuda_36.5.2-20260716114719_arm64.deb",
+          "sha256": "88ea0b4e4da52ad4c8f7c1a68dd4040871bcdb88ce5e90856182f6bfd84cba5a",
+          "bytes": 6661256,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-dla-compiler_36.5.2-20260716114719_arm64.deb",
+          "sha256": "55e6998a952bb7fbc784518b20a6eeaa417325152151c3e849b1174b548f130a",
+          "bytes": 2791444,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-firmware_36.5.2-20260716114719_arm64.deb",
+          "sha256": "41ad327c9b40aa915b1dba40a6f7c2784aaeb9ea75e36ca736338e2721fb61fb",
+          "bytes": 1733520,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-graphics-demos_36.5.2-20260716114719_arm64.deb",
+          "sha256": "9519eb66c25edef39716f6ef43b6083b7497a895eaf365d5aba424596bbf7559",
+          "bytes": 28894986,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-init_36.5.2-20260716114719_arm64.deb",
+          "sha256": "55a16fc44bfe69198a9bf7309a5bca270e96f1cebbead7eb4e3b70a75e605f45",
+          "bytes": 105028,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-multimedia-utils_36.5.2-20260716114719_arm64.deb",
+          "sha256": "9ccb48b11743bf69c3d43352b81f25b87b5613ebb69b43b1bf55e18f15867458",
+          "bytes": 271842,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-multimedia_36.5.2-20260716114719_arm64.deb",
+          "sha256": "933d023cb2a0a129102c50035664fcec9a7a03059dd16830905f0f3569c39bbd",
+          "bytes": 12966706,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-nvfancontrol_36.5.2-20260716114719_arm64.deb",
+          "sha256": "f7e20c599f2ded7dd081b3d573c9ba958ac0700df4cb361e8e436decfcb56368",
+          "bytes": 36620,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-nvml_36.5.2-20260716114719_arm64.deb",
+          "sha256": "2ac58e8108ddef85c67aabdaf698ce7eae3a706a185c292c15ccf0eb2292e96b",
+          "bytes": 860688,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-nvpmodel_36.5.2-20260716114719_arm64.deb",
+          "sha256": "4ca0b229b0c6c2a348819cbfff9e3bec6c1603191f02cdfd85f401d9bebc1624",
+          "bytes": 48772,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-nvsci_36.5.2-20260716114719_arm64.deb",
+          "sha256": "087c036e14dc15828ae3ef0a180639e3c4025906d9aa40fbf89479931663aa8d",
+          "bytes": 416386,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-tools_36.5.2-20260716114719_arm64.deb",
+          "sha256": "0e2cf7edb611818bb45dac5826dc17b99bad3becfb1fbe9286819323f8d685e5",
+          "bytes": 6631158,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-x11_36.5.2-20260716114719_arm64.deb",
+          "sha256": "0cd1a6bc32d96ac938f13ced37b663977280ebf08ace262a84d6f66e19eaac06",
+          "bytes": 110972,
+          "mode": "0o644"
+        },
+        {
+          "path": "nvidia-l4t-xusb-firmware_36.5.2-20260716114719_arm64.deb",
+          "sha256": "f02f16b74f2f62d0122c05d44dfd12ba69276393511cc3da5e1fbb6c9e41be5f",
+          "bytes": 170058,
+          "mode": "0o644"
+        },
+        {
+          "path": "objc-0.2.7.crate",
+          "sha256": "915b1b472bc21c53464d6c8461c9d3af805ba1ef837e1cac254428f4a77177b1",
+          "bytes": 22036,
+          "mode": "0o644"
+        },
+        {
+          "path": "objc-foundation-0.1.1.crate",
+          "sha256": "1add1b659e36c9607c7aab864a76c7a4c2760cd0cd2e120f3fb8b952c7e22bf9",
+          "bytes": 9063,
+          "mode": "0o644"
+        },
+        {
+          "path": "objc_id-0.1.1.crate",
+          "sha256": "c92d4ddb4bd7b50d730c215ff871754d0da6b2178849f8a2a2ab69712d0c073b",
+          "bytes": 3258,
+          "mode": "0o644"
+        },
+        {
+          "path": "once_cell-1.19.0.crate",
+          "sha256": "3fdb12b2476b595f9358c5161aa467c2438859caa136dec86c26fdd2efe17b92",
+          "bytes": 33046,
+          "mode": "0o644"
+        },
+        {
+          "path": "onig-6.9.9.tar.gz",
+          "sha256": "60162bd3b9fc6f4886d4c7a07925ffd374167732f55dce8c491bfd9cd818a6cf",
+          "bytes": 957444,
+          "mode": "0o644"
+        },
+        {
+          "path": "oorandom-11.1.3.crate",
+          "sha256": "0ab1bc2a289d34bd04a330323ac98a1b4bc82c9d9fcb1e66b63caa84da26b575",
+          "bytes": 10068,
+          "mode": "0o644"
+        },
+        {
+          "path": "openssh-9.6p1.tar.gz",
+          "sha256": "910211c07255a8c5ad654391b40ee59800710dd8119dd5362de09385aa7a777c",
+          "bytes": 1857862,
+          "mode": "0o644"
+        },
+        {
+          "path": "openssl-0.10.63.crate",
+          "sha256": "15c9d69dd87a29568d4d017cfe8ec518706046a05184e5aea92d0af890b803c8",
+          "bytes": 270890,
+          "mode": "0o644"
+        },
+        {
+          "path": "openssl-3.5.9.tar.gz",
+          "sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+          "bytes": 53279637,
+          "mode": "0o644"
+        },
+        {
+          "path": "openssl-macros-0.1.1.crate",
+          "sha256": "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c",
+          "bytes": 5601,
+          "mode": "0o644"
+        },
+        {
+          "path": "openssl-sys-0.9.99.crate",
+          "sha256": "22e1bf214306098e4832460f797824c05d25aacdf896f64a985fb0fd992454ae",
+          "bytes": 68158,
+          "mode": "0o644"
+        },
+        {
+          "path": "opkg-0.6.3.tar.gz",
+          "sha256": "f3938e359646b406c40d5d442a1467c7e72357f91ab822e442697529641e06de",
+          "bytes": 592548,
+          "mode": "0o644"
+        },
+        {
+          "path": "packaging-23.2.tar.gz",
+          "sha256": "048fb0e9405036518eaaf48a55953c750c11e1a1b68e0dd1a9d62ed0c092cfc5",
+          "bytes": 146714,
+          "mode": "0o644"
+        },
+        {
+          "path": "pango-0.18.3.crate",
+          "sha256": "7ca27ec1eb0457ab26f3036ea52229edbdb74dee1edd29063f5b9b010e7ebee4",
+          "bytes": 47591,
+          "mode": "0o644"
+        },
+        {
+          "path": "pango-1.52.1.tar.xz",
+          "sha256": "58728a0a2d86f60761208df9493033d18ecb2497abac80ee1a274ad0c6e55f0f",
+          "bytes": 1956856,
+          "mode": "0o644"
+        },
+        {
+          "path": "pango-sys-0.18.0.crate",
+          "sha256": "436737e391a843e5933d6d9aa102cb126d501e815b83601365a948a518555dc5",
+          "bytes": 24709,
+          "mode": "0o644"
+        },
+        {
+          "path": "pangocairo-0.18.0.crate",
+          "sha256": "57036589a9cfcacf83f9e606d15813fc6bf03f0e9e69aa2b5e3bb85af86b38a5",
+          "bytes": 5639,
+          "mode": "0o644"
+        },
+        {
+          "path": "pangocairo-sys-0.18.0.crate",
+          "sha256": "fc3c8ff676a37e7a72ec1d5fc029f91c407278083d2752784ff9f5188c108833",
+          "bytes": 3226,
+          "mode": "0o644"
+        },
+        {
+          "path": "parking_lot-0.12.1.crate",
+          "sha256": "3742b2c103b9f06bc9fff0a37ff4912935851bee6d36f3c02bcc755bcfec228f",
+          "bytes": 40967,
+          "mode": "0o644"
+        },
+        {
+          "path": "parking_lot_core-0.9.9.crate",
+          "sha256": "4c42a9226546d68acdd9c0a280d17ce19bfe27a46bf68784e4066115788d008e",
+          "bytes": 32445,
+          "mode": "0o644"
+        },
+        {
+          "path": "parted-3.6.tar.xz",
+          "sha256": "3b43dbe33cca0f9a18601ebab56b7852b128ec1a3df3a9b30ccde5e73359e612",
+          "bytes": 1896164,
+          "mode": "0o644"
+        },
+        {
+          "path": "paste-1.0.14.crate",
+          "sha256": "de3145af08024dea9fa9914f381a17b8fc6034dfb00f3a84013f7ff43f29ed4c",
+          "bytes": 18157,
+          "mode": "0o644"
+        },
+        {
+          "path": "patch-2.7.6.tar.gz",
+          "sha256": "8cf86e00ad3aaa6d26aca30640e86b0e3e1f395ed99f189b06d4c9f74bc58a4e",
+          "bytes": 1189934,
+          "mode": "0o644"
+        },
+        {
+          "path": "pathlib2-2.3.7.tar.gz",
+          "sha256": "7a4329d67beff9a712e1d3ae147e4e3e108b0bfd284ffdea03a635126c76b3c0",
+          "bytes": 38804,
+          "mode": "0o644"
+        },
+        {
+          "path": "pathspec-0.12.1.tar.gz",
+          "sha256": "a482d51503a1ab33b1c67a6c3813a26953dbdc71c31dacaef9a838c4e29f5712",
+          "bytes": 51043,
+          "mode": "0o644"
+        },
+        {
+          "path": "pcsc-lite-2.0.3.tar.bz2",
+          "sha256": "f42ee9efa489e9ff5d328baefa26f9c515be65021856e78d99ad1f0ead9ec85d",
+          "bytes": 818562,
+          "mode": "0o644"
+        },
+        {
+          "path": "pem-3.0.3.crate",
+          "sha256": "1b8fcc794035347fb64beda2d3b462595dd2753e3f268d89c5aae77e8cf2c310",
+          "bytes": 13035,
+          "mode": "0o644"
+        },
+        {
+          "path": "percent-encoding-2.3.1.crate",
+          "sha256": "e3148f5046208a5d56bcfc03053e3ca6334e51da8dfb19b6cdc8b306fae3283e",
+          "bytes": 10235,
+          "mode": "0o644"
+        },
+        {
+          "path": "perl-5.38.4.tar.gz",
+          "sha256": "fb888accf8b50b5180e91166e5153608be294c57c19878e95f7659c1f1f12758",
+          "bytes": 19494423,
+          "mode": "0o644"
+        },
+        {
+          "path": "perl-cross-1.6.2.tar.gz",
+          "sha256": "131f7496152ee32067dbac2bc9b44b2f582fc778140e545701b3b2faee782f1d",
+          "bytes": 123761,
+          "mode": "0o644"
+        },
+        {
+          "path": "phf-0.10.1.crate",
+          "sha256": "fabbf1ead8a5bcbc20f5f8b939ee3f5b0f6f281b6ad3468b84656b658b455259",
+          "bytes": 5406,
+          "mode": "0o644"
+        },
+        {
+          "path": "phf-0.11.2.crate",
+          "sha256": "ade2d8b8f33c7333b51bcf0428d37e217e9f32192ae4772156f65063b8ce03dc",
+          "bytes": 21569,
+          "mode": "0o644"
+        },
+        {
+          "path": "phf_codegen-0.10.0.crate",
+          "sha256": "4fb1c3a8bc4dd4e5cfce29b44ffc14bedd2ee294559a294e2a4d4c9e9a6a13cd",
+          "bytes": 3402,
+          "mode": "0o644"
+        },
+        {
+          "path": "phf_generator-0.10.0.crate",
+          "sha256": "5d5285893bb5eb82e6aaf5d59ee909a06a16737a8970984dd7746ba9283498d6",
+          "bytes": 7525,
+          "mode": "0o644"
+        },
+        {
+          "path": "phf_generator-0.11.2.crate",
+          "sha256": "48e4cc64c2ad9ebe670cb8fd69dd50ae301650392e81c05f9bfcb2d5bdbc24b0",
+          "bytes": 14190,
+          "mode": "0o644"
+        },
+        {
+          "path": "phf_macros-0.11.2.crate",
+          "sha256": "3444646e286606587e49f3bcf1679b8cef1dc2c5ecc29ddacaffc305180d464b",
+          "bytes": 4748,
+          "mode": "0o644"
+        },
+        {
+          "path": "phf_shared-0.10.0.crate",
+          "sha256": "b6796ad771acdc0123d2a88dc428b5e38ef24456743ddb1744ed628f9815c096",
+          "bytes": 4095,
+          "mode": "0o644"
+        },
+        {
+          "path": "phf_shared-0.11.2.crate",
+          "sha256": "90fcb95eef784c2ac79119d1dd819e162b5da872ce6f3c3abe1e8ca1c082f72b",
+          "bytes": 14284,
+          "mode": "0o644"
+        },
+        {
+          "path": "pigz-2.8.tar.gz",
+          "sha256": "eb872b4f0e1f0ebe59c9f7bd8c506c4204893ba6a8492de31df416f0d5170fd0",
+          "bytes": 121304,
+          "mode": "0o644"
+        },
+        {
+          "path": "pin-project-lite-0.2.13.crate",
+          "sha256": "8afb450f006bf6385ca15ef45d71d2288452bc3683ce2e2cacc0d18e4be60b58",
+          "bytes": 29141,
+          "mode": "0o644"
+        },
+        {
+          "path": "pin-utils-0.1.0.crate",
+          "sha256": "8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184",
+          "bytes": 7580,
+          "mode": "0o644"
+        },
+        {
+          "path": "pip-24.0.tar.gz",
+          "sha256": "ea9bd1a847e8c5774a5777bb398c19e80bcd4e2aa16a4b301b718fe6f593aba2",
+          "bytes": 2132709,
+          "mode": "0o644"
+        },
+        {
+          "path": "pixman-0.42.2.tar.gz",
+          "sha256": "ea1480efada2fd948bc75366f7c349e1c96d3297d09a3fe62626e38e234a625e",
+          "bytes": 959669,
+          "mode": "0o644"
+        },
+        {
+          "path": "pkg-config-0.3.27.crate",
+          "sha256": "26072860ba924cbfa98ea39c8c19b4dd6a4a25423dbdf219c1eca91aa0cf6964",
+          "bytes": 18838,
+          "mode": "0o644"
+        },
+        {
+          "path": "pkg-config-0.3.29.crate",
+          "sha256": "2900ede94e305130c13ddd391e0ab7cbaeb783945ae07a279c268cb05109c6cb",
+          "bytes": 20563,
+          "mode": "0o644"
+        },
+        {
+          "path": "plotters-0.3.5.crate",
+          "sha256": "d2c224ba00d7cadd4d5c660deaf2098e5e80e07846537c51f9cfa4be50c1fd45",
+          "bytes": 143975,
+          "mode": "0o644"
+        },
+        {
+          "path": "plotters-backend-0.3.5.crate",
+          "sha256": "9e76628b4d3a7581389a35d5b6e2139607ad7c75b17aed325f210aa91f4a9609",
+          "bytes": 13440,
+          "mode": "0o644"
+        },
+        {
+          "path": "plotters-svg-0.3.5.crate",
+          "sha256": "38f6d39893cca0701371e3c27294f09797214b86f1fb951b89ade8ec04e2abab",
+          "bytes": 6948,
+          "mode": "0o644"
+        },
+        {
+          "path": "pluggy-1.4.0.tar.gz",
+          "sha256": "8c85c2876142a764e5b7548e7d9a0e0ddb46f5185161049a79b7e974454223be",
+          "bytes": 65812,
+          "mode": "0o644"
+        },
+        {
+          "path": "png-0.17.10.crate",
+          "sha256": "dd75bf2d8dd3702b9707cdbc56a5b9ef42cec752eb8b3bafc01234558442aa64",
+          "bytes": 89384,
+          "mode": "0o644"
+        },
+        {
+          "path": "popt-1.19.tar.gz",
+          "sha256": "c25a4838fc8e4c1c8aacb8bd620edb3084a3d63bf8987fdad3ca2758c63240f9",
+          "bytes": 596676,
+          "mode": "0o644"
+        },
+        {
+          "path": "portable-atomic-1.6.0.crate",
+          "sha256": "7170ef9988bc169ba16dd36a7fa041e5c4cbeb6a35b76d4c03daded371eae7c0",
+          "bytes": 140689,
+          "mode": "0o644"
+        },
+        {
+          "path": "powerfmt-0.2.0.crate",
+          "sha256": "439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391",
+          "bytes": 15165,
+          "mode": "0o644"
+        },
+        {
+          "path": "ppv-lite86-0.2.17.crate",
+          "sha256": "5b40af805b3121feab8a3c29f04d8ad262fa8e0561883e7653e024ae4479e6de",
+          "bytes": 22242,
+          "mode": "0o644"
+        },
+        {
+          "path": "precomputed-hash-0.1.1.crate",
+          "sha256": "925383efa346730478fb4838dbe9137d2a47675ad789c546d150a6e1dd4ab31c",
+          "bytes": 1640,
+          "mode": "0o644"
+        },
+        {
+          "path": "predicates-3.0.4.crate",
+          "sha256": "6dfc28575c2e3f19cb3c73b93af36460ae898d426eba6fc15b9bd2a5220758a0",
+          "bytes": 23240,
+          "mode": "0o644"
+        },
+        {
+          "path": "predicates-core-1.0.6.crate",
+          "sha256": "b794032607612e7abeb4db69adb4e33590fa6cf1149e95fd7cb00e634b92f174",
+          "bytes": 8084,
+          "mode": "0o644"
+        },
+        {
+          "path": "predicates-tree-1.0.9.crate",
+          "sha256": "368ba315fb8c5052ab692e68a0eefec6ec57b23a36959c14496f0b0df2c0cecf",
+          "bytes": 7960,
+          "mode": "0o644"
+        },
+        {
+          "path": "proc-macro-crate-2.0.1.crate",
+          "sha256": "97dc5fea232fc28d2f597b37c4876b348a40e33f3b02cc975c8d006d78d94b1a",
+          "bytes": 10989,
+          "mode": "0o644"
+        },
+        {
+          "path": "proc-macro-error-1.0.4.crate",
+          "sha256": "da25490ff9892aab3fcf7c36f08cfb902dd3e71ca0f9f9517bea02a73a5ce38c",
+          "bytes": 25293,
+          "mode": "0o644"
+        },
+        {
+          "path": "proc-macro-error-attr-1.0.4.crate",
+          "sha256": "a1be40180e52ecc98ad80b184934baf3d0d29f979574e439af5a55274b35f869",
+          "bytes": 7971,
+          "mode": "0o644"
+        },
+        {
+          "path": "proc-macro2-1.0.70.crate",
+          "sha256": "39278fbbf5fb4f646ce651690877f89d1c5811a3d4acb27700c1cb3cdb78fd3b",
+          "bytes": 44343,
+          "mode": "0o644"
+        },
+        {
+          "path": "proc-macro2-1.0.78.crate",
+          "sha256": "e2422ad645d89c99f8f3e6b88a9fdeca7fabeac836b1002371c4367c8f984aae",
+          "bytes": 47158,
+          "mode": "0o644"
+        },
+        {
+          "path": "proptest-1.4.0.crate",
+          "sha256": "31b476131c3c86cb68032fdc5cb6d5a1045e3e42d96b69fa599fd77701e1f5bf",
+          "bytes": 198527,
+          "mode": "0o644"
+        },
+        {
+          "path": "pseudo-prebuilt-2.33.tar.xz",
+          "sha256": "ed9f456856e9d86359f169f46a70ad7be4190d6040282b84c8d97b99072485aa",
+          "bytes": 116400,
+          "mode": "0o644"
+        },
+        {
+          "path": "py-1.11.0.tar.gz",
+          "sha256": "51c75c4126074b472f746a24399ad32f6053d1b34b68d2fa41e558e6f4a98719",
+          "bytes": 207796,
+          "mode": "0o644"
+        },
+        {
+          "path": "pycairo-1.26.0.tar.gz",
+          "sha256": "2dddd0a874fbddb21e14acd9b955881ee1dc6e63b9c549a192d613a907f9cbeb",
+          "bytes": 346850,
+          "mode": "0o644"
+        },
+        {
+          "path": "pycparser-2.21.tar.gz",
+          "sha256": "e644fdec12f7872f86c58ff790da456218b10f863970249516d60a5eaca77206",
+          "bytes": 170877,
+          "mode": "0o644"
+        },
+        {
+          "path": "pyelftools-0.30.tar.gz",
+          "sha256": "2fc92b0d534f8b081f58c7c370967379123d8e00984deb53c209364efd575b40",
+          "bytes": 14018469,
+          "mode": "0o644"
+        },
+        {
+          "path": "pygobject-3.46.0.tar.xz",
+          "sha256": "426008b2dad548c9af1c7b03b59df0440fde5c33f38fb5406b103a43d653cafc",
+          "bytes": 561552,
+          "mode": "0o644"
+        },
+        {
+          "path": "pyo3-0.20.3.crate",
+          "sha256": "53bdbb96d49157e65d45cc287af5f32ffadd5f4761438b527b055fb0d4bb8233",
+          "bytes": 434673,
+          "mode": "0o644"
+        },
+        {
+          "path": "pyo3-build-config-0.20.3.crate",
+          "sha256": "deaa5745de3f5231ce10517a1f5dd97d53e5a2fd77aa6b5842292085831d48d7",
+          "bytes": 30060,
+          "mode": "0o644"
+        },
+        {
+          "path": "pyo3-ffi-0.20.3.crate",
+          "sha256": "62b42531d03e08d4ef1f6e85a2ed422eb678b8cd62b762e53891c05faf0d4afa",
+          "bytes": 65024,
+          "mode": "0o644"
+        },
+        {
+          "path": "pyo3-macros-0.20.3.crate",
+          "sha256": "7305c720fa01b8055ec95e484a6eca7a83c841267f0dd5280f0c8b8551d2c158",
+          "bytes": 7920,
+          "mode": "0o644"
+        },
+        {
+          "path": "pyo3-macros-backend-0.20.3.crate",
+          "sha256": "7c7e9b68bb9c3149c5b0cade5d07f953d6d125eb4337723c4ccdb665f1f96185",
+          "bytes": 49797,
+          "mode": "0o644"
+        },
+        {
+          "path": "pyparsing-3.1.1.tar.gz",
+          "sha256": "ede28a1a32462f5a9705e07aea48001a08f7cf81a021585011deba701581a0db",
+          "bytes": 884814,
+          "mode": "0o644"
+        },
+        {
+          "path": "pyproject_hooks-1.0.0.tar.gz",
+          "sha256": "f271b298b97f5955d53fb12b72c1fb1948c22c1a6b70b315c54cedaca0264ef5",
+          "bytes": 16901,
+          "mode": "0o644"
+        },
+        {
+          "path": "pytest-8.0.2.tar.gz",
+          "sha256": "d4051d623a2e0b7e51960ba963193b09ce6daeb9759a451844a21e4ddedfc1bd",
+          "bytes": 1396924,
+          "mode": "0o644"
+        },
+        {
+          "path": "python-dbusmock-0.31.1.tar.gz",
+          "sha256": "b23b8e1b51fe2a9b13e617fff6b60b3ed8e536c080cf3498019d223678d5ea49",
+          "bytes": 98739,
+          "mode": "0o644"
+        },
+        {
+          "path": "qemu-8.2.7.tar.xz",
+          "sha256": "1f0604f296ab9acb4854c054764a1ba408643fc299bd54a6500cccfaaca65b55",
+          "bytes": 132676368,
+          "mode": "0o644"
+        },
+        {
+          "path": "quick-error-1.2.3.crate",
+          "sha256": "a1d01941d82fa2ab50be1e79e6714289dd7cde78eba4c074bc5a4374f650dfe0",
+          "bytes": 15066,
+          "mode": "0o644"
+        },
+        {
+          "path": "quick-error-2.0.1.crate",
+          "sha256": "a993555f31e5a609f617c12db6250dedcac1b0a85076912c436e6fc9b2c8e6a3",
+          "bytes": 14265,
+          "mode": "0o644"
+        },
+        {
+          "path": "quilt-0.67.tar.gz",
+          "sha256": "3be3be0987e72a6c364678bb827e3e1fcc10322b56bc5f02b576698f55013cc2",
+          "bytes": 543713,
+          "mode": "0o644"
+        },
+        {
+          "path": "quota-4.09.tar.gz",
+          "sha256": "9cdaca154bc92afc3117f0e5f5b3208dd5f84583af1cf061c39baa0a2bb142f9",
+          "bytes": 523191,
+          "mode": "0o644"
+        },
+        {
+          "path": "quote-1.0.33.crate",
+          "sha256": "5267fca4496028628a95160fc423a33e8b2e6af8a5302579e322e4b520293cae",
+          "bytes": 28090,
+          "mode": "0o644"
+        },
+        {
+          "path": "quote-1.0.35.crate",
+          "sha256": "291ec9ab5efd934aaf503a6466c5d5251535d108ee747472c3977cc5acc868ef",
+          "bytes": 28136,
+          "mode": "0o644"
+        },
+        {
+          "path": "rand-0.8.5.crate",
+          "sha256": "34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404",
+          "bytes": 87113,
+          "mode": "0o644"
+        },
+        {
+          "path": "rand_chacha-0.3.1.crate",
+          "sha256": "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88",
+          "bytes": 15251,
+          "mode": "0o644"
+        },
+        {
+          "path": "rand_core-0.6.4.crate",
+          "sha256": "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c",
+          "bytes": 22666,
+          "mode": "0o644"
+        },
+        {
+          "path": "rand_xorshift-0.3.0.crate",
+          "sha256": "d25bf25ec5ae4a3f1b92f929810509a2f53d7dca2f50b794ff57e3face536c8f",
+          "bytes": 9121,
+          "mode": "0o644"
+        },
+        {
+          "path": "rawpointer-0.2.1.crate",
+          "sha256": "60a357793950651c4ed0f3f52338f53b2f809f32d83a07f72909fa13e4c6c1e3",
+          "bytes": 7490,
+          "mode": "0o644"
+        },
+        {
+          "path": "rayon-1.8.0.crate",
+          "sha256": "9c27db03db7734835b3f53954b534c91069375ce6ccaa2e065441e07d9b6cdb1",
+          "bytes": 170172,
+          "mode": "0o644"
+        },
+        {
+          "path": "rayon-core-1.12.0.crate",
+          "sha256": "5ce3fb6ad83f861aac485e76e1985cd109d9a3713802152be56c3b1f0e0658ed",
+          "bytes": 70081,
+          "mode": "0o644"
+        },
+        {
+          "path": "rctree-0.5.0.crate",
+          "sha256": "3b42e27ef78c35d3998403c1d26f3efd9e135d3e5121b0a4845cc5cc27547f4f",
+          "bytes": 8298,
+          "mode": "0o644"
+        },
+        {
+          "path": "re2c-3.1.tar.xz",
+          "sha256": "0ac299ad359e3f512b06a99397d025cfff81d3be34464ded0656f8a96676c029",
+          "bytes": 1448624,
+          "mode": "0o644"
+        },
+        {
+          "path": "readline-8.2.tar.gz",
+          "sha256": "3feb7171f16a84ee82ca18a36d7b9be109a52c04f492a053331d7d1095007c35",
+          "bytes": 3043952,
+          "mode": "0o644"
+        },
+        {
+          "path": "redis-7.2.15.tar.gz",
+          "sha256": "7bf7975331511fdb788e85dae63964b128fccee1df026a10db57444babc9c9c4",
+          "bytes": 3404398,
+          "mode": "0o644"
+        },
+        {
+          "path": "redox_syscall-0.4.1.crate",
+          "sha256": "4722d768eff46b75989dd134e5c353f0d6296e5aaa3132e776cbdb56be7731aa",
+          "bytes": 24858,
+          "mode": "0o644"
+        },
+        {
+          "path": "regex-1.10.2.crate",
+          "sha256": "380b951a9c5e80ddfd6136919eef32310721aa4aacd4889a8d39124b026ab343",
+          "bytes": 252839,
+          "mode": "0o644"
+        },
+        {
+          "path": "regex-automata-0.4.3.crate",
+          "sha256": "5f804c7828047e88b2d32e2d7fe5a105da8ee3264f01902f796c8e067dc2483f",
+          "bytes": 617011,
+          "mode": "0o644"
+        },
+        {
+          "path": "regex-syntax-0.8.2.crate",
+          "sha256": "c08c74e62047bb2de4ff487b251e4a92e24f48745648451635cec7d591162d9f",
+          "bytes": 347228,
+          "mode": "0o644"
+        },
+        {
+          "path": "rgb-0.8.37.crate",
+          "sha256": "05aaa8004b64fd573fc9d002f4e632d51ad4f026c2b5ba95fcb6c2f32c2c47d8",
+          "bytes": 16644,
+          "mode": "0o644"
+        },
+        {
+          "path": "rpcbind-1.2.6.tar.bz2",
+          "sha256": "5613746489cae5ae23a443bb85c05a11741a5f12c8f55d2bb5e83b9defeee8de",
+          "bytes": 124590,
+          "mode": "0o644"
+        },
+        {
+          "path": "rsync-3.2.7.tar.gz",
+          "sha256": "4e7d9d3f6ed10878c58c5fb724a67dacf4b6aac7340b13e488fb2dc41346f2bb",
+          "bytes": 1149787,
+          "mode": "0o644"
+        },
+        {
+          "path": "rust-std-1.74.0-aarch64-unknown-linux-gnu.tar.xz",
+          "sha256": "c5ad01692bc08ce6f4db2ac815be63498b45013380c71f22b3d33bf3be767270",
+          "bytes": 33412596,
+          "mode": "0o644"
+        },
+        {
+          "path": "rustc-1.74.0-aarch64-unknown-linux-gnu.tar.xz",
+          "sha256": "a49bb365481913ead305658e7e9dc621da7895036b840fb57b1bc85c721d07e6",
+          "bytes": 79830672,
+          "mode": "0o644"
+        },
+        {
+          "path": "rustc-1.75.0-src.tar.xz",
+          "sha256": "4526f786d673e4859ff2afa0bab2ba13c918b796519a25c1acce06dba9542340",
+          "bytes": 159624388,
+          "mode": "0o644"
+        },
+        {
+          "path": "rustix-0.38.28.crate",
+          "sha256": "72e572a5e8ca657d7366229cdde4bd14c4eb5499a9573d4d366fe1b599daa316",
+          "bytes": 365398,
+          "mode": "0o644"
+        },
+        {
+          "path": "rusty-fork-0.3.0.crate",
+          "sha256": "cb3dcc6e454c328bb824492db107ab7c0ae8fcffe4ad210136ef014458c1bc4f",
+          "bytes": 19881,
+          "mode": "0o644"
+        },
+        {
+          "path": "ryu-1.0.16.crate",
+          "sha256": "f98d2aa92eebf49b69786be48e4477826b256916e84a57ff2a4f21923b48eb4c",
+          "bytes": 47351,
+          "mode": "0o644"
+        },
+        {
+          "path": "safe_arch-0.7.1.crate",
+          "sha256": "f398075ce1e6a179b46f51bd88d0598b92b00d3551f1a2d4ac49e771b56ac354",
+          "bytes": 76930,
+          "mode": "0o644"
+        },
+        {
+          "path": "same-file-1.0.6.crate",
+          "sha256": "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502",
+          "bytes": 10183,
+          "mode": "0o644"
+        },
+        {
+          "path": "scopeguard-1.2.0.crate",
+          "sha256": "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49",
+          "bytes": 11619,
+          "mode": "0o644"
+        },
+        {
+          "path": "sed-4.9.tar.xz",
+          "sha256": "6e226b732e1cd739464ad6862bd1a1aba42d7982922da7a53519631d24975181",
+          "bytes": 1397092,
+          "mode": "0o644"
+        },
+        {
+          "path": "selectors-0.25.0.crate",
+          "sha256": "4eb30575f3638fc8f6815f448d50cb1a2e255b0897985c8c59f4d37b72a07b06",
+          "bytes": 53052,
+          "mode": "0o644"
+        },
+        {
+          "path": "self_cell-1.0.3.crate",
+          "sha256": "58bf37232d3bb9a2c4e641ca2a11d83b5062066f88df7fed36c28772046d65ba",
+          "bytes": 15147,
+          "mode": "0o644"
+        },
+        {
+          "path": "semantic_version-2.10.0.tar.gz",
+          "sha256": "bdabb6d336998cbb378d4b9db3a4b56a1e3235701dc05ea2690d9a997ed5041c",
+          "bytes": 52289,
+          "mode": "0o644"
+        },
+        {
+          "path": "serde-1.0.193.crate",
+          "sha256": "25dd9975e68d0cb5aa1120c288333fc98731bd1dd12f561e468ea4728c042b89",
+          "bytes": 76863,
+          "mode": "0o644"
+        },
+        {
+          "path": "serde_derive-1.0.193.crate",
+          "sha256": "43576ca501357b9b071ac53cdc7da8ef0cbd9493d8df094cd821777ea6e894d3",
+          "bytes": 55692,
+          "mode": "0o644"
+        },
+        {
+          "path": "serde_json-1.0.108.crate",
+          "sha256": "3d1c7e3eac408d115102c4c24ad393e0821bb3a5df4d506a80f85f7a742a526b",
+          "bytes": 146476,
+          "mode": "0o644"
+        },
+        {
+          "path": "serde_spanned-0.6.4.crate",
+          "sha256": "12022b835073e5b11e90a14f86838ceb1c8fb0325b72416845c487ac0fa95e80",
+          "bytes": 7756,
+          "mode": "0o644"
+        },
+        {
+          "path": "servo_arc-0.3.0.crate",
+          "sha256": "d036d71a959e00c77a63538b90a6c2390969f9772b096ea837205c6bd0491a44",
+          "bytes": 12738,
+          "mode": "0o644"
+        },
+        {
+          "path": "setuptools-69.1.1.tar.gz",
+          "sha256": "5c0806c7d9af348e6dd3777b4f4dbb42c7ad85b190104837488eab9a7c945cf8",
+          "bytes": 2219821,
+          "mode": "0o644"
+        },
+        {
+          "path": "setuptools-rust-1.9.0.tar.gz",
+          "sha256": "704df0948f2e4cc60c2596ad6e840ea679f4f43e58ed4ad0c1857807240eab96",
+          "bytes": 311733,
+          "mode": "0o644"
+        },
+        {
+          "path": "setuptools-scm-8.0.4.tar.gz",
+          "sha256": "b5f43ff6800669595193fd09891564ee9d1d7dcb196cab4b2506d53a2e1c95c7",
+          "bytes": 74280,
+          "mode": "0o644"
+        },
+        {
+          "path": "shadow-4.14.2.tar.gz",
+          "sha256": "a305edf5d19bddbdf5e836d2d609fa8bff2d35458819de4d9f06306a1cf24342",
+          "bytes": 4327988,
+          "mode": "0o644"
+        },
+        {
+          "path": "simba-0.8.1.crate",
+          "sha256": "061507c94fc6ab4ba1c9a0305018408e312e17c041eb63bef8aa726fa33aceae",
+          "bytes": 52545,
+          "mode": "0o644"
+        },
+        {
+          "path": "simd-adler32-0.3.7.crate",
+          "sha256": "d66dc143e6b11c1eddc06d5c423cfc97062865baf299914ab64caa38182078fe",
+          "bytes": 12086,
+          "mode": "0o644"
+        },
+        {
+          "path": "siphasher-0.3.11.crate",
+          "sha256": "38b58827f4464d87d377d175e90bf58eb00fd8716ff0a62f80356b5e61555d0d",
+          "bytes": 10442,
+          "mode": "0o644"
+        },
+        {
+          "path": "six-1.16.0.tar.gz",
+          "sha256": "1e61c37477a1626458e36f7b1d82aa5c9b094fa4802892072e49de9c60c4c926",
+          "bytes": 34041,
+          "mode": "0o644"
+        },
+        {
+          "path": "slab-0.4.9.crate",
+          "sha256": "8f92a496fb766b417c996b9c5e57daf2f7ad3b0bebe1ccfca4856390e3d3bb67",
+          "bytes": 17108,
+          "mode": "0o644"
+        },
+        {
+          "path": "smallvec-1.11.2.crate",
+          "sha256": "4dccd0940a2dcdf68d092b8cbab7dc0ad8fa938bf95787e1b916b0e3d0e8e970",
+          "bytes": 34801,
+          "mode": "0o644"
+        },
+        {
+          "path": "smallvec-1.13.1.crate",
+          "sha256": "e6ecd384b10a64542d77071bd64bd7b231f4ed5940fba55e98c3de13824cf3d7",
+          "bytes": 34952,
+          "mode": "0o644"
+        },
+        {
+          "path": "socat-1.8.0.0.tar.bz2",
+          "sha256": "e1de683dd22ee0e3a6c6bbff269abe18ab0c9d7eb650204f125155b9005faca7",
+          "bytes": 564066,
+          "mode": "0o644"
+        },
+        {
+          "path": "softhsm-2.6.1.tar.gz",
+          "sha256": "61249473054bcd1811519ef9a989a880a7bdcc36d317c9c25457fc614df475f2",
+          "bytes": 1066766,
+          "mode": "0o644"
+        },
+        {
+          "path": "sortedcontainers-2.4.0.tar.gz",
+          "sha256": "25caa5a06cc30b6b83d11423433f65d1f9d76c4c6a0c90e3379eaa43b9bfdb88",
+          "bytes": 30594,
+          "mode": "0o644"
+        },
+        {
+          "path": "sqlite-autoconf-3450300.tar.gz",
+          "sha256": "b2809ca53124c19c60f42bf627736eae011afdcc205bb48270a5ee9a38191531",
+          "bytes": 3235957,
+          "mode": "0o644"
+        },
+        {
+          "path": "stable_deref_trait-1.2.0.crate",
+          "sha256": "a8f112729512f8e442d81f95a8a7ddf2b7c6b8a1a6f509a95864142b30cab2d3",
+          "bytes": 8054,
+          "mode": "0o644"
+        },
+        {
+          "path": "string_cache-0.8.7.crate",
+          "sha256": "f91138e76242f575eb1d3b38b4f1362f10d3a43f47d182a5b359af488a02293b",
+          "bytes": 16655,
+          "mode": "0o644"
+        },
+        {
+          "path": "string_cache_codegen-0.5.2.crate",
+          "sha256": "6bb30289b722be4ff74a408c3cc27edeaad656e06cb1fe8fa9231fa59c728988",
+          "bytes": 8156,
+          "mode": "0o644"
+        },
+        {
+          "path": "strsim-0.10.0.crate",
+          "sha256": "73473c0e59e6d5812c5dfe2a064a6444949f089e20eec9a2e5506596494e4623",
+          "bytes": 11355,
+          "mode": "0o644"
+        },
+        {
+          "path": "sudo-1.9.17p2.tar.gz",
+          "sha256": "4a38a1ab3adb1199257edc2a7c4a2bd714665eb605b04368843b06dada2cfcfb",
+          "bytes": 5451682,
+          "mode": "0o644"
+        },
+        {
+          "path": "swig-4.2.1.tar.gz",
+          "sha256": "fa045354e2d048b2cddc69579e4256245d4676894858fcf0bab2290ecf59b7d8",
+          "bytes": 8364050,
+          "mode": "0o644"
+        },
+        {
+          "path": "syn-1.0.109.crate",
+          "sha256": "72b64191b275b66ffe2469e8af2c1cfe3bafa67b529ead792a6d0160888b4237",
+          "bytes": 237611,
+          "mode": "0o644"
+        },
+        {
+          "path": "syn-2.0.41.crate",
+          "sha256": "44c8b28c477cc3bf0e7966561e3460130e1255f7a1cf71931075f1c5e7a7e269",
+          "bytes": 246016,
+          "mode": "0o644"
+        },
+        {
+          "path": "syn-2.0.48.crate",
+          "sha256": "0f3531638e407dfc0814761abb7c00a5b54992b849452a0646b7f65c9f770f3f",
+          "bytes": 250566,
+          "mode": "0o644"
+        },
+        {
+          "path": "system-deps-6.2.0.crate",
+          "sha256": "2a2d580ff6a20c55dfb86be5f9c238f67835d0e81cbdea8bf5680e0897320331",
+          "bytes": 24961,
+          "mode": "0o644"
+        },
+        {
+          "path": "tar-1.35.tar.bz2",
+          "sha256": "7edb8886a3dc69420a1446e1e2d061922b642f1cf632d2cd0f9ee7e690775985",
+          "bytes": 3260440,
+          "mode": "0o644"
+        },
+        {
+          "path": "target-lexicon-0.12.12.crate",
+          "sha256": "14c39fd04924ca3a864207c66fc2cd7d22d7c016007f9ce846cbb9326331930a",
+          "bytes": 25156,
+          "mode": "0o644"
+        },
+        {
+          "path": "target-lexicon-0.12.13.crate",
+          "sha256": "69758bda2e78f098e4ccb393021a0963bb3442eac05f135c30f61b7370bbafae",
+          "bytes": 25424,
+          "mode": "0o644"
+        },
+        {
+          "path": "tcp_wrappers_7.6.tar.gz",
+          "sha256": "9543d7adedf78a6de0b221ccbbd1952e08b5138717f4ade814039bb489a4315d",
+          "bytes": 99438,
+          "mode": "0o644"
+        },
+        {
+          "path": "tegra-cmake-overrides-1.0.3.tar.gz",
+          "sha256": "9b9a416ccb669a7c9dc75df0631b0166a016c3f16e99bda70018f84b4368fca2",
+          "bytes": 31119,
+          "mode": "0o644"
+        },
+        {
+          "path": "tegra-eeprom-tool-2.0.2.tar.gz",
+          "sha256": "56e8e3d73a23d919e80b5398903f68e60dda71c4f9ca289cecf043bb496989f3",
+          "bytes": 13639,
+          "mode": "0o644"
+        },
+        {
+          "path": "tempfile-3.8.1.crate",
+          "sha256": "7ef1adac450ad7f4b3c28589471ade84f25f731a7a0fe30d71dfa9f60fd808e5",
+          "bytes": 32164,
+          "mode": "0o644"
+        },
+        {
+          "path": "tendril-0.4.3.crate",
+          "sha256": "d24a120c5fc464a3458240ee02c299ebcb9d67b5249c8848b09d639dca8d7bb0",
+          "bytes": 37210,
+          "mode": "0o644"
+        },
+        {
+          "path": "termtree-0.4.1.crate",
+          "sha256": "3369f5ac52d5eb6ab48c6b4ffdc8efbcad6b89c765749064ba298f2c68a16a76",
+          "bytes": 4557,
+          "mode": "0o644"
+        },
+        {
+          "path": "test_dump_load.py",
+          "sha256": "b6a8a2825d89fdc8aee226560f66b8196e872012a0ea7118cbef1a832359434a",
+          "bytes": 254,
+          "mode": "0o644"
+        },
+        {
+          "path": "thiserror-1.0.50.crate",
+          "sha256": "f9a7210f5c9a7156bb50aa36aed4c95afb51df0df00713949448cf9e97d382d2",
+          "bytes": 19414,
+          "mode": "0o644"
+        },
+        {
+          "path": "thiserror-impl-1.0.50.crate",
+          "sha256": "266b2e40bc00e5a6c09c3584011e08b06f123c00362c92b975ba9843aaaa14b8",
+          "bytes": 15357,
+          "mode": "0o644"
+        },
+        {
+          "path": "time-0.3.30.crate",
+          "sha256": "c4a34ab300f2dee6e562c10a046fc05e358b29f9bf92277f30c3c8d82275f6f5",
+          "bytes": 120289,
+          "mode": "0o644"
+        },
+        {
+          "path": "time-core-0.1.2.crate",
+          "sha256": "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3",
+          "bytes": 7191,
+          "mode": "0o644"
+        },
+        {
+          "path": "time-macros-0.2.15.crate",
+          "sha256": "4ad70d68dba9e1f8aceda7aa6711965dfec1cac869f311a51bd08b3a2ccbce20",
+          "bytes": 23568,
+          "mode": "0o644"
+        },
+        {
+          "path": "tinytemplate-1.2.1.crate",
+          "sha256": "be4d6b5f19ff7664e8c98d03e2139cb510db9b0a60b55f8e8709b689d939b6bc",
+          "bytes": 26490,
+          "mode": "0o644"
+        },
+        {
+          "path": "tinyvec-1.6.0.crate",
+          "sha256": "87cc5ceb3875bb20c2890005a4e226a4651264a5c75edb2421b52861a0a0cb50",
+          "bytes": 45991,
+          "mode": "0o644"
+        },
+        {
+          "path": "tinyvec_macros-0.1.1.crate",
+          "sha256": "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20",
+          "bytes": 5865,
+          "mode": "0o644"
+        },
+        {
+          "path": "toml-0.10.2.tar.gz",
+          "sha256": "b3bda1d108d5dd99f4a20d24d9c348e91c4db7ab1b749200bded2f839ccbe68f",
+          "bytes": 22253,
+          "mode": "0o644"
+        },
+        {
+          "path": "toml-0.8.2.crate",
+          "sha256": "185d8ab0dfbb35cf1399a6344d8484209c088f75f8f68230da55d48d95d43e3d",
+          "bytes": 50425,
+          "mode": "0o644"
+        },
+        {
+          "path": "toml_datetime-0.6.3.crate",
+          "sha256": "7cda73e2f1397b1262d6dfdcef8aafae14d1de7748d66822d3bfeeb6d03e5e4b",
+          "bytes": 10770,
+          "mode": "0o644"
+        },
+        {
+          "path": "toml_edit-0.20.2.crate",
+          "sha256": "396e4d48bbb2b7554c944bde63101b5ae446cff6ec4a24227428f15eb72ef338",
+          "bytes": 96487,
+          "mode": "0o644"
+        },
+        {
+          "path": "tomli-2.0.1.tar.gz",
+          "sha256": "de526c12914f0c550d15924c62d72abc48d6fe7364aa87328337a31007fe8a4f",
+          "bytes": 15164,
+          "mode": "0o644"
+        },
+        {
+          "path": "trove-classifiers-2024.2.23.tar.gz",
+          "sha256": "8385160a12aac69c93fff058fb613472ed773a24a27eb3cd4b144cfbdd79f38c",
+          "bytes": 15976,
+          "mode": "0o644"
+        },
+        {
+          "path": "typenum-1.17.0.crate",
+          "sha256": "42ff0bf0c66b8238c6f3b578df37d0b7848e55df8577b3f74f92a69acceeb825",
+          "bytes": 42849,
+          "mode": "0o644"
+        },
+        {
+          "path": "typing_extensions-4.10.0.tar.gz",
+          "sha256": "b0abd7c89e8fb96f98db18d86106ff1d90ab692004eb746cf6eda2682f91b3cb",
+          "bytes": 77558,
+          "mode": "0o644"
+        },
+        {
+          "path": "tzcode2026e.tar.gz",
+          "sha256": "cc3d27ca2a0d8399504551b920970d80af83bfb9c216e8082a15491921935d54",
+          "bytes": 329138,
+          "mode": "0o644"
+        },
+        {
+          "path": "tzdata2026e.tar.gz",
+          "sha256": "b26882805f26aac59d5b222978e6580484b834ccdc98be89df2f05a6dc53a652",
+          "bytes": 481989,
+          "mode": "0o644"
+        },
+        {
+          "path": "unarray-0.1.4.crate",
+          "sha256": "eaea85b334db583fe3274d12b4cd1880032beab409c0d774be044d4480ab9a94",
+          "bytes": 12895,
+          "mode": "0o644"
+        },
+        {
+          "path": "unicode-bidi-0.3.14.crate",
+          "sha256": "6f2528f27a9eb2b21e69c95319b30bd0efd85d09c379741b0f78ea1d86be2416",
+          "bytes": 56429,
+          "mode": "0o644"
+        },
+        {
+          "path": "unicode-ident-1.0.12.crate",
+          "sha256": "3354b9ac3fae1ff6755cb6db53683adb661634f67557942dea4facebec0fee4b",
+          "bytes": 42168,
+          "mode": "0o644"
+        },
+        {
+          "path": "unicode-normalization-0.1.22.crate",
+          "sha256": "5c5713f0fc4b5db668a2ac63cdb7bb4469d8c9fed047b1d0292cc7b0ce2ba921",
+          "bytes": 122604,
+          "mode": "0o644"
+        },
+        {
+          "path": "unifdef-2.12.tar.xz",
+          "sha256": "43ce0f02ecdcdc723b2475575563ddb192e988c886d368260bc0a63aee3ac400",
+          "bytes": 66912,
+          "mode": "0o644"
+        },
+        {
+          "path": "unindent-0.2.3.crate",
+          "sha256": "c7de7d73e1754487cb58364ee906a499937a0dfabd86bcb980fa99ec8c8fa2ce",
+          "bytes": 7306,
+          "mode": "0o644"
+        },
+        {
+          "path": "unzip60.tar.gz",
+          "sha256": "036d96991646d0449ed0aa952e4fbe21b476ce994abc276e49d30e686708bd37",
+          "bytes": 1376845,
+          "mode": "0o644"
+        },
+        {
+          "path": "url-2.5.0.crate",
+          "sha256": "31e6302e3bb753d46e83516cae55ae196fc0c309407cf11ab35cc51a4c2a4633",
+          "bytes": 78605,
+          "mode": "0o644"
+        },
+        {
+          "path": "utf-8-0.7.6.crate",
+          "sha256": "09cc8ee72d2a9becf2f2febe0205bbed8fc6615b7cb429ad062dc7b7ddd036a9",
+          "bytes": 10422,
+          "mode": "0o644"
+        },
+        {
+          "path": "utf8parse-0.2.1.crate",
+          "sha256": "711b9620af191e0cdc7468a8d14e709c3dcdb115b36f838e601583af800a370a",
+          "bytes": 13435,
+          "mode": "0o644"
+        },
+        {
+          "path": "util-linux-2.39.3.tar.xz",
+          "sha256": "7b6605e48d1a49f43cc4b4cfc59f313d0dd5402fa40b96810bd572e167dfed0f",
+          "bytes": 8526168,
+          "mode": "0o644"
+        },
+        {
+          "path": "util-macros-1.20.0.tar.gz",
+          "sha256": "8daf36913d551a90fd1013cb078401375dabae021cb4713b9b256a70f00eeb74",
+          "bytes": 104931,
+          "mode": "0o644"
+        },
+        {
+          "path": "vala-0.56.15.tar.xz",
+          "sha256": "535b6452ed310fd5fb5c7dd6794b6213dac3b48e645e5bff3173741ec2cb3f2b",
+          "bytes": 4014128,
+          "mode": "0o644"
+        },
+        {
+          "path": "vcpkg-0.2.15.crate",
+          "sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+          "bytes": 228735,
+          "mode": "0o644"
+        },
+        {
+          "path": "version-compare-0.1.1.crate",
+          "sha256": "579a42fc0b8e0c63b76519a339be31bed574929511fa53c1a3acae26eb258f29",
+          "bytes": 13224,
+          "mode": "0o644"
+        },
+        {
+          "path": "version_check-0.9.4.crate",
+          "sha256": "49874b5167b65d7193b8aba1567f5c7d93d001cafc34600cee003eda787e483f",
+          "bytes": 14895,
+          "mode": "0o644"
+        },
+        {
+          "path": "wait-timeout-0.2.0.crate",
+          "sha256": "9f200f5b12eb75f8c1ed65abd4b2db8a6e1b138a20de009dacee265a2498f3f6",
+          "bytes": 12441,
+          "mode": "0o644"
+        },
+        {
+          "path": "walkdir-2.4.0.crate",
+          "sha256": "d71d857dc86794ca4c280d616f7da00d2dbfd8cd788846559a6813e6aa4b54ee",
+          "bytes": 23550,
+          "mode": "0o644"
+        },
+        {
+          "path": "wasi-0.11.0+wasi-snapshot-preview1.crate",
+          "sha256": "9c8d87e72b64a3b4db28d11ce29237c246188f4f51057d65a7eab63b7987e423",
+          "bytes": 28131,
+          "mode": "0o644"
+        },
+        {
+          "path": "wasm-bindgen-0.2.89.crate",
+          "sha256": "0ed0d4f68a3015cc185aff4db9506a015f4b96f95303897bfa23f846db54064e",
+          "bytes": 181935,
+          "mode": "0o644"
+        },
+        {
+          "path": "wasm-bindgen-backend-0.2.89.crate",
+          "sha256": "1b56f625e64f3a1084ded111c4d5f477df9f8c92df113852fa5a374dbda78826",
+          "bytes": 28205,
+          "mode": "0o644"
+        },
+        {
+          "path": "wasm-bindgen-macro-0.2.89.crate",
+          "sha256": "0162dbf37223cd2afce98f3d0785506dcb8d266223983e4b5b525859e6e182b2",
+          "bytes": 13906,
+          "mode": "0o644"
+        },
+        {
+          "path": "wasm-bindgen-macro-support-0.2.89.crate",
+          "sha256": "f0eb82fcb7930ae6219a7ecfd55b217f5f0893484b7a13022ebb2b2bf20b5283",
+          "bytes": 20008,
+          "mode": "0o644"
+        },
+        {
+          "path": "wasm-bindgen-shared-0.2.89.crate",
+          "sha256": "7ab9b36309365056cd639da3134bf87fa8f3d86008abf99e612384a6eecd459f",
+          "bytes": 7265,
+          "mode": "0o644"
+        },
+        {
+          "path": "watchdog-5.16.tar.gz",
+          "sha256": "b8e7c070e1b72aee2663bdc13b5cc39f76c9232669cfbb1ac0adc7275a3b019d",
+          "bytes": 203910,
+          "mode": "0o644"
+        },
+        {
+          "path": "wayland-1.22.0.tar.xz",
+          "sha256": "1540af1ea698a471c2d8e9d288332c7e0fd360c8f1d12936ebb7e7cbc2425842",
+          "bytes": 229544,
+          "mode": "0o644"
+        },
+        {
+          "path": "wayland-protocols-1.33.tar.xz",
+          "sha256": "94f0c50b090d6e61a03f62048467b19abbe851be4e11ae7b36f65f8b98c3963a",
+          "bytes": 91504,
+          "mode": "0o644"
+        },
+        {
+          "path": "wcwidth-0.2.13.tar.gz",
+          "sha256": "72ea0c06399eb286d978fdedb6923a9eb47e1c486ce63e9b4e64fc18303972b5",
+          "bytes": 101301,
+          "mode": "0o644"
+        },
+        {
+          "path": "web-sys-0.3.66.crate",
+          "sha256": "50c24a44ec86bb68fbecd1b3efed7e85ea5621b39b35ef2766b66cd984f8010f",
+          "bytes": 733024,
+          "mode": "0o644"
+        },
+        {
+          "path": "weezl-0.1.7.crate",
+          "sha256": "9193164d4de03a926d909d3bc7c30543cecb35400c02114792c2cae20d5e2dbb",
+          "bytes": 42166,
+          "mode": "0o644"
+        },
+        {
+          "path": "wheel-0.42.0.tar.gz",
+          "sha256": "c45be39f7882c9d34243236f2d63cbd58039e360f85d0913425fbd7ceea617a8",
+          "bytes": 98667,
+          "mode": "0o644"
+        },
+        {
+          "path": "which-2.21.tar.gz",
+          "sha256": "f4a245b94124b377d8b49646bf421f9155d36aa7614b6ebf83705d3ffc76eaad",
+          "bytes": 149305,
+          "mode": "0o644"
+        },
+        {
+          "path": "wide-0.7.13.crate",
+          "sha256": "c68938b57b33da363195412cfc5fc37c9ed49aa9cfe2156fde64b8d2c9498242",
+          "bytes": 80191,
+          "mode": "0o644"
+        },
+        {
+          "path": "winapi-0.3.9.crate",
+          "sha256": "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419",
+          "bytes": 1200382,
+          "mode": "0o644"
+        },
+        {
+          "path": "winapi-i686-pc-windows-gnu-0.4.0.crate",
+          "sha256": "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6",
+          "bytes": 2918815,
+          "mode": "0o644"
+        },
+        {
+          "path": "winapi-util-0.1.6.crate",
+          "sha256": "f29e6f9198ba0d26b4c9f07dbe6f9ed633e1f3d5b8b414090084349e46a52596",
+          "bytes": 12234,
+          "mode": "0o644"
+        },
+        {
+          "path": "winapi-x86_64-pc-windows-gnu-0.4.0.crate",
+          "sha256": "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f",
+          "bytes": 2947998,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows-core-0.51.1.crate",
+          "sha256": "f1f8cf84f35d2db49a46868f947758c7a1138116f7fac3bc844f43ade1292e64",
+          "bytes": 42364,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows-sys-0.48.0.crate",
+          "sha256": "677d2418bec65e3338edb076e806bc1ec15693c5d0104683f2efe857f61056a9",
+          "bytes": 2628884,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows-sys-0.52.0.crate",
+          "sha256": "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d",
+          "bytes": 2576877,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows-targets-0.48.5.crate",
+          "sha256": "9a2fa6e2155d7247be68c096456083145c183cbbbc2764150dda45a87197940c",
+          "bytes": 6904,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows-targets-0.52.0.crate",
+          "sha256": "8a18201040b24831fbb9e4eb208f8892e1f50a37feb53cc7ff887feb8f50e7cd",
+          "bytes": 6229,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_aarch64_gnullvm-0.48.5.crate",
+          "sha256": "2b38e32f0abccf9987a4e3079dfb67dcd799fb61361e53e2882c3cbaf0d905d8",
+          "bytes": 418492,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_aarch64_gnullvm-0.52.0.crate",
+          "sha256": "cb7764e35d4db8a7921e09562a0304bf2f93e0a51bfccee0bd0bb0b666b015ea",
+          "bytes": 430182,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_aarch64_msvc-0.48.5.crate",
+          "sha256": "dc35310971f3b2dbbf3f0690a219f40e2d9afcf64f9ab7cc1be722937c26b4bc",
+          "bytes": 798483,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_aarch64_msvc-0.52.0.crate",
+          "sha256": "bbaa0368d4f1d2aaefc55b6fcfee13f41544ddf36801e793edbbfd7d7df075ef",
+          "bytes": 821663,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_i686_gnu-0.48.5.crate",
+          "sha256": "a75915e7def60c94dcef72200b9a8e58e5091744960da64ec734a6c6e9b3743e",
+          "bytes": 844891,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_i686_gnu-0.52.0.crate",
+          "sha256": "a28637cb1fa3560a16915793afb20081aba2c92ee8af57b4d5f28e4b3e7df313",
+          "bytes": 870285,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_i686_msvc-0.48.5.crate",
+          "sha256": "8f55c233f70c4b27f66c523580f78f1004e8b5a8b659e05a4eb49d4166cca406",
+          "bytes": 864300,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_i686_msvc-0.52.0.crate",
+          "sha256": "ffe5e8e31046ce6230cc7215707b816e339ff4d4d67c65dffa206fd0f7aa7b9a",
+          "bytes": 888693,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_x86_64_gnu-0.48.5.crate",
+          "sha256": "53d40abd2583d23e4718fddf1ebec84dbff8381c07cae67ff7768bbf19c6718e",
+          "bytes": 801619,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_x86_64_gnu-0.52.0.crate",
+          "sha256": "3d6fa32db2bc4a2f5abeacf2b69f7992cd09dca97498da74a151a3132c26befd",
+          "bytes": 826213,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_x86_64_gnullvm-0.48.5.crate",
+          "sha256": "0b7b52767868a23d5bab768e390dc5f5c55825b6d30b86c844ff2dc7414044cc",
+          "bytes": 418486,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_x86_64_gnullvm-0.52.0.crate",
+          "sha256": "1a657e1e9d3f514745a572a6846d3c7aa7dbe1658c056ed9c3344c4109a6949e",
+          "bytes": 430165,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_x86_64_msvc-0.48.5.crate",
+          "sha256": "ed94fce61571a4006852b7389a063ab983c02eb1bb37b47f8272ce92d06d9538",
+          "bytes": 798412,
+          "mode": "0o644"
+        },
+        {
+          "path": "windows_x86_64_msvc-0.52.0.crate",
+          "sha256": "dff9641d1cd4be8d1a070daf9e3773c5f67e78b4d9d42263020c057706765c04",
+          "bytes": 821600,
+          "mode": "0o644"
+        },
+        {
+          "path": "winnow-0.5.28.crate",
+          "sha256": "6c830786f7720c2fd27a1a0e27a709dbd3c4d009b56d098fc742d4f4eab91fe2",
+          "bytes": 150758,
+          "mode": "0o644"
+        },
+        {
+          "path": "xcb-proto-1.16.0.tar.xz",
+          "sha256": "a75a1848ad2a89a82d841a51be56ce988ff3c63a8d6bf4383ae3219d8d915119",
+          "bytes": 151612,
+          "mode": "0o644"
+        },
+        {
+          "path": "xkeyboard-config-2.41.tar.xz",
+          "sha256": "f02cd6b957295e0d50236a3db15825256c92f67ef1f73bf1c77a4b179edf728f",
+          "bytes": 898404,
+          "mode": "0o644"
+        },
+        {
+          "path": "xml5ever-0.17.0.crate",
+          "sha256": "4034e1d05af98b51ad7214527730626f019682d797ba38b51689212118d8e650",
+          "bytes": 41208,
+          "mode": "0o644"
+        },
+        {
+          "path": "xmlts20130923.tar",
+          "sha256": "c6b2d42ee50b8b236e711a97d68e6c4b5c8d83e69a2be4722379f08702ea7273",
+          "bytes": 5928960,
+          "mode": "0o644"
+        },
+        {
+          "path": "xorgproto-2023.2.tar.xz",
+          "sha256": "b61fbc7db82b14ce2dc705ab590efc32b9ad800037113d1973811781d5118c2c",
+          "bytes": 759040,
+          "mode": "0o644"
+        },
+        {
+          "path": "xtrans-1.5.0.tar.xz",
+          "sha256": "1ba4b703696bfddbf40bacf25bce4e3efb2a0088878f017a50e9884b0c8fb1bd",
+          "bytes": 170388,
+          "mode": "0o644"
+        },
+        {
+          "path": "xz-5.4.7.tar.gz",
+          "sha256": "8db6664c48ca07908b92baedcfe7f3ba23f49ef2476864518ab5db6723836e71",
+          "bytes": 2798247,
+          "mode": "0o644"
+        },
+        {
+          "path": "yaml-0.2.5.tar.gz",
+          "sha256": "c642ae9b75fee120b2d96c712538bd2cf283228d2337df2cf2988e3c02678ef4",
+          "bytes": 609454,
+          "mode": "0o644"
+        },
+        {
+          "path": "yeslogic-fontconfig-sys-4.0.1.crate",
+          "sha256": "ec657fd32bbcbeaef5c7bc8e10b3db95b143fab8db0a50079773dbf936fd4f73",
+          "bytes": 6694,
+          "mode": "0o644"
+        },
+        {
+          "path": "zip30.tar.gz",
+          "sha256": "f0e8bb1f9b7eb0b01285495a2699df3a4b766784c1765a8f1aeedf63c0806369",
+          "bytes": 1118845,
+          "mode": "0o644"
+        },
+        {
+          "path": "zipp-3.17.0.tar.gz",
+          "sha256": "84e64a1c28cf7e91ed2078bb8cc8c259cb19b76942096c8d7b84947690cabaf0",
+          "bytes": 20367,
+          "mode": "0o644"
+        },
+        {
+          "path": "zlib-1.3.1.tar.gz",
+          "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+          "bytes": 1512791,
+          "mode": "0o644"
+        },
+        {
+          "path": "uninative/4166237a9dabd222dcb9627a9435dffd756764fabf76ed7ef2e93dc2964567ad/aarch64-nativesdk-libc-5.1.tar.xz",
+          "sha256": "4166237a9dabd222dcb9627a9435dffd756764fabf76ed7ef2e93dc2964567ad",
+          "bytes": 6681016,
+          "mode": "0o664"
+        }
+      ],
+      "source": null,
+      "head": null,
+      "tree": null
+    },
+    {
+      "name": "meta-aos",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/9f/9fa1a903d89d9f21ae31f0b91b0c76fab18e1c85fefed671373136955a6788a5.source.tar.gz",
+        "bytes": 98876,
+        "sha256": "9fa1a903d89d9f21ae31f0b91b0c76fab18e1c85fefed671373136955a6788a5"
+      },
+      "members": [],
+      "source": "/home/builder/jetson/sources/meta-aos",
+      "head": "176da6346b1199f854106dede4cc49604174619c",
+      "tree": "b71ce05bc6727bf2c918a37b7dc675370f29d857"
+    },
+    {
+      "name": "meta-openembedded",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f8/f87f202778e70a66dd9f22a3f21e40ed9adf047a4d633788dc7a31dd6547e29f.source.tar.gz",
+        "bytes": 6253771,
+        "sha256": "f87f202778e70a66dd9f22a3f21e40ed9adf047a4d633788dc7a31dd6547e29f"
+      },
+      "members": [],
+      "source": "/home/builder/jetson/sources/meta-openembedded",
+      "head": "2db6aece32c7f8ebf6015b468e1b4e21de072e3b",
+      "tree": "ca313dc45a1aa93d9e0d5f0bdd3fda649471a845"
+    },
+    {
+      "name": "meta-security",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/83/836718ffe341dcd8f9bb96f091e5e3ed4188ba2c3ef6a6af94be7b17df969f71.source.tar.gz",
+        "bytes": 439452,
+        "sha256": "836718ffe341dcd8f9bb96f091e5e3ed4188ba2c3ef6a6af94be7b17df969f71"
+      },
+      "members": [],
+      "source": "/home/builder/jetson/sources/meta-security",
+      "head": "97e482b71688b62ac1109d16e89368122f039cbf",
+      "tree": "8c58a6b5ebd2e1e4efb08ce3c3f656439875c8c7"
+    },
+    {
+      "name": "meta-selinux",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/7f/7f611bdafeb7bbedb7419d90c4ed052626d52d50a654fa8cdc0d087880f330f9.source.tar.gz",
+        "bytes": 86924,
+        "sha256": "7f611bdafeb7bbedb7419d90c4ed052626d52d50a654fa8cdc0d087880f330f9"
+      },
+      "members": [],
+      "source": "/home/builder/jetson/sources/meta-selinux",
+      "head": "536df5a4fbce3c9fd63f51580f43d248a0d1b0ef",
+      "tree": "65f5c77167f9a5b6a619ef2aa8ec891f1d08ca97"
+    },
+    {
+      "name": "meta-tegra",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/fc/fcb7a9beb625eed1c0ea04b5183e3bebb2498e9ee2f5e9fa0c9293b6c2b67ce8.source.tar.gz",
+        "bytes": 569817,
+        "sha256": "fcb7a9beb625eed1c0ea04b5183e3bebb2498e9ee2f5e9fa0c9293b6c2b67ce8"
+      },
+      "members": [],
+      "source": "/home/builder/jetson/sources/meta-tegra",
+      "head": "e7d217e24ca9943e959e80da78a6025fe1373908",
+      "tree": "766b8b34972cd1e28442357874138485269dbebe"
+    },
+    {
+      "name": "meta-tegra-community",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/21/2128dfb1fe5a58fc500205a34f46497f4855e83734c2d693b8a4eaf16b3c8857.source.tar.gz",
+        "bytes": 54084,
+        "sha256": "2128dfb1fe5a58fc500205a34f46497f4855e83734c2d693b8a4eaf16b3c8857"
+      },
+      "members": [],
+      "source": "/home/builder/jetson/sources/meta-tegra-community",
+      "head": "7bb9a44281367129a5c21e722f6fa1cf192b0827",
+      "tree": "e02409866ddbdf2ea72994298657fdacdd2b2638"
+    },
+    {
+      "name": "meta-virtualization",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/4d/4dbf8b95112a4898f3f064ac006f66644eb91b32f7b5440153d64a233f74d69e.source.tar.gz",
+        "bytes": 501714,
+        "sha256": "4dbf8b95112a4898f3f064ac006f66644eb91b32f7b5440153d64a233f74d69e"
+      },
+      "members": [],
+      "source": "/home/builder/jetson/sources/meta-virtualization",
+      "head": "6e8e75775f1c73c7d5e8ffa9b1eb6040f7d10819",
+      "tree": "f52d7554687babc374fcbd5fc4696b1ad51c0c1d"
+    },
+    {
+      "name": "poky",
+      "kind": "source",
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/d3/d393576684dc93f6f91d68eeccc24aa8b25a27473697e3235fa2d92f68fad67d.source.tar.gz",
+        "bytes": 19670953,
+        "sha256": "d393576684dc93f6f91d68eeccc24aa8b25a27473697e3235fa2d92f68fad67d"
+      },
+      "members": [],
+      "source": "/home/builder/jetson/sources/poky",
+      "head": "9517df0a9af21f1e0f9d6ba5a78c5ae1d7c83184",
+      "tree": "42383c05744f6d5c9b3007f8d82480d6a5afbe75"
+    }
+  ],
+  "guestScriptSha256": "7f0d64e620d158ba1726617cf7641c98d5991ddad7070f2f0e81b361661c05c1",
+  "buildsRun": false,
+  "standAccessed": false,
+  "stoppedAt": "2026-11-28T08:28:36.036309+00:00",
+  "sshListenersClosed": true
+}

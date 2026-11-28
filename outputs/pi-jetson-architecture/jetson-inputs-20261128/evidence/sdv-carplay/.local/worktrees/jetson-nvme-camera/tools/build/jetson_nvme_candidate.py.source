@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Assemble an inactive retained-node NVMe candidate into regular files only."""
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+from jetson_delivery import checksum, extract, inspect_identity_seed, inspect_root, run, target_path
+from jetson_nvme_media import gpt
+
+ROOT = Path('/home/builder/jetson')
+MACHINE = 'jetson-orin-nano-devkit-nvme'
+
+
+def initramfs_files(path):
+    """Read names from the bounded, gzip-compressed newc boot archive."""
+    result = {}
+    with gzip.open(path, 'rb') as stream:
+        data = stream.read(128 * 1024**2 + 1)
+    if len(data) > 128 * 1024**2:
+        raise ValueError('Unexpected large boot initramfs')
+    offset = 0
+    while offset + 110 <= len(data):
+        header = data[offset:offset + 110]
+        if header[:6] not in (b'070701', b'070702'):
+            raise ValueError('Invalid newc boot archive')
+        size, length = int(header[54:62], 16), int(header[94:102], 16)
+        name = data[offset + 110:offset + 110 + length - 1].decode()
+        offset = (offset + 110 + length + 3) // 4 * 4
+        if name == 'TRAILER!!!':
+            return result
+        if offset + size > len(data):
+            raise ValueError('Truncated boot archive')
+        result[name] = data[offset:offset + size]
+        offset = (offset + size + 3) // 4 * 4
+    raise ValueError('Boot archive trailer is absent')
+
+
+def inspect_camera(root, source):
+    expected = source / 'integration/platform/jetson/meta-aos-jetson/recipes-core/jetson-node/files/vision-resources.cfg'
+    if json.loads((root / 'etc/aos/resources.cfg').read_text()) != json.loads(expected.read_text()):
+        raise ValueError('Retained six-resource contract differs')
+    fstab = (root / 'etc/fstab').read_text().splitlines()
+    for volume in ('workdirs', 'storages', 'states'):
+        target = f'/var/aos/{volume}'
+        entries = [line.split() for line in fstab
+                   if not line.lstrip().startswith('#') and line.split()[1:2] == [target]]
+        options = ['defaults', 'noauto', 'nofail']
+        if volume == 'workdirs':
+            options.append('context=system_u:object_r:aos_var_run_t:s0')
+        if entries != [[f'/dev/aosvg/{volume}', target, 'ext4', ','.join(options), '0', '0']]:
+            raise ValueError('Encrypted mount or SELinux context differs: ' + target)
+    for executable, argument in (('losetup', '--version'), ('blkid', '-V')):
+        command = ['sudo', '-n', 'chroot', root, '/bin/sh', '-c',
+                   'PATH=/usr/sbin:/usr/bin:/sbin:/bin; exec "$@"',
+                   'camera-bootstrap-tool', executable, argument]
+        result = run(command, capture_output=True, text=True)
+        if 'util-linux' not in result.stdout:
+            raise ValueError('Camera store requires util-linux ' + executable)
+    store = root / 'var/aos/workdirs/sm/runtimes/systemd-slot-camera-access'
+    if os.path.lexists(store / 'active') or (root / 'usr/lib/aos-jetson-camera').exists():
+        raise ValueError('A Camera payload must arrive through AosEdge, not the base image')
+    units = root / 'etc/systemd/system'
+    for name in ('aos-camera-access.service', 'aos-camera-ingress.service', 'aos-vision-exchange.service'):
+        if any(units.glob('*.wants/' + name)):
+            raise ValueError('Source/runtime-owned process is enabled at boot: ' + name)
+    for name, expected in (
+            ('jetson-vision-perception-gpu', b':jetson_vision_perception_gpu_exec_t:'),
+            ('jetson-vision-perception-runner', b':bin_t:')):
+        binary = root / ('usr/libexec/' + name)
+        if expected not in os.getxattr(binary, 'security.selinux'):
+            raise ValueError('Vision executable label differs: ' + name)
+    for name, parent in (('libnvinfer_plugin.so.10', '/usr/lib'),
+                         ('libcublas.so.12', '/usr/local/cuda-12.6/lib'),
+                         ('libcublasLt.so.12', '/usr/local/cuda-12.6/lib')):
+        projected = root / ('usr/lib/jetson-vision-tensorrt/' + name)
+        if (not projected.is_file() or projected.is_symlink()
+                or not projected.samefile(target_path(root, parent + '/' + name))
+                or b':lib_t:' not in os.getxattr(projected, 'security.selinux')):
+            raise ValueError('Vision NVIDIA library is absent: ' + name)
+    if (root / '.autorelabel').exists():
+        raise ValueError('Candidate requires an unresolved first-boot relabel')
+    return 'Empty managed Camera store; Source-owned adapters disabled; GPU prerequisites labelled'
+
+
+def signature_helpers(root, exports):
+    """Bundle a read-only signature probe with its own compatible target libc."""
+    directory = exports / 'signature-probe'
+    directory.mkdir()
+    executable = '/usr/sbin/wipefs'
+    listing = run(['sudo', '-n', 'chroot', root, '/lib/ld-linux-aarch64.so.1',
+                   '--list', executable], capture_output=True, text=True).stdout
+    paths = {executable, '/lib/ld-linux-aarch64.so.1'}
+    paths.update(re.findall(r'(/[^\s()]+)\s+\(0x', listing))
+    files = []
+    for name in sorted(paths):
+        destination = directory / Path(name).name
+        if destination.exists():
+            raise ValueError('Ambiguous signature-probe library basename')
+        shutil.copyfile(target_path(root, name), destination)
+        destination.chmod(0o500)
+        files.append({'name': destination.name, 'bytes': destination.stat().st_size,
+                      'sha256': checksum(destination)})
+    return files
+
+
+def assemble(work, source, node_id, evidence):
+    """Accept an image proof and produce an inactive, checksummed media packet."""
+    proof = json.loads((work / 'evidence' / source.name / 'image/result.json').read_text())
+    if proof['status'] != 'PASS' or proof['native_units']['tests'] != 87:
+        raise ValueError('Image and native runtime gates have not passed')
+    sealed = work / 'image-inputs' / source.name
+    manifest = json.loads((sealed / 'manifest.json').read_text())
+    for item in manifest['files']:
+        p = sealed / item['name']
+        if p.is_symlink() or p.stat().st_size != item['bytes'] or checksum(p) != item['sha256']:
+            raise ValueError('Sealed image input changed')
+    archive = next(sealed / i['name'] for i in manifest['files'] if '.tegraflash.tar.' in i['name'])
+    scratch = work / 'scratch' / source.name
+    scratch.mkdir(parents=True, exist_ok=False)
+    payload, root, exports = scratch / 'tegraflash', scratch / 'root', work / 'outputs'
+    payload.mkdir()
+    root.mkdir()
+    exports.mkdir(exist_ok=False)
+    extract(archive, payload)
+    rootfs = payload / 'jetson-image-aos.ext4'
+    run(['sudo', '-n', 'mount', '-o', 'loop,ro,noload', rootfs, root])
+    try:
+        checks = inspect_root(root, evidence, retained_node_id=node_id)
+        checks['camera'] = inspect_camera(root, source)
+        helpers = signature_helpers(root, exports)
+        checks['nvidia_release'] = (root / 'etc/nv_tegra_release').read_text().strip()
+        boot = target_path(root, '/boot/extlinux/extlinux.conf').read_text()
+        if 'boot=jetson-aos-nfs' in boot or 'root=/dev/nfs' in boot:
+            raise ValueError('Local NVMe candidate still selects the NFS bootstrap')
+        (evidence / 'extlinux.conf').write_text(boot)
+    finally:
+        run(['sudo', '-n', 'umount', root])
+    inspect_identity_seed(payload / 'jetson-aos-data.ext4', root)
+    initrd = next(sealed / i['name'] for i in manifest['files'] if '.cpio.gz' in i['name'])
+    if initrd.read_bytes() not in (payload / 'boot.img').read_bytes():
+        raise ValueError('Inspected initramfs is not in the delivered boot image')
+    boot_files = initramfs_files(initrd)
+    for module in ('nvme.ko', 'nvme-core.ko', 'pcie-tegra194.ko', 'phy-tegra194-p2u.ko'):
+        if not any(n.endswith('/' + module) for n in boot_files):
+            raise ValueError('Early NVMe boot module is absent: ' + module)
+    checks['nvme_initramfs'] = 'Native NVMe, PCIe and PHY modules are present'
+    raw = scratch / 'jetson-retained-camera-nvme.img'
+    if shutil.disk_usage(work).free < 180 * 1024**3:
+        raise RuntimeError('Insufficient packing headroom including 60 GiB reserve')
+    environment = {**os.environ, 'QEMU_LD_PREFIX': '/usr/x86_64-linux-gnu',
+                   'PATH': str(payload) + ':' + os.environ['PATH']}
+    run(['bash', './doexternal.sh', '-s', '128G', '-y', raw], cwd=payload, env=environment)
+    if not raw.is_file() or raw.is_symlink():
+        raise RuntimeError('Vendor packing did not produce a regular file')
+    run(['sgdisk', '-v', raw])
+    with raw.open('rb') as stream:
+        table = gpt(stream, raw.stat().st_size)
+    parts = {p['name']: p for p in table['partitions']}
+    for name, size in [('APP', 16 * 1024**3), ('aos-data', 1024**3), ('aos-store', 64 * 1024**3)]:
+        if parts[name]['bytes'] < size:
+            raise ValueError('Undersized persistent partition: ' + name)
+    compressed = exports / (raw.name + '.gz')
+    raw_digest = hashlib.sha256()
+    with raw.open('rb') as stream, compressed.open('xb') as output:
+        with gzip.GzipFile(filename='', mode='wb', fileobj=output, compresslevel=1, mtime=0) as zipper:
+            for block in iter(lambda: stream.read(4 * 1024**2), b''):
+                raw_digest.update(block)
+                zipper.write(block)
+        output.flush()
+        os.fsync(output.fileno())
+    packet = {'schema': 1, 'machine': MACHINE, 'compression': 'gzip',
+              'image': compressed.name, 'raw_bytes': raw.stat().st_size,
+              'raw_sha256': raw_digest.hexdigest(), 'compressed_bytes': compressed.stat().st_size,
+              'compressed_sha256': checksum(compressed), 'retained_node_id': node_id,
+              'source': str(source), 'state': 'BASE_ONLY_NOT_ACTIVATED',
+              'private_state_included': False, 'hardware_boot': 'NOT_RUN',
+              'partitions': table['partitions'], 'checks': checks, 'signature_helpers': helpers}
+    (exports / 'nvme-manifest.json').write_text(json.dumps(packet, indent=2) + '\n')
+    shutil.copyfile(Path(__file__).with_name('jetson_nvme_media.py'), exports / 'jetson_nvme_media.py')
+    shutil.copyfile(sealed / 'jetson-kernel.config', exports / 'jetson-kernel.config')
+    shutil.copyfile(sealed / 'jetson-rootfs.manifest', exports / 'jetson-rootfs.manifest')
+    (exports / 'README.txt').write_text(
+        'Inactive retained-node base candidate. Do not select NVMe boot yet.\n'
+        'No NVMe reader is required. Install the NVMe with Jetson powered off,\n'
+        'then boot the CURRENT NFS system and identify NVMe serial/capacity.\n'
+        'Transfer this compressed packet to Jetson; do not decompress to SD.\n'
+        'The included tool runs on Jetson: inspect is read-only; write-base\n'
+        'requires the exact blank disk and serial, and verifies physical readback.\n'
+        'Write-base does not copy state, enroll, change QSPI or select boot.\n'
+        'Same Unit/node state migration requires a separate consistent handover.\n'
+        'Camera Access and Vision payloads must be delivered through AosEdge.\n'
+        'Hardware boot, state migration and Cloud delivery remain NOT_RUN.\n')
+    files = [{'name': str(p.relative_to(exports)), 'bytes': p.stat().st_size, 'sha256': checksum(p)}
+             for p in sorted(exports.rglob('*')) if p.is_file() and p != compressed]
+    files.append({'name': compressed.name, 'bytes': packet['compressed_bytes'],
+                  'sha256': packet['compressed_sha256']})
+    (work / 'artifacts.json').write_text(json.dumps({'files': files}, indent=2) + '\n')
+    (work / 'candidate-source.json').write_text(json.dumps({'generation': source.name,
+        'image_inputs': manifest, 'native_units': proof['native_units'], 'policy': proof['policy']}, indent=2) + '\n')
+    return {'status': 'PASS_STATIC_CANDIDATE', 'raw_bytes': packet['raw_bytes'],
+            'compressed_bytes': packet['compressed_bytes'], 'hardware_boot': 'NOT_RUN'}

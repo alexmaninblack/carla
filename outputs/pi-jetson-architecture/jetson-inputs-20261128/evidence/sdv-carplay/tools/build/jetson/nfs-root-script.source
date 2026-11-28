@@ -1,0 +1,31 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+# Keep Linux capabilities and SELinux labels inside ext4, transported by NFSv3.
+. /scripts/nfs
+
+jetson_mount_nfs_root()
+{
+    system_root=$rootmnt
+    mkdir -p /run/jetson-nfs
+    rootmnt=/run/jetson-nfs
+    nfs_mount_root
+    rootmnt=$system_root
+    test -f /run/jetson-nfs/rootfs.ext4 || panic 'Jetson NFS root image is unavailable'
+    modprobe loop
+    modprobe ext4
+    loop=$(/sbin/losetup --find --show /run/jetson-nfs/rootfs.ext4) || panic 'Jetson root loop failed'
+    if /sbin/e2fsck -p "$loop"; then
+        :
+    else
+        result=$?
+        if [ "$result" -gt 1 ]; then panic 'Jetson ext4 root requires filesystem repair'; fi
+    fi
+    mount -t ext4 -o rw "$loop" "$rootmnt" || panic 'Jetson ext4 root mount failed'
+    # /run and its NFS child mount move into the real root in initramfs-tools.
+}
+
+mountroot()
+{
+    jetson_mount_nfs_root
+}

@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Retain the isolated Jetson ARM64 VM as an NFS development provider.
+
+serve holds the normal builder/collector lease for its complete lifetime.
+It never shuts down a VM behind a possibly active NFS client. Stop requires
+an authenticated target on its local SD with no remaining NFS mounts.
+"""
+import argparse
+from datetime import datetime, timezone
+import fcntl
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import socket
+import subprocess
+import time
+import uuid
+
+import jetson_builder as vm
+from artifact_lifecycle import atomic, declare
+
+ROOT = vm.ROOT
+STATE = ROOT / 'builds/nfs-provider.json'
+CLIENT = '192.168.247.5'
+HOST = '192.168.247.1'
+FORWARDS = ((22049, 2049), (23049, 3049))
+EXPORT = '/srv/sdv-netboot/jetson/ubuntu-36.4.4/root'
+
+
+def boot_configuration(original):
+    """Add an explicit NFS default while preserving the local recovery stanza."""
+    if ('LABEL primary\n' not in original or 'DEFAULT primary\n' not in original
+            or 'LABEL jetson-nfs' in original
+            or 'LINUX /boot/Image' not in original):
+        raise ValueError('Unexpected boot configuration; preserve and inspect')
+    options = ('${cbootargs} root=/dev/loop0 rw rootfstype=ext4 boot=jetson-nfs '
+               'nfsroot=' + HOST + ':' + EXPORT
+               + ',vers=3,proto=tcp,port=22049,mountport=23049,nolock,mountproto=tcp,mountvers=3,retry=0 '
+               'ip=' + CLIENT + ':' + HOST
+               + ':192.168.247.254:255.255.255.0:jetson-orin-nano:enP8p1s0:off '
+               'rootdelay=30 console=ttyTCU0,115200 console=tty0 '
+               'firmware_class.path=/etc/firmware systemd.unit=multi-user.target')
+    return original.replace('DEFAULT primary\n', 'DEFAULT jetson-nfs\n', 1) + (
+        '\nLABEL jetson-nfs\n      MENU LABEL Jetson NFS development (SD primary recovers locally)\n'
+        '      LINUX /boot/Image\n      INITRD /boot/initrd-jetson-nfs\n'
+        '      APPEND ' + options + '\n')
+
+
+def target_ssh(address=CLIENT):
+    access = ROOT / 'inputs/target-access'
+    return ['ssh', '-i', str(access / 'id_ed25519'), '-o', 'IdentitiesOnly=yes',
+            '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes',
+            '-o', 'UserKnownHostsFile="' + str(access / 'known_hosts') + '"',
+            '-o', 'ConnectTimeout=4', 'developer@' + address]
+
+
+def admit_shutdown(root, mounts):
+    """Unreachable or ambiguous targets cannot authorize provider shutdown."""
+    if not root.startswith('/dev/mmcblk0p1 ') or any(
+            ' nfs ' in line or ' nfs4 ' in line for line in mounts.splitlines()):
+        raise RuntimeError('Jetson is not proven to be running from SD without NFS')
+
+
+def forwards(builder):
+    # QMP name/UUID were admitted by vm.qmp before the monitor is accessed.
+    vm.qmp(['query-status'], builder)
+    with socket.socket(socket.AF_UNIX) as connection:
+        connection.settimeout(10)
+        connection.connect(str(vm.QMP))
+        stream = connection.makefile('rwb', buffering=0)
+        json.loads(stream.readline())
+        for request in [{'execute': 'qmp_capabilities'}] + [
+                {'execute': 'human-monitor-command', 'arguments': {
+                    'command-line': 'hostfwd_add net0 tcp:' + HOST + ':' + str(host) + '-10.0.2.15:' + str(guest)}}
+                for host, guest in FORWARDS]:
+            stream.write((json.dumps(request) + '\n').encode())
+            while True:
+                reply = json.loads(stream.readline())
+                if 'error' in reply:
+                    raise RuntimeError(str(reply['error']))
+                if 'return' in reply:
+                    if reply['return']:
+                        raise RuntimeError('Forwarding was rejected: ' + str(reply['return']))
+                    break
+
+
+def serve():
+    vm.preflight()
+    lock = vm.configuration()
+    builder = lock['builder']
+    guest = vm.prepare(lock)
+    with (ROOT / 'builds/build.lock').open('r') as lease:
+        fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if STATE.exists() and json.loads(STATE.read_text()).get('status') != 'STOPPED':
+            raise RuntimeError('Reconcile the retained provider before another start')
+        for port, _ in FORWARDS:
+            with socket.socket() as probe:
+                probe.bind((HOST, port))
+        run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8]
+        out = ROOT / 'results/nfs-development' / run_id
+        out.mkdir(mode=0o700, parents=True)
+        source = out / 'source'
+        source.mkdir()
+        for name in ('jetson_nfs.py', 'jetson_nfs_guest.py', 'jetson_builder.py'):
+            shutil.copyfile(Path(__file__).with_name(name), source / name)
+        declare(ROOT / 'results/artifact-catalog', out, 'jetson-nfs-development',
+                ('result.json', 'status', 'PASS'), temporary=('scratch',),
+                inputs=(ROOT / 'builds/vm', ROOT / 'inputs/target-access'))
+        state = {'schema': 1, 'status': 'STARTING', 'attempt': str(out), 'pid': os.getpid(),
+                 'client': CLIENT, 'host': HOST, 'forwards': FORWARDS,
+                 'vm_uuid': builder['uuid'], 'rootfs': 'Ubuntu R36.4.4 reference; Aos not yet installed'}
+        atomic(STATE, state)
+        atomic(out / 'result.json', state)
+        proc = None
+        awake = None
+        try:
+            proc = vm.start(builder, guest, out)
+            awake = subprocess.Popen(['/usr/bin/caffeinate', '-i', '-w', str(proc.pid)])
+            vm.connect(builder, guest, out, proc)
+            forwards(builder)
+            source = Path(__file__).with_name('jetson_nfs_guest.py')
+            with source.open('rb') as stream, (out / 'provision.log').open('wb') as log:
+                subprocess.run(vm.ssh_args(builder, guest) + ['sudo -n python3 -'],
+                               stdin=stream, stdout=log, stderr=subprocess.STDOUT, check=True)
+            state['status'] = 'SERVING'
+            atomic(STATE, state)
+            atomic(out / 'result.json', state)
+            print(json.dumps(state), flush=True)
+            while not (out / 'stop-request.json').exists():
+                if proc.poll() is not None:
+                    raise RuntimeError('Provider VM exited unexpectedly')
+                time.sleep(2)
+            # Reconcile the target again in the owner, not just in the client.
+            check_target()
+            vm.stop(builder, guest, proc)
+            awake.wait(timeout=5)
+            state['status'] = 'STOPPED'
+            atomic(STATE, state)
+            atomic(out / 'result.json', {**state, 'status': 'PASS'})
+        except BaseException as error:
+            state.update(status='NEEDS_RECONCILIATION', error=str(error),
+                         vm_preserved=proc is not None and proc.poll() is None)
+            atomic(STATE, state)
+            atomic(out / 'result.json', state)
+            # Never infer that loss of the client/owner means NFS is idle.
+            raise
+
+
+def check_target():
+    result = subprocess.check_output(target_ssh() + [
+        "if systemctl --quiet is-active jetson-nfs-setup.service; then exit 42; fi; "
+        "findmnt -n -o SOURCE,FSTYPE /; findmnt -rn -t nfs,nfs4 -o SOURCE,TARGET,FSTYPE || true"], text=True)
+    first, _, mounts = result.partition('\n')
+    admit_shutdown(first, mounts)
+
+
+def prepare_target():
+    """Stage a reviewed, unprivileged bundle; sudo stays on the board console."""
+    state = json.loads(STATE.read_text())
+    if state['status'] != 'SERVING':
+        raise RuntimeError('Provider must be ready before preparing its client')
+    out = Path(state['attempt']) / 'target-setup'
+    out.mkdir(mode=0o700, exist_ok=True)
+    ssh = target_ssh('192.168.247.102')
+    original = subprocess.check_output(ssh + ['cat /boot/extlinux/extlinux.conf'], text=True)
+    (out / 'original-extlinux.conf').write_text(original)
+    (out / 'nfs-extlinux.conf').write_text(boot_configuration(original))
+    source = Path(__file__).parent / 'jetson'
+    shutil.copyfile(source / 'target-nfs-setup.sh', out / 'setup.sh')
+    for name in ('nfs-mount-helper', 'nfs-mount-wrapper.sh', 'nfs-root-script'):
+        shutil.copyfile(source / name, out / name)
+    subprocess.run(ssh + ['install -d -m 700 /home/developer/jetson-nfs-setup'], check=True)
+    for name in ('original-extlinux.conf', 'nfs-extlinux.conf', 'setup.sh',
+                 'nfs-mount-helper', 'nfs-mount-wrapper.sh', 'nfs-root-script'):
+        with (out / name).open('rb') as stream:
+            subprocess.run(ssh + ['cat > ' + shlex.quote('/home/developer/jetson-nfs-setup/' + name)],
+                           stdin=stream, check=True)
+    subprocess.run(ssh + ['chmod 600 /home/developer/jetson-nfs-setup/*'], check=True)
+    # The same authenticated host key is expected at its new static address.
+    known = ROOT / 'inputs/target-access/known_hosts'
+    lines = known.read_text().splitlines()
+    entries = [line for line in lines if line.startswith('192.168.247.102 ')]
+    if len(entries) != 1:
+        raise RuntimeError('Expected one previously admitted Jetson host key')
+    alias = CLIENT + ' ' + entries[0].split(' ', 1)[1]
+    if any(line.startswith(CLIENT + ' ') and line != alias for line in lines):
+        raise RuntimeError('Static address already has a different known host identity')
+    if alias not in lines:
+        with known.open('a') as stream:
+            stream.write(alias + '\n')
+    atomic(out / 'result.json', {'status': 'PREPARED', 'static_ip': CLIENT,
+                               'physical_boot': 'NOT_RUN', 'sudo_execution': 'PENDING_OPERATOR'})
+    print('On Jetson: sudo bash /home/developer/jetson-nfs-setup/setup.sh')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('serve', 'status', 'stop', 'prepare-target'))
+    args = parser.parse_args()
+    if args.action == 'serve':
+        serve()
+    elif args.action == 'status':
+        print(STATE.read_text() if STATE.exists() else '{"status":"NOT_STARTED"}')
+    elif args.action == 'prepare-target':
+        prepare_target()
+    else:
+        state = json.loads(STATE.read_text())
+        if state['status'] != 'SERVING':
+            raise RuntimeError('Only the admitted live provider can be stopped')
+        check_target()
+        atomic(Path(state['attempt']) / 'stop-request.json', {'target_local_SD_confirmed': True})
+
+
+if __name__ == '__main__':
+    main()

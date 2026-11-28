@@ -1,0 +1,23 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+set -eu
+test -f /var/aos/.provisionstate
+test -s /var/aos/iam/.usrpin
+test -b /dev/disk/by-partlabel/aos-store
+if ! test -b /dev/mapper/aos; then
+    diskencryption.sh open /dev/disk/by-partlabel/aos-store \
+        -m /usr/lib/softhsm/libsofthsm2.so -t aoscore -l diskencryption \
+        -p "$(cat /var/aos/iam/.usrpin)" -n aos
+fi
+vgchange -ay aosvg
+for volume in workdirs storages states; do
+    path=/var/aos/"$volume"
+    if mountpoint -q "$path"; then
+        expected=$(readlink -e "/dev/aosvg/$volume")
+        actual=$(findmnt -n -o SOURCE --mountpoint "$path")
+        test "$(readlink -e "$actual")" = "$expected"
+    else
+        mount "$path"
+    fi
+done
