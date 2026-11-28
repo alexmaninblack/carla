@@ -1,0 +1,21 @@
+Subject: cm: Admit active factory components reported after the node snapshot
+
+A guest can confirm its factory component once its authenticated channel is
+ready, after the Service Manager has emitted its first full node snapshot.
+Retain the later active component with the same registration path used by a
+full snapshot. Leave unknown service statuses subject to the existing rules.
+
+--- a/src/core/cm/launcher/instancemanager.cpp
++++ b/src/core/cm/launcher/instancemanager.cpp
+@@ -192,6 +192,11 @@
+ 
+     if (!missingStatus) {
+         *existing = status;
++    } else if (status.mPreinstalled && status.mState == aos::InstanceStateEnum::eActive
++        && status.mManifestDigest.IsEmpty() && !status.mNodeID.IsEmpty() && !status.mRuntimeID.IsEmpty()) {
++        // A factory component can become observable after the SM's initial
++        // node snapshot. Retain the same status that a full snapshot accepts.
++        return SetStatus(statuses, status);
+     }
+ 
+     bool missingActiveInstance = false;

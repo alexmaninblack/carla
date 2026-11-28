@@ -1,0 +1,9 @@
+{
+  "architecture": "aarch64",
+  "binary_sha256": "5a751cd9862b590a893a064c535672dc658495daa6d1c608c7bd11e566f9eaa4",
+  "tests_passed": true,
+  "carplay_sources": {
+    "carplay-runtime.hpp": "61b0d71bf05538d5bcf1257e2929d9f9c1a114d82e9456793b5cca77794354ea",
+    "carplay-runtime-test.cpp": "dbc127216c62f4c47bb3872a1fda8247eb7edcf7aaf624db8f8503ea96fb465f"
+  }
+}

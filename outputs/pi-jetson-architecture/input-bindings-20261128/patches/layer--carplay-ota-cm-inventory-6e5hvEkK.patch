@@ -1,0 +1,123 @@
+diff --git a/aos-communicationmanager-git/src/CMakeLists.txt b/aos-communicationmanager-git/src/CMakeLists.txt
+index 36726a15e5fcba1c7d0ad13f3e0ddbf444ff9568..823a459db83853ec33acaa6db8a54c5e1d9fb579 100644
+--- a/aos-communicationmanager-git/src/CMakeLists.txt
++++ b/aos-communicationmanager-git/src/CMakeLists.txt
+@@ -25,6 +25,7 @@ set(WITH_TEST
+ )
+ 
+ add_subdirectory(${AOS_CORE_API_DIR} aos_core_api)
++set(WITH_TEST ${WITH_TEST_ORIGINAL})
+ add_subdirectory(${AOS_CORE_LIB_DIR}/src aos_core_lib)
+ 
+ set(WITH_TEST
+diff --git a/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/instancemanager.cpp b/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/instancemanager.cpp
+index 54d493791edfa062de04ec5d58316871f124a6e9..a8d5c24f0ade5eb325ade1794c96920d94e874d2 100644
+--- a/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/instancemanager.cpp
++++ b/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/instancemanager.cpp
+@@ -192,6 +192,11 @@ Error InstanceManager::UpdateStatus(const InstanceStatus& status)
+ 
+     if (!missingStatus) {
+         *existing = status;
++    } else if (status.mPreinstalled && status.mState == aos::InstanceStateEnum::eActive
++        && status.mManifestDigest.IsEmpty() && !status.mNodeID.IsEmpty() && !status.mRuntimeID.IsEmpty()) {
++        // A factory component can become observable after the SM's initial
++        // node snapshot. Retain the same status that a full snapshot accepts.
++        return SetStatus(statuses, status);
+     }
+ 
+     bool missingActiveInstance = false;
+diff --git a/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/tests/launcher.cpp b/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/tests/launcher.cpp
+index b4da89da97cea2da15228ca9df30913ff911206e..d7e62ff0c8b1686329a9737ef779a2540145e272 100644
+--- a/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/tests/launcher.cpp
++++ b/service-update-deps/aos_core_lib_cpp/src/core/cm/launcher/tests/launcher.cpp
+@@ -1980,6 +1980,29 @@ TEST_F(CMLauncherTest, TestSentInstanceInfo)
+     ASSERT_TRUE(mLauncher.Stop().IsNone());
+ }
+ 
++TEST(CMPreinstalledInventoryTest, AcceptsVerifiedComponentAfterInitialSnapshot)
++{
++    auto manager = std::make_unique<InstanceManager>();
++    InstanceStatus baseline;
++    baseline.mItemID = "carplay";
++    baseline.mSubjectID = cNodeTypeVM;
++    baseline.mNodeID = cNodeIDLocalSM;
++    baseline.mRuntimeID = cRunnerRunc;
++    baseline.mType = UpdateItemTypeEnum::eComponent;
++    baseline.mVersion = "0.0.21";
++    baseline.mPreinstalled = true;
++    baseline.mState = aos::InstanceStateEnum::eFailed;
++
++    ASSERT_TRUE(manager->UpdateStatus(baseline).IsNone());
++    EXPECT_TRUE(manager->GetPreinstalledComponents().IsEmpty());
++
++    baseline.mState = aos::InstanceStateEnum::eActive;
++    ASSERT_TRUE(manager->UpdateStatus(baseline).IsNone());
++    ASSERT_TRUE(manager->UpdateStatus(baseline).IsNone());
++    ASSERT_EQ(manager->GetPreinstalledComponents().Size(), 1u);
++    EXPECT_EQ(manager->GetPreinstalledComponents()[0], baseline);
++}
++
+ TEST_F(CMLauncherTest, PreinstalledComponents)
+ {
+     // Initialize all stubs
+@@ -2249,6 +2272,60 @@ TEST_F(CMLauncherTest, OverrideEnvVars)
+     ASSERT_TRUE(mLauncher.Stop().IsNone());
+ }
+ 
++TEST_F(CMLauncherTest, RetryGeneratedComponentAfterMonitoringFailure)
++{
++    mStorageState.Init();
++    mStorageState.SetTotalStateSize(1024);
++    mStorageState.SetTotalStorageSize(1024);
++    mNodeInfoProvider.Init();
++    mNodeInfoProvider.AddNodeInfo(cNodeIDLocalSM,
++        CreateNodeInfo(cNodeIDLocalSM, 1000, 1024, {CreateRuntime(cRunnerRunc)}, {}));
++    mNodeInfoProvider.AddNodeInfo(cNodeIDRemoteSM1,
++        CreateNodeInfo(cNodeIDRemoteSM1, 1000, 1024, {}, {}));
++    mImageStore.Init();
++    mInstanceStatusProvider.Init();
++    mMonitoringProvider.Init();
++    mAlertsProvider.Init();
++    mResourceManager.Init();
++    mStorage.Init();
++    mInstanceRunner.Init(mLauncher);
++
++    auto config = std::make_unique<oci::ItemConfig>();
++    CreateItemConfig(*config, {cRunnerRunc});
++    AddItem(cComponent1, cImageID1, *config, CreateImageConfig());
++    NodeConfig nodeConfig;
++    CreateNodeConfig(nodeConfig, cNodeIDLocalSM);
++    mResourceManager.SetNodeConfig(cNodeIDLocalSM, cNodeTypeVM, nodeConfig);
++    ASSERT_TRUE(mLauncher.Init(mAllocator, CreateConfig(), mNodeInfoProvider, mInstanceRunner, mImageStore,
++        mImageStore, mResourceManager, mStorageState, mMonitoringProvider, mAlertsProvider, mIdentProvider,
++        ValidateGID, ValidateUID, mStorage, mSender).IsNone());
++
++    ASSERT_TRUE(mLauncher.Start().IsNone());
++    mInstanceRunner.SendInitialStatuses(cNodeIDLocalSM);
++    mNodeInfoProvider.AddNodeInfo(cNodeIDRemoteSM1,
++        CreateNodeInfo(cNodeIDRemoteSM1, 1000, 1024, {}, {}, NodeStateEnum::eUnprovisioned, false));
++
++    auto requests = std::make_unique<StaticArray<RunInstanceRequest, cMaxNumInstances>>();
++    requests->PushBack(CreateRunRequest(cComponent1, cSubject1, 50, 0, "", {}, UpdateItemTypeEnum::eComponent));
++    auto statuses = std::make_unique<StaticArray<InstanceStatus, cMaxNumInstances>>();
++    const auto ident = CreateInstanceIdent(cComponent1, cSubject1, 0, UpdateItemTypeEnum::eComponent);
++
++    EXPECT_TRUE(mLauncher.RunInstances(*requests, *statuses).Is(ErrorEnum::eNotFound));
++    EXPECT_FALSE(mStorage.HasInstance(ident, ""));
++
++    auto monitoring = std::make_unique<monitoring::NodeMonitoringData>();
++    CreateNodeMonitoring(*monitoring, cNodeIDLocalSM, 0.0);
++    mMonitoringProvider.SetAverageMonitoring(cNodeIDLocalSM, *monitoring);
++
++    EXPECT_TRUE(mLauncher.RunInstances(*requests, *statuses).IsNone());
++    EXPECT_TRUE(mStorage.HasInstance(ident, ""));
++    const auto& runs = mInstanceRunner.GetRunRequests();
++    ASSERT_TRUE(runs.count(cNodeIDLocalSM));
++    EXPECT_EQ(runs.at(cNodeIDLocalSM).mStartInstances.size(), 1u);
++    EXPECT_FALSE(runs.count(cNodeIDRemoteSM1));
++    EXPECT_TRUE(mLauncher.Stop().IsNone());
++}
++
+ TEST_F(CMLauncherTest, MultiNodeInstance)
+ {
+     // Initialize all stubs

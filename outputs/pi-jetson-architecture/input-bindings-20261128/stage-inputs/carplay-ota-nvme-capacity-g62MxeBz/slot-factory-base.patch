@@ -1,0 +1,294 @@
+--- a/config.cpp
++++ b/config.cpp
+@@ -6,6 +6,7 @@
+ #include "config.hpp"
+ 
+ #include <fstream>
++#include <regex>
+ 
+ #include <common/utils/exception.hpp>
+ #include <common/utils/filesystem.hpp>
+@@ -41,6 +42,10 @@
+     const auto object =
+         common::utils::CaseInsensitiveObjectWrapper(config.mConfig);
+ 
++    result.mFactoryBaseArchive = object.GetValue<std::string>("factoryBaseArchive", "");
++    result.mFactoryBaseSha256 = object.GetValue<std::string>("factoryBaseSha256", "");
++    result.mFactoryBaseVersion = object.GetValue<std::string>(
++        "factoryBaseVersion", result.mFactoryBaseArchive.empty() ? "" : "1.0.0");
+     result.mWorkingDir = object.GetValue<std::string>(
+         "workingDir",
+         common::utils::JoinPath(config.mWorkingDir, cDefaultWorkingDir));
+@@ -115,6 +120,16 @@
+               "invalid systemd slot component configuration"));
+   }
+ 
++  if (result.mFactoryBaseArchive.empty() != result.mFactoryBaseSha256.empty() ||
++      result.mFactoryBaseArchive.empty() != result.mFactoryBaseVersion.empty() ||
++      (!result.mFactoryBaseArchive.empty() &&
++       (!result.mFactoryBaseArchive.is_absolute() ||
++        result.mFactoryBaseArchive.lexically_normal() != result.mFactoryBaseArchive ||
++        !std::regex_match(result.mFactoryBaseSha256, std::regex("[a-f0-9]{64}")) ||
++        !std::regex_match(result.mFactoryBaseVersion, std::regex(R"([1-9][0-9]*\.[0-9]+\.[0-9]+)"))))) {
++    return Error(ErrorEnum::eInvalidArgument, "invalid Factory VDP archive binding");
++  }
++
+   if (demoLocalInputs) {
+     // Factory-owned opt-in to public local-demo inputs, inside the existing
+     // runtime data mount. No credentials are copied into the immutable image.
+--- a/config.hpp
++++ b/config.hpp
+@@ -33,6 +33,9 @@
+   uint32_t mSafeStopCancelTimeoutSeconds{};
+   std::string mSafeStopFreshnessProfile;
+   Viss31MtlsConfig mVehicleState;
++  std::filesystem::path mFactoryBaseArchive;
++  std::string mFactoryBaseSha256;
++  std::string mFactoryBaseVersion;
+ };
+ 
+ /** Parses and validates the bootstrap runtime configuration. */
+--- a/runtime.cpp
++++ b/runtime.cpp
+@@ -20,6 +20,7 @@
+ 
+ #include <Poco/JSON/Object.h>
+ #include <Poco/InflatingStream.h>
++#include <Poco/SHA2Engine.h>
+ 
+ #include <core/common/tools/logger.hpp>
+ 
+@@ -584,6 +585,14 @@
+     return ErrorEnum::eNone;
+   }
+ 
++  if (mInstalled && instance.mPreinstalled && instance.mManifestDigest.IsEmpty() &&
++      mInstalled->mInstance.mPreinstalled &&
++      static_cast<const InstanceIdent &>(mInstalled->mInstance) == instance &&
++      std::string_view(instance.mVersion.CStr()) == mConfig.mFactoryBaseVersion) {
++    FillStatus(*mInstalled, InstanceStateEnum::eActive, ErrorEnum::eNone, status);
++    return ErrorEnum::eNone;
++  }
++
+   auto existing = std::make_unique<ComponentTransaction>();
+   if (auto err = LoadTransaction(*existing); !err.Is(ErrorEnum::eNotFound)) {
+     if (!err.IsNone()) {
+@@ -602,7 +611,7 @@
+               "a different component transaction is already active"));
+   }
+ 
+-  if (mInstalled.has_value() &&
++  if (mInstalled.has_value() && !instance.mManifestDigest.IsEmpty() &&
+       mInstalled->mInstance.mManifestDigest == instance.mManifestDigest) {
+     FillStatus(*mInstalled, InstanceStateEnum::eActive, ErrorEnum::eNone,
+                status);
+@@ -811,6 +820,9 @@
+       std::string active;
+       auto activeError = ReadActive(active);
+       if (activeError.Is(ErrorEnum::eNotFound)) {
++        if (!mStopped && !mConfig.mFactoryBaseArchive.empty()) {
++          return InstallFactoryBase();
++        }
+         auto factoryComponent = std::make_unique<InstanceInfo>();
+         static_cast<InstanceIdent &>(*factoryComponent) = InstanceIdent{
+             mRuntimeInfo.mRuntimeType, cFactoryComponentSubject, 0,
+@@ -971,6 +983,10 @@
+     FillStatus(*mInstalled, InstanceStateEnum::eActive, ErrorEnum::eNone,
+                *restored);
+     Notify(*restored);
++  } else if (!mStopped && transaction->mCandidate.mInstance.mPreinstalled &&
++             std::string_view(transaction->mCandidate.mInstance.mVersion.CStr()) == mConfig.mFactoryBaseVersion &&
++             !mConfig.mFactoryBaseArchive.empty()) {
++    return InstallFactoryBase();
+   }
+ 
+   return ErrorEnum::eNone;
+@@ -1016,22 +1032,93 @@
+   return ErrorEnum::eNone;
+ }
+ 
++Error SystemdSlotComponentRuntime::InstallFactoryBase() {
++  // Only Recover() can select the immutable image payload. Every request
++  // through StartInstance() still enters the guarded update transaction.
++  auto transaction = std::make_unique<ComponentTransaction>();
++  auto &candidate = transaction->mCandidate;
++  auto &instance = candidate.mInstance;
++  static_cast<InstanceIdent &>(instance) = InstanceIdent{
++      mRuntimeInfo.mRuntimeType, cFactoryComponentSubject, 0,
++      UpdateItemTypeEnum::eComponent};
++  instance.mRuntimeID = mRuntimeInfo.mRuntimeID;
++  if (auto err = instance.mVersion.Assign(mConfig.mFactoryBaseVersion.c_str()); !err.IsNone()) {
++    return AOS_ERROR_WRAP(err);
++  }
++  instance.mPreinstalled = true;
++
++  try {
++    const auto &archive = mConfig.mFactoryBaseArchive;
++    if (!std::filesystem::is_regular_file(std::filesystem::symlink_status(archive)) ||
++        std::filesystem::file_size(archive) > mConfig.mMaxPayloadBytes) {
++      return Error(ErrorEnum::eInvalidArgument, "invalid Factory VDP archive");
++    }
++    std::ifstream input(archive, std::ios::binary);
++    Poco::SHA2Engine digest;
++    auto buffer = std::make_unique<std::array<char, 32768>>();
++    while (input.read(buffer->data(), buffer->size()) || input.gcount()) {
++      digest.update(buffer->data(), static_cast<size_t>(input.gcount()));
++    }
++    if (!input.eof() || input.bad() ||
++        Poco::DigestEngine::digestToHex(digest.digest()) != mConfig.mFactoryBaseSha256) {
++      return Error(ErrorEnum::eInvalidArgument, "Factory VDP archive digest mismatch");
++    }
++  } catch (const std::exception &error) {
++    return AOS_ERROR_WRAP(common::utils::ToAosError(error));
++  }
++
++  if (auto err = PrepareCandidate(instance, candidate, mConfig.mFactoryBaseArchive);
++      !err.IsNone()) {
++    return AOS_ERROR_WRAP(err);
++  }
++  transaction->mPhase = ComponentTransactionPhase::ePrepared;
++  if (auto err = SaveTransaction(*transaction); !err.IsNone()) {
++    return AOS_ERROR_WRAP(err);
++  }
++  const auto rollback = [this, &transaction](const Error &failure) {
++    const auto err = Rollback(*transaction, failure);
++    return err.IsNone() ? failure : err;
++  };
++
++  if (auto err = SwitchActive(candidate.mSlot); !err.IsNone()) {
++    return rollback(err);
++  }
++  if (auto err = mProfile->StartProvider(); !err.IsNone()) {
++    return rollback(err);
++  }
++  if (auto err = mProfile->CheckHealth(); !err.IsNone()) {
++    return rollback(err);
++  }
++  if (auto err = SaveRelease(StatePath(cInstalledFile), candidate); !err.IsNone()) {
++    return rollback(err);
++  }
++  mInstalled = candidate;
++  if (auto err = RemoveStateFile(StatePath(cTransactionFile)); !err.IsNone()) {
++    LOG_WRN() << "Committed Factory VDP retains a stale transaction" << Log::Field(err);
++  }
++  auto status = std::make_unique<InstanceStatus>();
++  FillStatus(candidate, InstanceStateEnum::eActive, ErrorEnum::eNone, *status);
++  Notify(*status);
++  LOG_INF() << "Commissioned Factory VDP" << Log::Field("version", instance.mVersion);
++  return ErrorEnum::eNone;
++}
++
+ Error SystemdSlotComponentRuntime::PrepareCandidate(
+-    const InstanceInfo &instance, ComponentRelease &candidate) {
+-  StaticString<cFilePathLen> manifestPath;
+-  if (auto err = mItemInfoProvider->GetBlobPath(instance.mManifestDigest,
+-                                                manifestPath);
+-      !err.IsNone()) {
+-    return AOS_ERROR_WRAP(err);
+-  }
+-
++    const InstanceInfo &instance, ComponentRelease &candidate,
++    const std::filesystem::path &factoryArchive) {
+   auto manifest = std::make_unique<oci::ImageManifest>();
+-  if (auto err = mOCISpec->LoadImageManifest(manifestPath, *manifest);
+-      !err.IsNone()) {
+-    return AOS_ERROR_WRAP(err);
+-  }
+-  if (auto err = ValidateManifest(*manifest); !err.IsNone()) {
+-    return AOS_ERROR_WRAP(err);
++  if (factoryArchive.empty()) {
++    StaticString<cFilePathLen> manifestPath;
++    if (auto err = mItemInfoProvider->GetBlobPath(instance.mManifestDigest, manifestPath);
++        !err.IsNone()) {
++      return AOS_ERROR_WRAP(err);
++    }
++    if (auto err = mOCISpec->LoadImageManifest(manifestPath, *manifest); !err.IsNone()) {
++      return AOS_ERROR_WRAP(err);
++    }
++    if (auto err = ValidateManifest(*manifest); !err.IsNone()) {
++      return AOS_ERROR_WRAP(err);
++    }
+   }
+ 
+   StaticString<cFilePathLen> layerPath;
+@@ -1049,12 +1136,13 @@
+         }
+       });
+ 
+-  if (manifest->mLayers[0].mMediaType ==
++  if (!factoryArchive.empty() || manifest->mLayers[0].mMediaType ==
+       imagemanager::cProviderComponentLayerMediaType) {
+-    if (auto err = mItemInfoProvider->GetBlobPath(
+-            manifest->mLayers[0].mDigest, layerPath);
+-        !err.IsNone()) {
+-      return AOS_ERROR_WRAP(err);
++    if (factoryArchive.empty()) {
++      if (auto err = mItemInfoProvider->GetBlobPath(
++              manifest->mLayers[0].mDigest, layerPath); !err.IsNone()) {
++        return AOS_ERROR_WRAP(err);
++      }
+     }
+ 
+     std::error_code error;
+@@ -1072,7 +1160,8 @@
+     constexpr auto maximumHeaderBytes =
+         (imagemanager::cProviderArchiveMaxEntries + 2ULL) * 512ULL;
+     if (auto err = InflateComponentArchive(
+-            layerPath.CStr(), archivePath,
++            factoryArchive.empty() ? std::filesystem::path(layerPath.CStr()) : factoryArchive,
++            archivePath,
+             mConfig.mMaxPayloadBytes + maximumHeaderBytes);
+         !err.IsNone()) {
+       return AOS_ERROR_WRAP(err);
+--- a/runtime.hpp
++++ b/runtime.hpp
+@@ -104,8 +104,10 @@
+   Error Recover();
+   Error FailClosed(const Error &cause);
+   Error GarbageCollect() const;
++  Error InstallFactoryBase();
+   Error PrepareCandidate(const InstanceInfo &instance,
+-                         ComponentRelease &candidate);
++                         ComponentRelease &candidate,
++                         const std::filesystem::path &factoryArchive = {});
+   Error ValidateManifest(const oci::ImageManifest &manifest) const;
+   Error ValidateAndCopyPayload(const std::filesystem::path &source,
+                                const std::filesystem::path &destination,
+--- a/tests/runtime.cpp
++++ b/tests/runtime.cpp
+@@ -501,6 +501,35 @@
+   bool mPreserveWorkingDir{};
+ };
+ 
++TEST_F(SystemdSlotComponentRuntimeTest, FactoryArchiveRejectsWrongDigest) {
++  const auto archive = mWorkingDir / "factory.tar.gz";
++  WriteFile(archive, "corrupt", std::filesystem::perms::owner_read);
++  auto config = CreateConfig();
++  config.mConfig->set("factoryBaseArchive", archive.string());
++  config.mConfig->set("factoryBaseSha256", std::string(64, 'a'));
++  SystemdSlotComponentRuntime runtime{&mProfile, &mVehicleState};
++  ASSERT_TRUE(Init(runtime, config).IsNone());
++  EXPECT_CALL(mProfile, StartProvider()).Times(0);
++  EXPECT_FALSE(runtime.Start().IsNone());
++  EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
++}
++
++TEST_F(SystemdSlotComponentRuntimeTest, FactoryArchiveUsesConfiguredVersion) {
++  auto config = CreateConfig();
++  config.mConfig->set("factoryBaseArchive", (mWorkingDir / "factory.tar.gz").string());
++  config.mConfig->set("factoryBaseSha256", std::string(64, 'a'));
++  SystemdSlotComponentConfig parsed;
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mFactoryBaseVersion, "1.0.0");
++
++  config.mConfig->set("factoryBaseVersion", std::string("1.1.0"));
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mFactoryBaseVersion, "1.1.0");
++
++  config.mConfig->set("factoryBaseVersion", std::string("1.1"));
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++}
++
+ TEST_F(SystemdSlotComponentRuntimeTest,
+        RealProviderFirstInstallThroughProductionProfile) {
+   const char *payloadValue = std::getenv("R61_REAL_PROVIDER_PAYLOAD_020");

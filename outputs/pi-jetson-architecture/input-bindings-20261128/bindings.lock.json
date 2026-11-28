@@ -1,0 +1,2652 @@
+{
+  "schema": 1,
+  "purpose": "Offline retained input/source binding; no compilation or deployment",
+  "externalRoot": "/Volumes/SDV-Releases/pi-jetson-inputs",
+  "externalObjects": {
+    "aaos-prebuilts": {
+      "relativePath": "sha256/33/33d74362dc40ee95dc89d13ccadfc12667b0623b512d03ddbfaefa649a25f15f.tar.gz",
+      "bytes": 28748321,
+      "sha256": "33d74362dc40ee95dc89d13ccadfc12667b0623b512d03ddbfaefa649a25f15f"
+    },
+    "kernel-source": {
+      "relativePath": "sha256/2c/2c2c0515d24afbf8ef721c2711d988be57836da39d8287efdda9e6aa3c4a0a5e.tar.gz",
+      "bytes": 263572308,
+      "sha256": "2c2c0515d24afbf8ef721c2711d988be57836da39d8287efdda9e6aa3c4a0a5e"
+    },
+    "aos-core-cpp": {
+      "relativePath": "sha256/61/61b2c12c4dd09118eca17e7635fd9e43612d42252a3ce68b9311c15b1e67f14a.bundle",
+      "bytes": 3784652,
+      "sha256": "61b2c12c4dd09118eca17e7635fd9e43612d42252a3ce68b9311c15b1e67f14a"
+    },
+    "aos-core-lib-cpp": {
+      "relativePath": "sha256/8f/8f87d76338bdaca0811e8378c2aefebef7478551d263cb4f8f5b960eebf7f863.bundle",
+      "bytes": 4418995,
+      "sha256": "8f87d76338bdaca0811e8378c2aefebef7478551d263cb4f8f5b960eebf7f863"
+    }
+  },
+  "aaos": {
+    "artifactObject": "aaos-prebuilts",
+    "members": [
+      {
+        "path": "device/brcm/rpi5-kernel/Image",
+        "bytes": 54557184,
+        "mode": "0o775",
+        "sha256": "190723c5d161bde9938120e028f0c895ee9ffe4c4a9c3c92e3e3b8872a1d8dc8",
+        "recordedBaselineSha256": "6427a8388515b7b10b49d3bc83868fa8ac3ed48b0af879d1ab44f1485d841d73",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/6lowpan.ko",
+        "bytes": 46097,
+        "mode": "0o664",
+        "sha256": "39ca2059a5423567e9535deea31e42bc60bde04ca3fe4d8040130b40c814dd33",
+        "recordedBaselineSha256": "f61182a8b42ef0223d917c0cd46bd7d2f79e7fc5558a45b31f7eb56083c881a4",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/8021q.ko",
+        "bytes": 77657,
+        "mode": "0o664",
+        "sha256": "2818434501f180f504baf567e3e64e9af029e360897c48dc5bc056b5a276f95d",
+        "recordedBaselineSha256": "026f713de6df6523d11979c1c27d69c4a43a60d16b39164840f39482995d6dc2",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/9pnet.ko",
+        "bytes": 194809,
+        "mode": "0o664",
+        "sha256": "570f58ea03f5604596f45db57deccf3983403a87e9ec4475a63d04074f4443a6",
+        "recordedBaselineSha256": "d1637f25a37526114a675d5bbb202f8d8a95e1ea3694ca56e485019052f901af",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/9pnet_fd.ko",
+        "bytes": 40697,
+        "mode": "0o664",
+        "sha256": "446202cedd4e153ce944a6e44f9478cf84973e332e826003107e9055a53d7615",
+        "recordedBaselineSha256": "fd6703a8e35192471255837240d49c87dad80dc0444e2b53ad832b81b01a298d",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/aqc111.ko",
+        "bytes": 48697,
+        "mode": "0o664",
+        "sha256": "51cc57e583b23efd47ffcae907797bcfd4c45488637ce1eab90b32b24eac12cb",
+        "recordedBaselineSha256": "601fd72b3f43dcbf455b9049c6a488aec60d0c56a7ddc79fea14d0bd3b11578f",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/asix.ko",
+        "bytes": 103369,
+        "mode": "0o664",
+        "sha256": "c5f649ed9a2a9e20ca40c36203d11acc2b6de6682e03a18eef1eb0e08508ea7b",
+        "recordedBaselineSha256": "f542425cf88009dce308533325f5b010e46abcc916cdc5d529ff9125be850d03",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/ax88179_178a.ko",
+        "bytes": 79161,
+        "mode": "0o664",
+        "sha256": "850bc12e826c940b030e9da389a759708936fa97fd9c4b734928bd61b5d5015f",
+        "recordedBaselineSha256": "34059e9cfa0fc5447cb9218a0ef130e22f14761542d9b2c6fb0ca26f68bfb2dc",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/binder_alloc_kunit.ko",
+        "bytes": 38481,
+        "mode": "0o664",
+        "sha256": "9c37cc963395f31dae62ad3d2257e2295d55f48156aa88c6cad9e66b73419703",
+        "recordedBaselineSha256": "1cac7a60e563c0840c8b385f09e3799b1eed8ef858632f9634771adebacf122d",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/bsd_comp.ko",
+        "bytes": 23697,
+        "mode": "0o664",
+        "sha256": "5b05d2b8f477aabd040700919a0cee47da852c321ee4bda5f3d4c27c66a53ebb",
+        "recordedBaselineSha256": "e309f77155a7798e06961826cadf4e77379e261a321863cfe3c943a5fa957672",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/btsdio.ko",
+        "bytes": 20017,
+        "mode": "0o664",
+        "sha256": "6db51e18c1c4c698504fc58bce4d65f5533383bfbe5334b3735c6e1b9d518f09",
+        "recordedBaselineSha256": "2a89e171816f4745cfa1ece8117f8d9b24d01ff1cf7ae3ca17a74ca238c0bcd6",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/can-bcm.ko",
+        "bytes": 55537,
+        "mode": "0o664",
+        "sha256": "6e670acef9790fd4bcd49cb7d8961e69c0a6da0c3d67d071776d787d672a9aeb",
+        "recordedBaselineSha256": "2436b4268f353e084d1cc7efd533c00b1a2543d7c25016e0669679f50a01616c",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/can-dev.ko",
+        "bytes": 107609,
+        "mode": "0o664",
+        "sha256": "6ad818689557f1a06f65c2dae4d4b71663164366211452e1f462027af5af1c58",
+        "recordedBaselineSha256": "cdea45349259bb8dbc01519282808f1e32c162d03f2b746b49f4a62e3713ab6e",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/can-gw.ko",
+        "bytes": 43993,
+        "mode": "0o664",
+        "sha256": "813c30e67f572c021d37f0cbb39344bebe3c95f6b9aaf9f7cbb787bc8ca22a89",
+        "recordedBaselineSha256": "3768173e42cf2b3a989dd8f89d9bc1b5cf7a0a4aa79ba9a696f694da37686a8d",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/can-raw.ko",
+        "bytes": 49801,
+        "mode": "0o664",
+        "sha256": "6470c4bb002e9f363a4acb17ff54022eb47b12def9906d562d1e55dde7991bbb",
+        "recordedBaselineSha256": "3e310e98823f2ac507647e8e995502766a97f7b6ff9526926304508f464aa2a4",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/can.ko",
+        "bytes": 57273,
+        "mode": "0o664",
+        "sha256": "42bc0627f79afe03f531a9e5f532e2f74cdca516482aa7c6697ead5bf037f44c",
+        "recordedBaselineSha256": "ded3ae862be8fab2caa7b83446705b65b8ea29ca5f1e8cb399ffc0f0c0a0498c",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/cctrng.ko",
+        "bytes": 28169,
+        "mode": "0o664",
+        "sha256": "c8d5a173c068412735ea79b5232c68677941053197d939bd28fbfc9aa00cdfe5",
+        "recordedBaselineSha256": "2f3b393818c8b78a13a29cacaef1c5a739203f013dd4a026d45b5ff0f6eb57d8",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/cdc_eem.ko",
+        "bytes": 19481,
+        "mode": "0o664",
+        "sha256": "91e2f28f4073ff4f11051d161402a89f4201bfc9fba37f5c0a965982c86243f2",
+        "recordedBaselineSha256": "2210577660ce82079ca0601453de8c9fa6ef21c6ae5ead11e15d0c7e2f5f1b98",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/cdc_ether.ko",
+        "bytes": 35545,
+        "mode": "0o664",
+        "sha256": "7b610eedda30194205c090c08c6295768ca2c0dec54de5b9791b0db2cb077b79",
+        "recordedBaselineSha256": "5088979bfd3eae2e705d06c6c27d886adb5ba4bc17be5c0f1420afc5b6bf6ad1",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/cdc_ncm.ko",
+        "bytes": 70337,
+        "mode": "0o664",
+        "sha256": "044e96a6c45bec750a89333ffde0a55c38f9f0270ab93e1cd1bcdd1970b317c0",
+        "recordedBaselineSha256": "9835dcadd4d8312bd368cc49ac6ddf7c10fbb571154a38e2a2dba86d795ac216",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/clk-gate_test.ko",
+        "bytes": 65209,
+        "mode": "0o664",
+        "sha256": "2634fa9be80da6e2fbb4de6d9d5487ffeb00f5e330de1c8d9e4398930a114d65",
+        "recordedBaselineSha256": "b3386411c495569a0bd5706486f47343cd66f0d8f949431f0c84feda78a04263",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/clk-test.ko",
+        "bytes": 259401,
+        "mode": "0o664",
+        "sha256": "40f63e1115a532fd03e2fc5fcc983bedacc5f245b2b5364dba8823dcda3fac2e",
+        "recordedBaselineSha256": "ea41ff579bf6b5011b2e58841071fbd8a3be4ec1ecee831d9f68ca33b2df6586",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/clk_kunit_helpers.ko",
+        "bytes": 20225,
+        "mode": "0o664",
+        "sha256": "c403d80c0be351c83251bdadb3aef9a816bd37ec749370d18deb50d35a63b5ac",
+        "recordedBaselineSha256": "9e48d4b11bd3520a0867c4f026f46efb2d42775fd09b17f093d4fe557550ae47",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/coresight-etm4x.ko",
+        "bytes": 174073,
+        "mode": "0o664",
+        "sha256": "72b65a9952cf9c4f36dbb20083bcf97b92361ea9a419515fcd2da772f2c2a8b2",
+        "recordedBaselineSha256": "3868163d58d7055c8aef3cdbb1b58451da174a3663838c5d8e8367df1dbcee2b",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/coresight-funnel.ko",
+        "bytes": 33329,
+        "mode": "0o664",
+        "sha256": "9c7a1a3fb77113a5ecd08eb35f83a3dce86749f90c18ce74167b5e38ed45b4f6",
+        "recordedBaselineSha256": "5a0da1e94ab3c5dd26972e3317698832b8378b3b212d6c1df284f2d89fe65723",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/coresight-replicator.ko",
+        "bytes": 33225,
+        "mode": "0o664",
+        "sha256": "e86fc75d4775aaa6b8e075126709f08f36ffcd4152db68233cc52fa73d0bb4c3",
+        "recordedBaselineSha256": "48f85e19f5caf8933bca6277737ae154ba3b0588d140d1b796aefd9e85192212",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/coresight-trbe.ko",
+        "bytes": 46665,
+        "mode": "0o664",
+        "sha256": "232906236f316c45bb9035c5ac439d327f9113f28c531e1d3e3002689ea06ef6",
+        "recordedBaselineSha256": "b22fb5d88602c8911ccec2affc31969b32aa2d72a9bd568cd72e94f0ba483d87",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/coresight.ko",
+        "bytes": 197825,
+        "mode": "0o664",
+        "sha256": "b7620cb976ecf0cb06f77d9328263c67b84a8ff55941cae9e85159f957097aba",
+        "recordedBaselineSha256": "87379acdd02484debd44e1bd682345f6dbe6db6992f0622c74c73c99ff9b141c",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/dev_addr_lists_test.ko",
+        "bytes": 39065,
+        "mode": "0o664",
+        "sha256": "a61330ff5b0e7044a68161ca0c3d8872d71a108e0fe045be84ed4347ce8dc78d",
+        "recordedBaselineSha256": "26c7c6dae3f6b91eaa6eed6f32ef18004bb4d9085c9e764948cda55ac0e55780",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/dwc_pcie_pmu.ko",
+        "bytes": 42809,
+        "mode": "0o664",
+        "sha256": "f20fd95d0fc34fb0cf7764d4ad50168d997cde0125e3b126bab005f4e35baa61",
+        "recordedBaselineSha256": "9526544e714ae955cc0cd2e1321cb417d33a247eda1f2c9295d57fa51b99f3d7",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/ext4-inode-test.ko",
+        "bytes": 14881,
+        "mode": "0o664",
+        "sha256": "51deab3cd9f0071ea526826da22e4efb429845855a09d1243fc7441f620accf8",
+        "recordedBaselineSha256": "6ec65c33211cd871fc75625db7e0372ccc9cea2bef22cec6703aa9429c20e181",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/fat_test.ko",
+        "bytes": 17193,
+        "mode": "0o664",
+        "sha256": "288e2ec10c984b53c91a92877be8626cc2318755a2e0863c261ce3517ebd5b6a",
+        "recordedBaselineSha256": "8c2d0e2f8b5ee976be8a7e99d1a2c5de0163e2ab3c8c4bc8f71859599a92cd7d",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/ftdi_sio.ko",
+        "bytes": 162305,
+        "mode": "0o664",
+        "sha256": "115a23605bbae1a41d06b4ea5223f35874ea30438453d4de4ebc96af35b97e7e",
+        "recordedBaselineSha256": "2db90aad514bd3b30b3b22ee16ae5c2d99c1d98127322c70ef955d3222a7327f",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/gnss.ko",
+        "bytes": 34457,
+        "mode": "0o664",
+        "sha256": "71cefdc0aaa16ddf03df7a324e64f0cb6f264e2380e6ad9354871d0ca4f389d2",
+        "recordedBaselineSha256": "dce66f620e1bf2131b0f0324d9998cd49d707dbc07a5d531febd6af7eaeb2d78",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/gzvm.ko",
+        "bytes": 120737,
+        "mode": "0o664",
+        "sha256": "cf237af1b3c3297175d910d1d2a4cb3f0c8ded64d223e55663cfe2c2c7482220",
+        "recordedBaselineSha256": "908b9585930f2853c8434eff440312adee8c7e17c99b6b3ef827ca45066de445",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/hid-uclogic-test.ko",
+        "bytes": 17113,
+        "mode": "0o664",
+        "sha256": "627d5a7ea14311a68f3ed37b7df4d9f52c270465ec158ee6e63de7ec38178c3e",
+        "recordedBaselineSha256": "6d1edcd0f43ccb68687b05aab3882c71de70af7637bf0fe3e1a688d1ba78b04b",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/hidp.ko",
+        "bytes": 67721,
+        "mode": "0o664",
+        "sha256": "bbb8d1ac1ec681ff3de511df772aa4597086eacca83dfcea6c00061c9f805c16",
+        "recordedBaselineSha256": "baec5adfeaa496a9e2db3c5d32455f88e58739cd30fe57d2583194661cba7408",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/ieee802154.ko",
+        "bytes": 282353,
+        "mode": "0o664",
+        "sha256": "1e6d08b6cb9e874f4812e6e5a00664316e87ccd3c3a2164375b4d548d7bd961c",
+        "recordedBaselineSha256": "8d33e16eb3433dc4fe17faf1b4b194b8c7f83d9abb8f17efe19451f916fd0d2f",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/ieee802154_6lowpan.ko",
+        "bytes": 47993,
+        "mode": "0o664",
+        "sha256": "2e2684c5b0d645b3335157b024e19a020847c1a9df66ad0cf0b42ec946f50ca8",
+        "recordedBaselineSha256": "45832e5f84cd7417094bf38ad923d9fee1f897dec942b5c8ec0656b8a3b9e614",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/ieee802154_socket.ko",
+        "bytes": 52177,
+        "mode": "0o664",
+        "sha256": "9ee0921152775bbffcd5a3d7de6301fc5cdf10225a7d10b07731b08cc865c1f0",
+        "recordedBaselineSha256": "54ca35192d9a7b83672b5d61b33a8ce2f2787f14b368bdef1d92968622ea9bcf",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/iio-test-format.ko",
+        "bytes": 62801,
+        "mode": "0o664",
+        "sha256": "9031bf3c1ee157dd206d495094cb6c2abd55a6e602464ea08e1fb0feb7513e8b",
+        "recordedBaselineSha256": "bbe5758c4067d22e94a9e32638914dd1ec5eef71295c9511c595b6f286ea525e",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/input_test.ko",
+        "bytes": 27465,
+        "mode": "0o664",
+        "sha256": "296faa893e3dcd0873f7fdb358f1851c47c684318cfcaded870b0d728081ab1a",
+        "recordedBaselineSha256": "4a0cdb47f3e0c0a1f24d6ddc2ad438eeaab11aafb95e2e2bd34070758720dee1",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/kheaders.ko",
+        "bytes": 4625777,
+        "mode": "0o664",
+        "sha256": "9a4df7ffa891716617c429f629987ee54ff8628d05e13485ea6c47176732eb87",
+        "recordedBaselineSha256": "0a7ce146ac2afbe5479001a52f54432d38458178344e37f373e72102a4c95b9b",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/kunit-example-test.ko",
+        "bytes": 44521,
+        "mode": "0o664",
+        "sha256": "b6a6b4f5585d164379dd8e34714a95ea5633f31f948dd29f696091ff6c63a509",
+        "recordedBaselineSha256": "46bea9b8dc4876cd8f2b5758fa45d77e9219a1f2eab5516a6e7e375cd8f0601a",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/kunit-test.ko",
+        "bytes": 98657,
+        "mode": "0o664",
+        "sha256": "f3019091f2ff28a9b05c9f496fb85a2ed6351e6fe6c52f232c0488222aa949dc",
+        "recordedBaselineSha256": "9e102866afec632fac5188a752cbb9ed5dd15fb9bad03f6c14c685b040e9f1e2",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/kunit.ko",
+        "bytes": 155185,
+        "mode": "0o664",
+        "sha256": "2a0e7cf57a48bcedd4b96bace8c5e5f342a3ca41d0071a18254e0975aa8363ab",
+        "recordedBaselineSha256": "0405dd74d352e78142621140df04d150896708f0ab1fe776146b3819cbcea169",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/l2tp_core.ko",
+        "bytes": 114841,
+        "mode": "0o664",
+        "sha256": "7fcff99120adde9978ad8b8efdc7d1ed92e0e6c060bbf20737803a502866be66",
+        "recordedBaselineSha256": "73afb9821fa16d86d5e2e97f6ccdf03465c4ddf69e224d5719dc910dc17437a4",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/l2tp_ppp.ko",
+        "bytes": 54801,
+        "mode": "0o664",
+        "sha256": "75569e3e961845d1e9e7fbcebc33e143d9027201fb5fa1a45ec56149410ccb17",
+        "recordedBaselineSha256": "29eb03a1a0e8659ad427fff0bde5524a12b4bf6ac56605bff453b5c0c74740bd",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/mac802154.ko",
+        "bytes": 264753,
+        "mode": "0o664",
+        "sha256": "4b431fe8c8ac8575d0d7abd48928dd1ba05f9745b24299ec9bccd05cdce015ba",
+        "recordedBaselineSha256": "ea9742348defd5574e0b93b069de57bae9e727f30f5326a59417df91e65590b8",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/macsec.ko",
+        "bytes": 123041,
+        "mode": "0o664",
+        "sha256": "2cf224094d5d2a2cd634f1e651a6f8d4231fbc7de0d1552b85efb1eb63243b8c",
+        "recordedBaselineSha256": "22ac33a2438bdf451c1767bd48538bdda40ec8e3f84e4cd17a0fb43f758141fb",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/mii.ko",
+        "bytes": 23409,
+        "mode": "0o664",
+        "sha256": "8ca8f207641569e49dd1d59afc8d0ab1647b2d05a5bcd04eb44d42f09b753de6",
+        "recordedBaselineSha256": "7af55b7c84c48742b163c66ed573491dc66f90f0adc108b31d7461c97f52c14b",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/nfc.ko",
+        "bytes": 205745,
+        "mode": "0o664",
+        "sha256": "9f0ab250d0c47260b494c21406e3386a54a36e3a6c74264e50dd9b1e2b828731",
+        "recordedBaselineSha256": "0835c069734f4ee3ae78f7b30ae195de3eb70f5f01cb4f61071d038401f8996f",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/nhc_dest.ko",
+        "bytes": 12985,
+        "mode": "0o664",
+        "sha256": "aecb00df69e47ff256c3169e3b5dd86a397c19ab29786294983e69fbdf5db6e1",
+        "recordedBaselineSha256": "a8440cdecf94c4a622575d8b6965855630b6c2524195782dc8081bb198241adf",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/nhc_fragment.ko",
+        "bytes": 12993,
+        "mode": "0o664",
+        "sha256": "624e625dd725454d7fbb9c6b293d8cf03a91312a554a28e628a94df25655cff7",
+        "recordedBaselineSha256": "b9e7b7185ba42165135842ba2f280944a43ae1cc29bbae860fd2356e681b16f2",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/nhc_hop.ko",
+        "bytes": 12985,
+        "mode": "0o664",
+        "sha256": "4bd03e377cb186fc028b12ce66a24b0380ca5004900c0aa99ea4bd43e221d5d6",
+        "recordedBaselineSha256": "ee9b09c92ba08c94988f5f0b86a0cab4518968d14327f005ca88927a64b8f91f",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/nhc_ipv6.ko",
+        "bytes": 12921,
+        "mode": "0o664",
+        "sha256": "020496e3e3bfeb0ba494f51f01a9319d5a5edb90e878dee4d420b8c77e52883b",
+        "recordedBaselineSha256": "7895be3bfd3013b74336f2ca858da152fb655941312238a38437a3a495b98a87",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/nhc_mobility.ko",
+        "bytes": 12993,
+        "mode": "0o664",
+        "sha256": "7e9af028f0b570638a56cf2e6e8e6ee832e0f9207b7a315cdaebe31b0683b447",
+        "recordedBaselineSha256": "9e34d57c366813760ba7873f2d61c1afd77ec04d8511727876f2ba0aafd58daa",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/nhc_routing.ko",
+        "bytes": 12929,
+        "mode": "0o664",
+        "sha256": "c5f5b443dee9e8ca8bb0aae6231327069c61b23445e4284be9712f7c4a3eaec9",
+        "recordedBaselineSha256": "24bc74aea759b9c111f670e375b6c21abfd7c04dfa7bc5ae92257e16485a32bd",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/nhc_udp.ko",
+        "bytes": 15049,
+        "mode": "0o664",
+        "sha256": "b1b348223afd4287bcb8fadb298ceea2e6a511953f3321349076ac6527d485ff",
+        "recordedBaselineSha256": "8fdff4d5aa5a074d58da5c05108d946a34c9b043c67ea6711e4a8e17e3af6c70",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/of_kunit_helpers.ko",
+        "bytes": 14329,
+        "mode": "0o664",
+        "sha256": "cbe8472b64991b91b0b00e647f4d931e84f1a303b85a1db9b5c656978f649c04",
+        "recordedBaselineSha256": "2a02aed599acbdd4a7b6c24c9ca0eb85eeb6910f0526955dfe8ed918a9a0b164",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/open-dice.ko",
+        "bytes": 18297,
+        "mode": "0o664",
+        "sha256": "cb287b70ee8940397afe0a2764378a692d1d3f95002971bbbfd1edf9bf15ab5e",
+        "recordedBaselineSha256": "d5d306a1832027cd9833eef8ce2aa900d1fbdc5d48a9aab6088b76e737a99c7e",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/platform-test.ko",
+        "bytes": 34825,
+        "mode": "0o664",
+        "sha256": "aafe9386778aeef6a88561070fb006cc5f534679cadc05ae2b29adb490b10cd2",
+        "recordedBaselineSha256": "73bb4ff0dd5dd2d671cfd2bc1447bca55506dcb6a778abc7ebb881b14454f4d9",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/ppp_deflate.ko",
+        "bytes": 26465,
+        "mode": "0o664",
+        "sha256": "2d6f2263130b5bc6f4c826ed0b39d9a55aa51fde9a1729a139625f020cdbc18c",
+        "recordedBaselineSha256": "576cdfb3cc84bb8f32d15baeb4d4043002c418df3e481e827f09d7b78790c205",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/ppp_generic.ko",
+        "bytes": 92865,
+        "mode": "0o664",
+        "sha256": "8d27571f15af66339f66cfc9e77b2e7c5186f9cb439b83862294c73bf016eeff",
+        "recordedBaselineSha256": "6d78b3251cdc90dba2d6eba377166a10873e1aee42efc627b125a31365f2da4f",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/ppp_mppe.ko",
+        "bytes": 25601,
+        "mode": "0o664",
+        "sha256": "447797ea4fc3469f584ca8e2e5519541c96c966dbed8e062aafc8e17f1bfb8bd",
+        "recordedBaselineSha256": "d83cfe4114680294ff0c0b78d1346ce0266d065826cc3f6bd1984adcdc35ea52",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/pppox.ko",
+        "bytes": 20417,
+        "mode": "0o664",
+        "sha256": "4fc97352f8efb391f3c13e7962ac62465ff6e194832e60c6c0094e5fb7356ea7",
+        "recordedBaselineSha256": "e82f90e0863e3eaac84ce05221a7fb37b4ee06e334818782bcb18925c93e332b",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/pptp.ko",
+        "bytes": 35857,
+        "mode": "0o664",
+        "sha256": "8d10b82dd63db9a2160d2771c1d8e1a5087448b1451a55885e3c2917b3876949",
+        "recordedBaselineSha256": "65303ee448d1be5e0e2d1be6aef5b7afbfcb8d0e5051eef484121ead67a62e73",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/r8152.ko",
+        "bytes": 247137,
+        "mode": "0o664",
+        "sha256": "ada788021bba1e2224502f89367a950d04a9406d1fef3c25a694c79504438d1f",
+        "recordedBaselineSha256": "2e667097a205843a976b11261e72d139d234ef164ba594166160621212dfc38a",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/r8153_ecm.ko",
+        "bytes": 18497,
+        "mode": "0o664",
+        "sha256": "e6eb0e67925160be3dd84463349db819bdfd2a12e6f3b08c44280de7221adb52",
+        "recordedBaselineSha256": "a9ec6dae8e3163ea68764cf07779ca8dffe9cdfebfd26bd52a77e42941a7f1ca",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/regmap-kunit.ko",
+        "bytes": 211121,
+        "mode": "0o664",
+        "sha256": "59beba3f84a9bb754ecc635e4e8e5a71882dcd9d99769573d356728cc3ea8fca",
+        "recordedBaselineSha256": "ff40f1e0511b794743a49e07f8810d3be874694cdfede2aee87ba22d87796277",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/regmap-ram.ko",
+        "bytes": 14625,
+        "mode": "0o664",
+        "sha256": "894bebb146df98195a9f3dcaddca91a47c04faca4071d477847d3fc044b506e5",
+        "recordedBaselineSha256": "cb481090b471a298bccf8d1bcaa045766222cb2d7e426ed5e53913d8a2e37005",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/regmap-raw-ram.ko",
+        "bytes": 15081,
+        "mode": "0o664",
+        "sha256": "a28978dbc608ddd921f90689972d5bc69d88f28a5e25bf88caaa5a12112615a5",
+        "recordedBaselineSha256": "382c2b0d05e6ebe52c873e506e61f329e081d05906cf3a109f1cd5274b861a79",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/rfcomm.ko",
+        "bytes": 134721,
+        "mode": "0o664",
+        "sha256": "eb26ef9c4f8a19236f673568df6167c7329f187377c26b6a42cf37c831e73acd",
+        "recordedBaselineSha256": "b164c1fb063ba962cb4d420f054119fa50d59ee848da73188d414b96e722dd3e",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/rtl8150.ko",
+        "bytes": 40001,
+        "mode": "0o664",
+        "sha256": "777cb6df966e445981e2ff0dacf9158e64c2710066aba96010d1d6bd7f8d6d77",
+        "recordedBaselineSha256": "5ad79919410bb0674deb623d5586c1a890aa88298b0a35ce34bb22a7f97aa15d",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/rust_binder.ko",
+        "bytes": 696897,
+        "mode": "0o664",
+        "sha256": "1cb9e3b57bc17bd88f2fe8fc060578369b57f83590e0af21f96a6bd33f0a77cb",
+        "recordedBaselineSha256": "76ef63d0fc61720fc532fb8f58f32b0bdb917f45b20c2ac1a8009aa618f1e898",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/slcan.ko",
+        "bytes": 39225,
+        "mode": "0o664",
+        "sha256": "92ef315c6dfa530570fcb21af94ae3f0a5b0fe6e26b42acfbecca187544c5463",
+        "recordedBaselineSha256": "a737ad17b948af5c85fc554acdf9103844128fc6a21a5b9c95ba065d3063a339",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/slhc.ko",
+        "bytes": 23457,
+        "mode": "0o664",
+        "sha256": "442fee1624ed75434ff4b124deef6c034cfd3b867ea3ad35d19c300ea7ec4775",
+        "recordedBaselineSha256": "9e0e18fce1169292727883f8ffeb56ec1ee64bddf3b2c5062dab324b3ae4f6cd",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/soc-topology-test.ko",
+        "bytes": 57481,
+        "mode": "0o664",
+        "sha256": "fc4bc59cd04fd626bb3cdb5a0fa51993248bc4207491cae6f402db8ce0082b4c",
+        "recordedBaselineSha256": "7d973f83b286d767d28e74df76d511f5b19958bfebaeaaacb5d8dba3e742c643",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/soc-utils-test.ko",
+        "bytes": 15273,
+        "mode": "0o664",
+        "sha256": "ee8218c96241b44ce63d2e10874b8cfebd0ce50456e67a01978358d3afe4614b",
+        "recordedBaselineSha256": "ff5ceae15e34a9c57ce4f3a502d2fdc6de83cc105d1867b344421c8ac9f78c07",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/test_rtc_lib.ko",
+        "bytes": 16593,
+        "mode": "0o664",
+        "sha256": "7d1f577751e5c5344c353a1fdcad9b5232c0e4497e5a47de204e81d5b8d2b5ab",
+        "recordedBaselineSha256": "71eadd44cb5edeccfae8681822c2d0ed12a3887a1e7e6e8dbfc09cd2f25e3212",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/thunderbolt.ko",
+        "bytes": 661217,
+        "mode": "0o664",
+        "sha256": "5eb4f606390b8b040dbff4da89f398989e935568fb35c847ff56fe4eaac8643e",
+        "recordedBaselineSha256": "4fc804ebc2936c4b234492eba27d995d9b29c4b30d7d4cc1fb79290a817703b1",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/time_test.ko",
+        "bytes": 14625,
+        "mode": "0o664",
+        "sha256": "5a1043032b2e8e80c2266e79c069b6d0db6dda03119c60c5f4fafb2bacf491b3",
+        "recordedBaselineSha256": "461d2814940bf3ab509d56266625d5916c9307f919f3d2ec5f7faf4eb23990d8",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/tipc.ko",
+        "bytes": 703065,
+        "mode": "0o664",
+        "sha256": "a07d703c49006c9655346107004c9dde90971b6dc8e1670616de7cc7f5592a5c",
+        "recordedBaselineSha256": "d12a5374618479fd280122e207b6a59c17c2c9808ae5945df459763362d71288",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/tipc_diag.ko",
+        "bytes": 15329,
+        "mode": "0o664",
+        "sha256": "855e301bce17505bb95dc1aece43c737d33dc02c22a70e3acbfb138818e65565",
+        "recordedBaselineSha256": "b092155699c1c14e660fc02b1e34baa857b45ec19388c5183836518bf4a1adb9",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/usbmon.ko",
+        "bytes": 83201,
+        "mode": "0o664",
+        "sha256": "65a1a258057808844e55a627ac980f332aa979c047042a1202793b181276c364",
+        "recordedBaselineSha256": "5a34132a9f8271194d9172b2f394ea52ef3cc1020f720366c5d61c76fe088dd2",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/usbnet.ko",
+        "bytes": 87657,
+        "mode": "0o664",
+        "sha256": "12a9887f2c423b8e7d73e6fda7ed14c7ca0c06ee77e0dc5d9254d3eae5cdacdc",
+        "recordedBaselineSha256": "e1a2d9c1966aaf0e593be3f6ec83cb7eb3c9d84abf8ad23ee84fda2c94d3df9b",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/vcan.ko",
+        "bytes": 18657,
+        "mode": "0o664",
+        "sha256": "466bbdd94b987ede35ce51cee3680022349fc8fa9bd1b141f3602bef58bcd027",
+        "recordedBaselineSha256": "8b044fafede7c6efeabc2edfd5a6b8c670359144687d5498d7bcd6c61e6701b1",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/vcpu_stall_detector.ko",
+        "bytes": 21425,
+        "mode": "0o664",
+        "sha256": "40b6a71cc916b6a21ec6e924c3a9c2b5e865852c5865e1332c658b9d91e3e894",
+        "recordedBaselineSha256": "7b516d7463ce2f270fb2b965f801b79ee8049328210f2e076c11f5f975e8bd2e",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/virtio_balloon.ko",
+        "bytes": 50561,
+        "mode": "0o664",
+        "sha256": "a6d764c4bf7f35a6e0a0b21f7dee9731d325260caaaa2ab711716197d92f2af5",
+        "recordedBaselineSha256": "4aa23c0d4b294c49546ac54d29a4cbeb9d6e28bbb61f18a18b292e8729d9e1d5",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/virtio_blk.ko",
+        "bytes": 58073,
+        "mode": "0o664",
+        "sha256": "baa091985bebb7140274c11b68f735a53ebfde5a08b4b883f803963ec3f40ee0",
+        "recordedBaselineSha256": "42645bb90317ad9761f6c80e13649daa6c3f5278e57e1c6ca678ce5e0fe9f5ba",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/virtio_console.ko",
+        "bytes": 72777,
+        "mode": "0o664",
+        "sha256": "a0a524bcdaf54a7bc7bad5dbf1020d7d9841bdf1e7964629c0d54373dcb46cdc",
+        "recordedBaselineSha256": "a0865a4245c3f154b3565bc2f5328e7322f305ab7f817e0745b787ec599128db",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/virtio_pci.ko",
+        "bytes": 88145,
+        "mode": "0o664",
+        "sha256": "f5825016f228c60a75a6fbb2a96814dc0e99a568deebe80294bb026ff61b3036",
+        "recordedBaselineSha256": "398d970b90c1f5e517148acba2ca535e11a1d23852137cb10518a5c7553e576d",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/virtio_pci_legacy_dev.ko",
+        "bytes": 24417,
+        "mode": "0o664",
+        "sha256": "fa5342eda29071f50a8fbce12691137b508e268489223e63c16a3cddd3476624",
+        "recordedBaselineSha256": "638a19db06032d5dc5badaced456bde87173d2ae91c3e2d62b703c0a3779a32f",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/virtio_pci_modern_dev.ko",
+        "bytes": 38065,
+        "mode": "0o664",
+        "sha256": "ca5be1247399f2dc1f9db2f4dc4feede94be8add826dfd15aa34a1ad963d86fb",
+        "recordedBaselineSha256": "67f7b2c5b6d763867645aff0b14fdcbc1ee0b01c1bf70e94dffeddbcb3b50df3",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/vmw_vsock_virtio_transport.ko",
+        "bytes": 43609,
+        "mode": "0o664",
+        "sha256": "1e5c313860b459b9bd4f3884720c1e50c26f43fce539a56e9c3770b2347ff5eb",
+        "recordedBaselineSha256": "4392df11b772d1f13facb15b50d7abe397dc1f518e9b602ff83627a34a88080f",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "device/brcm/rpi5-kernel/modules/wwan.ko",
+        "bytes": 61281,
+        "mode": "0o664",
+        "sha256": "72a874ec9c50d7b82781d9f8b812bfeaafc7b9487ccaf450bead81983bf164b9",
+        "recordedBaselineSha256": "12bbf0b236aee90255703d8df9d348429721c282f6afd925d578bc25eb979807",
+        "matchesRecordedBaseline": false
+      },
+      {
+        "path": "vendor/brcm/rpi5/proprietary/vendor/firmware/brcm/brcmfmac43455-sdio.bin",
+        "bytes": 616233,
+        "mode": "0o664",
+        "sha256": "eaff8d2b6d2501bb5c477ba343900c7487af915898eac13bc91b33b1285dadce",
+        "recordedBaselineSha256": "eaff8d2b6d2501bb5c477ba343900c7487af915898eac13bc91b33b1285dadce",
+        "matchesRecordedBaseline": true
+      },
+      {
+        "path": "vendor/brcm/rpi5/proprietary/vendor/firmware/brcm/brcmfmac43455-sdio.clm_blob",
+        "bytes": 4733,
+        "mode": "0o664",
+        "sha256": "8fbe9fc2952e2fbab062a142c1ea3e261cd74604761e12f304781b911df4a328",
+        "recordedBaselineSha256": "8fbe9fc2952e2fbab062a142c1ea3e261cd74604761e12f304781b911df4a328",
+        "matchesRecordedBaseline": true
+      }
+    ],
+    "projects": [
+      {
+        "path": "/home/builder/aaos-rpi5/source/device/brcm/rpi5",
+        "head": "25a7ccffe9d769039906859f5641967e1aaa7564",
+        "status": [
+          {
+            "status": " M",
+            "path": "BoardConfig.mk"
+          },
+          {
+            "status": " M",
+            "path": "device.mk"
+          },
+          {
+            "status": " M",
+            "path": "mkbootimg.mk"
+          },
+          {
+            "status": " M",
+            "path": "overlay/WifiRpiOverlay/res/values/config.xml"
+          },
+          {
+            "status": " M",
+            "path": "vendor.prop"
+          },
+          {
+            "status": "??",
+            "path": "radio/Android.bp"
+          },
+          {
+            "status": "??",
+            "path": "radio/LabHotspotStart.java"
+          },
+          {
+            "status": "??",
+            "path": "radio/accepted-inputs.json"
+          },
+          {
+            "status": "??",
+            "path": "radio/radio.mk"
+          }
+        ]
+      },
+      {
+        "path": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel",
+        "head": "7f5ae19af78c499256622c7b782bf2bd0236a0db",
+        "status": [
+          {
+            "status": " M",
+            "path": "Image"
+          },
+          {
+            "status": " M",
+            "path": "modules/6lowpan.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/8021q.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/9pnet.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/9pnet_fd.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/aqc111.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/asix.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/ax88179_178a.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/binder_alloc_kunit.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/bsd_comp.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/btsdio.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/can-bcm.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/can-dev.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/can-gw.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/can-raw.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/can.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/cctrng.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/cdc_eem.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/cdc_ether.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/cdc_ncm.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/clk-gate_test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/clk-test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/clk_kunit_helpers.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/coresight-etm4x.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/coresight-funnel.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/coresight-replicator.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/coresight-trbe.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/coresight.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/dev_addr_lists_test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/dwc_pcie_pmu.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/ext4-inode-test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/fat_test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/ftdi_sio.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/gnss.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/gzvm.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/hid-uclogic-test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/hidp.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/ieee802154.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/ieee802154_6lowpan.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/ieee802154_socket.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/iio-test-format.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/input_test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/kheaders.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/kunit-example-test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/kunit-test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/kunit.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/l2tp_core.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/l2tp_ppp.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/mac802154.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/macsec.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/mii.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/nfc.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/nhc_dest.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/nhc_fragment.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/nhc_hop.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/nhc_ipv6.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/nhc_mobility.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/nhc_routing.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/nhc_udp.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/of_kunit_helpers.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/open-dice.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/platform-test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/ppp_deflate.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/ppp_generic.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/ppp_mppe.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/pppox.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/pptp.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/r8152.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/r8153_ecm.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/regmap-kunit.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/regmap-ram.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/regmap-raw-ram.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/rfcomm.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/rtl8150.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/rust_binder.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/slcan.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/slhc.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/soc-topology-test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/soc-utils-test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/test_rtc_lib.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/thunderbolt.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/time_test.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/tipc.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/tipc_diag.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/usbmon.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/usbnet.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/vcan.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/vcpu_stall_detector.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/virtio_balloon.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/virtio_blk.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/virtio_console.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/virtio_pci.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/virtio_pci_legacy_dev.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/virtio_pci_modern_dev.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/vmw_vsock_virtio_transport.ko"
+          },
+          {
+            "status": " M",
+            "path": "modules/wwan.ko"
+          }
+        ]
+      },
+      {
+        "path": "/home/builder/aaos-rpi5/source/vendor/brcm",
+        "head": "1b993cc66eefafd591b71e6def795bc25b167c05",
+        "status": [
+          {
+            "status": " M",
+            "path": "rpi5/proprietary/vendor/firmware/brcm/brcmfmac43455-sdio.bin"
+          },
+          {
+            "status": " M",
+            "path": "rpi5/proprietary/vendor/firmware/brcm/brcmfmac43455-sdio.clm_blob"
+          },
+          {
+            "status": "??",
+            "path": "rpi5/proprietary/vendor/firmware/LICENCE.cypress"
+          }
+        ]
+      },
+      {
+        "path": "/home/builder/aaos-rpi5/source/build/make",
+        "head": "e211fd8e22e0dcab3c5007d19ad31ff8d062d683",
+        "status": [
+          {
+            "status": " M",
+            "path": "core/clang/config.mk"
+          },
+          {
+            "status": " M",
+            "path": "core/envsetup.mk"
+          },
+          {
+            "status": " M",
+            "path": "envsetup.sh"
+          },
+          {
+            "status": "??",
+            "path": "core/clang/HOST_arm64.mk"
+          }
+        ]
+      },
+      {
+        "path": "/home/builder/aaos-rpi5/source/build/soong",
+        "head": "b7b2bf5acb4c908b6f6a744a18c45848ff24238f",
+        "status": [
+          {
+            "status": " M",
+            "path": "android/paths.go"
+          },
+          {
+            "status": " M",
+            "path": "android/rule_builder.go"
+          },
+          {
+            "status": " M",
+            "path": "android/rule_builder_test.go"
+          },
+          {
+            "status": " M",
+            "path": "android_sdk/sdk_repo_host.go"
+          },
+          {
+            "status": " M",
+            "path": "cc/cc.go"
+          },
+          {
+            "status": " M",
+            "path": "cc/config/global.go"
+          },
+          {
+            "status": " M",
+            "path": "cc/gen.go"
+          },
+          {
+            "status": " M",
+            "path": "cc/llvm_coverage_tools_zip.go"
+          },
+          {
+            "status": " M",
+            "path": "ci_tests/ci_test_package_zip.go"
+          },
+          {
+            "status": " M",
+            "path": "filesystem/ramdisk_16k.go"
+          },
+          {
+            "status": " M",
+            "path": "genrule/genrule.go"
+          },
+          {
+            "status": " M",
+            "path": "genrule/genrule_test.go"
+          },
+          {
+            "status": " M",
+            "path": "kernel/prebuilt_kernel_modules.go"
+          },
+          {
+            "status": " M",
+            "path": "rust/builder.go"
+          },
+          {
+            "status": " M",
+            "path": "rust/config/global.go"
+          },
+          {
+            "status": " M",
+            "path": "rust/toolchain_library.go"
+          },
+          {
+            "status": " M",
+            "path": "ui/build/sandbox_linux.go"
+          },
+          {
+            "status": " M",
+            "path": "ui/build/soong.go"
+          },
+          {
+            "status": "??",
+            "path": "android/native_common_host_paths_test.go"
+          },
+          {
+            "status": "??",
+            "path": "android/sdv_built_tool_runtime_test.go"
+          },
+          {
+            "status": "??",
+            "path": "android_sdk/sdv_llvm_runtime_closure_test.go"
+          },
+          {
+            "status": "??",
+            "path": "cc/config/sdv_llvm_runtime_closure_test.go"
+          },
+          {
+            "status": "??",
+            "path": "cc/sdv_built_tool_runtime_test.go"
+          },
+          {
+            "status": "??",
+            "path": "cc/sdv_host_isa_test.go"
+          },
+          {
+            "status": "??",
+            "path": "cc/sdv_llvm_runtime_closure_test.go"
+          },
+          {
+            "status": "??",
+            "path": "cc/sdv_parser_runtime_test.go"
+          },
+          {
+            "status": "??",
+            "path": "filesystem/sdv_llvm_runtime_closure_test.go"
+          },
+          {
+            "status": "??",
+            "path": "kernel/native_llvm_runtime_test.go"
+          },
+          {
+            "status": "??",
+            "path": "kernel/sdv_llvm_runtime_closure_test.go"
+          },
+          {
+            "status": "??",
+            "path": "rust/sdv_native_staticlib_stdlib_test.go"
+          }
+        ]
+      }
+    ],
+    "statusCorrection": "Porcelain -z preserves leading spaces; prior first paths were truncated",
+    "kernel": {
+      "sourceObject": "kernel-source",
+      "commit": "1bc0869a3e521e36b5802396b193e9012a8a0015",
+      "sourceUrl": "https://github.com/raspberry-vanilla/android_kernel_brcm_rpi",
+      "retainedSourceFiles": [
+        {
+          "path": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c",
+          "archiveMember": "android_kernel_brcm_rpi-1bc0869a3e521e36b5802396b193e9012a8a0015/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c",
+          "baseSha256": "264e9e2e1098cc5625ec029db0c7287a3d0a99cae1e665140e7b25dbac8cb4d1",
+          "sha256": "536d99c8acdf3e234b20a5061b089c17695b770bcf531c6ab4639928dc42711e",
+          "bytes": 238478
+        },
+        {
+          "path": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c",
+          "archiveMember": "android_kernel_brcm_rpi-1bc0869a3e521e36b5802396b193e9012a8a0015/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c",
+          "baseSha256": "0ef8021c9b658ce41d88cdb39017f5da49c926ab67ddf3c0e8a1181339356a0b",
+          "sha256": "78db19083f68256484a27c170b2dc371b2df2544368088f2078b19c1ba767e0c",
+          "bytes": 11289
+        },
+        {
+          "path": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.h",
+          "archiveMember": "android_kernel_brcm_rpi-1bc0869a3e521e36b5802396b193e9012a8a0015/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.h",
+          "baseSha256": "6d9150aaa8257c87eb7a093819c115ad197fe1c1a9850fd9ba80df747a5952fc",
+          "sha256": "7f9f501767a76d2117ad6409c82cb8134476b24867dc71f6b5bcbc4b07b0afc9",
+          "bytes": 2600
+        }
+      ],
+      "beforeTree": "2fb88e1aac895c8ac0d90ac8b986cf89375202c6",
+      "tree": "9e720cfc5a977346a433e8534958f72dfc5f5742",
+      "patch": {
+        "path": "patches/kernel-current-three-files.patch",
+        "bytes": 6006,
+        "sha256": "8aae62742a6084b912cbdb8cd8d5fc22d481096ebda48014b95ab8a7d960f823"
+      },
+      "imageConfig": {
+        "path": "kernel/image.config",
+        "bytes": 234136,
+        "sha256": "353ab1984b454a22cdfa72c9228d8b5ce9a1f83c365f4ed4f862070d466fac52"
+      },
+      "imageBanner": "Linux version 6.18.33-v8-netboot-g1bc0869a3e52 (builder@rpi5-android17-arm64-builder) (Android (P113875484, -pgo, -bolt, +lto, -mlgo, based on r584948b) clang version 22.0.1 (https://android.googlesource.com/toolchain/llvm-project 2d65e4108033380e6fe8e08b1f1826cd2bfb0c99), LLD 22.0.1 (/mnt/disks/build-disk/src/googleplex-android/main-llvm-toolchain/out/llvm-project/llvm 2d65e4108033380e6fe8e08b1f1826cd2bfb0c99)) # SMP PREEMPT \n",
+      "scope": "Three known source modifications only; unchanged kernel tree not fully re-audited",
+      "provenanceLimit": "Current retained source patch differs from the earlier snapshot; no new build links it to Image",
+      "privateSigningMaterial": "Not captured; exact signed module bytes are retained in the artifact archive"
+    }
+  },
+  "native": {
+    "upstreams": [
+      {
+        "name": "aos-core-cpp",
+        "commit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "object": "aos-core-cpp",
+        "mirror": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/factory-wrynose-build/download-upper/git2/github.com.aosedge.aos_core_cpp.git"
+      },
+      {
+        "name": "aos-core-lib-cpp",
+        "commit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "object": "aos-core-lib-cpp",
+        "mirror": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/factory-wrynose-build/download-upper/git2/github.com.aosedge.aos_core_lib_cpp.git"
+      }
+    ],
+    "bases": [
+      {
+        "id": "aos-servicemanager--aos-servicemanager-git",
+        "package": "aos-servicemanager",
+        "relative": "aos-servicemanager-git",
+        "capture": "sdv-source-context.json",
+        "index": 0,
+        "base": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "tree": "3b9810ad342b47f77b10166f29cba114a487b76e",
+        "patch": {
+          "path": "patches/base--aos-servicemanager--aos-servicemanager-git.patch",
+          "bytes": 298426,
+          "sha256": "1144a191969d51accabefc8e5b548da720c11432faf1f659a78630d3bddf4d81"
+        },
+        "capturedFiles": 741,
+        "omittedUnchangedPaths": [
+          "config/AosRootCA.crt",
+          "src/common/iamclient/tests/certificateservice.cpp"
+        ],
+        "scope": "Captured public source plus unchanged authenticated upstream blobs; no runtime/generated secrets"
+      },
+      {
+        "id": "aos-servicemanager--service-update-deps--aos_core_lib_cpp",
+        "package": "aos-servicemanager",
+        "relative": "service-update-deps/aos_core_lib_cpp",
+        "capture": "sdv-source-context.json",
+        "index": 1,
+        "base": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "tree": "e142b8ec61c9969b8698405ce893b4b01f08feb2",
+        "patch": {
+          "path": "patches/base--aos-servicemanager--service-update-deps--aos_core_lib_cpp.patch",
+          "bytes": 392685,
+          "sha256": "fc9813e3a0567c0cf28de8bcdf9e3e54f629be72cb32629de2bef306f1aad211"
+        },
+        "capturedFiles": 644,
+        "omittedUnchangedPaths": [
+          "src/core/common/crypto/mbedtls/cryptoprovider.cpp",
+          "src/core/common/crypto/openssl/cryptoprovider.cpp"
+        ],
+        "scope": "Captured public source plus unchanged authenticated upstream blobs; no runtime/generated secrets"
+      },
+      {
+        "id": "aos-servicemanager--systemd-slot-component",
+        "package": "aos-servicemanager",
+        "relative": "systemd-slot-component",
+        "capture": "sdv-source-context.json",
+        "index": 2,
+        "base": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+        "tree": "2f385743606709741825fe75516b02e7fe5317b2",
+        "patch": {
+          "path": "patches/base--aos-servicemanager--systemd-slot-component.patch",
+          "bytes": 274243,
+          "sha256": "30ce552b05ae0544723c2dbe48151f5a5aa10a35ab61318a94321bdcd9d399b0"
+        },
+        "capturedFiles": 26,
+        "omittedUnchangedPaths": [],
+        "scope": "Captured public source plus unchanged authenticated upstream blobs; no runtime/generated secrets"
+      },
+      {
+        "id": "aos-communicationmanager--aos-communicationmanager-git",
+        "package": "aos-communicationmanager",
+        "relative": "aos-communicationmanager-git",
+        "capture": "sdv-source-context.json",
+        "index": 3,
+        "base": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "tree": "3ff573abe29dd4ea64546c50e5d8dcc8ee93e00f",
+        "patch": {
+          "path": "patches/base--aos-communicationmanager--aos-communicationmanager-git.patch",
+          "bytes": 304896,
+          "sha256": "7f1aa23d1e18dea334db1a8cbdb3da6ed7ef49532d4dcbbf9c7a5e64fa36a26c"
+        },
+        "capturedFiles": 719,
+        "omittedUnchangedPaths": [
+          "config/AosRootCA.crt",
+          "src/common/iamclient/tests/certificateservice.cpp"
+        ],
+        "scope": "Captured public source plus unchanged authenticated upstream blobs; no runtime/generated secrets"
+      },
+      {
+        "id": "aos-communicationmanager--service-update-deps--aos_core_lib_cpp",
+        "package": "aos-communicationmanager",
+        "relative": "service-update-deps/aos_core_lib_cpp",
+        "capture": "sdv-source-context.json",
+        "index": 4,
+        "base": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "tree": "c4c6dfa1db431fe6d5290982ccf9f38c1a617eca",
+        "patch": {
+          "path": "patches/base--aos-communicationmanager--service-update-deps--aos_core_lib_cpp.patch",
+          "bytes": 644386,
+          "sha256": "cc5bbe15a6b571e6410bd1a5cfbafe01484941ab39e88542e532360e81a1fc8f"
+        },
+        "capturedFiles": 659,
+        "omittedUnchangedPaths": [
+          "src/core/common/crypto/mbedtls/cryptoprovider.cpp",
+          "src/core/common/crypto/openssl/cryptoprovider.cpp"
+        ],
+        "scope": "Captured public source plus unchanged authenticated upstream blobs; no runtime/generated secrets"
+      }
+    ],
+    "sourceRoots": {
+      "aos-servicemanager": {
+        "tree": "05082010779886eefbf88ce8a1d5cbb65a780ee4",
+        "components": {
+          "aos-servicemanager-git": "3b9810ad342b47f77b10166f29cba114a487b76e",
+          "service-update-deps/aos_core_lib_cpp": "e142b8ec61c9969b8698405ce893b4b01f08feb2",
+          "systemd-slot-component": "2f385743606709741825fe75516b02e7fe5317b2"
+        }
+      },
+      "aos-communicationmanager": {
+        "tree": "c5739c1074e3b182c7ca33e82ff803f6dda771cc",
+        "components": {
+          "aos-communicationmanager-git": "3ff573abe29dd4ea64546c50e5d8dcc8ee93e00f",
+          "service-update-deps/aos_core_lib_cpp": "c4c6dfa1db431fe6d5290982ccf9f38c1a617eca"
+        }
+      }
+    },
+    "layers": [
+      {
+        "id": "inventory-node-LogPX4/native",
+        "package": "aos-servicemanager",
+        "capture": "sdv-source-context.json",
+        "index": 14,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/inventory-node-LogPX4/native/sources/upper",
+        "lowerLayersLowToHigh": [],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "05082010779886eefbf88ce8a1d5cbb65a780ee4",
+        "tree": "eb9a405ea88639f6569f7b48d69eaef5c267ae9c",
+        "upperFiles": 5,
+        "patch": {
+          "path": "patches/layer--inventory-node-LogPX4--native.patch",
+          "bytes": 15969,
+          "sha256": "0b87173c18bda4051dae7bf36b7d834ab01232d04d16611f1b2202a012736f12"
+        },
+        "originalStageInputs": []
+      },
+      {
+        "id": "har-cm-final-u5LApcRc",
+        "package": "aos-communicationmanager",
+        "capture": "sdv-source-context.json",
+        "index": 15,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cm-final-u5LApcRc/sources/upper",
+        "lowerLayersLowToHigh": [],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "c5739c1074e3b182c7ca33e82ff803f6dda771cc",
+        "tree": "fe07a404734e5cd4549fa3500e047878a112965e",
+        "upperFiles": 6,
+        "patch": {
+          "path": "patches/layer--har-cm-final-u5LApcRc.patch",
+          "bytes": 17161,
+          "sha256": "2ad42d0322c0b61a8e3f0b4c6720967ce4598890144f3ef696354c103e3ba35e"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cm-final-u5LApcRc/build-final.sh",
+            "sha256": "3fd5d8453401fe4fc6e82f0103779c1ee2e073c224aa715016bffa93ccce63fd",
+            "bytes": 2143,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/har-cm-final-u5LApcRc/build-final.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cm-final-u5LApcRc/cm-websocket-final.patch",
+            "sha256": "e41bcadb077e88631541bf665814582f78aeb135ec11a28986620fdbb23a6a14",
+            "bytes": 15505,
+            "sourceTarget": "aos-communicationmanager-git",
+            "retainedPath": "stage-inputs/har-cm-final-u5LApcRc/cm-websocket-final.patch"
+          }
+        ]
+      },
+      {
+        "id": "carplay-ota-cm-capacity-9uwLdKFy",
+        "package": "aos-communicationmanager",
+        "capture": "sdv-arm64-capacity.json",
+        "index": 0,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-capacity-9uwLdKFy/sources/upper",
+        "lowerLayersLowToHigh": [
+          "har-cm-final-u5LApcRc"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "fe07a404734e5cd4549fa3500e047878a112965e",
+        "tree": "8b1a97f74c5e71c0d707a81ac90644bd0d5e72be",
+        "upperFiles": 5,
+        "patch": {
+          "path": "patches/layer--carplay-ota-cm-capacity-9uwLdKFy.patch",
+          "bytes": 8524,
+          "sha256": "052ebcdc2b0dc7f67638edee0a15a7b0c0204a7836dffc27be602431db36415a"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-capacity-9uwLdKFy/build-aosedge-vision-cm.sh",
+            "sha256": "340becd854d0e5fc414b381041726c82ad31886b106691ce0b93f161f6c45e3e",
+            "bytes": 3784,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-cm-capacity-9uwLdKFy/build-aosedge-vision-cm.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-capacity-9uwLdKFy/cm-launcher-monitoring.patch",
+            "sha256": "c13609848c469e053c85dfa1d58b1751cee0b27c4bd9e6753c0fcac809b97d38",
+            "bytes": 6606,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-cm-capacity-9uwLdKFy/cm-launcher-monitoring.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-capacity-9uwLdKFy/configure-aosedge-runtime-capacity.py",
+            "sha256": "398cdb1a8c478889723a3f871c07ba804d2531408e108dc8e85c05d8d659bd04",
+            "bytes": 666,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-cm-capacity-9uwLdKFy/configure-aosedge-runtime-capacity.py"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-capacity-9uwLdKFy/receipt.json",
+            "sha256": "3153afc3229a12fe1b2fb558c9877451e9c128a5f18699c0626f04b7738e8cf8",
+            "bytes": 314,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-cm-capacity-9uwLdKFy/receipt.json"
+          }
+        ]
+      },
+      {
+        "id": "har-status-20261119T060027Z",
+        "package": "aos-servicemanager",
+        "capture": "sdv-source-context.json",
+        "index": 0,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-status-20261119T060027Z/sources/upper",
+        "lowerLayersLowToHigh": [
+          "inventory-node-LogPX4/native"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "eb9a405ea88639f6569f7b48d69eaef5c267ae9c",
+        "tree": "33a17971f03ab1fb5d7af5da27fa2e5fd8490eb2",
+        "upperFiles": 4,
+        "patch": {
+          "path": "patches/layer--har-status-20261119T060027Z.patch",
+          "bytes": 19518,
+          "sha256": "91d9355700ee5ad33a223ba5ee80700099e44f658f08668d04abc3b086f7ac56"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-status-20261119T060027Z/build.sh",
+            "sha256": "08e9fd27f8964f12c28f8ed04b805e79dac0e62a5c26030ef49393d3fc91e4e9",
+            "bytes": 3315,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/har-status-20261119T060027Z/build.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-status-20261119T060027Z/har-inventory-test.cpp",
+            "sha256": "f8f12ea4185ba6f2a6e64d1948cff64dd979e71d9efddcb06363c9997bf95112",
+            "bytes": 7637,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-status-20261119T060027Z/har-inventory-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-status-20261119T060027Z/har-inventory.hpp",
+            "sha256": "349fb8897d96750dbf302c1e37a6df29f58e46aca44f2b88e581e737ccd537b8",
+            "bytes": 8665,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-status-20261119T060027Z/har-inventory.hpp"
+          }
+        ]
+      },
+      {
+        "id": "har-inventory-20261118",
+        "package": "aos-servicemanager",
+        "capture": "sdv-source-context.json",
+        "index": 1,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-inventory-20261118/sources/upper",
+        "lowerLayersLowToHigh": [
+          "inventory-node-LogPX4/native"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "eb9a405ea88639f6569f7b48d69eaef5c267ae9c",
+        "tree": "badbb2d2231f900d6f4824d07357e114caeff471",
+        "upperFiles": 4,
+        "patch": {
+          "path": "patches/layer--har-inventory-20261118.patch",
+          "bytes": 10374,
+          "sha256": "5f043172a18ddd1a176330bada496b13b82033b4c52799ef82f8b5876a1c9577"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-inventory-20261118/build.sh",
+            "sha256": "8679ddfcaec3ed4d9883200953df9dd6ab2e19e249b0f55a9cf10c1ef057fe08",
+            "bytes": 3286,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/har-inventory-20261118/build.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-inventory-20261118/har-inventory-test.cpp",
+            "sha256": "f968d221c4bc401ecefd95d2a81cfab5bcfa36c9fbd37fba42d3e5fa6902dc3a",
+            "bytes": 3392,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-inventory-20261118/har-inventory-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-inventory-20261118/har-inventory.hpp",
+            "sha256": "33f6d3c7b6090f9fe4930f9c55a054202044c4a617a269ebe5877ffadd6771fa",
+            "bytes": 3987,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-inventory-20261118/har-inventory.hpp"
+          }
+        ]
+      },
+      {
+        "id": "har-delivery-20261118",
+        "package": "aos-servicemanager",
+        "capture": "sdv-source-context.json",
+        "index": 2,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-delivery-20261118/sources/upper",
+        "lowerLayersLowToHigh": [
+          "inventory-node-LogPX4/native"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "eb9a405ea88639f6569f7b48d69eaef5c267ae9c",
+        "tree": "0ab09bced35e6305c5a176308717c0ef377ec67e",
+        "upperFiles": 4,
+        "patch": {
+          "path": "patches/layer--har-delivery-20261118.patch",
+          "bytes": 18327,
+          "sha256": "ba133df0a345dcbd9c85cc1810167712c92bf71fa712f09319ef9bb60dfb66ed"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-delivery-20261118/build-aosedge-har-inventory.sh",
+            "sha256": "08e9fd27f8964f12c28f8ed04b805e79dac0e62a5c26030ef49393d3fc91e4e9",
+            "bytes": 3315,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/har-delivery-20261118/build-aosedge-har-inventory.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-delivery-20261118/har-inventory-test.cpp",
+            "sha256": "ea218e8f01cc1615f85ebb933344182ac66efde9bf5f31f78e370ad8444c32ed",
+            "bytes": 6473,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-delivery-20261118/har-inventory-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-delivery-20261118/har-inventory.hpp",
+            "sha256": "349fb8897d96750dbf302c1e37a6df29f58e46aca44f2b88e581e737ccd537b8",
+            "bytes": 8665,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-delivery-20261118/har-inventory.hpp"
+          }
+        ]
+      },
+      {
+        "id": "har-cloud-sm-20261120T001843Z",
+        "package": "aos-servicemanager",
+        "capture": "sdv-source-context.json",
+        "index": 3,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-sm-20261120T001843Z/sources/upper",
+        "lowerLayersLowToHigh": [
+          "inventory-node-LogPX4/native"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "eb9a405ea88639f6569f7b48d69eaef5c267ae9c",
+        "tree": "31a5977c3980f205ac040877ac82e2b0039c13fa",
+        "upperFiles": 4,
+        "patch": {
+          "path": "patches/layer--har-cloud-sm-20261120T001843Z.patch",
+          "bytes": 19811,
+          "sha256": "283139e1a69983be21f16735f2700667f05c3cf7fddd5cf4a78dc38fe679a1fe"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-sm-20261120T001843Z/build-aosedge-har-inventory.sh",
+            "sha256": "08e9fd27f8964f12c28f8ed04b805e79dac0e62a5c26030ef49393d3fc91e4e9",
+            "bytes": 3315,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/har-cloud-sm-20261120T001843Z/build-aosedge-har-inventory.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-sm-20261120T001843Z/har-inventory-test.cpp",
+            "sha256": "f0b5eda8ba0e786f33bcb5503660d058918a19b1f5da6a84d55ba8f454d413ae",
+            "bytes": 7886,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-cloud-sm-20261120T001843Z/har-inventory-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-sm-20261120T001843Z/har-inventory.hpp",
+            "sha256": "b770f5dca1581c8bb448118d3e5616f02cc61eb4ed50e1c5fca38fcb74442924",
+            "bytes": 8704,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-cloud-sm-20261120T001843Z/har-inventory.hpp"
+          }
+        ]
+      },
+      {
+        "id": "har-cloud-ids-afdVgP8A",
+        "package": "aos-servicemanager",
+        "capture": "sdv-source-context.json",
+        "index": 4,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-afdVgP8A/sources/upper",
+        "lowerLayersLowToHigh": [
+          "inventory-node-LogPX4/native"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "eb9a405ea88639f6569f7b48d69eaef5c267ae9c",
+        "tree": "0ab737cce653d228937f2c786c93e5c84f6697c7",
+        "upperFiles": 4,
+        "patch": {
+          "path": "patches/layer--har-cloud-ids-afdVgP8A.patch",
+          "bytes": 22234,
+          "sha256": "ea72bcb3b6a1256c9ab44a2d9d5b7763a0d0b4222c1d061817c1699bf406ce2e"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-afdVgP8A/build.sh",
+            "sha256": "08e9fd27f8964f12c28f8ed04b805e79dac0e62a5c26030ef49393d3fc91e4e9",
+            "bytes": 3315,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/har-cloud-ids-afdVgP8A/build.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-afdVgP8A/har-inventory-test.cpp",
+            "sha256": "730bacfb045837fca7a7bf757839fbd4bbbc4f5b3bbf9816d76fd0946c0637bc",
+            "bytes": 9331,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-cloud-ids-afdVgP8A/har-inventory-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-afdVgP8A/har-inventory.hpp",
+            "sha256": "77f83b0b156c849a64d552a2aa766506e1c4e3d09304b7e060a7364311a7449a",
+            "bytes": 9635,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-cloud-ids-afdVgP8A/har-inventory.hpp"
+          }
+        ]
+      },
+      {
+        "id": "har-cloud-ids-aBwlDb4H",
+        "package": "aos-servicemanager",
+        "capture": "sdv-source-context.json",
+        "index": 5,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-aBwlDb4H/sources/upper",
+        "lowerLayersLowToHigh": [
+          "inventory-node-LogPX4/native"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "eb9a405ea88639f6569f7b48d69eaef5c267ae9c",
+        "tree": "859c32256dc7b6e98e31df1ba91bbb34f8b4bc11",
+        "upperFiles": 4,
+        "patch": {
+          "path": "patches/layer--har-cloud-ids-aBwlDb4H.patch",
+          "bytes": 22144,
+          "sha256": "d090a3c66235f7d80a215aed58de6d32fb6848b3f0ddadbae34ecd7217fd0132"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-aBwlDb4H/build.sh",
+            "sha256": "08e9fd27f8964f12c28f8ed04b805e79dac0e62a5c26030ef49393d3fc91e4e9",
+            "bytes": 3315,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/har-cloud-ids-aBwlDb4H/build.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-aBwlDb4H/har-inventory-test.cpp",
+            "sha256": "17f499fcac46cc3b8a97da1cb09d077c99df065ea5395c9e01cd1991d856f44a",
+            "bytes": 9242,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-cloud-ids-aBwlDb4H/har-inventory-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-aBwlDb4H/har-inventory.hpp",
+            "sha256": "77f83b0b156c849a64d552a2aa766506e1c4e3d09304b7e060a7364311a7449a",
+            "bytes": 9635,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/har-cloud-ids-aBwlDb4H/har-inventory.hpp"
+          }
+        ]
+      },
+      {
+        "id": "carplay-ota-nvme-driverui-1GgBg4aQ",
+        "package": "aos-servicemanager",
+        "capture": "sdv-source-context.json",
+        "index": 6,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-1GgBg4aQ/sources/upper",
+        "lowerLayersLowToHigh": [
+          "har-cloud-ids-afdVgP8A"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "fa7b2b8ef5922e9534565b298f751130967acf96",
+        "tree": "5b02a986ebb549f1fee1a4c83bc5e500053f8c3f",
+        "upperFiles": 12,
+        "patch": {
+          "path": "patches/layer--carplay-ota-nvme-driverui-1GgBg4aQ.patch",
+          "bytes": 131067,
+          "sha256": "52b1ae654c923ae39ba3f8cf87ac36d8531c6ccf0c096b74f833058d9e2c0591"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-1GgBg4aQ/build-aosedge-vdp-safe-stop.sh",
+            "sha256": "f14d92992d312027535c06214598bcbdd38bb41c3cf219092aa86783448edb0c",
+            "bytes": 5421,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-1GgBg4aQ/build-aosedge-vdp-safe-stop.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-1GgBg4aQ/carplay-runtime-test.cpp",
+            "sha256": "7534691b746e44a7b4b8c5bdf81a0bd84e1199e034a9550b4d796295b58f7953",
+            "bytes": 7448,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-1GgBg4aQ/carplay-runtime-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-1GgBg4aQ/carplay-runtime.hpp",
+            "sha256": "ae486f4a4db570364f726d6c4b6ffb8539e178b034567379d335d789d2a57370",
+            "bytes": 11691,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-1GgBg4aQ/carplay-runtime.hpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-1GgBg4aQ/configure-aosedge-runtime-capacity.py",
+            "sha256": "5b2f5251e94cde48034f247b6ff55db0b976f11f50716cbe5c58cf3cd4820b99",
+            "bytes": 998,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-1GgBg4aQ/configure-aosedge-runtime-capacity.py"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-1GgBg4aQ/receipt.json",
+            "sha256": "7b75c1c92f45e5dbc9bd89d2d3baf8f29f240b91e9e44801c1c82c19c1915e83",
+            "bytes": 492,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-1GgBg4aQ/receipt.json"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-1GgBg4aQ/slot-factory-base.patch",
+            "sha256": "2fa7dee9519e75e93d9d59d6f2886869544f935a034e217691e1e4b67f8aa286",
+            "bytes": 12054,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-1GgBg4aQ/slot-factory-base.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-1GgBg4aQ/slot-pi-arm64-architecture.patch",
+            "sha256": "9fe98ab8e452afb845c1723bb17f841005b724634da53a915e9c9ab30aa8256d",
+            "bytes": 2139,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-1GgBg4aQ/slot-pi-arm64-architecture.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-1GgBg4aQ/slot-pi-safe-stop-endpoint.patch",
+            "sha256": "fb17bea6af0a57c87059753914ae2dad0044cd6f505f6b114ebfe9a2590a7c72",
+            "bytes": 3361,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-1GgBg4aQ/slot-pi-safe-stop-endpoint.patch"
+          }
+        ]
+      },
+      {
+        "id": "carplay-ota-nvme-driverui-18kWDMBD",
+        "package": "aos-servicemanager",
+        "capture": "sdv-source-context.json",
+        "index": 7,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-18kWDMBD/sources/upper",
+        "lowerLayersLowToHigh": [
+          "har-cloud-ids-afdVgP8A"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "fa7b2b8ef5922e9534565b298f751130967acf96",
+        "tree": "5b02a986ebb549f1fee1a4c83bc5e500053f8c3f",
+        "upperFiles": 12,
+        "patch": {
+          "path": "patches/layer--carplay-ota-nvme-driverui-18kWDMBD.patch",
+          "bytes": 131067,
+          "sha256": "52b1ae654c923ae39ba3f8cf87ac36d8531c6ccf0c096b74f833058d9e2c0591"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-18kWDMBD/build-aosedge-vdp-safe-stop.sh",
+            "sha256": "f14d92992d312027535c06214598bcbdd38bb41c3cf219092aa86783448edb0c",
+            "bytes": 5421,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-18kWDMBD/build-aosedge-vdp-safe-stop.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-18kWDMBD/carplay-runtime-test.cpp",
+            "sha256": "7534691b746e44a7b4b8c5bdf81a0bd84e1199e034a9550b4d796295b58f7953",
+            "bytes": 7448,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-18kWDMBD/carplay-runtime-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-18kWDMBD/carplay-runtime.hpp",
+            "sha256": "ae486f4a4db570364f726d6c4b6ffb8539e178b034567379d335d789d2a57370",
+            "bytes": 11691,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-18kWDMBD/carplay-runtime.hpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-18kWDMBD/configure-aosedge-runtime-capacity.py",
+            "sha256": "5b2f5251e94cde48034f247b6ff55db0b976f11f50716cbe5c58cf3cd4820b99",
+            "bytes": 998,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-18kWDMBD/configure-aosedge-runtime-capacity.py"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-18kWDMBD/receipt.json",
+            "sha256": "7b75c1c92f45e5dbc9bd89d2d3baf8f29f240b91e9e44801c1c82c19c1915e83",
+            "bytes": 492,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-18kWDMBD/receipt.json"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-18kWDMBD/slot-factory-base.patch",
+            "sha256": "2fa7dee9519e75e93d9d59d6f2886869544f935a034e217691e1e4b67f8aa286",
+            "bytes": 12054,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-18kWDMBD/slot-factory-base.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-18kWDMBD/slot-pi-arm64-architecture.patch",
+            "sha256": "9fe98ab8e452afb845c1723bb17f841005b724634da53a915e9c9ab30aa8256d",
+            "bytes": 2139,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-18kWDMBD/slot-pi-arm64-architecture.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-18kWDMBD/slot-pi-safe-stop-endpoint.patch",
+            "sha256": "fb17bea6af0a57c87059753914ae2dad0044cd6f505f6b114ebfe9a2590a7c72",
+            "bytes": 3361,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-driverui-18kWDMBD/slot-pi-safe-stop-endpoint.patch"
+          }
+        ]
+      },
+      {
+        "id": "carplay-ota-nvme-capacity-g62MxeBz",
+        "package": "aos-servicemanager",
+        "capture": "sdv-source-context.json",
+        "index": 8,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz/sources/upper",
+        "lowerLayersLowToHigh": [
+          "har-cloud-ids-afdVgP8A"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "fa7b2b8ef5922e9534565b298f751130967acf96",
+        "tree": "368fc29849358d8f8bec4b11a3996f4e97227665",
+        "upperFiles": 12,
+        "patch": {
+          "path": "patches/layer--carplay-ota-nvme-capacity-g62MxeBz.patch",
+          "bytes": 123819,
+          "sha256": "9d600c2a9900744eb6b5aa6ed07925dbdc4f5eba374fdc81c930685110475c3c"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz/build-aosedge-vdp-safe-stop.sh",
+            "sha256": "2546428ca120e8bae09bb7c9c66e245efeccfac2eb58198b76361f19a1079f99",
+            "bytes": 4737,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-capacity-g62MxeBz/build-aosedge-vdp-safe-stop.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz/carplay-runtime-test.cpp",
+            "sha256": "dbc127216c62f4c47bb3872a1fda8247eb7edcf7aaf624db8f8503ea96fb465f",
+            "bytes": 5269,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-capacity-g62MxeBz/carplay-runtime-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz/carplay-runtime.hpp",
+            "sha256": "61b0d71bf05538d5bcf1257e2929d9f9c1a114d82e9456793b5cca77794354ea",
+            "bytes": 7237,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-capacity-g62MxeBz/carplay-runtime.hpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz/configure-aosedge-runtime-capacity.py",
+            "sha256": "398cdb1a8c478889723a3f871c07ba804d2531408e108dc8e85c05d8d659bd04",
+            "bytes": 666,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-capacity-g62MxeBz/configure-aosedge-runtime-capacity.py"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz/receipt.json",
+            "sha256": "99a0f9cf38fdd5d328d25e507128370ee1c5aa50a23e1d35dcc57c737f016d83",
+            "bytes": 365,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-capacity-g62MxeBz/receipt.json"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz/slot-factory-base.patch",
+            "sha256": "2fa7dee9519e75e93d9d59d6f2886869544f935a034e217691e1e4b67f8aa286",
+            "bytes": 12054,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-capacity-g62MxeBz/slot-factory-base.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz/slot-pi-arm64-architecture.patch",
+            "sha256": "9fe98ab8e452afb845c1723bb17f841005b724634da53a915e9c9ab30aa8256d",
+            "bytes": 2139,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-capacity-g62MxeBz/slot-pi-arm64-architecture.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz/slot-pi-safe-stop-endpoint.patch",
+            "sha256": "fb17bea6af0a57c87059753914ae2dad0044cd6f505f6b114ebfe9a2590a7c72",
+            "bytes": 3361,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-capacity-g62MxeBz/slot-pi-safe-stop-endpoint.patch"
+          }
+        ]
+      },
+      {
+        "id": "carplay-ota-nvme-SM6btikb",
+        "package": "aos-servicemanager",
+        "capture": "sdv-source-context.json",
+        "index": 9,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-SM6btikb/sources/upper",
+        "lowerLayersLowToHigh": [
+          "har-cloud-ids-afdVgP8A"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "fa7b2b8ef5922e9534565b298f751130967acf96",
+        "tree": "d8fc621155e175e9574b061d1430a0bddaafd399",
+        "upperFiles": 11,
+        "patch": {
+          "path": "patches/layer--carplay-ota-nvme-SM6btikb.patch",
+          "bytes": 122857,
+          "sha256": "01b1291b5f077c85734d51f16c590a386747e3783d3c02bfc25edd72012f49db"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-SM6btikb/build-aosedge-vdp-safe-stop.sh",
+            "sha256": "fe4b6c2d90e567c0e7e068f1a2dd617d89170552d8e299860d5db6bd3a973a21",
+            "bytes": 3911,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-SM6btikb/build-aosedge-vdp-safe-stop.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-SM6btikb/carplay-runtime-test.cpp",
+            "sha256": "13a94d022f14df93e2f7b4c159b578ad1e2c81fb38b669d7d668d52808671e1b",
+            "bytes": 4921,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-SM6btikb/carplay-runtime-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-SM6btikb/carplay-runtime.hpp",
+            "sha256": "61b0d71bf05538d5bcf1257e2929d9f9c1a114d82e9456793b5cca77794354ea",
+            "bytes": 7237,
+            "sourceTarget": "aos-servicemanager-git",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-SM6btikb/carplay-runtime.hpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-SM6btikb/slot-factory-base.patch",
+            "sha256": "2fa7dee9519e75e93d9d59d6f2886869544f935a034e217691e1e4b67f8aa286",
+            "bytes": 12054,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-SM6btikb/slot-factory-base.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-SM6btikb/slot-pi-arm64-architecture.patch",
+            "sha256": "9fe98ab8e452afb845c1723bb17f841005b724634da53a915e9c9ab30aa8256d",
+            "bytes": 2139,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-SM6btikb/slot-pi-arm64-architecture.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-SM6btikb/slot-pi-safe-stop-endpoint.patch",
+            "sha256": "fb17bea6af0a57c87059753914ae2dad0044cd6f505f6b114ebfe9a2590a7c72",
+            "bytes": 3361,
+            "sourceTarget": "systemd-slot-component",
+            "retainedPath": "stage-inputs/carplay-ota-nvme-SM6btikb/slot-pi-safe-stop-endpoint.patch"
+          }
+        ]
+      },
+      {
+        "id": "carplay-ota-cm-inventory-sljwbFf0",
+        "package": "aos-communicationmanager",
+        "capture": "sdv-source-context.json",
+        "index": 10,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-inventory-sljwbFf0/sources/upper",
+        "lowerLayersLowToHigh": [
+          "har-cm-final-u5LApcRc",
+          "carplay-ota-cm-capacity-9uwLdKFy"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "8b1a97f74c5e71c0d707a81ac90644bd0d5e72be",
+        "tree": "19c5b3095a0953e1ae9333c072662a2bd6c43f0a",
+        "upperFiles": 3,
+        "patch": {
+          "path": "patches/layer--carplay-ota-cm-inventory-sljwbFf0.patch",
+          "bytes": 3970,
+          "sha256": "af96c7ce12e5fa57d29c82ab081ffc034dd5962ee51fcc24a18fc810ce37e365"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-inventory-sljwbFf0/cm-late-preinstalled-components-test.cpp",
+            "sha256": "298060ea0c29790e1f46f30289bf170ec392b99cbac979d5193f93d4b0d0cc27",
+            "bytes": 1180,
+            "sourceTarget": "aos-communicationmanager-git",
+            "retainedPath": "stage-inputs/carplay-ota-cm-inventory-sljwbFf0/cm-late-preinstalled-components-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-inventory-sljwbFf0/cm-late-preinstalled-components.patch",
+            "sha256": "956792b922eb53e29b1b9b87c99220e895ac022af4f49c2756f2f4d44073edb2",
+            "bytes": 1007,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-cm-inventory-sljwbFf0/cm-late-preinstalled-components.patch"
+          }
+        ]
+      },
+      {
+        "id": "carplay-ota-cm-inventory-6e5hvEkK",
+        "package": "aos-communicationmanager",
+        "capture": "sdv-source-context.json",
+        "index": 11,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-inventory-6e5hvEkK/sources/upper",
+        "lowerLayersLowToHigh": [],
+        "historicalLowerdirVerified": false,
+        "beforeTree": "c5739c1074e3b182c7ca33e82ff803f6dda771cc",
+        "tree": "3992a631971a384ee664092a2118c495550cc5a4",
+        "upperFiles": 3,
+        "patch": {
+          "path": "patches/layer--carplay-ota-cm-inventory-6e5hvEkK.patch",
+          "bytes": 6032,
+          "sha256": "e0fcb385c3f28201351869ea46176cc50c554d9c91ed79bfb35a84f872db1356"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-inventory-6e5hvEkK/cm-late-preinstalled-components.patch",
+            "sha256": "433f2cd5660a197d0620a9e027b2abeea21f29f3b63d16b40a486d8e8090f41a",
+            "bytes": 2232,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-cm-inventory-6e5hvEkK/cm-late-preinstalled-components.patch"
+          }
+        ],
+        "limitation": "Canonical upper delta against CM working base; historical lowerdir unrecorded"
+      },
+      {
+        "id": "carplay-ota-cm-driverui-cHBts54q",
+        "package": "aos-communicationmanager",
+        "capture": "sdv-source-context.json",
+        "index": 12,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-cHBts54q/sources/upper",
+        "lowerLayersLowToHigh": [
+          "har-cm-final-u5LApcRc"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "fe07a404734e5cd4549fa3500e047878a112965e",
+        "tree": "44977c07ed5707fac28c80e4f5b60529160530a0",
+        "upperFiles": 8,
+        "patch": {
+          "path": "patches/layer--carplay-ota-cm-driverui-cHBts54q.patch",
+          "bytes": 12494,
+          "sha256": "f5a522ef0ff5f174ffec6b891a951847ad43aad6e5bbb21fffcd474336bd6dab"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-cHBts54q/build-aosedge-vision-cm.sh",
+            "sha256": "b8202741410d3728d076c8d5a8442bb171608a64430c030f4f8faa5cba148477",
+            "bytes": 5481,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-cHBts54q/build-aosedge-vision-cm.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-cHBts54q/cm-late-preinstalled-components-test.cpp",
+            "sha256": "298060ea0c29790e1f46f30289bf170ec392b99cbac979d5193f93d4b0d0cc27",
+            "bytes": 1180,
+            "sourceTarget": "aos-communicationmanager-git",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-cHBts54q/cm-late-preinstalled-components-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-cHBts54q/cm-late-preinstalled-components.patch",
+            "sha256": "956792b922eb53e29b1b9b87c99220e895ac022af4f49c2756f2f4d44073edb2",
+            "bytes": 1007,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-cHBts54q/cm-late-preinstalled-components.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-cHBts54q/cm-launcher-monitoring.patch",
+            "sha256": "c13609848c469e053c85dfa1d58b1751cee0b27c4bd9e6753c0fcac809b97d38",
+            "bytes": 6606,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-cHBts54q/cm-launcher-monitoring.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-cHBts54q/configure-aosedge-runtime-capacity.py",
+            "sha256": "5b2f5251e94cde48034f247b6ff55db0b976f11f50716cbe5c58cf3cd4820b99",
+            "bytes": 998,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-cHBts54q/configure-aosedge-runtime-capacity.py"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-cHBts54q/receipt.json",
+            "sha256": "2f4b5a23a21f99df0ae35419992c1f100c9c5a938f29130d07bd3de2c246554f",
+            "bytes": 632,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-cHBts54q/receipt.json"
+          }
+        ]
+      },
+      {
+        "id": "carplay-ota-cm-driverui-0rgrPk4z",
+        "package": "aos-communicationmanager",
+        "capture": "sdv-source-context.json",
+        "index": 13,
+        "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-0rgrPk4z/sources/upper",
+        "lowerLayersLowToHigh": [
+          "har-cm-final-u5LApcRc"
+        ],
+        "historicalLowerdirVerified": true,
+        "beforeTree": "fe07a404734e5cd4549fa3500e047878a112965e",
+        "tree": "44977c07ed5707fac28c80e4f5b60529160530a0",
+        "upperFiles": 8,
+        "patch": {
+          "path": "patches/layer--carplay-ota-cm-driverui-0rgrPk4z.patch",
+          "bytes": 12494,
+          "sha256": "f5a522ef0ff5f174ffec6b891a951847ad43aad6e5bbb21fffcd474336bd6dab"
+        },
+        "originalStageInputs": [
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-0rgrPk4z/build-aosedge-vision-cm.sh",
+            "sha256": "b8202741410d3728d076c8d5a8442bb171608a64430c030f4f8faa5cba148477",
+            "bytes": 5481,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-0rgrPk4z/build-aosedge-vision-cm.sh"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-0rgrPk4z/cm-late-preinstalled-components-test.cpp",
+            "sha256": "298060ea0c29790e1f46f30289bf170ec392b99cbac979d5193f93d4b0d0cc27",
+            "bytes": 1180,
+            "sourceTarget": "aos-communicationmanager-git",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-0rgrPk4z/cm-late-preinstalled-components-test.cpp"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-0rgrPk4z/cm-late-preinstalled-components.patch",
+            "sha256": "956792b922eb53e29b1b9b87c99220e895ac022af4f49c2756f2f4d44073edb2",
+            "bytes": 1007,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-0rgrPk4z/cm-late-preinstalled-components.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-0rgrPk4z/cm-launcher-monitoring.patch",
+            "sha256": "c13609848c469e053c85dfa1d58b1751cee0b27c4bd9e6753c0fcac809b97d38",
+            "bytes": 6606,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-0rgrPk4z/cm-launcher-monitoring.patch"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-0rgrPk4z/configure-aosedge-runtime-capacity.py",
+            "sha256": "5b2f5251e94cde48034f247b6ff55db0b976f11f50716cbe5c58cf3cd4820b99",
+            "bytes": 998,
+            "sourceTarget": "service-update-deps/aos_core_lib_cpp",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-0rgrPk4z/configure-aosedge-runtime-capacity.py"
+          },
+          {
+            "path": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-0rgrPk4z/receipt.json",
+            "sha256": "2f4b5a23a21f99df0ae35419992c1f100c9c5a938f29130d07bd3de2c246554f",
+            "bytes": 632,
+            "sourceTarget": "stage orchestration/evidence",
+            "retainedPath": "stage-inputs/carplay-ota-cm-driverui-0rgrPk4z/receipt.json"
+          }
+        ]
+      }
+    ],
+    "overlays": [
+      {
+        "stage": "har-status-20261119T060027Z",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-status-20261119T060027Z/sources/upper/aos-servicemanager-git",
+        "layer": "har-status-20261119T060027Z",
+        "package": "aos-servicemanager",
+        "sourceTargets": [
+          "aos-servicemanager-git"
+        ],
+        "patch": "patches/layer--har-status-20261119T060027Z.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "har-inventory-20261118",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-inventory-20261118/sources/upper/aos-servicemanager-git",
+        "layer": "har-inventory-20261118",
+        "package": "aos-servicemanager",
+        "sourceTargets": [
+          "aos-servicemanager-git"
+        ],
+        "patch": "patches/layer--har-inventory-20261118.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "har-delivery-20261118",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-delivery-20261118/sources/upper/aos-servicemanager-git",
+        "layer": "har-delivery-20261118",
+        "package": "aos-servicemanager",
+        "sourceTargets": [
+          "aos-servicemanager-git"
+        ],
+        "patch": "patches/layer--har-delivery-20261118.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "har-cloud-sm-20261120T001843Z",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-sm-20261120T001843Z/sources/upper/aos-servicemanager-git",
+        "layer": "har-cloud-sm-20261120T001843Z",
+        "package": "aos-servicemanager",
+        "sourceTargets": [
+          "aos-servicemanager-git"
+        ],
+        "patch": "patches/layer--har-cloud-sm-20261120T001843Z.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "har-cloud-ids-afdVgP8A",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-afdVgP8A/sources/upper/aos-servicemanager-git",
+        "layer": "har-cloud-ids-afdVgP8A",
+        "package": "aos-servicemanager",
+        "sourceTargets": [
+          "aos-servicemanager-git"
+        ],
+        "patch": "patches/layer--har-cloud-ids-afdVgP8A.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "har-cloud-ids-aBwlDb4H",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/har-cloud-ids-aBwlDb4H/sources/upper/aos-servicemanager-git",
+        "layer": "har-cloud-ids-aBwlDb4H",
+        "package": "aos-servicemanager",
+        "sourceTargets": [
+          "aos-servicemanager-git"
+        ],
+        "patch": "patches/layer--har-cloud-ids-aBwlDb4H.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "carplay-ota-nvme-driverui-1GgBg4aQ",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-1GgBg4aQ/sources/upper/aos-servicemanager-git",
+        "layer": "carplay-ota-nvme-driverui-1GgBg4aQ",
+        "package": "aos-servicemanager",
+        "sourceTargets": [
+          "aos-servicemanager-git",
+          "service-update-deps",
+          "systemd-slot-component"
+        ],
+        "patch": "patches/layer--carplay-ota-nvme-driverui-1GgBg4aQ.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "carplay-ota-nvme-driverui-18kWDMBD",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-driverui-18kWDMBD/sources/upper/aos-servicemanager-git",
+        "layer": "carplay-ota-nvme-driverui-18kWDMBD",
+        "package": "aos-servicemanager",
+        "sourceTargets": [
+          "aos-servicemanager-git",
+          "service-update-deps",
+          "systemd-slot-component"
+        ],
+        "patch": "patches/layer--carplay-ota-nvme-driverui-18kWDMBD.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "carplay-ota-nvme-capacity-g62MxeBz",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-capacity-g62MxeBz/sources/upper/aos-servicemanager-git",
+        "layer": "carplay-ota-nvme-capacity-g62MxeBz",
+        "package": "aos-servicemanager",
+        "sourceTargets": [
+          "aos-servicemanager-git",
+          "service-update-deps",
+          "systemd-slot-component"
+        ],
+        "patch": "patches/layer--carplay-ota-nvme-capacity-g62MxeBz.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "carplay-ota-nvme-SM6btikb",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-nvme-SM6btikb/sources/upper/aos-servicemanager-git",
+        "layer": "carplay-ota-nvme-SM6btikb",
+        "package": "aos-servicemanager",
+        "sourceTargets": [
+          "aos-servicemanager-git",
+          "systemd-slot-component"
+        ],
+        "patch": "patches/layer--carplay-ota-nvme-SM6btikb.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "carplay-ota-cm-inventory-sljwbFf0",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-inventory-sljwbFf0/sources/upper/aos-communicationmanager-git",
+        "layer": "carplay-ota-cm-inventory-sljwbFf0",
+        "package": "aos-communicationmanager",
+        "sourceTargets": [
+          "aos-communicationmanager-git",
+          "service-update-deps"
+        ],
+        "patch": "patches/layer--carplay-ota-cm-inventory-sljwbFf0.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "carplay-ota-cm-inventory-6e5hvEkK",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-inventory-6e5hvEkK/sources/upper/aos-communicationmanager-git",
+        "layer": "carplay-ota-cm-inventory-6e5hvEkK",
+        "package": "aos-communicationmanager",
+        "sourceTargets": [
+          "aos-communicationmanager-git",
+          "service-update-deps"
+        ],
+        "patch": "patches/layer--carplay-ota-cm-inventory-6e5hvEkK.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": false
+      },
+      {
+        "stage": "carplay-ota-cm-driverui-cHBts54q",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-cHBts54q/sources/upper/aos-communicationmanager-git",
+        "layer": "carplay-ota-cm-driverui-cHBts54q",
+        "package": "aos-communicationmanager",
+        "sourceTargets": [
+          "aos-communicationmanager-git",
+          "service-update-deps"
+        ],
+        "patch": "patches/layer--carplay-ota-cm-driverui-cHBts54q.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      },
+      {
+        "stage": "carplay-ota-cm-driverui-0rgrPk4z",
+        "upper": "/srv/sdv/workspaces/aosedge-domd-platform/20261112T200533Z/carplay-ota-cm-driverui-0rgrPk4z/sources/upper/aos-communicationmanager-git",
+        "layer": "carplay-ota-cm-driverui-0rgrPk4z",
+        "package": "aos-communicationmanager",
+        "sourceTargets": [
+          "aos-communicationmanager-git",
+          "service-update-deps"
+        ],
+        "patch": "patches/layer--carplay-ota-cm-driverui-0rgrPk4z.patch",
+        "upstreamCommit": "9d613a46df3c7f550062e2f19ae3406c57715694",
+        "coreLibCommit": "5560291ba6914e36a5b841ade4d8fc54134a9e91",
+        "historicalLowerdirVerified": true
+      }
+    ],
+    "slotOwnerBinding": {
+      "repository": "/Volumes/SDV-Dev/sdv/workspace/aos-vehicle-platform",
+      "commit": "81d098e5a958710d8c12a6bfdb86c7c493274920",
+      "path": "meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/pocovisstransport.cpp",
+      "blob": "e93fce984d3cf92d2329cd655d4ff1d5915211bc",
+      "baseSha256": "741cb189cfd07da6bc5f7ba0b60c2f9d786a9c27f3c8347f2c3dd7ae1f528635",
+      "before": {
+        "path": "provenance/slot-pocovisstransport-before.cpp",
+        "bytes": 12269,
+        "sha256": "741cb189cfd07da6bc5f7ba0b60c2f9d786a9c27f3c8347f2c3dd7ae1f528635"
+      },
+      "patch": {
+        "path": "provenance/slot-poco-https-session.patch",
+        "bytes": 850,
+        "sha256": "65477a6ef2eb610429da638d2473486405111bd321369c79405af46c8a0ddd07"
+      },
+      "retainedSha256": "9cc7fa218779755782e12b331c6c4b45f2d6b9dfc0c067ee7d8cc879fb40a639",
+      "patchReplayVerified": true,
+      "scope": "17 other source files equal owner HEAD; quilt state preserved separately in captured snapshot"
+    }
+  },
+  "captures": {
+    "aaos-arm64.json": "fd244fa0ded8659acb45ffaf7ac6f1675845add705dfa7806e22dfd6cf547e12",
+    "aaos-arm64-source-assets.json": "c013a970857b182480bbfa84496de666c437baccf8357702f989b8ce4e888788",
+    "sdv-source-context.json": "c32a016be480ee8bc659982c61f8927a4159d1aa8c66541c1b678fae9d3bc925",
+    "sdv-overlay-discovery.json": "adf86a0842674e29dd76d3259d040ea685025e8540eaf71bfe40feb9ed8a45f9",
+    "sdv-arm64-capacity.json": "236b5d950bc3a4d850fbbc0e0122a636af0e8982c24e38a7f0a3bd1b4aa90d8e"
+  }
+}

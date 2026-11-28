@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "externalObjects": 4,
+  "artifactFiles": 98,
+  "kernelModules": 95,
+  "moduleVermagic": [
+    "6.18.33-v8-netboot-g1bc0869a3e52 SMP preempt mod_unload modversions aarch64"
+  ],
+  "nativeBases": 5,
+  "sourceLayers": 17,
+  "overlayBindings": 14,
+  "verifiedHistoricalLowerdirs": 13,
+  "kernelSourceFiles": 3,
+  "builtInNfsVerified": true,
+  "gitObjectIntegrityVerified": true,
+  "slotOwnerPatchReplayVerified": true,
+  "compilationRun": false,
+  "vmStarted": false,
+  "standAccessed": false,
+  "scratchCleanedOnExit": true,
+  "finishedAt": "2026-11-28T06:14:22.350776+00:00",
+  "elapsedSeconds": 8.694,
+  "lockSha256": "612465e7f350092c4a6670e0fb35c96920ac7644c46bcbd3e226d0b691e797d1"
+}

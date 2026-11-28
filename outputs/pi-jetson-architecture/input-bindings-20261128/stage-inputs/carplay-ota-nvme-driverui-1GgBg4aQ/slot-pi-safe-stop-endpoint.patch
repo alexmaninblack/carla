@@ -1,0 +1,70 @@
+slot: Admit the pinned Pi Platform Update Runtime gateway
+
+Accept the M4 address and the matching TLS identity together for Pi.
+Require standard freshness and the existing role-bound mTLS credentials.
+
+Upstream-Status: Inappropriate [board-specific Pi lab integration]
+
+--- a/config.cpp
++++ b/config.cpp
+@@ -30,6 +30,8 @@
+ constexpr auto cVehicleStateRole = "PLATFORM_UPDATE_RUNTIME";
+ constexpr auto cVehicleStateEndpoint = "wss://10.0.0.1:6443";
+ constexpr auto cVehicleStateServerName = "127.0.0.1";
++constexpr auto cPiVehicleStateEndpoint = "wss://192.168.247.4:6443";
++constexpr auto cPiVehicleStateServerName = "192.168.247.4";
+ constexpr auto cCredentialDirectory = "/run/credentials/aos-sm.service/";
+ 
+ } // namespace
+@@ -83,6 +85,14 @@
+     return AOS_ERROR_WRAP(common::utils::ToAosError(error));
+   }
+ 
++  const auto &source = result.mVehicleState;
++  const bool legacyEndpoint = source.mEndpoint == cVehicleStateEndpoint &&
++                              source.mServerName == cVehicleStateServerName;
++  const bool piEndpoint = source.mEndpoint == cPiVehicleStateEndpoint &&
++                           source.mServerName == cPiVehicleStateServerName &&
++                           result.mSafeStopFreshnessProfile == "standard" &&
++                           !demoLocalInputs;
++
+   if (!result.mWorkingDir.is_absolute() ||
+       result.mWorkingDir.lexically_normal() != result.mWorkingDir ||
+       result.mUnit != cProviderUnit ||
+@@ -99,8 +109,7 @@
+       result.mSafeStopCancelTimeoutSeconds != cSafeStopCancelTimeoutSeconds ||
+       (result.mSafeStopFreshnessProfile != "standard" &&
+        result.mSafeStopFreshnessProfile != "demo-5s") ||
+-      result.mVehicleState.mEndpoint != cVehicleStateEndpoint ||
+-      result.mVehicleState.mServerName != cVehicleStateServerName ||
++      (!legacyEndpoint && !piEndpoint) ||
+       result.mVehicleState.mRole != cVehicleStateRole ||
+       result.mVehicleState.mCACredential !=
+           std::string(cCredentialDirectory) + "viss-update-ca" ||
+--- a/tests/runtime.cpp
++++ b/tests/runtime.cpp
+@@ -630,6 +630,24 @@
+   EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
+ }
+ 
++TEST_F(SystemdSlotComponentRuntimeTest, PiEndpointRequiresPinnedPeerAndStandardMtls) {
++  auto config = CreateConfig();
++  SystemdSlotComponentConfig parsed;
++  config.mConfig->set("vehicleStateEndpoint", "wss://192.168.247.4:6443");
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++  config.mConfig->set("vehicleStateServerName", "192.168.247.4");
++  ASSERT_TRUE(ParseConfig(config, parsed).IsNone());
++  EXPECT_EQ(parsed.mSafeStopReadTimeoutMilliseconds, 250U);
++  config.mConfig->set("safeStopFreshnessProfile", "demo-5s");
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++  config.mConfig->set("safeStopFreshnessProfile", "standard");
++  config.mConfig->set("demoLocalSourceInputs", true);
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++  config.mConfig->set("demoLocalSourceInputs", false);
++  config.mConfig->set("vehicleStateEndpoint", "wss://192.168.247.4:6444");
++  EXPECT_TRUE(ParseConfig(config, parsed).Is(ErrorEnum::eInvalidArgument));
++}
++
+ TEST_F(SystemdSlotComponentRuntimeTest, FactoryDemoInputsRespectPersistentRole) {
+   auto config = CreateConfig();
+   SystemdSlotComponentConfig parsed;

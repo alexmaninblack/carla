@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "scenario": "sealed-input-packet-quality",
+  "finishedAt": "2026-11-28T06:16:56.763636+00:00",
+  "elapsedSeconds": 0.474,
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_bindings.py"
+      ],
+      "exitCode": 0,
+      "output": "test_corruption_is_rejected_before_destination_creation (test_bindings.ArchiveTest) ... ok\ntest_existing_destination_is_preserved (test_bindings.ArchiveTest) ... ok\ntest_links_and_permission_mismatch_are_rejected (test_bindings.ArchiveTest) ... ok\ntest_restore_checks_content_and_preserves_exact_permissions (test_bindings.ArchiveTest) ... ok\ntest_traversal_and_unexpected_members_are_rejected (test_bindings.ArchiveTest) ... ok\ntest_altered_capture_is_rejected (test_bindings.SourceReplayTest) ... ok\ntest_patch_round_trip_preserves_links_executability_and_deletions (test_bindings.SourceReplayTest) ... ok\ntest_unsupported_overlay_semantics_fail_closed (test_bindings.SourceReplayTest) ... ok\ntest_first_unstaged_path_keeps_its_initial_character (test_bindings.StatusTest) ... ok\ntest_rename_order_is_destination_then_source (test_bindings.StatusTest) ... ok\ntest_spaces_newlines_and_leading_spaces_are_path_bytes (test_bindings.StatusTest) ... ok\ntest_truncated_records_are_rejected (test_bindings.StatusTest) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.204s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/Users/alexagizim/.cache/uv/archive-v0/yYa-rJRH3k_tOGuM/ruff-0.16.10.data/scripts/ruff",
+        "check",
+        "--no-cache",
+        "--select",
+        "E,F",
+        "--line-length",
+        "120",
+        "guest_bindings.py",
+        "run_bindings.py",
+        "source_binding.py",
+        "seal_bindings.py",
+        "verify_bindings.py",
+        "test_bindings.py"
+      ],
+      "exitCode": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "/Users/alexagizim/.cache/uv/archive-v0/PyJSMRrvIRqRM08o/bin/codespell",
+        "-L",
+        "ore",
+        "README.md",
+        "guest_bindings.py",
+        "run_bindings.py",
+        "source_binding.py",
+        "seal_bindings.py",
+        "verify_bindings.py",
+        "test_bindings.py"
+      ],
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "matchingGuestSnapshots": [
+    "immutable-source-inputs",
+    "cm-capacity-context"
+  ],
+  "utf8TextPacketFiles": 136,
+  "sensitivePayloadMatches": 0,
+  "spellcheckException": "ore is the literal historically truncated core/clang/config.mk path",
+  "offlineReceipt": "offline-verification-sealed.json",
+  "lockSha256": "612465e7f350092c4a6670e0fb35c96920ac7644c46bcbd3e226d0b691e797d1",
+  "buildsRun": false,
+  "standAccessed": false,
+  "stagedWhitespaceCheck": {
+    "authoredFiles": "PASS",
+    "archivalPayloadDiagnostics": 793,
+    "scope": "Captured source and patch whitespace retained verbatim; not reformatted"
+  }
+}

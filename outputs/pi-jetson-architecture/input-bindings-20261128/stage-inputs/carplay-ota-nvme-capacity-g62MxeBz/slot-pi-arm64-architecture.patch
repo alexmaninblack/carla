@@ -1,0 +1,51 @@
+--- a/runtime.cpp
++++ b/runtime.cpp
+@@ -1433,9 +1433,15 @@
+     if (auto err = ParseSemVer(version, parsedVersion); !err.IsNone()) {
+       return AOS_ERROR_WRAP(err);
+     }
++    // Existing Pi Factory archives use the kernel name for the same ABI.
++    const std::string_view runtimeArchitecture =
++        mRuntimeInfo.mArchInfo.mArchitecture.CStr();
++    const bool architectureMatches = architecture == runtimeArchitecture ||
++        (runtimeArchitecture == "arm64" && architecture == "aarch64");
++
+     if (schema != 1 || component != cComponentName ||
+         version != instance.mVersion.CStr() ||
+-        architecture != mRuntimeInfo.mArchInfo.mArchitecture.CStr() ||
++        !architectureMatches ||
+         os != cComponentOS || runtimeInterface != cRuntimeInterface ||
+         entrypoint != cProviderExecutable ||
+         configuration != cProviderConfiguration) {
+--- a/tests/runtime.cpp
++++ b/tests/runtime.cpp
+@@ -1441,6 +1441,29 @@
+   EXPECT_FALSE(std::filesystem::exists(mWorkingDir / "active"));
+ }
+ 
++TEST_F(SystemdSlotComponentRuntimeTest, AcceptsAarch64PayloadOnArm64) {
++  auto runtime = StartEmptyRuntime(CreateConfig());
++  RuntimeInfo info;
++  ASSERT_TRUE(runtime->GetRuntimeInfo(info).IsNone());
++  ASSERT_EQ(info.mArchInfo.mArchitecture, String("arm64"));
++  const auto instance = CreateInstance(info, "0.2.0", "sha256:aarch64");
++  ExpectComponentPayload(instance, CreatePayload("aarch64", "0.2.0", "aarch64"));
++  {
++    InSequence sequence;
++    EXPECT_CALL(mProfile, OfflineSelfTest(mWorkingDir / "slots/a"));
++    EXPECT_CALL(mProfile, MarkUnavailable());
++    EXPECT_CALL(mProfile, StartProvider());
++    EXPECT_CALL(mProfile, CheckHealth());
++  }
++
++  InstanceStatus status;
++  const auto err = runtime->StartInstance(instance, status);
++  ASSERT_TRUE(err.IsNone()) << tests::utils::ErrorToStr(err);
++  WaitForTransactionCompletion();
++  EXPECT_EQ(std::filesystem::read_symlink(mWorkingDir / "active"),
++            std::filesystem::path("slots/a"));
++}
++
+ TEST_F(SystemdSlotComponentRuntimeTest, RejectsWrongArchitecture) {
+   auto runtime = StartEmptyRuntime(CreateConfig());
+   RuntimeInfo info;

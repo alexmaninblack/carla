@@ -1,0 +1,125 @@
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+@@ -5093,6 +5093,49 @@
+ }
+ 
+ static s32
++brcmf_parse_configure_sae_pwe(struct brcmf_if *ifp,
++                              struct cfg80211_ap_settings *settings)
++{
++	const struct brcmf_tlv *rsnx, *rates;
++	u32 auth, pwe = 0;
++	s32 err;
++	int i, offset = DOT11_MGMT_HDR_LEN + DOT11_BCN_PRB_FIXED_LEN;
++
++	if (!brcmf_feat_is_enabled(ifp, BRCMF_FEAT_SAE_EXT))
++		return 0;
++	err = brcmf_fil_bsscfg_int_get(ifp, "wpa_auth", &auth);
++	if (err)
++		return err;
++	if (!(auth & WPA3_AUTH_SAE_PSK))
++		return 0;
++
++	rsnx = brcmf_parse_tlvs((u8 *)settings->beacon.tail,
++			       settings->beacon.tail_len, WLAN_EID_RSNX);
++	if (rsnx && rsnx->len && (rsnx->data[0] & WLAN_RSNX_CAPA_SAE_H2E))
++		pwe = 2;
++	if (pwe == 2) {
++		/* head includes the management header and fixed beacon fields. */
++		if (!settings->beacon.head || settings->beacon.head_len < offset)
++			return -EINVAL;
++		rates = brcmf_parse_tlvs((u8 *)settings->beacon.head + offset,
++					settings->beacon.head_len - offset,
++					WLAN_EID_SUPP_RATES);
++		if (rates)
++			for (i = 0; i < rates->len; i++)
++				if (rates->data[i] == (0x80 | BSS_MEMBERSHIP_SELECTOR_SAE_H2E))
++					pwe = 1;
++		rates = brcmf_parse_tlvs((u8 *)settings->beacon.tail,
++					settings->beacon.tail_len,
++					WLAN_EID_EXT_SUPP_RATES);
++		if (rates)
++			for (i = 0; i < rates->len; i++)
++				if (rates->data[i] == (0x80 | BSS_MEMBERSHIP_SELECTOR_SAE_H2E))
++					pwe = 1;
++	}
++	return brcmf_fwvid_configure_sae_pwe(ifp, pwe);
++}
++
++static s32
+ brcmf_parse_configure_security(struct brcmf_if *ifp,
+ 			       struct cfg80211_ap_settings *settings,
+ 			       enum nl80211_iftype dev_role)
+@@ -5123,6 +5166,10 @@
+ 
+ 			/* RSN IE */
+ 			err = brcmf_configure_wpaie(ifp, tmp_ie, true);
++			if (err < 0)
++				return err;
++
++			err = brcmf_parse_configure_sae_pwe(ifp, settings);
+ 			if (err < 0)
+ 				return err;
+ 		}
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
+@@ -201,7 +201,7 @@
+ {
+ 	struct brcmf_if *ifp;
+ 	struct brcmf_pub *drvr;
+-	struct brcmf_auth_req_status_le auth_status;
++	struct brcmf_auth_req_status_le auth_status = {};
+ 	int ret = 0;
+ 
+ 	brcmf_dbg(TRACE, "Enter\n");
+@@ -209,6 +209,9 @@
+ 	ifp = netdev_priv(dev);
+ 	drvr = ifp->drvr;
+ 	if (params->status == WLAN_STATUS_SUCCESS) {
++		if (params->pmkid)
++			memcpy(auth_status.pmkid, params->pmkid,
++			       WLAN_PMKID_LEN);
+ 		auth_status.flags = cpu_to_le16(BRCMF_EXTAUTH_SUCCESS);
+ 	} else {
+ 		bphy_err(drvr, "External authentication failed: status=%d\n",
+@@ -364,7 +367,13 @@
+ 			    brcmf_notify_mgmt_tx_status);
+ }
+ 
++static int brcmf_cyw_configure_sae_pwe(struct brcmf_if *ifp, u32 pwe)
++{
++	return brcmf_fil_iovar_int_set(ifp, "extsae_pwe", pwe);
++}
++
+ const struct brcmf_fwvid_ops brcmf_cyw_ops = {
++	.configure_sae_pwe = brcmf_cyw_configure_sae_pwe,
+ 	.set_sae_password = brcmf_cyw_set_sae_pwd,
+ 	.alloc_fweh_info = brcmf_cyw_alloc_fweh_info,
+ 	.activate_events = brcmf_cyw_activate_events,
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.h
+@@ -18,6 +18,7 @@
+ 	int (*activate_events)(struct brcmf_if *ifp);
+ 	void (*get_cfg80211_ops)(struct brcmf_pub *drvr);
+ 	void (*register_event_handlers)(struct brcmf_pub *drvr);
++	int (*configure_sae_pwe)(struct brcmf_if *ifp, u32 pwe);
+ };
+ 
+ /* exported functions */
+@@ -38,6 +39,16 @@
+ 		return;
+ 
+ 	vops->feat_attach(ifp);
++}
++
++static inline int brcmf_fwvid_configure_sae_pwe(struct brcmf_if *ifp, u32 pwe)
++{
++	const struct brcmf_fwvid_ops *vops = ifp->drvr->vops;
++
++	/* The iovar belongs to CYW. Other vendors retain their original path. */
++	if (!vops || !vops->configure_sae_pwe)
++		return 0;
++	return vops->configure_sae_pwe(ifp, pwe);
+ }
+ 
+ static inline int brcmf_fwvid_set_sae_password(struct brcmf_if *ifp,

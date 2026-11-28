@@ -1,0 +1,157 @@
+Subject: [PATCH] cm: Check node monitoring before persisting instance plans
+
+A disconnected node retained in NodeManager has no SM monitoring
+handler. A failed collection must not orphan newly persisted generated
+components before the schedules can track them. Collect monitoring for
+eligible nodes before creating any instances. Let a failed read from a
+connected node retain the existing retry behavior.
+
+Upstream-Status: Pending
+
+--- a/src/core/cm/launcher/balancer.cpp
++++ b/src/core/cm/launcher/balancer.cpp
+@@ -25,19 +25,25 @@
+     mRunner            = &runner;
+ }
+ 
+-Error Balancer::RunInstances(UniqueLock<Mutex>& lock, Array<SharedPtr<Instance>>& instances, bool rebalancing)
++Error Balancer::RunInstances(UniqueLock<Mutex>& lock, RunRequestsLoader& requests, bool rebalancing)
+ {
+     if (auto err = PrepareForBalancing(rebalancing); !err.IsNone()) {
+         return AOS_ERROR_WRAP(err);
+     }
+ 
++    auto instances = MakeUnique<StaticArray<SharedPtr<Instance>, cMaxNumInstances>>(mAllocator);
++    if (!instances) {
++        return AOS_ERROR_WRAP(ErrorEnum::eNoMemory);
++    }
++    requests.CreateInstances(mNodeManager->GetNodes(), *instances);
++
+     if (rebalancing) {
+-        if (auto err = PerformPolicyBalancing(instances); !err.IsNone()) {
++        if (auto err = PerformPolicyBalancing(*instances); !err.IsNone()) {
+             return AOS_ERROR_WRAP(err);
+         }
+     }
+ 
+-    if (auto err = PerformNodeBalancing(instances); !err.IsNone()) {
++    if (auto err = PerformNodeBalancing(*instances); !err.IsNone()) {
+         return AOS_ERROR_WRAP(err);
+     }
+ 
+@@ -480,6 +486,10 @@
+ Error Balancer::UpdateMonitoringData(bool isInitialUpdate)
+ {
+     for (auto& node : mNodeManager->GetNodes()) {
++        if (!isInitialUpdate && (!node.IsConnected() || node.GetInfo().mState != NodeStateEnum::eProvisioned)) {
++            continue;
++        }
++
+         const auto& nodeID = node.GetInfo().mNodeID;
+ 
+         auto nodeMonitoring = MakeUnique<monitoring::NodeMonitoringData>(mAllocator);
+--- a/src/core/cm/launcher/balancer.hpp
++++ b/src/core/cm/launcher/balancer.hpp
+@@ -16,6 +16,7 @@
+ #include "imageinfoprovider.hpp"
+ #include "instancemanager.hpp"
+ #include "nodemanager.hpp"
++#include "runrequestsloader.hpp"
+ 
+ namespace aos::cm::launcher {
+ 
+@@ -45,10 +46,11 @@
+      * Runs instances.
+      *
+      * @param lock lock on the balancing mutex.
++     * @param requests desired requests used to generate instances after preparation.
+      * @param rebalancing flag indicating rebalancing.
+      * @return Error.
+      */
+-    Error RunInstances(UniqueLock<Mutex>& lock, Array<SharedPtr<Instance>>& instances, bool rebalancing);
++    Error RunInstances(UniqueLock<Mutex>& lock, RunRequestsLoader& requests, bool rebalancing);
+ 
+     /**
+      * Loads Service Manager (SM) data for active instances that were loaded from storage.
+--- a/src/core/cm/launcher/launcher.cpp
++++ b/src/core/cm/launcher/launcher.cpp
+@@ -403,15 +403,7 @@
+ {
+     LOG_DBG() << "Balance instances" << Log::Field("rebalance", rebalance);
+ 
+-    // Create instances from run requests.
+-    auto instances = MakeUnique<StaticArray<SharedPtr<Instance>, cMaxNumInstances>>(mAllocator);
+-    if (!instances) {
+-        return AOS_ERROR_WRAP(ErrorEnum::eNoMemory);
+-    }
+-
+-    mRunRequestsLoader.CreateInstances(mNodeManager.GetNodes(), *instances);
+-
+-    auto runErr = mBalancer.RunInstances(lock, *instances, rebalance);
++    auto runErr = mBalancer.RunInstances(lock, mRunRequestsLoader, rebalance);
+ 
+     FailActivatingInstances();
+     UpdateInstanceStatuses();
+--- a/src/core/cm/launcher/tests/launcher.cpp
++++ b/src/core/cm/launcher/tests/launcher.cpp
+@@ -2247,6 +2247,60 @@
+     EXPECT_EQ(mSender.GetOverrideEnvVarsStatuses(), CreateOverrideEnvVarsStatuses({expectedInstanceStatus}));
+ 
+     ASSERT_TRUE(mLauncher.Stop().IsNone());
++}
++
++TEST_F(CMLauncherTest, RetryGeneratedComponentAfterMonitoringFailure)
++{
++    mStorageState.Init();
++    mStorageState.SetTotalStateSize(1024);
++    mStorageState.SetTotalStorageSize(1024);
++    mNodeInfoProvider.Init();
++    mNodeInfoProvider.AddNodeInfo(cNodeIDLocalSM,
++        CreateNodeInfo(cNodeIDLocalSM, 1000, 1024, {CreateRuntime(cRunnerRunc)}, {}));
++    mNodeInfoProvider.AddNodeInfo(cNodeIDRemoteSM1,
++        CreateNodeInfo(cNodeIDRemoteSM1, 1000, 1024, {}, {}));
++    mImageStore.Init();
++    mInstanceStatusProvider.Init();
++    mMonitoringProvider.Init();
++    mAlertsProvider.Init();
++    mResourceManager.Init();
++    mStorage.Init();
++    mInstanceRunner.Init(mLauncher);
++
++    auto config = std::make_unique<oci::ItemConfig>();
++    CreateItemConfig(*config, {cRunnerRunc});
++    AddItem(cComponent1, cImageID1, *config, CreateImageConfig());
++    NodeConfig nodeConfig;
++    CreateNodeConfig(nodeConfig, cNodeIDLocalSM);
++    mResourceManager.SetNodeConfig(cNodeIDLocalSM, cNodeTypeVM, nodeConfig);
++    ASSERT_TRUE(mLauncher.Init(mAllocator, CreateConfig(), mNodeInfoProvider, mInstanceRunner, mImageStore,
++        mImageStore, mResourceManager, mStorageState, mMonitoringProvider, mAlertsProvider, mIdentProvider,
++        ValidateGID, ValidateUID, mStorage, mSender).IsNone());
++
++    ASSERT_TRUE(mLauncher.Start().IsNone());
++    mInstanceRunner.SendInitialStatuses(cNodeIDLocalSM);
++    mNodeInfoProvider.AddNodeInfo(cNodeIDRemoteSM1,
++        CreateNodeInfo(cNodeIDRemoteSM1, 1000, 1024, {}, {}, NodeStateEnum::eUnprovisioned, false));
++
++    auto requests = std::make_unique<StaticArray<RunInstanceRequest, cMaxNumInstances>>();
++    requests->PushBack(CreateRunRequest(cComponent1, cSubject1, 50, 0, "", {}, UpdateItemTypeEnum::eComponent));
++    auto statuses = std::make_unique<StaticArray<InstanceStatus, cMaxNumInstances>>();
++    const auto ident = CreateInstanceIdent(cComponent1, cSubject1, 0, UpdateItemTypeEnum::eComponent);
++
++    EXPECT_TRUE(mLauncher.RunInstances(*requests, *statuses).Is(ErrorEnum::eNotFound));
++    EXPECT_FALSE(mStorage.HasInstance(ident, ""));
++
++    auto monitoring = std::make_unique<monitoring::NodeMonitoringData>();
++    CreateNodeMonitoring(*monitoring, cNodeIDLocalSM, 0.0);
++    mMonitoringProvider.SetAverageMonitoring(cNodeIDLocalSM, *monitoring);
++
++    EXPECT_TRUE(mLauncher.RunInstances(*requests, *statuses).IsNone());
++    EXPECT_TRUE(mStorage.HasInstance(ident, ""));
++    const auto& runs = mInstanceRunner.GetRunRequests();
++    ASSERT_TRUE(runs.count(cNodeIDLocalSM));
++    EXPECT_EQ(runs.at(cNodeIDLocalSM).mStartInstances.size(), 1u);
++    EXPECT_FALSE(runs.count(cNodeIDRemoteSM1));
++    EXPECT_TRUE(mLauncher.Stop().IsNone());
+ }
+ 
+ TEST_F(CMLauncherTest, MultiNodeInstance)

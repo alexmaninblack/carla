@@ -1,0 +1,467 @@
+diff --git a/aos-communicationmanager-git/src/cm/app/main.cpp b/aos-communicationmanager-git/src/cm/app/main.cpp
+index 2b4d804a85997d2c91b364ada767e020a3a3c5cf..80bb8042f1030671ecbe36cec634cadc396355f5 100644
+--- a/aos-communicationmanager-git/src/cm/app/main.cpp
++++ b/aos-communicationmanager-git/src/cm/app/main.cpp
+@@ -6,10 +6,27 @@
+ 
+ #include <iostream>
+ 
++#include <openssl/crypto.h>
++#include <Poco/Net/SSLManager.h>
++
+ #include "app.hpp"
+ 
+ /***********************************************************************************************************************
+  * Main
+  **********************************************************************************************************************/
+ 
+-POCO_SERVER_MAIN(aos::cm::app::App);
++int main(int argc, char** argv)
++{
++    int result = Poco::Util::Application::EXIT_SOFTWARE;
++    try {
++        aos::cm::app::App app;
++        result = app.run(argc, argv);
++    } catch (const Poco::Exception& error) {
++        std::cerr << error.displayText() << std::endl;
++    }
++
++    // Release PKCS#11 sessions before the loaded module's static destructors.
++    Poco::Net::SSLManager::instance().shutdown();
++    OPENSSL_cleanup();
++    return result;
++}
+diff --git a/aos-communicationmanager-git/src/cm/communication/communication.cpp b/aos-communicationmanager-git/src/cm/communication/communication.cpp
+index dd40a7e88a606647b86d1919f284ce79ef0205e5..bcab8ba682b6291eca20d5c460f662b84a33dbcc 100644
+--- a/aos-communicationmanager-git/src/cm/communication/communication.cpp
++++ b/aos-communicationmanager-git/src/cm/communication/communication.cpp
+@@ -4,6 +4,8 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
++#include <algorithm>
++#include <chrono>
+ #include <filesystem>
+ #include <future>
+ #include <variant>
+@@ -32,6 +34,7 @@
+ #include <common/utils/retry.hpp>
+ 
+ #include "communication.hpp"
++#include "websocket-receive.hpp"
+ 
+ namespace aos::cm::communication {
+ 
+@@ -672,6 +675,7 @@ Error Communication::ConnectToCloud()
+             mWebSocket->setKeepAlive(true);
+             mWebSocket->setReceiveTimeout(0);
+             mWebSocket->setSendTimeout(Poco::Timespan(cSendTimeoutSec, 0));
++            mCondVar.notify_all();
+         } catch (const Poco::Exception& e) {
+             if (const auto* netEx = dynamic_cast<const Poco::Net::NetException*>(&e);
+                 netEx && netEx->code() == Poco::Net::WebSocket::WS_ERR_UNAUTHORIZED) {
+@@ -809,12 +813,27 @@ Error Communication::ReceiveFrames()
+     LOG_DBG() << "Start receiving web socket frames";
+ 
+     try {
+-        int                flags {};
+-        int                n {};
++        auto&              socket = *mWebSocket;
+         Poco::Buffer<char> buffer(0);
+ 
+-        do {
+-            n = mWebSocket->receiveFrame(buffer, flags);
++        while (mIsRunning) {
++            if (!FrameReadable(socket)) {
++                continue;
++            }
++
++            std::lock_guard lock {mMutex};
++            if (!mIsRunning) {
++                break;
++            }
++
++            int        flags {};
++            const auto n = ReceiveAvailableFrame(socket, buffer, flags);
++            if (n < 0) {
++                continue;
++            }
++            if (n == 0 && flags == 0) {
++                break;
++            }
+ 
+             const auto opcodes = flags & Poco::Net::WebSocket::FRAME_OP_BITMASK;
+ 
+@@ -827,9 +846,7 @@ Error Communication::ReceiveFrames()
+             }
+ 
+             if (opcodes == Poco::Net::WebSocket::FRAME_OP_PING) {
+-                std::lock_guard lock {mMutex};
+-
+-                const auto sentBytes = mWebSocket->sendFrame(
++                const auto sentBytes = socket.sendFrame(
+                     buffer.begin(), n, Poco::Net::WebSocket::FRAME_OP_PONG | Poco::Net::WebSocket::FRAME_FLAG_FIN);
+ 
+                 LOG_DBG() << "Sent pong frame" << Log::Field("sentBytes", sentBytes);
+@@ -840,8 +857,6 @@ Error Communication::ReceiveFrames()
+             }
+ 
+             if (n > 0 && (opcodes == Poco::Net::WebSocket::FRAME_OP_BINARY)) {
+-                std::lock_guard lock {mMutex};
+-
+                 std::string message(buffer.begin(), buffer.begin() + n);
+ 
+                 LOG_DBG() << "Received message" << Log::Field("message", message.c_str());
+@@ -853,7 +868,7 @@ Error Communication::ReceiveFrames()
+             }
+ 
+             buffer.resize(0);
+-        } while (flags != 0 || n != 0);
++        }
+     } catch (const std::exception& e) {
+         return AOS_ERROR_WRAP(common::utils::ToAosError(e));
+     }
+@@ -896,24 +911,25 @@ void Communication::HandleSendQueue()
+     LOG_DBG() << "Start send queue handler thread";
+ 
+     while (true) {
+-        auto findItem = [](const Message& message) { return message.Timestamp() < Time::Now(); };
+-
+         std::unique_lock lock {mMutex};
+ 
+-        mCondVar.wait(lock, [this, findItem] {
+-            return !mIsRunning || std::find_if(mSendQueue.begin(), mSendQueue.end(), findItem) != mSendQueue.end();
+-        });
+-
+         if (!mIsRunning) {
+             break;
+         }
+ 
+-        if (!mWebSocket) {
++        if (!mWebSocket || mSendQueue.empty()) {
++            mCondVar.wait(lock);
+             continue;
+         }
+ 
+-        auto it = std::find_if(mSendQueue.begin(), mSendQueue.end(), findItem);
++        const auto now = Time::Now(CLOCK_MONOTONIC);
++        auto it = std::find_if(mSendQueue.begin(), mSendQueue.end(),
++            [&now](const Message& message) { return !(now < message.Timestamp()); });
++
+         if (it == mSendQueue.end()) {
++            const auto next = std::min_element(mSendQueue.begin(), mSendQueue.end(),
++                [](const Message& a, const Message& b) { return a.Timestamp() < b.Timestamp(); });
++            mCondVar.wait_for(lock, std::chrono::nanoseconds(next->Timestamp().Sub(now).Nanoseconds()));
+             continue;
+         }
+ 
+@@ -927,14 +943,16 @@ void Communication::HandleSendQueue()
+             LOG_DBG() << "Sent message" << Log::Field("sentBytes", sentBytes) << Log::Field("message", data.c_str());
+ 
+             if (it->Pollicy() == SendPollicy::eExpectAck) {
++                it->ResetTimestamp(Time::Now(CLOCK_MONOTONIC));
+                 mSentMessages.emplace(it->Txn(), *it);
++                mCondVar.notify_all();
+             }
+ 
+             mSendQueue.erase(it);
+         } catch (const std::exception& e) {
+             LOG_ERR() << "Failed to send message" << Log::Field(common::utils::ToAosError(e));
+ 
+-            continue;
++            mCondVar.wait_for(lock, std::chrono::milliseconds(100));
+         }
+     }
+ 
+@@ -945,20 +963,24 @@ void Communication::HandleUnacknowledgedMessages()
+ {
+     LOG_DBG() << "Start unacknowledged messages handler thread";
+ 
+-    while (true) {
+-        std::unique_lock lock {mMutex};
+-
+-        mCondVar.wait_for(lock, std::chrono::milliseconds(mConfig->mCloudResponseWaitTimeout.Milliseconds()),
+-            [this] { return !mIsRunning || !mSentMessages.empty(); });
++    std::unique_lock lock {mMutex};
+ 
+-        if (!mIsRunning) {
+-            break;
++    while (mIsRunning) {
++        if (mSentMessages.empty()) {
++            mCondVar.wait(lock);
++            continue;
+         }
+ 
+-        const auto now = Time::Now();
++        const auto now = Time::Now(CLOCK_MONOTONIC);
++        auto next = Time();
+ 
+         for (auto it = mSentMessages.begin(); it != mSentMessages.end();) {
+-            if (it->second.Timestamp().Add(mConfig->mCloudResponseWaitTimeout) > now) {
++            const auto deadline = it->second.Timestamp().Add(mConfig->mCloudResponseWaitTimeout);
++            if (now < deadline) {
++                if (next.IsZero() || deadline < next) {
++                    next = deadline;
++                }
++
+                 ++it;
+                 continue;
+             }
+@@ -981,6 +1003,10 @@ void Communication::HandleUnacknowledgedMessages()
+ 
+             it = mSentMessages.erase(it);
+         }
++
++        if (!next.IsZero()) {
++            mCondVar.wait_for(lock, std::chrono::nanoseconds(next.Sub(now).Nanoseconds()));
++        }
+     }
+ 
+     LOG_DBG() << "Stop unacknowledged messages handler thread";
+@@ -1159,7 +1185,7 @@ void Communication::HandleMessage(const ResponseInfo& info, const common::cloudp
+     }
+ 
+     auto msg = it->second;
+-    msg.ResetTimestamp(Time::Now().Add(nack.mRetryAfter));
++    msg.ResetTimestamp(Time::Now(CLOCK_MONOTONIC).Add(nack.mRetryAfter));
+ 
+     mSendQueue.push_back(std::move(msg));
+     mSentMessages.erase(it);
+@@ -1519,15 +1545,11 @@ void Communication::HandleMessage(const ResponseInfo& info, const IssuedUnitCert
+ 
+ Error Communication::SendAndWaitResponse(const Message& msg, ResponseMessageVariantPtr& response)
+ {
+-    std::promise<void> promise;
+-    auto               future = promise.get_future();
++    auto promise = std::make_shared<std::promise<ResponseMessageVariantPtr>>();
++    auto future  = promise->get_future();
+ 
+     if (auto err = EnqueueMessage(msg,
+-            [&promise, &response](ResponseMessageVariantPtr message) {
+-                response = std::move(message);
+-
+-                promise.set_value();
+-            });
++            [promise](ResponseMessageVariantPtr message) { promise->set_value(std::move(message)); });
+         !err.IsNone()) {
+         return AOS_ERROR_WRAP(err);
+     }
+@@ -1539,6 +1561,8 @@ Error Communication::SendAndWaitResponse(const Message& msg, ResponseMessageVari
+         return AOS_ERROR_WRAP(ErrorEnum::eTimeout);
+     }
+ 
++    response = future.get();
++
+     return ErrorEnum::eNone;
+ }
+ 
+diff --git a/aos-communicationmanager-git/src/cm/communication/communication.hpp b/aos-communicationmanager-git/src/cm/communication/communication.hpp
+index 220f70e214640a64167e17eb6dfba55f015282fc..ea95770823ecdf8a01842092db6708872ad41853 100644
+--- a/aos-communicationmanager-git/src/cm/communication/communication.hpp
++++ b/aos-communicationmanager-git/src/cm/communication/communication.hpp
+@@ -207,7 +207,7 @@ private:
+     public:
+         Message(const std::string& txn, Poco::JSON::Object::Ptr payload,
+             SendPollicy sendPollicy = SendPollicy::eExpectAck, const std::string& correlationId = {},
+-            const Time& timestamp = Time::Now())
++            const Time& timestamp = Time::Now(CLOCK_MONOTONIC))
+             : mTxn(txn)
+             , mPayload(std::move(payload))
+             , mSendPollicy(sendPollicy)
+@@ -232,7 +232,7 @@ private:
+         Poco::JSON::Object::Ptr mPayload;
+         SendPollicy             mSendPollicy {SendPollicy::eExpectAck};
+         std::string             mCorrelationID;
+-        Time                    mTimestamp {Time::Now()};
++        Time                    mTimestamp;
+         size_t                  mTries {};
+     };
+ 
+diff --git a/aos-communicationmanager-git/src/cm/communication/tests/communication.cpp b/aos-communicationmanager-git/src/cm/communication/tests/communication.cpp
+index 78aa491594071d133e0ef59641d0f997d65ef519..150a394b1794e8539f566121c4c56ceed58e7a62 100644
+--- a/aos-communicationmanager-git/src/cm/communication/tests/communication.cpp
++++ b/aos-communicationmanager-git/src/cm/communication/tests/communication.cpp
+@@ -7,6 +7,9 @@
+ #include <future>
+ #include <regex>
+ 
++#include <openssl/crypto.h>
++#include <Poco/Net/SSLManager.h>
++
+ #include <gmock/gmock.h>
+ #include <gtest/gtest.h>
+ 
+@@ -461,6 +464,41 @@ TEST_F(CMCommunicationTest, MessageIsRecentIfAckNotReceived)
+     ASSERT_TRUE(err.IsNone()) << tests::utils::ErrorToStr(err);
+ }
+ 
++TEST_F(CMCommunicationTest, RetriesAfterNackWithoutOtherTraffic)
++{
++    constexpr auto cTxn = "fb6e8461-2601-4f9a-8957-7ab4e52f304c";
++    constexpr auto cNack = R"({
++        "header": {
++            "version": 7,
++            "systemId": "test_system_id",
++            "txn": "fb6e8461-2601-4f9a-8957-7ab4e52f304c"
++        },
++        "data": {
++            "messageType": "nack",
++            "retryAfter": 600
++        }
++    })";
++
++    SubscribeAndWaitConnected();
++    mUUIDProvider.SetUUID(cTxn);
++
++    auto alerts            = std::make_unique<Alerts>();
++    alerts->mCorrelationID = "id";
++    ASSERT_TRUE(mCommunication.SendAlerts(*alerts).IsNone());
++
++    const auto first = mCloudReceivedMessages.Pop();
++    ASSERT_TRUE(first.has_value());
++
++    mCloudSendMessageQueue.Push(cNack);
++    EXPECT_FALSE(mCloudReceivedMessages.Pop(std::chrono::milliseconds(300)).has_value());
++
++    const auto retry = mCloudReceivedMessages.Pop(std::chrono::seconds(3));
++    ASSERT_TRUE(retry.has_value());
++    EXPECT_EQ(*first, *retry);
++
++    ASSERT_TRUE(mCommunication.Stop().IsNone());
++}
++
+ TEST_F(CMCommunicationTest, SendAlerts)
+ {
+     const auto cExpectedMessage
+@@ -1271,3 +1309,14 @@ TEST_F(CMCommunicationTest, ReceivedAckIsNotRecent)
+ }
+ 
+ } // namespace aos::cm::communication
++
++
++int main(int argc, char** argv)
++{
++    ::testing::InitGoogleMock(&argc, argv);
++    const auto result = RUN_ALL_TESTS();
++
++    Poco::Net::SSLManager::instance().shutdown();
++    OPENSSL_cleanup();
++    return result;
++}
+diff --git a/aos-communicationmanager-git/src/cm/communication/tests/stubs/httpserver.hpp b/aos-communicationmanager-git/src/cm/communication/tests/stubs/httpserver.hpp
+index ce8e82348c8a1843ae37cd4d445834dc952ad796..a46f0f15be30295bde46b536d0c171838f7b85d0 100644
+--- a/aos-communicationmanager-git/src/cm/communication/tests/stubs/httpserver.hpp
++++ b/aos-communicationmanager-git/src/cm/communication/tests/stubs/httpserver.hpp
+@@ -8,6 +8,7 @@
+ #define AOS_CM_COMMUNICATION_TESTS_STUBS_HTTPSERVER_HPP_
+ 
+ #include <chrono>
++#include <mutex>
+ #include <optional>
+ #include <thread>
+ 
+@@ -28,6 +29,8 @@
+ 
+ #include <common/utils/exception.hpp>
+ 
++#include <cm/communication/websocket-receive.hpp>
++
+ namespace aos::cm::communication {
+ 
+ /**
+@@ -165,15 +168,25 @@ protected:
+         try {
+             mWebSocket.emplace(request, response);
+ 
+-            int                flags;
+-            int                n;
+             Poco::Buffer<char> buffer(0);
+ 
+             mRunning      = true;
+             mSenderThread = std::thread(&WebSocketRequestHandler::RunSenderThread, this);
+ 
+-            do {
+-                n = mWebSocket->receiveFrame(buffer, flags);
++            while (mRunning) {
++                if (!FrameReadable(*mWebSocket)) {
++                    continue;
++                }
++
++                std::lock_guard lock {mSocketMutex};
++                int             flags {};
++                const auto      n = ReceiveAvailableFrame(*mWebSocket, buffer, flags);
++                if (n < 0) {
++                    continue;
++                }
++                if (n == 0 && flags == 0) {
++                    break;
++                }
+ 
+                 const auto opts = (flags & Poco::Net::WebSocket::FRAME_OP_BITMASK);
+ 
+@@ -191,7 +204,7 @@ protected:
+                 }
+ 
+                 buffer.resize(0);
+-            } while (n >= 0);
++            }
+ 
+         } catch (const std::exception& e) {
+             LOG_ERR() << "WebSocket receiver failed" << aos::Log::Field(common::utils::ToAosError(e));
+@@ -214,6 +227,7 @@ private:
+                 if (auto messageOpt = mSendMessageQueue.Pop(std::chrono::milliseconds(100)); messageOpt.has_value()) {
+                     LOG_DBG() << "Sending WebSocket message" << aos::Log::Field("message", messageOpt->c_str());
+ 
++                    std::lock_guard lock {mSocketMutex};
+                     mWebSocket->sendFrame(
+                         messageOpt->c_str(), messageOpt->length(), Poco::Net::WebSocket::FRAME_BINARY);
+ 
+@@ -228,6 +242,7 @@ private:
+     MessageQueue&                       mReceivedMessages;
+     MessageQueue&                       mSendMessageQueue;
+     std::atomic_bool                    mRunning {false};
++    std::mutex                         mSocketMutex;
+     std::optional<Poco::Net::WebSocket> mWebSocket;
+     std::thread                         mSenderThread;
+ };
+diff --git a/aos-communicationmanager-git/src/cm/communication/websocket-receive.hpp b/aos-communicationmanager-git/src/cm/communication/websocket-receive.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb6d740c92a82cde248901e57d0e128445270de5
+--- /dev/null
++++ b/aos-communicationmanager-git/src/cm/communication/websocket-receive.hpp
+@@ -0,0 +1,35 @@
++/*
++ * Copyright (C) 2026 EPAM Systems, Inc.
++ *
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#ifndef AOS_CM_COMMUNICATION_WEBSOCKET_RECEIVE_HPP_
++#define AOS_CM_COMMUNICATION_WEBSOCKET_RECEIVE_HPP_
++
++#include <Poco/Net/WebSocket.h>
++
++namespace aos::cm::communication {
++
++inline bool FrameReadable(Poco::Net::WebSocket& socket)
++{
++    return socket.available() > 0 || socket.poll(Poco::Timespan(0, 100000), Poco::Net::Socket::SELECT_READ);
++}
++
++// Serialize reads with writes. Never let an incomplete read hold the TLS mutex.
++inline int ReceiveAvailableFrame(Poco::Net::WebSocket& socket, Poco::Buffer<char>& buffer, int& flags)
++{
++    socket.setBlocking(false);
++    try {
++        const auto bytes = socket.receiveFrame(buffer, flags);
++        socket.setBlocking(true);
++        return bytes;
++    } catch (...) {
++        socket.setBlocking(true);
++        throw;
++    }
++}
++
++} // namespace aos::cm::communication
++
++#endif

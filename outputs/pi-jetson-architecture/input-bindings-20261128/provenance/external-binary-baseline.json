@@ -1,0 +1,888 @@
+{
+  "status": "EXTERNAL_METADATA_ONLY",
+  "changes": [
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "Image",
+      "bytes": 54557184,
+      "mode": 509,
+      "recorded_baseline_sha256": "6427a8388515b7b10b49d3bc83868fa8ac3ed48b0af879d1ab44f1485d841d73",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/Image"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/6lowpan.ko",
+      "bytes": 46097,
+      "mode": 436,
+      "recorded_baseline_sha256": "f61182a8b42ef0223d917c0cd46bd7d2f79e7fc5558a45b31f7eb56083c881a4",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/6lowpan.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/8021q.ko",
+      "bytes": 77657,
+      "mode": 436,
+      "recorded_baseline_sha256": "026f713de6df6523d11979c1c27d69c4a43a60d16b39164840f39482995d6dc2",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/8021q.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/9pnet.ko",
+      "bytes": 194809,
+      "mode": 436,
+      "recorded_baseline_sha256": "d1637f25a37526114a675d5bbb202f8d8a95e1ea3694ca56e485019052f901af",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/9pnet.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/9pnet_fd.ko",
+      "bytes": 40697,
+      "mode": 436,
+      "recorded_baseline_sha256": "fd6703a8e35192471255837240d49c87dad80dc0444e2b53ad832b81b01a298d",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/9pnet_fd.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/aqc111.ko",
+      "bytes": 48697,
+      "mode": 436,
+      "recorded_baseline_sha256": "601fd72b3f43dcbf455b9049c6a488aec60d0c56a7ddc79fea14d0bd3b11578f",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/aqc111.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/asix.ko",
+      "bytes": 103369,
+      "mode": 436,
+      "recorded_baseline_sha256": "f542425cf88009dce308533325f5b010e46abcc916cdc5d529ff9125be850d03",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/asix.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/ax88179_178a.ko",
+      "bytes": 79161,
+      "mode": 436,
+      "recorded_baseline_sha256": "34059e9cfa0fc5447cb9218a0ef130e22f14761542d9b2c6fb0ca26f68bfb2dc",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/ax88179_178a.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/binder_alloc_kunit.ko",
+      "bytes": 38481,
+      "mode": 436,
+      "recorded_baseline_sha256": "1cac7a60e563c0840c8b385f09e3799b1eed8ef858632f9634771adebacf122d",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/binder_alloc_kunit.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/bsd_comp.ko",
+      "bytes": 23697,
+      "mode": 436,
+      "recorded_baseline_sha256": "e309f77155a7798e06961826cadf4e77379e261a321863cfe3c943a5fa957672",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/bsd_comp.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/btsdio.ko",
+      "bytes": 20017,
+      "mode": 436,
+      "recorded_baseline_sha256": "2a89e171816f4745cfa1ece8117f8d9b24d01ff1cf7ae3ca17a74ca238c0bcd6",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/btsdio.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/can-bcm.ko",
+      "bytes": 55537,
+      "mode": 436,
+      "recorded_baseline_sha256": "2436b4268f353e084d1cc7efd533c00b1a2543d7c25016e0669679f50a01616c",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/can-bcm.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/can-dev.ko",
+      "bytes": 107609,
+      "mode": 436,
+      "recorded_baseline_sha256": "cdea45349259bb8dbc01519282808f1e32c162d03f2b746b49f4a62e3713ab6e",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/can-dev.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/can-gw.ko",
+      "bytes": 43993,
+      "mode": 436,
+      "recorded_baseline_sha256": "3768173e42cf2b3a989dd8f89d9bc1b5cf7a0a4aa79ba9a696f694da37686a8d",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/can-gw.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/can-raw.ko",
+      "bytes": 49801,
+      "mode": 436,
+      "recorded_baseline_sha256": "3e310e98823f2ac507647e8e995502766a97f7b6ff9526926304508f464aa2a4",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/can-raw.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/can.ko",
+      "bytes": 57273,
+      "mode": 436,
+      "recorded_baseline_sha256": "ded3ae862be8fab2caa7b83446705b65b8ea29ca5f1e8cb399ffc0f0c0a0498c",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/can.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/cctrng.ko",
+      "bytes": 28169,
+      "mode": 436,
+      "recorded_baseline_sha256": "2f3b393818c8b78a13a29cacaef1c5a739203f013dd4a026d45b5ff0f6eb57d8",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/cctrng.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/cdc_eem.ko",
+      "bytes": 19481,
+      "mode": 436,
+      "recorded_baseline_sha256": "2210577660ce82079ca0601453de8c9fa6ef21c6ae5ead11e15d0c7e2f5f1b98",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/cdc_eem.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/cdc_ether.ko",
+      "bytes": 35545,
+      "mode": 436,
+      "recorded_baseline_sha256": "5088979bfd3eae2e705d06c6c27d886adb5ba4bc17be5c0f1420afc5b6bf6ad1",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/cdc_ether.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/cdc_ncm.ko",
+      "bytes": 70337,
+      "mode": 436,
+      "recorded_baseline_sha256": "9835dcadd4d8312bd368cc49ac6ddf7c10fbb571154a38e2a2dba86d795ac216",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/cdc_ncm.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/clk-gate_test.ko",
+      "bytes": 65209,
+      "mode": 436,
+      "recorded_baseline_sha256": "b3386411c495569a0bd5706486f47343cd66f0d8f949431f0c84feda78a04263",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/clk-gate_test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/clk-test.ko",
+      "bytes": 259401,
+      "mode": 436,
+      "recorded_baseline_sha256": "ea41ff579bf6b5011b2e58841071fbd8a3be4ec1ecee831d9f68ca33b2df6586",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/clk-test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/clk_kunit_helpers.ko",
+      "bytes": 20225,
+      "mode": 436,
+      "recorded_baseline_sha256": "9e48d4b11bd3520a0867c4f026f46efb2d42775fd09b17f093d4fe557550ae47",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/clk_kunit_helpers.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/coresight-etm4x.ko",
+      "bytes": 174073,
+      "mode": 436,
+      "recorded_baseline_sha256": "3868163d58d7055c8aef3cdbb1b58451da174a3663838c5d8e8367df1dbcee2b",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/coresight-etm4x.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/coresight-funnel.ko",
+      "bytes": 33329,
+      "mode": 436,
+      "recorded_baseline_sha256": "5a0da1e94ab3c5dd26972e3317698832b8378b3b212d6c1df284f2d89fe65723",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/coresight-funnel.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/coresight-replicator.ko",
+      "bytes": 33225,
+      "mode": 436,
+      "recorded_baseline_sha256": "48f85e19f5caf8933bca6277737ae154ba3b0588d140d1b796aefd9e85192212",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/coresight-replicator.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/coresight-trbe.ko",
+      "bytes": 46665,
+      "mode": 436,
+      "recorded_baseline_sha256": "b22fb5d88602c8911ccec2affc31969b32aa2d72a9bd568cd72e94f0ba483d87",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/coresight-trbe.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/coresight.ko",
+      "bytes": 197825,
+      "mode": 436,
+      "recorded_baseline_sha256": "87379acdd02484debd44e1bd682345f6dbe6db6992f0622c74c73c99ff9b141c",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/coresight.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/dev_addr_lists_test.ko",
+      "bytes": 39065,
+      "mode": 436,
+      "recorded_baseline_sha256": "26c7c6dae3f6b91eaa6eed6f32ef18004bb4d9085c9e764948cda55ac0e55780",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/dev_addr_lists_test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/dwc_pcie_pmu.ko",
+      "bytes": 42809,
+      "mode": 436,
+      "recorded_baseline_sha256": "9526544e714ae955cc0cd2e1321cb417d33a247eda1f2c9295d57fa51b99f3d7",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/dwc_pcie_pmu.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/ext4-inode-test.ko",
+      "bytes": 14881,
+      "mode": 436,
+      "recorded_baseline_sha256": "6ec65c33211cd871fc75625db7e0372ccc9cea2bef22cec6703aa9429c20e181",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/ext4-inode-test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/fat_test.ko",
+      "bytes": 17193,
+      "mode": 436,
+      "recorded_baseline_sha256": "8c2d0e2f8b5ee976be8a7e99d1a2c5de0163e2ab3c8c4bc8f71859599a92cd7d",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/fat_test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/ftdi_sio.ko",
+      "bytes": 162305,
+      "mode": 436,
+      "recorded_baseline_sha256": "2db90aad514bd3b30b3b22ee16ae5c2d99c1d98127322c70ef955d3222a7327f",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/ftdi_sio.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/gnss.ko",
+      "bytes": 34457,
+      "mode": 436,
+      "recorded_baseline_sha256": "dce66f620e1bf2131b0f0324d9998cd49d707dbc07a5d531febd6af7eaeb2d78",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/gnss.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/gzvm.ko",
+      "bytes": 120737,
+      "mode": 436,
+      "recorded_baseline_sha256": "908b9585930f2853c8434eff440312adee8c7e17c99b6b3ef827ca45066de445",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/gzvm.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/hid-uclogic-test.ko",
+      "bytes": 17113,
+      "mode": 436,
+      "recorded_baseline_sha256": "6d1edcd0f43ccb68687b05aab3882c71de70af7637bf0fe3e1a688d1ba78b04b",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/hid-uclogic-test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/hidp.ko",
+      "bytes": 67721,
+      "mode": 436,
+      "recorded_baseline_sha256": "baec5adfeaa496a9e2db3c5d32455f88e58739cd30fe57d2583194661cba7408",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/hidp.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/ieee802154.ko",
+      "bytes": 282353,
+      "mode": 436,
+      "recorded_baseline_sha256": "8d33e16eb3433dc4fe17faf1b4b194b8c7f83d9abb8f17efe19451f916fd0d2f",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/ieee802154.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/ieee802154_6lowpan.ko",
+      "bytes": 47993,
+      "mode": 436,
+      "recorded_baseline_sha256": "45832e5f84cd7417094bf38ad923d9fee1f897dec942b5c8ec0656b8a3b9e614",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/ieee802154_6lowpan.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/ieee802154_socket.ko",
+      "bytes": 52177,
+      "mode": 436,
+      "recorded_baseline_sha256": "54ca35192d9a7b83672b5d61b33a8ce2f2787f14b368bdef1d92968622ea9bcf",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/ieee802154_socket.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/iio-test-format.ko",
+      "bytes": 62801,
+      "mode": 436,
+      "recorded_baseline_sha256": "bbe5758c4067d22e94a9e32638914dd1ec5eef71295c9511c595b6f286ea525e",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/iio-test-format.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/input_test.ko",
+      "bytes": 27465,
+      "mode": 436,
+      "recorded_baseline_sha256": "4a0cdb47f3e0c0a1f24d6ddc2ad438eeaab11aafb95e2e2bd34070758720dee1",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/input_test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/kheaders.ko",
+      "bytes": 4625777,
+      "mode": 436,
+      "recorded_baseline_sha256": "0a7ce146ac2afbe5479001a52f54432d38458178344e37f373e72102a4c95b9b",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/kheaders.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/kunit-example-test.ko",
+      "bytes": 44521,
+      "mode": 436,
+      "recorded_baseline_sha256": "46bea9b8dc4876cd8f2b5758fa45d77e9219a1f2eab5516a6e7e375cd8f0601a",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/kunit-example-test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/kunit-test.ko",
+      "bytes": 98657,
+      "mode": 436,
+      "recorded_baseline_sha256": "9e102866afec632fac5188a752cbb9ed5dd15fb9bad03f6c14c685b040e9f1e2",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/kunit-test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/kunit.ko",
+      "bytes": 155185,
+      "mode": 436,
+      "recorded_baseline_sha256": "0405dd74d352e78142621140df04d150896708f0ab1fe776146b3819cbcea169",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/kunit.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/l2tp_core.ko",
+      "bytes": 114841,
+      "mode": 436,
+      "recorded_baseline_sha256": "73afb9821fa16d86d5e2e97f6ccdf03465c4ddf69e224d5719dc910dc17437a4",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/l2tp_core.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/l2tp_ppp.ko",
+      "bytes": 54801,
+      "mode": 436,
+      "recorded_baseline_sha256": "29eb03a1a0e8659ad427fff0bde5524a12b4bf6ac56605bff453b5c0c74740bd",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/l2tp_ppp.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/mac802154.ko",
+      "bytes": 264753,
+      "mode": 436,
+      "recorded_baseline_sha256": "ea9742348defd5574e0b93b069de57bae9e727f30f5326a59417df91e65590b8",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/mac802154.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/macsec.ko",
+      "bytes": 123041,
+      "mode": 436,
+      "recorded_baseline_sha256": "22ac33a2438bdf451c1767bd48538bdda40ec8e3f84e4cd17a0fb43f758141fb",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/macsec.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/mii.ko",
+      "bytes": 23409,
+      "mode": 436,
+      "recorded_baseline_sha256": "7af55b7c84c48742b163c66ed573491dc66f90f0adc108b31d7461c97f52c14b",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/mii.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/nfc.ko",
+      "bytes": 205745,
+      "mode": 436,
+      "recorded_baseline_sha256": "0835c069734f4ee3ae78f7b30ae195de3eb70f5f01cb4f61071d038401f8996f",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/nfc.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/nhc_dest.ko",
+      "bytes": 12985,
+      "mode": 436,
+      "recorded_baseline_sha256": "a8440cdecf94c4a622575d8b6965855630b6c2524195782dc8081bb198241adf",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/nhc_dest.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/nhc_fragment.ko",
+      "bytes": 12993,
+      "mode": 436,
+      "recorded_baseline_sha256": "b9e7b7185ba42165135842ba2f280944a43ae1cc29bbae860fd2356e681b16f2",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/nhc_fragment.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/nhc_hop.ko",
+      "bytes": 12985,
+      "mode": 436,
+      "recorded_baseline_sha256": "ee9b09c92ba08c94988f5f0b86a0cab4518968d14327f005ca88927a64b8f91f",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/nhc_hop.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/nhc_ipv6.ko",
+      "bytes": 12921,
+      "mode": 436,
+      "recorded_baseline_sha256": "7895be3bfd3013b74336f2ca858da152fb655941312238a38437a3a495b98a87",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/nhc_ipv6.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/nhc_mobility.ko",
+      "bytes": 12993,
+      "mode": 436,
+      "recorded_baseline_sha256": "9e34d57c366813760ba7873f2d61c1afd77ec04d8511727876f2ba0aafd58daa",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/nhc_mobility.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/nhc_routing.ko",
+      "bytes": 12929,
+      "mode": 436,
+      "recorded_baseline_sha256": "24bc74aea759b9c111f670e375b6c21abfd7c04dfa7bc5ae92257e16485a32bd",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/nhc_routing.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/nhc_udp.ko",
+      "bytes": 15049,
+      "mode": 436,
+      "recorded_baseline_sha256": "8fdff4d5aa5a074d58da5c05108d946a34c9b043c67ea6711e4a8e17e3af6c70",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/nhc_udp.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/of_kunit_helpers.ko",
+      "bytes": 14329,
+      "mode": 436,
+      "recorded_baseline_sha256": "2a02aed599acbdd4a7b6c24c9ca0eb85eeb6910f0526955dfe8ed918a9a0b164",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/of_kunit_helpers.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/open-dice.ko",
+      "bytes": 18297,
+      "mode": 436,
+      "recorded_baseline_sha256": "d5d306a1832027cd9833eef8ce2aa900d1fbdc5d48a9aab6088b76e737a99c7e",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/open-dice.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/platform-test.ko",
+      "bytes": 34825,
+      "mode": 436,
+      "recorded_baseline_sha256": "73bb4ff0dd5dd2d671cfd2bc1447bca55506dcb6a778abc7ebb881b14454f4d9",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/platform-test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/ppp_deflate.ko",
+      "bytes": 26465,
+      "mode": 436,
+      "recorded_baseline_sha256": "576cdfb3cc84bb8f32d15baeb4d4043002c418df3e481e827f09d7b78790c205",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/ppp_deflate.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/ppp_generic.ko",
+      "bytes": 92865,
+      "mode": 436,
+      "recorded_baseline_sha256": "6d78b3251cdc90dba2d6eba377166a10873e1aee42efc627b125a31365f2da4f",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/ppp_generic.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/ppp_mppe.ko",
+      "bytes": 25601,
+      "mode": 436,
+      "recorded_baseline_sha256": "d83cfe4114680294ff0c0b78d1346ce0266d065826cc3f6bd1984adcdc35ea52",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/ppp_mppe.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/pppox.ko",
+      "bytes": 20417,
+      "mode": 436,
+      "recorded_baseline_sha256": "e82f90e0863e3eaac84ce05221a7fb37b4ee06e334818782bcb18925c93e332b",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/pppox.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/pptp.ko",
+      "bytes": 35857,
+      "mode": 436,
+      "recorded_baseline_sha256": "65303ee448d1be5e0e2d1be6aef5b7afbfcb8d0e5051eef484121ead67a62e73",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/pptp.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/r8152.ko",
+      "bytes": 247137,
+      "mode": 436,
+      "recorded_baseline_sha256": "2e667097a205843a976b11261e72d139d234ef164ba594166160621212dfc38a",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/r8152.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/r8153_ecm.ko",
+      "bytes": 18497,
+      "mode": 436,
+      "recorded_baseline_sha256": "a9ec6dae8e3163ea68764cf07779ca8dffe9cdfebfd26bd52a77e42941a7f1ca",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/r8153_ecm.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/regmap-kunit.ko",
+      "bytes": 211121,
+      "mode": 436,
+      "recorded_baseline_sha256": "ff40f1e0511b794743a49e07f8810d3be874694cdfede2aee87ba22d87796277",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/regmap-kunit.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/regmap-ram.ko",
+      "bytes": 14625,
+      "mode": 436,
+      "recorded_baseline_sha256": "cb481090b471a298bccf8d1bcaa045766222cb2d7e426ed5e53913d8a2e37005",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/regmap-ram.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/regmap-raw-ram.ko",
+      "bytes": 15081,
+      "mode": 436,
+      "recorded_baseline_sha256": "382c2b0d05e6ebe52c873e506e61f329e081d05906cf3a109f1cd5274b861a79",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/regmap-raw-ram.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/rfcomm.ko",
+      "bytes": 134721,
+      "mode": 436,
+      "recorded_baseline_sha256": "b164c1fb063ba962cb4d420f054119fa50d59ee848da73188d414b96e722dd3e",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/rfcomm.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/rtl8150.ko",
+      "bytes": 40001,
+      "mode": 436,
+      "recorded_baseline_sha256": "5ad79919410bb0674deb623d5586c1a890aa88298b0a35ce34bb22a7f97aa15d",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/rtl8150.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/rust_binder.ko",
+      "bytes": 696897,
+      "mode": 436,
+      "recorded_baseline_sha256": "76ef63d0fc61720fc532fb8f58f32b0bdb917f45b20c2ac1a8009aa618f1e898",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/rust_binder.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/slcan.ko",
+      "bytes": 39225,
+      "mode": 436,
+      "recorded_baseline_sha256": "a737ad17b948af5c85fc554acdf9103844128fc6a21a5b9c95ba065d3063a339",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/slcan.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/slhc.ko",
+      "bytes": 23457,
+      "mode": 436,
+      "recorded_baseline_sha256": "9e0e18fce1169292727883f8ffeb56ec1ee64bddf3b2c5062dab324b3ae4f6cd",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/slhc.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/soc-topology-test.ko",
+      "bytes": 57481,
+      "mode": 436,
+      "recorded_baseline_sha256": "7d973f83b286d767d28e74df76d511f5b19958bfebaeaaacb5d8dba3e742c643",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/soc-topology-test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/soc-utils-test.ko",
+      "bytes": 15273,
+      "mode": 436,
+      "recorded_baseline_sha256": "ff5ceae15e34a9c57ce4f3a502d2fdc6de83cc105d1867b344421c8ac9f78c07",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/soc-utils-test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/test_rtc_lib.ko",
+      "bytes": 16593,
+      "mode": 436,
+      "recorded_baseline_sha256": "71eadd44cb5edeccfae8681822c2d0ed12a3887a1e7e6e8dbfc09cd2f25e3212",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/test_rtc_lib.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/thunderbolt.ko",
+      "bytes": 661217,
+      "mode": 436,
+      "recorded_baseline_sha256": "4fc804ebc2936c4b234492eba27d995d9b29c4b30d7d4cc1fb79290a817703b1",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/thunderbolt.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/time_test.ko",
+      "bytes": 14625,
+      "mode": 436,
+      "recorded_baseline_sha256": "461d2814940bf3ab509d56266625d5916c9307f919f3d2ec5f7faf4eb23990d8",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/time_test.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/tipc.ko",
+      "bytes": 703065,
+      "mode": 436,
+      "recorded_baseline_sha256": "d12a5374618479fd280122e207b6a59c17c2c9808ae5945df459763362d71288",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/tipc.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/tipc_diag.ko",
+      "bytes": 15329,
+      "mode": 436,
+      "recorded_baseline_sha256": "b092155699c1c14e660fc02b1e34baa857b45ec19388c5183836518bf4a1adb9",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/tipc_diag.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/usbmon.ko",
+      "bytes": 83201,
+      "mode": 436,
+      "recorded_baseline_sha256": "5a34132a9f8271194d9172b2f394ea52ef3cc1020f720366c5d61c76fe088dd2",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/usbmon.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/usbnet.ko",
+      "bytes": 87657,
+      "mode": 436,
+      "recorded_baseline_sha256": "e1a2d9c1966aaf0e593be3f6ec83cb7eb3c9d84abf8ad23ee84fda2c94d3df9b",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/usbnet.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/vcan.ko",
+      "bytes": 18657,
+      "mode": 436,
+      "recorded_baseline_sha256": "8b044fafede7c6efeabc2edfd5a6b8c670359144687d5498d7bcd6c61e6701b1",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/vcan.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/vcpu_stall_detector.ko",
+      "bytes": 21425,
+      "mode": 436,
+      "recorded_baseline_sha256": "7b516d7463ce2f270fb2b965f801b79ee8049328210f2e076c11f5f975e8bd2e",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/vcpu_stall_detector.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/virtio_balloon.ko",
+      "bytes": 50561,
+      "mode": 436,
+      "recorded_baseline_sha256": "4aa23c0d4b294c49546ac54d29a4cbeb9d6e28bbb61f18a18b292e8729d9e1d5",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/virtio_balloon.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/virtio_blk.ko",
+      "bytes": 58073,
+      "mode": 436,
+      "recorded_baseline_sha256": "42645bb90317ad9761f6c80e13649daa6c3f5278e57e1c6ca678ce5e0fe9f5ba",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/virtio_blk.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/virtio_console.ko",
+      "bytes": 72777,
+      "mode": 436,
+      "recorded_baseline_sha256": "a0865a4245c3f154b3565bc2f5328e7322f305ab7f817e0745b787ec599128db",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/virtio_console.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/virtio_pci.ko",
+      "bytes": 88145,
+      "mode": 436,
+      "recorded_baseline_sha256": "398d970b90c1f5e517148acba2ca535e11a1d23852137cb10518a5c7553e576d",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/virtio_pci.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/virtio_pci_legacy_dev.ko",
+      "bytes": 24417,
+      "mode": 436,
+      "recorded_baseline_sha256": "638a19db06032d5dc5badaced456bde87173d2ae91c3e2d62b703c0a3779a32f",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/virtio_pci_legacy_dev.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/virtio_pci_modern_dev.ko",
+      "bytes": 38065,
+      "mode": 436,
+      "recorded_baseline_sha256": "67f7b2c5b6d763867645aff0b14fdcbc1ee0b01c1bf70e94dffeddbcb3b50df3",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/virtio_pci_modern_dev.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/vmw_vsock_virtio_transport.ko",
+      "bytes": 43609,
+      "mode": 436,
+      "recorded_baseline_sha256": "4392df11b772d1f13facb15b50d7abe397dc1f518e9b602ff83627a34a88080f",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/vmw_vsock_virtio_transport.ko"
+    },
+    {
+      "project": "device/brcm/rpi5-kernel",
+      "path": "modules/wwan.ko",
+      "bytes": 61281,
+      "mode": 436,
+      "recorded_baseline_sha256": "12bbf0b236aee90255703d8df9d348429721c282f6afd925d578bc25eb979807",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/device/brcm/rpi5-kernel/modules/wwan.ko"
+    },
+    {
+      "project": "vendor/brcm",
+      "path": "rpi5/proprietary/vendor/firmware/brcm/brcmfmac43455-sdio.bin",
+      "bytes": 616233,
+      "mode": 436,
+      "recorded_baseline_sha256": "eaff8d2b6d2501bb5c477ba343900c7487af915898eac13bc91b33b1285dadce",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/vendor/brcm/rpi5/proprietary/vendor/firmware/brcm/brcmfmac43455-sdio.bin"
+    },
+    {
+      "project": "vendor/brcm",
+      "path": "rpi5/proprietary/vendor/firmware/brcm/brcmfmac43455-sdio.clm_blob",
+      "bytes": 4733,
+      "mode": 436,
+      "recorded_baseline_sha256": "8fbe9fc2952e2fbab062a142c1ea3e261cd74604761e12f304781b911df4a328",
+      "digest_origin": "Accepted persistent radio input manifest; no binary copy or repeated content hash during inventory",
+      "local_source": "/home/builder/aaos-rpi5/source/vendor/brcm/rpi5/proprietary/vendor/firmware/brcm/brcmfmac43455-sdio.clm_blob"
+    }
+  ],
+  "binaries_imported": false
+}

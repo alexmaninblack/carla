@@ -1,0 +1,157 @@
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+index 1956829de80d9d7d4d38dcc8bebeac3671cf4204..ed4a5397b768772a9ac6a85be1496abf727b09bd 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+@@ -5092,6 +5092,49 @@ brcmf_config_ap_mgmt_ie(struct brcmf_cfg80211_vif *vif,
+ 	return err;
+ }
+ 
++static s32
++brcmf_parse_configure_sae_pwe(struct brcmf_if *ifp,
++                              struct cfg80211_ap_settings *settings)
++{
++	const struct brcmf_tlv *rsnx, *rates;
++	u32 auth, pwe = 0;
++	s32 err;
++	int i, offset = DOT11_MGMT_HDR_LEN + DOT11_BCN_PRB_FIXED_LEN;
++
++	if (!brcmf_feat_is_enabled(ifp, BRCMF_FEAT_SAE_EXT))
++		return 0;
++	err = brcmf_fil_bsscfg_int_get(ifp, "wpa_auth", &auth);
++	if (err)
++		return err;
++	if (!(auth & WPA3_AUTH_SAE_PSK))
++		return 0;
++
++	rsnx = brcmf_parse_tlvs((u8 *)settings->beacon.tail,
++			       settings->beacon.tail_len, WLAN_EID_RSNX);
++	if (rsnx && rsnx->len && (rsnx->data[0] & WLAN_RSNX_CAPA_SAE_H2E))
++		pwe = 2;
++	if (pwe == 2) {
++		/* head includes the management header and fixed beacon fields. */
++		if (!settings->beacon.head || settings->beacon.head_len < offset)
++			return -EINVAL;
++		rates = brcmf_parse_tlvs((u8 *)settings->beacon.head + offset,
++					settings->beacon.head_len - offset,
++					WLAN_EID_SUPP_RATES);
++		if (rates)
++			for (i = 0; i < rates->len; i++)
++				if (rates->data[i] == (0x80 | BSS_MEMBERSHIP_SELECTOR_SAE_H2E))
++					pwe = 1;
++		rates = brcmf_parse_tlvs((u8 *)settings->beacon.tail,
++					settings->beacon.tail_len,
++					WLAN_EID_EXT_SUPP_RATES);
++		if (rates)
++			for (i = 0; i < rates->len; i++)
++				if (rates->data[i] == (0x80 | BSS_MEMBERSHIP_SELECTOR_SAE_H2E))
++					pwe = 1;
++	}
++	return brcmf_fwvid_configure_sae_pwe(ifp, pwe);
++}
++
+ static s32
+ brcmf_parse_configure_security(struct brcmf_if *ifp,
+ 			       struct cfg80211_ap_settings *settings,
+@@ -5125,6 +5168,10 @@ brcmf_parse_configure_security(struct brcmf_if *ifp,
+ 			err = brcmf_configure_wpaie(ifp, tmp_ie, true);
+ 			if (err < 0)
+ 				return err;
++
++			err = brcmf_parse_configure_sae_pwe(ifp, settings);
++			if (err < 0)
++				return err;
+ 		}
+ 	} else {
+ 		brcmf_dbg(TRACE, "No WPA(2) IEs found\n");
+@@ -6531,6 +6578,15 @@ brcmf_bss_connect_done(struct brcmf_cfg80211_info *cfg,
+ 	return 0;
+ }
+ 
++static u16 brcmf_ap_peer_reason(const struct brcmf_event_msg *e)
++{
++	/* Only received peer indications contain a peer's 16-bit IEEE reason. */
++	if ((e->event_code == BRCMF_E_DISASSOC_IND ||
++	     e->event_code == BRCMF_E_DEAUTH_IND) && e->reason <= 0xffff)
++		return e->reason;
++	return 0;
++}
++
+ static s32
+ brcmf_notify_connect_status_ap(struct brcmf_cfg80211_info *cfg,
+ 			       struct net_device *ndev,
+@@ -6573,7 +6629,8 @@ brcmf_notify_connect_status_ap(struct brcmf_cfg80211_info *cfg,
+ 	} else if ((event == BRCMF_E_DISASSOC_IND) ||
+ 		   (event == BRCMF_E_DEAUTH_IND) ||
+ 		   (event == BRCMF_E_DEAUTH)) {
+-		cfg80211_del_sta(ndev->ieee80211_ptr, e->addr, GFP_KERNEL);
++		cfg80211_del_sta_reason(ndev->ieee80211_ptr, e->addr,
++				 brcmf_ap_peer_reason(e), GFP_KERNEL);
+ 	}
+ 	return 0;
+ }
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
+index 4f0ea4347840b5133b5c30a98f122718c540f1b8..3ef6fdb0b7cdd0b2b9bd208ead4db07763216c7f 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
+@@ -201,7 +201,7 @@ brcmf_cyw_external_auth(struct wiphy *wiphy, struct net_device *dev,
+ {
+ 	struct brcmf_if *ifp;
+ 	struct brcmf_pub *drvr;
+-	struct brcmf_auth_req_status_le auth_status;
++	struct brcmf_auth_req_status_le auth_status = {};
+ 	int ret = 0;
+ 
+ 	brcmf_dbg(TRACE, "Enter\n");
+@@ -209,6 +209,9 @@ brcmf_cyw_external_auth(struct wiphy *wiphy, struct net_device *dev,
+ 	ifp = netdev_priv(dev);
+ 	drvr = ifp->drvr;
+ 	if (params->status == WLAN_STATUS_SUCCESS) {
++		if (params->pmkid)
++			memcpy(auth_status.pmkid, params->pmkid,
++			       WLAN_PMKID_LEN);
+ 		auth_status.flags = cpu_to_le16(BRCMF_EXTAUTH_SUCCESS);
+ 	} else {
+ 		bphy_err(drvr, "External authentication failed: status=%d\n",
+@@ -364,7 +367,13 @@ static void brcmf_cyw_register_event_handlers(struct brcmf_pub *drvr)
+ 			    brcmf_notify_mgmt_tx_status);
+ }
+ 
++static int brcmf_cyw_configure_sae_pwe(struct brcmf_if *ifp, u32 pwe)
++{
++	return brcmf_fil_iovar_int_set(ifp, "extsae_pwe", pwe);
++}
++
+ const struct brcmf_fwvid_ops brcmf_cyw_ops = {
++	.configure_sae_pwe = brcmf_cyw_configure_sae_pwe,
+ 	.set_sae_password = brcmf_cyw_set_sae_pwd,
+ 	.alloc_fweh_info = brcmf_cyw_alloc_fweh_info,
+ 	.activate_events = brcmf_cyw_activate_events,
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.h
+index f3e011d090f29a93eb9fe5c1c2d802a9a5a0403a..930bc23cbf0225ac27b395f6f6ec2962ddfe2c2d 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.h
+@@ -18,6 +18,7 @@ struct brcmf_fwvid_ops {
+ 	int (*activate_events)(struct brcmf_if *ifp);
+ 	void (*get_cfg80211_ops)(struct brcmf_pub *drvr);
+ 	void (*register_event_handlers)(struct brcmf_pub *drvr);
++	int (*configure_sae_pwe)(struct brcmf_if *ifp, u32 pwe);
+ };
+ 
+ /* exported functions */
+@@ -40,6 +41,16 @@ static inline void brcmf_fwvid_feat_attach(struct brcmf_if *ifp)
+ 	vops->feat_attach(ifp);
+ }
+ 
++static inline int brcmf_fwvid_configure_sae_pwe(struct brcmf_if *ifp, u32 pwe)
++{
++	const struct brcmf_fwvid_ops *vops = ifp->drvr->vops;
++
++	/* The iovar belongs to CYW. Other vendors retain their original path. */
++	if (!vops || !vops->configure_sae_pwe)
++		return 0;
++	return vops->configure_sae_pwe(ifp, pwe);
++}
++
+ static inline int brcmf_fwvid_set_sae_password(struct brcmf_if *ifp,
+ 					       struct cfg80211_crypto_settings *crypto)
+ {

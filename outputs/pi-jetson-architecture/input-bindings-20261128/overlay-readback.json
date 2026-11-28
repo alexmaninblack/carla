@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "startedAt": "2026-11-28T05:47:04.783020+00:00",
+  "builders": [
+    {
+      "id": "sdv-arm64",
+      "startedAt": "2026-11-28T05:47:04.783846+00:00",
+      "status": "PASS",
+      "stoppedAt": "2026-11-28T05:47:22.610838+00:00",
+      "sshListenersClosed": true
+    }
+  ],
+  "status": "PASS",
+  "guestScriptSha256": "5c2f40792b317c086d0c63f51d2d46b11f2d5220be798069be654124b754f8e8",
+  "finishedAt": "2026-11-28T05:47:22.611159+00:00"
+}

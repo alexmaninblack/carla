@@ -1,0 +1,21 @@
+slot: Construct the Poco 1.15 HTTPS session with its endpoint
+
+Pass the numeric endpoint to the current constructor. The existing
+secure socket still carries the separate pinned TLS peer name.
+
+Upstream-Status: Pending
+
+--- a/pocovisstransport.cpp
++++ b/pocovisstransport.cpp
+@@ -266,9 +266,8 @@
+         "HIGH:!aNULL:!eNULL:!MD5:!RC4");
+     Poco::Net::SecureStreamSocket secureSocket(context);
+     secureSocket.setPeerHostName(config.mServerName);
+-    Poco::Net::HTTPSClientSession session(secureSocket);
+-    session.setHost(endpoint.getHost());
+-    session.setPort(endpoint.getPort());
++    Poco::Net::HTTPSClientSession session(secureSocket, endpoint.getHost(),
++                                          endpoint.getPort());
+     session.setTimeout(Poco::Timespan(
+         static_cast<Poco::Timespan::TimeDiff>(timeout.count()) * 1000));
+ 

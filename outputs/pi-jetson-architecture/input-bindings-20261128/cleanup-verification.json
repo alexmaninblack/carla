@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-11-28T06:15:09.146929+00:00",
+  "tcpPortsClosed": {
+    "10024": true,
+    "10027": true,
+    "10028": true,
+    "10029": true,
+    "18057": true,
+    "18058": true
+  },
+  "ownedDnsUdpPortsReleased": [
+    18057,
+    18058
+  ],
+  "qmpSocketsAbsent": {
+    "/tmp/rpi5-android17-builder.qmp": true,
+    "/tmp/rcar-gen5-sdv-builder.qmp": true
+  },
+  "remainingRelevantProcesses": [],
+  "failedSealScratchRemoved": "/var/folders/8s/s69x7x1s41388h52q1dtnh0w0000gn/T/input-source-seal-lj_7lofm",
+  "standAccessed": false
+}

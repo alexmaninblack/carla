@@ -1,0 +1,54 @@
+{
+  "source_commit": "1bc0869a3e521e36b5802396b193e9012a8a0015",
+  "source_root": "/home/builder/aaos-netboot-kernel/source/android_kernel_brcm_rpi-1bc0869a3e521e36b5802396b193e9012a8a0015",
+  "archive_provenance": {
+    "source_commit": "1bc0869a3e521e36b5802396b193e9012a8a0015",
+    "archive_sha256": "2c2c0515d24afbf8ef721c2711d988be57836da39d8287efdda9e6aa3c4a0a5e",
+    "source_url": "https://github.com/raspberry-vanilla/android_kernel_brcm_rpi",
+    "created_utc": "2026-10-29T09:32:19.793597+00:00"
+  },
+  "coverage": "Archive size/mode/mtime comparison; content comparison for changed metadata only. Not a full unchanged-source hash audit.",
+  "changed": [
+    {
+      "path": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c",
+      "current": {
+        "bytes": 238151,
+        "mtime_ns": 1793427040384708252,
+        "mode": 436,
+        "kind": "file"
+      },
+      "original_sha256": "264e9e2e1098cc5625ec029db0c7287a3d0a99cae1e665140e7b25dbac8cb4d1",
+      "current_sha256": "f1028552aac59dd78e8d23260e11c3f14823bb5fbff42ad90c71656534f01e87"
+    },
+    {
+      "path": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c",
+      "current": {
+        "bytes": 11289,
+        "mtime_ns": 1793427040384708252,
+        "mode": 436,
+        "kind": "file"
+      },
+      "original_sha256": "0ef8021c9b658ce41d88cdb39017f5da49c926ab67ddf3c0e8a1181339356a0b",
+      "current_sha256": "78db19083f68256484a27c170b2dc371b2df2544368088f2078b19c1ba767e0c"
+    },
+    {
+      "path": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.h",
+      "current": {
+        "bytes": 2600,
+        "mtime_ns": 1793427040384708252,
+        "mode": 436,
+        "kind": "file"
+      },
+      "original_sha256": "6d9150aaa8257c87eb7a093819c115ad197fe1c1a9850fd9ba80df747a5952fc",
+      "current_sha256": "7f9f501767a76d2117ad6409c82cb8134476b24867dc71f6b5bcbc4b07b0afc9"
+    }
+  ],
+  "metadata_only_touches": [],
+  "missing": [],
+  "untracked": [],
+  "patch": {
+    "path": "patches/kernel-brcm-rpi/working-tree.patch",
+    "sha256": "41c830ed9ac61806a871c0ff556bc49a7546e6f1115526815c890279a3162501",
+    "bytes": 3958
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "startedAt": "2026-11-28T05:54:43.479137+00:00",
+  "builders": [
+    {
+      "id": "aaos-arm64",
+      "startedAt": "2026-11-28T05:54:43.480078+00:00",
+      "status": "PASS",
+      "stoppedAt": "2026-11-28T05:55:04.441792+00:00",
+      "sshListenersClosed": true
+    },
+    {
+      "id": "sdv-arm64",
+      "startedAt": "2026-11-28T05:55:04.442466+00:00",
+      "status": "PASS",
+      "stoppedAt": "2026-11-28T05:55:22.483795+00:00",
+      "sshListenersClosed": true
+    }
+  ],
+  "status": "PASS",
+  "guestScriptSha256": "9ea97e1a94bcda7dc7ba169cee2874c77f2593fbedb6ee74026821edc2a0df80",
+  "finishedAt": "2026-11-28T05:55:22.484111+00:00"
+}
