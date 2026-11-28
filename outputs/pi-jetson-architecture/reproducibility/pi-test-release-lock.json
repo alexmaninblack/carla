@@ -1611,10 +1611,11 @@
       "sdv-carplay": "f20c467a14715a142d856c9e0436c46538047bc3",
       "aos-vehicle-platform": "b4aaac446ff420a56c6111d23fb95719e20c804d",
       "vision-pilot-services": "a10c6f354866e5d3e839ee59a18344bb7cad96df"
-    }
+    },
+    "imageBuildResult": "FAILED: the G011 image phase was interrupted. Its retained source archive is an engineering candidate, not proven deployed-image provenance. See external-inputs-audit.json."
   },
   "outstanding": [
-    "Import approved source-only files into their owning repositories and pin the new commits in a supplemental integration tag.",
+    "Source-only archival tags are installed locally. Review the preserved worktree variants and confirm authorship and DCO before any submission; no product branch was promoted.",
     "Bind the complete recipes, toolchain, model inputs, boot media and guest build inputs to their exact receipts; qualify clean builds of both boards.",
     "Historic tag index verifies tag identities and manifest contents only. Historical reproducibility requires per-release closure and restoration checks.",
     "Runtime credentials and board-specific persistent state are provisioned separately. Restricted SDKs, model artifacts and signed binaries need stable versioned external storage."
@@ -1672,5 +1673,17 @@
         "bytes": 4593
       }
     ]
+  },
+  "worktreeSourceSnapshots": {
+    "root": "delivery",
+    "path": "worktree-source-snapshots.json",
+    "bytes": 294474,
+    "sha256": "7fd6c058f00eb985fd106787446d0d4fe9b6e83ebdbd1185bd07119bec7db31c"
+  },
+  "externalInputAudit": {
+    "root": "delivery",
+    "path": "external-inputs-audit.json",
+    "bytes": 7549,
+    "sha256": "300dbedc57deff51e6ec30ea8a716311f3272c2f31606ea779eb2c10d769e823"
   }
 }

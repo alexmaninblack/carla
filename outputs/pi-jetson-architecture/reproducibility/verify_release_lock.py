@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: MIT
 """Verify physical stand release records and restore source tags offline."""
 import argparse
 import hashlib
@@ -199,9 +201,11 @@ def main():
     parser.add_argument('--lab', type=Path, default=Path('/Volumes/SDV-Lab'))
     parser.add_argument('--dev', type=Path, default=Path('/Volumes/SDV-Dev/sdv'))
     parser.add_argument('--carla', type=Path, default=directory.parents[2])
+    parser.add_argument('--scratch', type=Path, default=Path.cwd() / '.tmp')
     parser.add_argument('--sources-only', action='store_true',
                         help='Restore source snapshots using the owner Git histories without reading lab run directories')
     args = parser.parse_args()
+    args.scratch.mkdir(parents=True, exist_ok=True)
     roots = dict(lab=args.lab.resolve(), dev=args.dev.resolve(), carla=args.carla.resolve(), delivery=directory)
     owners = {'sdv-carplay': roots['lab'] / 'sdv-carplay',
               'aos-vehicle-platform': roots['dev'] / 'workspace/aos-vehicle-platform',
@@ -215,19 +219,33 @@ def main():
         count = verify_files(lock, roots)
         verify_external_sources(lock, roots, owners)
         print(f"Verified {count} local files, the boot kit and the G011 source archive.")
+        if 'externalInputAudit' in lock:
+            audit = json.loads(safe_path(directory, lock['externalInputAudit']['path']).read_text())
+            count = verify_files(audit, roots)
+            for rec in audit['gitInputs']:
+                blob = rec['commit'] + ':' + rec['path']
+                check(sha256(git(owners[rec['owner']], 'cat-file', 'blob', blob)) == rec['sha256'],
+                      f'External input manifest: {blob}')
+            print(f'Verified {count} external-input metadata files and their pinned Git manifests.')
     verify_vision_sources(snapshots, directory, lock, owners)
-    with tempfile.TemporaryDirectory(prefix='pi-jetson-verify-') as scratch:
+    with tempfile.TemporaryDirectory(prefix='pi-jetson-verify-', dir=args.scratch) as scratch:
         temp = Path(scratch)
         rec = lock['carlaWorkingSourceSnapshot']
         bundle = safe_path(directory, rec['bundle']['path'])
         check(file_sha256(bundle) == rec['bundle']['sha256'], f'CARLA source bundle checksum: {bundle}')
         import_bundle(temp, 'carla', owners['carla'], bundle, rec['prerequisite'], [rec])
         verify_snapshot_bundles(snapshots, directory, lock, owners, temp)
+        if 'worktreeSourceSnapshots' in lock:
+            from source_checkpoints import verify
+            manifest = safe_path(directory, lock['worktreeSourceSnapshots']['path'])
+            result = verify(directory, json.loads(manifest.read_text()), temp)
+            print(f"Verified {result['files']} source entries from "
+                  f"{result['worktrees']} worktrees in {result['owners']} owner archives.")
     print('Verified source tags and all retained G011 source files. No system rebuild performed.')
 
 
 if __name__ == '__main__':
     try:
         main()
-    except (OSError, ValueError, KeyError, tarfile.TarError) as exc:
+    except (OSError, ValueError, KeyError, tarfile.TarError, subprocess.CalledProcessError) as exc:
         sys.exit(f'FAIL: {exc}')

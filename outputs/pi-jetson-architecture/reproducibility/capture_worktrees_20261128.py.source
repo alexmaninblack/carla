@@ -1,0 +1,228 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: MIT
+"""Capture source recovery data without checking out or changing owner branches."""
+import csv
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path('/Users/alexagizim/OpenAI/CarlaSim')
+OUTPUT = Path('/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/outputs/pi-jetson-architecture/reproducibility')
+SPEC = importlib.util.spec_from_file_location('checkpoints', OUTPUT / 'source_checkpoints.py')
+API = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(API)
+DATE = '20261128'
+TAG = 'pi-jetson-worktree-sources-' + DATE
+PREFIX = 'inventory/snapshots/pi-jetson-worktrees-' + DATE
+COMMENT = 'SPDX-License-Identifier: MIT; Copyright (C) 2026 EPAM Systems, Inc.'
+AUTHOR = dict(os.environ, GIT_AUTHOR_NAME='alexmaninblack',
+              GIT_AUTHOR_EMAIL='alex_agizim@epam.com',
+              GIT_COMMITTER_NAME='alexmaninblack',
+              GIT_COMMITTER_EMAIL='alex_agizim@epam.com',
+              GIT_OPTIONAL_LOCKS='0')
+
+
+def git(repo, *args, data=None, index=None):
+    env = dict(AUTHOR)
+    if index is not None:
+        env['GIT_INDEX_FILE'] = str(index)
+    return subprocess.check_output(
+        ['git', '-c', 'core.hooksPath=/dev/null', '-c', 'gc.auto=0',
+         '-c', 'commit.gpgsign=false', '-c', 'tag.gpgsign=false',
+         '-C', str(repo), *args], input=data, env=env, stderr=subprocess.PIPE)
+
+
+def encoded(value):
+    return (json.dumps(value, indent=2, ensure_ascii=False) + '\n').encode()
+
+
+def statuses(repo):
+    raw = git(repo, 'status', '--porcelain=v1', '--untracked-files=all', '-z')
+    rows = [row.decode() for row in raw.split(b'\0') if row]
+    assert all(row[:1] in (' ', '?') for row in rows), 'Staged or renamed changes require separate handling'
+    return raw, [(row[:2], row[3:]) for row in rows]
+
+
+def exclusion(owner, name):
+    parts = Path(name).parts
+    if '__pycache__' in parts or name.endswith(('.pyc', '.pyo')):
+        return 'Generated Python bytecode'
+    if Path(name).name == '.DS_Store':
+        return 'Finder metadata'
+    if owner == 'carla' and parts[0] == 'outputs':
+        return 'Generated deliverables; architecture inventory has its own Git tag'
+    return None
+
+
+def read_source(path):
+    before = path.lstat()
+    if stat.S_ISLNK(before.st_mode):
+        data = os.readlink(path).encode()
+        mode = '120000'
+    else:
+        assert stat.S_ISREG(before.st_mode), path
+        assert before.st_size < 2 * 1024 * 1024, path
+        data = path.read_bytes()
+        mode = '100755' if before.st_mode & 0o111 else '100644'
+    after = path.lstat()
+    assert (before.st_ino, before.st_mtime_ns, before.st_size, before.st_mode) == (
+        after.st_ino, after.st_mtime_ns, after.st_size, after.st_mode), path
+    assert not re.search(rb'-----BEGIN (?:[A-Z ]*PRIVATE KEY|CERTIFICATE)-----', data), 'Sensitive source: ' + str(path)
+    assert not re.search(rb'eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}', data), 'Token-like source: ' + str(path)
+    return data, mode
+
+
+def collect():
+    groups = {}
+    catalog = []
+    for row in csv.DictReader((ROOT / 'outputs/pi-jetson-architecture/checkouts.tsv').open(), delimiter='\t'):
+        path = Path(row['local_path'])
+        item = dict(row)
+        item['exists'] = path.is_dir()
+        catalog.append(item)
+        if not path.is_dir():
+            continue
+        raw, rows = statuses(path)
+        owner = row['repository']
+        selected = []
+        excluded = []
+        for status, name in rows:
+            API.relative_path(name)
+            reason = exclusion(owner, name)
+            if reason:
+                excluded.append(dict(path=name, reason=reason))
+                continue
+            entry = dict(path=name, status=status)
+            if not os.path.lexists(path / name):
+                assert status == ' D', (path, name, status)
+                entry['mode'] = 'deleted'
+            else:
+                data, mode = read_source(path / name)
+                entry.update(mode=mode, bytes=len(data), sha256=API.digest(data), data=data)
+            selected.append(entry)
+        item['currentHead'] = git(path, 'rev-parse', 'HEAD').decode().strip()
+        item['visibleChanges'] = len(rows)
+        item['selectedSources'] = len(selected)
+        item['excluded'] = excluded
+        if not selected:
+            continue
+        key = path.name + '-' + hashlib.sha256(str(path).encode()).hexdigest()[:8]
+        checkpoint = dict(id=key, worktreePath=str(path), baseCommit=item['currentHead'],
+                          branch=git(path, 'symbolic-ref', '-q', '--short', 'HEAD').decode().strip(),
+                          files=selected, excluded=excluded, originalStatus=raw)
+        group = groups.setdefault(owner, dict(repositoryPath=str(path), checkpoints=[]))
+        group['checkpoints'].append(checkpoint)
+    return groups, catalog
+
+
+def add_blob(repo, index, path, data):
+    oid = git(repo, 'hash-object', '-w', '--stdin', data=data).decode().strip()
+    git(repo, 'update-index', '--add', '--cacheinfo', '100644', oid, path, index=index)
+    return oid
+
+
+def write(groups, catalog):
+    for owner in groups.values():
+        refs = git(owner['repositoryPath'], 'for-each-ref', '--format=%(refname)',
+                   'refs/tags/' + TAG, 'refs/heads/codex/pi-jetson-source-archive-' + DATE)
+        assert not refs, 'Recovery refs already exist; reconcile before rerunning'
+    result = dict(schema=1, date='2026-11-28', comment=COMMENT,
+                  scope='Local unsubmitted source archives. No product promotion, source build, runtime qualification or publication. Ignored files, generated deliverables and credentials are outside source recovery.',
+                  author='alexmaninblack <alex_agizim@epam.com>',
+                  dco='No DCO sign-off was added. Confirmation is required before submission.',
+                  catalog=catalog, owners=[])
+    with tempfile.TemporaryDirectory(prefix='source-capture-', dir=ROOT / '.tmp') as temporary:
+        temp = Path(temporary)
+        for number, (name, group) in enumerate(groups.items()):
+            repo = Path(group['repositoryPath'])
+            base = git(repo, 'rev-parse', 'refs/heads/main').decode().strip()
+            index = temp / f'{number}.index'
+            git(repo, 'read-tree', base, index=index)
+            checkpoints = []
+            base_refs = {}
+            for checkpoint in group['checkpoints']:
+                path = Path(checkpoint['worktreePath'])
+                assert statuses(path)[0] == checkpoint['originalStatus'], path
+                assert git(path, 'rev-parse', 'HEAD').decode().strip() == checkpoint['baseCommit'], path
+                restore_index = temp / 'restore.index'
+                if restore_index.exists():
+                    restore_index.unlink()
+                git(repo, 'read-tree', checkpoint['baseCommit'], index=restore_index)
+                entries = []
+                for entry in checkpoint['files']:
+                    entry = dict(entry)
+                    data = entry.pop('data', None)
+                    if entry['mode'] == 'deleted':
+                        git(repo, 'update-index', '--force-remove', '--', entry['path'], index=restore_index)
+                    else:
+                        current, mode = read_source(path / entry['path'])
+                        assert current == data and mode == entry['mode'], path / entry['path']
+                        archive_path = PREFIX + '/' + checkpoint['id'] + '/files/' + entry['path'] + '.source'
+                        entry['archivePath'] = archive_path
+                        oid = add_blob(repo, index, archive_path, data)
+                        git(repo, 'update-index', '--add', '--cacheinfo', entry['mode'], oid, entry['path'], index=restore_index)
+                    entries.append(entry)
+                checkpoint = {k: v for k, v in checkpoint.items() if k not in ('files', 'originalStatus')}
+                checkpoint['files'] = entries
+                checkpoint['restoredTree'] = git(repo, 'write-tree', index=restore_index).decode().strip()
+                checkpoints.append(checkpoint)
+                ref = 'refs/tags/pi-jetson-worktree-base/' + DATE + '/' + checkpoint['id']
+                assert not git(repo, 'for-each-ref', '--format=%(refname)', ref), ref
+                base_refs[ref] = checkpoint['baseCommit']
+            manifest_path = PREFIX + '/manifest.json'
+            add_blob(repo, index, manifest_path, encoded(dict(schema=1, comment=COMMENT, checkpoints=checkpoints)))
+            tree = git(repo, 'write-tree', index=index).decode().strip()
+            changed = git(repo, 'diff-tree', '--no-commit-id', '--name-only', '-r', base, tree).decode().splitlines()
+            assert changed and all(p.startswith(PREFIX + '/') for p in changed)
+            git(repo, 'diff', '--cached', '--check', base, '--',
+                ':(exclude)**/*.source', index=index)
+            message = ('inventory: preserve local Pi and Jetson source variants\n\n'
+                       'Local worktrees contain source variants outside their current HEADs.\n'
+                       'Preserve exact source bytes and modes under inventory/snapshots so\n'
+                       'recovery does not change the executable product tree. Retain each\n'
+                       'source base separately; the integration catalog records provenance.\n\n'
+                       'Verified the archive-only diff, source digests and recovered Git\n'
+                       'trees. Product builds and runtime tests were not run. This local\n'
+                       'recovery checkpoint is unsubmitted and has no DCO attestation.\n')
+            commit = git(repo, 'commit-tree', tree, '-p', base, data=message.encode()).decode().strip()
+            branch = 'refs/heads/codex/pi-jetson-source-archive-' + DATE
+            commands = [f'create {branch} {commit}', *(f'create {ref} {oid}' for ref, oid in base_refs.items())]
+            git(repo, 'update-ref', '--stdin', data=('\n'.join(commands) + '\n').encode())
+            git(repo, 'tag', '-a', TAG, commit, '-m', 'Local source recovery archive; not a qualified system release.')
+            tag_ref = 'refs/tags/' + TAG
+            tag_oid = git(repo, 'rev-parse', tag_ref).decode().strip()
+            bundle_name = re.sub('[^a-zA-Z0-9_.-]', '-', name) + '-worktrees.bundle'
+            bundle = OUTPUT / bundle_name
+            assert not bundle.exists(), bundle
+            git(repo, 'bundle', 'create', str(bundle), tag_ref, *base_refs, '^' + base)
+            raw = bundle.read_bytes()
+            result['owners'].append(dict(name=name, repositoryPath=str(repo),
+                prerequisite=base, branch=branch, commit=commit, tagRef=tag_ref,
+                tagObject=tag_oid, baseRefs=base_refs, manifestPath=manifest_path,
+                bundle=dict(path=bundle_name, bytes=len(raw), sha256=API.digest(raw)),
+                checkpoints=checkpoints))
+            print(name, len(checkpoints), sum(len(c['files']) for c in checkpoints), len(raw), flush=True)
+        for group in groups.values():
+            for checkpoint in group['checkpoints']:
+                path = Path(checkpoint['worktreePath'])
+                assert statuses(path)[0] == checkpoint['originalStatus'], path
+    (OUTPUT / 'worktree-source-snapshots.json').write_bytes(encoded(result))
+    return result
+
+
+groups, catalog = collect()
+print(json.dumps({owner: dict(worktrees=len(group['checkpoints']),
+    files=sum(len(c['files']) for c in group['checkpoints'])) for owner, group in groups.items()}, indent=2))
+if '--write' in sys.argv:
+    volume = subprocess.check_output(['diskutil', 'info', '-plist', '/Volumes/SDV-Lab'])
+    import plistlib
+    assert plistlib.loads(volume)['VolumeUUID'].upper() == 'A9523BCA-821F-4A69-B71B-514D4EC85458'
+    manifest = write(groups, catalog)
+    print(API.verify(OUTPUT, manifest, ROOT / '.tmp'))
