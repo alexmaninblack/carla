@@ -1,0 +1,761 @@
+{
+  "schema": 1,
+  "comment": "SPDX-License-Identifier: MIT; Copyright (C) 2026 EPAM Systems, Inc.",
+  "checkpoints": [
+    {
+      "id": "CarlaSim-56396371",
+      "worktreePath": "/Users/alexagizim/OpenAI/CarlaSim",
+      "baseCommit": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a",
+      "branch": "main",
+      "excluded": [
+        {
+          "path": "outputs/cockpit-aosedge-20261119/cockpit-aosedge-budget.xlsx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/cockpit-equal-scope-20261119/cockpit-equal-scope.xlsx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/cockpit-platform-comparison-20261119/cockpit-platform-comparison.xlsx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/cockpit-sibros-20261119/cockpit-sibros-budget.xlsx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/har-vision-pilot/carla-frame.jpg",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/har-vision-pilot/carla-replay.mp4",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/har-vision-pilot/cluster-fallback.png",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/har-vision-pilot/cluster-vision.png",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/har-vision-pilot/index.html",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/README.md",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/checkouts.tsv",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/import_tags.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/pi-jetson-inventory-20261127.bundle",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/README.md",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/aos-vehicle-platform-jetson-source.bundle",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/carla-rtsp-source.bundle",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/jetson-source-snapshots.json",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/pi-test-release-lock.json",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/capsule_probe.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/live-pilot/jetson_run.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/live-pilot/jetson_stage.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/live-pilot/m4_run.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/live-pilot/scenario.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/live-pilot/source_context.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/live-pilot/transport.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/live-pilot/worker.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/m4-front-service/front_camera.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/m4-front-service/mediamtx.yml",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/m4-front-service/rig_geometry.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/m4-front-service/rtsp_rgb.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/m4-front-service/test_rig_geometry.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/retained-sources/vision-rtsp-live/rtsp_rgb.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/sdv-carplay-jetson-source.bundle",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/pi-jetson-architecture/reproducibility/verify_release_lock.py",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - OTA preview - bottom routing.mp4",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - OTA preview.mp4",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - OTA scenarios - bottom routing.pptx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - OTA scenarios.pptx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot capture preview.mp4",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot demo with captures.pptx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot demo.pptx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot preview.mp4",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot topology demo.pptx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot topology preview.mp4",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided demo - CarPlay.pptx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided demo - logos.pptx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided demo.pptx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided preview - CarPlay.mp4",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided preview - logos.mp4",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided preview.mp4",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab.pptx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/checkpoints/2026-11-24/AosEdge SDV Lab - guided demo - CarPlay.pptx",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/checkpoints/2026-11-24/AosEdge SDV Lab - guided preview - CarPlay.mp4",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/checkpoints/2026-11-24/SHA256SUMS.txt",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/sdv-demo-architecture.png",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        },
+        {
+          "path": "outputs/sdv-demo-architecture/sdv-demo-architecture.svg",
+          "reason": "Generated deliverables; architecture inventory has its own Git tag"
+        }
+      ],
+      "files": [
+        {
+          "path": "Docs/agl-sodev-aaos-google-sdv-aosedge-positioning-research.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 25674,
+          "sha256": "8056435df83c5e4ff720022b490104835a471410a742fe2a487a08c48db1b2d1",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/agl-sodev-aaos-google-sdv-aosedge-positioning-research.md.source"
+        },
+        {
+          "path": "Docs/codegraph-evaluation.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 7810,
+          "sha256": "bbc1fde342d4c170e13ad30d34a264d05b6c11d77bce22558261e114b048a5dc",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/codegraph-evaluation.md.source"
+        },
+        {
+          "path": "Docs/google-sdv-vehicle-health-reference-architecture-research.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 16088,
+          "sha256": "ac5ea7c2b0f5b73d5f61b7e3e18977200eafced1d75d4322e2b6e54b874952db",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/google-sdv-vehicle-health-reference-architecture-research.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-camera-access-jetson-work-packet.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 11863,
+          "sha256": "50c860363f4f496c8475cb713ccfb435a0375e4c9f5af1fa9abbd1fd8cfcf35f",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-camera-access-jetson-work-packet.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-carplay-ota-work-packet.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 12734,
+          "sha256": "300f2c9fa1a12f6e4ab69f0c783a70355a9eee2b07f8b1f310fd4313ef0c668f",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-carplay-ota-work-packet.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-demo-implementation-plan.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 15898,
+          "sha256": "b5b4c6308826b905f6ca425b3e5532aea4e7013b1ad511f31e82c8f9bb60965d",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-demo-implementation-plan.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-demo-scenarios.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 16959,
+          "sha256": "0ce60f2e9d93cdcd83d851e0dbefd441c13c2b2021be38f7dee5648eb1732154",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-demo-scenarios.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-documentation-audit.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 14235,
+          "sha256": "d0b4210169306c247556a3d3c62de8ebe4c3d531316c139d12cd51ee183fad98",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-documentation-audit.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-driverui-vehicle-health-work-packet.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 12441,
+          "sha256": "0461638a6e0d9fd54a3d444f0a30b6ba45fd5c6931a02bb2eca8acc9ee21ab36",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-driverui-vehicle-health-work-packet.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-driverui-vision-pilot-work-packet.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 6362,
+          "sha256": "19f829a7ddf25f6aaa2293997f275dee3dbfb222c3935fc88c322feb5a4793da",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-driverui-vision-pilot-work-packet.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-functional-specification.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 21857,
+          "sha256": "4196b2b39156444931ede49c9319cb2a98a41f2cc691d73bf9b81a4f49eda62e",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-functional-specification.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-gateway-active-advisory-contract.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 9802,
+          "sha256": "d05e84ff790701885b08a1eb4174aa4136e5e7d9729fd80bdca3daaf72b3bdb3",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-gateway-active-advisory-contract.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-har-vision-pilot-design.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 7621,
+          "sha256": "a9d183b98be48a185ae4ec25fdc1b687a904cbf7e69919e5d1a6297eb970ab74",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-har-vision-pilot-design.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-har-vision-pilot-update-work-packet.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 4260,
+          "sha256": "500690ffe29544ada11865599be30bfce62baeebbc4800706df7d9b0685789f4",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-har-vision-pilot-update-work-packet.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-presenter-raspberry-pi.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 16029,
+          "sha256": "f63459836b7c7057c49a0b14a42356033af08c5c8a08935a67a028b683476fe3",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-presenter-raspberry-pi.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-presenter-ui-flows.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 146153,
+          "sha256": "d3f8a2c056e4ff1a2dbe1f75bbf2cf18aaa43711edbeb99b1e92b8925f4230fe",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-presenter-ui-flows.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-presenter-usability-review.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 15631,
+          "sha256": "c742eea9b7b0fc63aa71be35d76f9285011a06f08a367b239bccb26aeddd7e14",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-presenter-usability-review.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-runtime-work-list.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 10069,
+          "sha256": "840ae96c8c5757e7fbceb9dbc11e58809bd25619d6856b0bd3088fa8d785ecda",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-runtime-work-list.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-sdv-media-ota-work-packet.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 12027,
+          "sha256": "7b4b9bf643f5a2e89cf6a18ac5301fc6c549bda026d5fe30728503f4ea2e6d96",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-sdv-media-ota-work-packet.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-test-branch-plan.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 12286,
+          "sha256": "b34267abe775b07d0c4b32a1899ac4c73613f2c2d8393934934124d541dd206e",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-test-branch-plan.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-test-release-matrix.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 6293,
+          "sha256": "570f56017f5f44366c73cb76bf874d4b60492c80ce922c4691cc4f2b46846a7d",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-test-release-matrix.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-update-runtime-plan.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 14683,
+          "sha256": "6d4008d247b3fad690f4eadcd4d218dd190c336f90e6f2ace8e114bf9e4307cf",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-update-runtime-plan.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-vdp-health-action-plan.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 8068,
+          "sha256": "f16100e9dc8a5450f068f053e2c206b90a20d2329c2d568e5a136b89e2d1db42",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-vdp-health-action-plan.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-vdp-health-design.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 13895,
+          "sha256": "3bb8035183e423afce7d094053a1362cc761c9ad8a31ce76d1688916e69b6ae6",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-vdp-health-design.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-vehicle-health-direct-architecture.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 23741,
+          "sha256": "720335ba62ba26920ea517c23e9424a4a2b42de588740d882c5aa7a7f31a6a77",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-vehicle-health-direct-architecture.md.source"
+        },
+        {
+          "path": "Docs/hardware-stand-vehicle-health-direct-contracts.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 36097,
+          "sha256": "c3ee01ffc96a54b4674170e7c3eeffb99380458d1200d4f91e73b2f0771279ed",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/hardware-stand-vehicle-health-direct-contracts.md.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-aoscloud-prototype-operations-audit.json",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 8459,
+          "sha256": "eb320c511e471dea203e370c271e28239abc95ee67e1d39ac5e327301f9bed85",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-aoscloud-prototype-operations-audit.json.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-aoscloud-prototype-operations-audit.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 24873,
+          "sha256": "6ccfa6f5cd8389234a446c9ec28c047f92aedb51324087ee24d5dc511a703b18",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-aoscloud-prototype-operations-audit.md.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-aosedge-delivery-budget.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 4412,
+          "sha256": "7698bd54050392843b21e8d14057a9dfc148245e33cefa2154f27dc7a5067f86",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-aosedge-delivery-budget.md.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-backend-capability-comparison.json",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 1713,
+          "sha256": "af15ad53d51c0e38ca9a8df079104fa1c1bc032f84f2408ef24a127f9545edba",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-backend-capability-comparison.json.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-backend-capability-comparison.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 17998,
+          "sha256": "468f66ef2b7d207e9f690fb815001e9e246ff31bede1d6184a090a263ba7c5da",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-backend-capability-comparison.md.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-equal-scope-delivery-budget.json",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 16867,
+          "sha256": "7521a8b839afc81a9e7506c338cbb9e77eaef8fd404a7dc2e95981494472f47c",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-equal-scope-delivery-budget.json.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-equal-scope-delivery-budget.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 32882,
+          "sha256": "70c57083971b57e30f404de7fe9d154e267c4202a32aed5f8d3159db283a41e8",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-equal-scope-delivery-budget.md.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-platform-adapter-audit.json",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 17136,
+          "sha256": "edb1824c54a273c1d25679844a15cb77aae3de203e0a78fc453b0525c1895aab",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-platform-adapter-audit.json.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-platform-adapter-audit.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 39148,
+          "sha256": "72bb07836ce78d93e0abcad326eac986e3cd3a39c61967a4c4e4615ef4e2ce35",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-platform-adapter-audit.md.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-platform-comparison.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 25609,
+          "sha256": "f10ad5031f79923db436739e0e817540956dd1e090f719e3ee051156fa7b4d6a",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-platform-comparison.md.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-repository-effort-audit.json",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 24281,
+          "sha256": "316236a95646316665bf80b1ffdb6a72fdbfa4df684d889c787f1a923add48d2",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-repository-effort-audit.json.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-repository-effort-audit.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 45713,
+          "sha256": "892e10e8e7764ea89960dd2c52cf894e243dc3e28309f562bdd6c2cfbc44f3d4",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-repository-effort-audit.md.source"
+        },
+        {
+          "path": "Docs/oem-cockpit-sibros-delivery-budget.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 39236,
+          "sha256": "bfa23442f05651aab73ae30cf3fcdb0c84a496330224b5f2601ef6ac3d473bd3",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-cockpit-sibros-delivery-budget.md.source"
+        },
+        {
+          "path": "Docs/oem-digital-cockpit-prototype-research.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 47106,
+          "sha256": "c8ca853a7b8613eb21b68dd614335995f8e8559f92cbd690ff04f01789e3d389",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/oem-digital-cockpit-prototype-research.md.source"
+        },
+        {
+          "path": "Docs/redhat-automotive-aoscore-jetson-research.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 29199,
+          "sha256": "816164a824bd166f2944f7c0ca76aaceb6e0efb97e5dc75da639c0ed6867389d",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/redhat-automotive-aoscore-jetson-research.md.source"
+        },
+        {
+          "path": "Docs/rtsp_camera.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 4192,
+          "sha256": "92bd48ce260e80c9d55b5843fa692d0ad20e10905d49ca3af57d1f595202c084",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/rtsp_camera.md.source"
+        },
+        {
+          "path": "Docs/sdv-core-aoscore-comparison-research.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 30991,
+          "sha256": "611dfa55b0a3fa7d71cbfd9b6829d1a557c3ec1ff3c5c03354c4271dfde822bb",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/sdv-core-aoscore-comparison-research.md.source"
+        },
+        {
+          "path": "Docs/visionpilot-jetson-orin-research.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 9533,
+          "sha256": "eca3b57ab78c74415652b12bbe26c9ff78765a3f7c821eda3245e220d8a8ad9a",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/visionpilot-jetson-orin-research.md.source"
+        },
+        {
+          "path": "Docs/viss-kuksa-vsidl-integration-research.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 26001,
+          "sha256": "eee07236ce7e318d34282c00d3f9ac1fcbdf7163301818b7c5c121323d07f5a3",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Docs/viss-kuksa-vsidl-integration-research.md.source"
+        },
+        {
+          "path": "PythonAPI/examples/rtsp_camera.mediamtx.yml",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 491,
+          "sha256": "8002e2968176ea80e82589de48256efb2b34073f1733a8cbcd37a6196b8cf932",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/PythonAPI/examples/rtsp_camera.mediamtx.yml.source"
+        },
+        {
+          "path": "PythonAPI/examples/rtsp_camera.py",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 6801,
+          "sha256": "e35623876224ef0fba793a66a5f5fe2ac591e692ec391066ea6d1ffb9cec888d",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/PythonAPI/examples/rtsp_camera.py.source"
+        },
+        {
+          "path": "PythonAPI/test/unit/test_rtsp_camera.py",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 2646,
+          "sha256": "5648e11f61aafb964f3f2c711d21c71ae1b6efa7c68c80b600cd8eebf06d1bd7",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/PythonAPI/test/unit/test_rtsp_camera.py.source"
+        },
+        {
+          "path": "Util/Renesas/README.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 12955,
+          "sha256": "8f34e7a588c17598e854df02cd10469412ae080990277c90ba1e32fb3e6dcdfa",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/README.md.source"
+        },
+        {
+          "path": "Util/Renesas/SESSION-STATE.txt",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 8080,
+          "sha256": "b3e638748d4c659f4f3ca971bcc704777baf79ff10b623efefbd4ee1490950e7",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/SESSION-STATE.txt.source"
+        },
+        {
+          "path": "Util/Renesas/build-arm64-yocto.sh",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 5741,
+          "sha256": "8841c0d37bb383320e0116d4c2738794c6a8bbabbc5b424fcc8d7a13c8b989cb",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/build-arm64-yocto.sh.source"
+        },
+        {
+          "path": "Util/Renesas/connect-testrpi5.command",
+          "status": "??",
+          "mode": "100755",
+          "bytes": 861,
+          "sha256": "d12fd76ec9363b6bdad1af81c9358727d7d3f41a5488c8235c89ccdffa3985d3",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/connect-testrpi5.command.source"
+        },
+        {
+          "path": "Util/Renesas/host-dns.py",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 10307,
+          "sha256": "224f8c00a86a6fd254aa2e12f2b918b7d0cc55360d8420f40a79d50b75da15dd",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/host-dns.py.source"
+        },
+        {
+          "path": "Util/Renesas/install-arm64-build-host.py",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 13663,
+          "sha256": "dd915a22ccf9ae9cb90a721f1cbc1cde76e3109ac131f87240676e118ee07b90",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/install-arm64-build-host.py.source"
+        },
+        {
+          "path": "Util/Renesas/install-arm64-build-host.sh",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 9026,
+          "sha256": "f479a5d5c21befa729802dc360e99ea2ea72f3df13a5a9e65e42cc7073211b20",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/install-arm64-build-host.sh.source"
+        },
+        {
+          "path": "Util/Renesas/installer-progress.py",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 2247,
+          "sha256": "225cf5b91d75f41ff7f09abd300cd5a6bab3a26c1e0f58767a456937f908c507",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/installer-progress.py.source"
+        },
+        {
+          "path": "Util/Renesas/prepare-arm64-yocto.sh",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 7641,
+          "sha256": "d6ce2689ec58cfd17d7f4b33eb03f784254ba2004e7b3ffe638876cd42d1e2ed",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/prepare-arm64-yocto.sh.source"
+        },
+        {
+          "path": "Util/Renesas/prepare-macos-x5h.sh",
+          "status": "??",
+          "mode": "100755",
+          "bytes": 45017,
+          "sha256": "409c04b8c8a73cb8b84cc00b8d6a6fbedfa0ee2fcdfb05235e50a53b1a13a1e5",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/prepare-macos-x5h.sh.source"
+        },
+        {
+          "path": "Util/Renesas/verify-macos-x5h.py",
+          "status": "??",
+          "mode": "100755",
+          "bytes": 40094,
+          "sha256": "37a649d3fa0abdc8b14a6cb099529237052a5d0a7c7fb5788dd07e634fc6065f",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/verify-macos-x5h.py.source"
+        },
+        {
+          "path": "Util/Renesas/verify-vm-control.py",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 10297,
+          "sha256": "8f2e1d6ce9af042e8e8ad3a0d464b4901c424f43c4fa02a940e3c3c16f41f912",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/verify-vm-control.py.source"
+        },
+        {
+          "path": "Util/Renesas/vm-control.py",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 16000,
+          "sha256": "77ae503d0b71becde0901c0ecbda8b5eb3f879558bf4053ca91b1759c502f7ae",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/vm-control.py.source"
+        },
+        {
+          "path": "Util/Renesas/vm-progress.py",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 3920,
+          "sha256": "7c88fdcd8f6483c33c7bd18d115b82982e6c900abfea051fcdd93fa4efb61a98",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/vm-progress.py.source"
+        },
+        {
+          "path": "Util/Renesas/yocto-live-assets/bitbake-live.py",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 3532,
+          "sha256": "082c0588a60ac6fd391240188aa2658ef35902b6b759bf2c155b43391f4be1a8",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/yocto-live-assets/bitbake-live.py.source"
+        },
+        {
+          "path": "Util/Renesas/yocto-live-assets/watch-build.py",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 1078,
+          "sha256": "cd7fb7cab023aafe0c54cbdca0efad3b79a3aa01c59654eff91ebd810048dd2d",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/Util/Renesas/yocto-live-assets/watch-build.py.source"
+        },
+        {
+          "path": "demo-stand-network.md",
+          "status": "??",
+          "mode": "100644",
+          "bytes": 27605,
+          "sha256": "17d15d4ae2281a9b40dbb04d126cb88bf47e091b702b842aecaa4c7f84bc5f82",
+          "archivePath": "inventory/snapshots/pi-jetson-worktrees-20261128/CarlaSim-56396371/files/demo-stand-network.md.source"
+        }
+      ],
+      "restoredTree": "965b0876e830c7acc4501427ec9601899a6859bc"
+    }
+  ]
+}

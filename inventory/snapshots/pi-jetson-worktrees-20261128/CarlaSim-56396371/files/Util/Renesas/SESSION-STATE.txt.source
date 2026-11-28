@@ -1,0 +1,131 @@
+Renesas X5H Ironhide session state
+Recorded: 2026-10-16
+User request: Park the work and preserve its state before the Mac is powered off.
+Shutdown verified at 2026-10-16T14:12:59.394278+00:00.
+ARM VM stopped gracefully; x86 VM and both DNS helpers stopped.
+No VM disk open handles or listeners on the checked Renesas ports remain.
+
+Completed work
+- Full Yocto target rcar-image-adas for MACHINE=ironhide, SDK v4.39.0,
+  Poky 6.0, Linux 6.12.80 completed successfully on native ARM64 Ubuntu.
+- Finished at 2026-10-16 13:05:43 UTC (15:05:43 Europe/Berlin).
+- 6995 tasks accounted for, 3073 reused, zero failures; worker exit code zero.
+- Hardware boot and peripheral validation have NOT been performed.
+- Known warning: LTTng kernel modules were not created with this kernel configuration.
+- A numeric SOURCE_DATE_EPOCH fix is retained in conf/build-epoch.conf:
+  SOURCE_DATE_EPOCH and REPRODUCIBLE_TIMESTAMP_ROOTFS are both 1792144295.
+
+Mac delivery library
+/Volumes/SDV-Lab/Renesas - Gen5
+- inputs/v4.39.0/delivery-001: all seven original vendor packages, original
+  filenames, INPUTS.json and SHA256SUMS. No vendor packages were deleted.
+- builds/v4.39.0/ironhide/20261016T111544Z: exported images, build configuration,
+  source revisions, manifests, original build log and English boot instructions.
+- docs/v4.39.0/vendor: original documentation extracted from the vendor archive.
+  This is Renesas documentation, not an assistant-authored compilation.
+- Root README.md, build README.md and BOOT-IRONHIDE.md were authored locally.
+- Export verified: 21 regular deploy files, 23 relative symlinks,
+  5,286,626,105 content bytes. SHA256 checks passed at the transfer boundary.
+- The six creation-time artifact hashes match the complete transfer manifest.
+- Reuse recorded manifests for unchanged artifacts; do not repeatedly hash
+  multi-gigabyte images just for status checks.
+
+VMs and retained build workspace
+ARM VM: /Volumes/SDV-Lab/renesas-x5h-arm64-vm
+Controller: python3 /Volumes/SDV-Lab/renesas-x5h-arm64-vm/manage.command
+Commands: status, start, stop, console
+SSH: renesas@127.0.0.1 port 2226; use existing ssh/id_ed25519 and known_hosts.
+Architecture: aarch64
+Instance: ECE958E8-6E01-42A3-893A-1A61EF4273F5
+Instance marker: /etc/renesas-x5h-instance
+Disk: 1 TiB sparse qcow2; root ext4 expanded; about 803 GiB free at parking.
+Resources: 4 vCPUs, 20 GiB RAM. Preserve the 60 GiB BitBake free-space guard.
+Guest workspace: /home/renesas/Renesas/yocto-v4.39.0
+Guest build: build-ironhide-adas
+Guest deploy: build-ironhide-adas/tmp/deploy/images/ironhide
+Completed run: /home/renesas/Renesas/logs/ironhide-image-20261016T111532Z-IUDnlVVN
+Latest pointer: /home/renesas/Renesas/logs/ironhide-image-latest.txt
+Downloads, sstate-cache, completed task outputs and installed SDK are retained.
+The x86 fallback at /Volumes/SDV-Lab/renesas-x5h-vm was already stopped;
+leave it stopped unless explicitly needed.
+Build monitor automation monitor-ironhide-yocto-build is PAUSED after completion.
+Do not resume it or rebuild this successful image automatically.
+
+Latest user clarification about the lab
+- Each physical Ironhide board is connected to a dedicated Linux computer.
+- The user accesses that Linux computer over SSH and reaches the board console
+  through it. There is no direct connection from the Mac to the board.
+- The user believes that TFTP and NFS already run on those lab computers and
+  that the boards boot from them. This remains to be verified, not assumed.
+- Preferred discussed flow: build in the ARM VM, archive verified artifacts
+  on the Mac, transfer a selected build via SSH to the lab Linux boot server,
+  then boot the board from that server.
+- Keep serial console recording on the lab Linux host so it survives a lost
+  SSH session. Copy test logs back to the matching build on the Mac.
+- Use distinct deployment directories and per-board writable rootfs instances.
+  Never overwrite a rootfs that a running board is using over NFS.
+- No TFTP/NFS installation, VM network changes, lab access, deployment or
+  hardware flashing has been performed. Discussion did not authorize them.
+
+Next work after the user returns
+1. Read this file and the library/build READMEs before acting.
+2. Obtain the intended lab Linux SSH destination and access details from the
+   user. Inspect its existing console, TFTP/NFS paths and ownership, and the
+   board's current boot configuration before proposing any changes.
+3. Confirm which board is targeted and whether others share the boot server.
+4. Plan a separate versioned deployment and preserve the current working boot.
+5. Start the ARM VM only when needed. The completed exported images can be
+   inspected or transferred without starting or rebuilding the VM.
+
+Communication preferences
+Use Russian with the user. Keep scripts, output and technical records in English.
+Use measured progress and preserve original logs and caches on failures.
+Never expose private keys or credentials in logs, documentation or checksums.
+
+External SSD ejected at 2026-10-16T14:15:32.661833+00:00.
+The normal diskutil eject operation returned success for the verified
+external SDV-Lab SSD. A follow-up mount check found no mounted volumes
+on physical disk4 or APFS container disk5. The physical device remained
+listed while still connected; this does not imply a mounted filesystem.
+Reconnect the SSD before accessing the VM or delivery library next time.
+
+Lab access discovery on 2026-10-27
+- User authorized finding testrpi5 and attempting SSH access. The user says
+  two Ironhide boards are connected to this host; connections are not yet inspected.
+- testrpi5 resolves through the configured corporate search domain to
+  testrpi5.epam.com, IPv4 10.13.64.228. The configured resolver and a direct
+  query to corporate DNS 10.253.0.11 returned the same address.
+- TCP port 22 is reachable from the Mac. The server advertises
+  SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18.
+- No host-specific SSH configuration or pre-existing host-key record was found.
+  The first SSH connection recorded its ED25519 host key using accept-new.
+  This is first-use trust, not independent host-key verification.
+- One noninteractive SSH login used the locally configured default username
+  alexagizim and existing SSH identities. Authentication failed with
+  Permission denied (publickey,password). No remote command ran.
+- Next required information: the intended SSH username and whether access
+  should use an existing authorized key or interactive password entry.
+- Do not guess usernames/passwords or install a new authorized key without
+  the appropriate user instruction. No lab service, board console, boot
+  configuration or physical hardware has been changed.
+
+Corrected lab endpoint and successful access on 2026-10-27
+- The user supplied the correct endpoint: testrpi5@10.13.64.242.
+  This supersedes the earlier DNS-based candidate 10.13.64.228; do not use
+  testrpi5.epam.com as the board lab destination based on that lookup.
+- Interactive password authentication succeeded. The password is not saved
+  in this record, the connection launcher or any credential file.
+- Verified remote hostname: alex-agizim-HP-EliteBook-850-G8-Notebook-PC
+- Verified remote user: testrpi5
+- Verified OS: Ubuntu 24.04.4 LTS, x86_64.
+- /dev/serial/by-id contains FTDI Dual RS232-HS links to ttyUSB6 and ttyUSB4,
+  plus three Silicon Labs CP2102N links to ttyUSB5, ttyUSB2 and ttyUSB8.
+  These are enumeration results, not a verified mapping to either board.
+- Only host identity and serial-device enumeration were read. No serial
+  port was opened, no console input was sent, and no service was changed.
+- The verification SSH session exited successfully; no session was left open.
+- Local connect-testrpi5.command now targets the confirmed IP, defaults to
+  username testrpi5 and prompts for the password through SSH itself.
+- Next: inspect /dev/serial/by-path, USB topology, existing console owners,
+  TFTP/NFS configuration and per-board deployment paths read-only. Establish
+  which ports serve each Ironhide before opening a console or changing boot.

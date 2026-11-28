@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "copyright": "2026 EPAM Systems, Inc.",
+  "license": "MIT",
+  "prepared_utc": "2026-11-19T05:08:51.044955+00:00",
+  "scope": "One engineering prototype environment in an OEM-controlled supported AWS account with supplied compatible release kit. Not a new on-premises port.",
+  "aoscloud_license_usd": 0,
+  "infrastructure_cost": "Separate; no new infrastructure price estimate",
+  "working_days_per_person_month": 20,
+  "initial_setup_tasks": [
+    {
+      "id": "C1",
+      "task": "Release kit and prerequisites",
+      "low_person_days": 0.5,
+      "high_person_days": 1,
+      "estimate_status": "Expert planning assumption; not measured installation time"
+    },
+    {
+      "id": "C2",
+      "task": "OEM account/network/DNS/mail/access inputs",
+      "low_person_days": 1.5,
+      "high_person_days": 3,
+      "estimate_status": "Expert planning assumption; not measured installation time"
+    },
+    {
+      "id": "C3",
+      "task": "Provision and install supported release",
+      "low_person_days": 2,
+      "high_person_days": 4,
+      "estimate_status": "Expert planning assumption; not measured installation time"
+    },
+    {
+      "id": "C4",
+      "task": "Environment secrets/TLS/issuer/mail configuration",
+      "low_person_days": 1,
+      "high_person_days": 2,
+      "estimate_status": "Expert planning assumption; not measured installation time"
+    },
+    {
+      "id": "C5",
+      "task": "Infrastructure/application health and alert acceptance",
+      "low_person_days": 0.5,
+      "high_person_days": 1,
+      "estimate_status": "Expert planning assumption; not measured installation time"
+    },
+    {
+      "id": "C6",
+      "task": "Backup coverage and isolated restore check",
+      "low_person_days": 1,
+      "high_person_days": 2,
+      "estimate_status": "Expert planning assumption; not measured installation time"
+    },
+    {
+      "id": "C7",
+      "task": "Versioned infra runbook and handover",
+      "low_person_days": 0.5,
+      "high_person_days": 1,
+      "estimate_status": "Expert planning assumption; not measured installation time"
+    }
+  ],
+  "operations_assumptions": {
+    "routine_days_per_month": [
+      0.5,
+      1
+    ],
+    "planned_update_days_per_project": [
+      1,
+      3
+    ],
+    "optional_incident_allowance_days_per_project": [
+      2,
+      5
+    ],
+    "no_double_reserve": "Count the same incident risk in this allowance or in the overall project reserve, not twice"
+  },
+  "scenarios": [
+    {
+      "months": 8,
+      "setup_person_days": [
+        7.0,
+        14
+      ],
+      "routine_operations_person_days": [
+        4.0,
+        8
+      ],
+      "planned_updates_person_days": [
+        1,
+        3
+      ],
+      "planned_total_person_days": [
+        12.0,
+        25
+      ],
+      "optional_incident_allowance_person_days": [
+        2,
+        5
+      ],
+      "total_with_incident_allowance_person_days": [
+        14.0,
+        30
+      ],
+      "total_with_incident_allowance_person_months": [
+        0.7,
+        1.5
+      ]
+    },
+    {
+      "months": 10,
+      "setup_person_days": [
+        7.0,
+        14
+      ],
+      "routine_operations_person_days": [
+        5.0,
+        10
+      ],
+      "planned_updates_person_days": [
+        1,
+        3
+      ],
+      "planned_total_person_days": [
+        13.0,
+        27
+      ],
+      "optional_incident_allowance_person_days": [
+        2,
+        5
+      ],
+      "total_with_incident_allowance_person_days": [
+        15.0,
+        32
+      ],
+      "total_with_incident_allowance_person_months": [
+        0.75,
+        1.6
+      ]
+    },
+    {
+      "months": 12,
+      "setup_person_days": [
+        7.0,
+        14
+      ],
+      "routine_operations_person_days": [
+        6.0,
+        12
+      ],
+      "planned_updates_person_days": [
+        1,
+        3
+      ],
+      "planned_total_person_days": [
+        14.0,
+        29
+      ],
+      "optional_incident_allowance_person_days": [
+        2,
+        5
+      ],
+      "total_with_incident_allowance_person_days": [
+        16.0,
+        34
+      ],
+      "total_with_incident_allowance_person_months": [
+        0.8,
+        1.7
+      ]
+    }
+  ],
+  "central_ten_month_illustration": {
+    "setup_person_days": 10.5,
+    "routine_operations_person_days": 7.5,
+    "planned_updates_person_days": 2,
+    "planned_total_person_days": 20.0,
+    "incident_allowance_person_days": 3.5,
+    "total_person_days": 23.5,
+    "total_person_months": 1.175
+  },
+  "staffing": {
+    "primary": "One DevOps engineer during setup; fractional operations afterwards",
+    "partial_roles": [
+      "AosCloud release/configuration expert",
+      "OEM network/domain/certificate/account owners"
+    ],
+    "steady_routine_fte": [
+      0.025,
+      0.05
+    ],
+    "all_roles_included_in_task_totals": true
+  },
+  "calendar": {
+    "active_setup_weeks": [
+      2,
+      3
+    ],
+    "external_wait": "W, unestimated; no conversion into labor by default",
+    "cloud_ready_gate": "Before first actual Unit/cloud-driven adapter qualification; can run alongside common BSP work"
+  },
+  "not_double_counted": [
+    "Device/Unit provisioning, model and OEM/SP identity in adapter P1",
+    "KUKSA permissions, VDP/Android binding and update campaigns in adapter P2-P7",
+    "Product bug fixing and native AAOS A/B",
+    "Whole OEM infrastructure operational team",
+    "Platform adapter runbook P8"
+  ],
+  "local_evidence": [
+    {
+      "path": "/Users/alexagizim/OpenAI/aosedge-sdv-demo/apps/demo-orchestrator/src/aosedge_demo_orchestrator/cloud_setup.py",
+      "sha256": "77cc47b568b13d0f6781f683e0390058b28f269106877d1e2361c6fd8f86bac8",
+      "bytes": 16301
+    },
+    {
+      "path": "/Users/alexagizim/OpenAI/aosedge-sdv-demo/apps/demo-orchestrator/tests/test_cloud_setup.py",
+      "sha256": "7308e555509e6cd8f602815f16c4ea2c9e92d755d68efb1e9711c8c6d3bc7128",
+      "bytes": 15375
+    },
+    {
+      "path": "/Users/alexagizim/OpenAI/aosedge-sdv-demo/docs/qualification/current-rc4.md",
+      "sha256": "4722c7d5bdf6a7f848bb8c225e42ddb427d2e533f88edfcd134a54239e188063",
+      "bytes": 4269
+    }
+  ],
+  "public_sources": [
+    {
+      "id": "S1",
+      "urls": [
+        "https://docs.aosedge.tech/docs/aos-cloud/AWS/deployment-assets/",
+        "https://docs.aosedge.tech/docs/aos-cloud/AWS/introduction"
+      ],
+      "checked_date": "2026-11-19",
+      "status": "Official documentation reviewed; release installation kit not inspected"
+    },
+    {
+      "id": "S2",
+      "urls": [
+        "https://docs.aosedge.tech/docs/aos-cloud/Azure/installation"
+      ],
+      "checked_date": "2026-11-19",
+      "status": "Official documentation reviewed; release installation kit not inspected"
+    },
+    {
+      "id": "S3",
+      "urls": [
+        "https://docs.aosedge.tech/docs/aos-cloud/AWS/infrastructure/kubernetes"
+      ],
+      "checked_date": "2026-11-19",
+      "status": "Official documentation reviewed; release installation kit not inspected"
+    },
+    {
+      "id": "S4",
+      "urls": [
+        "https://docs.aosedge.tech/docs/aos-cloud/AWS/infrastructure/helm-values"
+      ],
+      "checked_date": "2026-11-19",
+      "status": "Official documentation reviewed; release installation kit not inspected"
+    },
+    {
+      "id": "S5",
+      "urls": [
+        "https://docs.aosedge.tech/docs/aos-cloud/AWS/health-check",
+        "https://docs.aosedge.tech/docs/aos-cloud/AWS/maintenance"
+      ],
+      "checked_date": "2026-11-19",
+      "status": "Official documentation reviewed; release installation kit not inspected"
+    },
+    {
+      "id": "S6",
+      "urls": [
+        "https://docs.aosedge.tech/docs/aos-cloud/AWS/backup-and-recovery"
+      ],
+      "checked_date": "2026-11-19",
+      "status": "Official documentation reviewed; release installation kit not inspected"
+    },
+    {
+      "id": "S7",
+      "urls": [
+        "https://docs.aosedge.tech/docs/aos-cloud/AWS/deployment-assets/update-procedure"
+      ],
+      "checked_date": "2026-11-19",
+      "status": "Official documentation reviewed; release installation kit not inspected"
+    }
+  ],
+  "demo_repository_head": "d5923748ba3e16eb7b967a06633c82938e0a758c",
+  "verification": {
+    "day_and_month_arithmetic": "PASS",
+    "scope_and_double_count_review": "PASS",
+    "new_cloud_deployment": "NOT_RUN",
+    "release_kit_code_review": "NOT_RUN",
+    "operations_effort_measurement": "NOT_RUN",
+    "local_links_and_line_anchors": "PASS"
+  }
+}

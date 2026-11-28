@@ -1,0 +1,703 @@
+{
+  "SPDX-FileCopyrightText": "2026 EPAM Systems, Inc.",
+  "SPDX-License-Identifier": "MIT",
+  "schema_version": 1,
+  "audit_snapshot_utc": "2026-11-19T04:14:01.873752+00:00",
+  "scope": "Engineering prototype only; same permitted source/input kit; supported automotive dev board. AAOS system A/B, VDP and one local service OTA. HAR/Media OTA excluded.",
+  "audit_method": "Read-only source/locks/qualification-record review. No new runtime tests, independent reproduction, hardware changes, credentials or cloud calls.",
+  "unverified_gates": [
+    "Target automotive BSP and graphics/virtualization fit",
+    "Transferability and clean reproduction of private integration/SDK inputs",
+    "Actual Sibros SDK binding effort",
+    "OEM resource commitments",
+    "Native AAOS A/B end-to-end on target board"
+  ],
+  "repositories": [
+    {
+      "name": "CarlaSim",
+      "path": "/Users/alexagizim/OpenAI/CarlaSim",
+      "resolved_path": "/Users/alexagizim/OpenAI/CarlaSim",
+      "head": "77e28df3c87278bd23dd9a7733eb9afb4a068bb0",
+      "branch": "main",
+      "tracked_dirty_entries": 0,
+      "untracked_entries": 15,
+      "status_scope": "Default porcelain directory entries; counts are not file counts. No status payload or runtime state copied."
+    },
+    {
+      "name": "aosedge-sdv-demo",
+      "path": "/Users/alexagizim/OpenAI/aosedge-sdv-demo",
+      "resolved_path": "/Volumes/SDV-Dev/sdv/workspace/aosedge-sdv-demo",
+      "head": "d5923748ba3e16eb7b967a06633c82938e0a758c",
+      "branch": "main",
+      "tracked_dirty_entries": 2,
+      "untracked_entries": 2,
+      "status_scope": "Default porcelain directory entries; counts are not file counts. No status payload or runtime state copied."
+    },
+    {
+      "name": "carla-ego-runtime",
+      "path": "/Users/alexagizim/OpenAI/carla-ego-runtime",
+      "resolved_path": "/Volumes/SDV-Dev/sdv/workspace/carla-ego-runtime",
+      "head": "19354402594ab2facf5f99f58bc3105740b4ad55",
+      "branch": "main",
+      "tracked_dirty_entries": 0,
+      "untracked_entries": 0,
+      "status_scope": "Default porcelain directory entries; counts are not file counts. No status payload or runtime state copied."
+    },
+    {
+      "name": "aos-vehicle-platform",
+      "path": "/Users/alexagizim/OpenAI/aos-vehicle-platform",
+      "resolved_path": "/Volumes/SDV-Dev/sdv/workspace/aos-vehicle-platform",
+      "head": "81d098e5a958710d8c12a6bfdb86c7c493274920",
+      "branch": "main",
+      "tracked_dirty_entries": 0,
+      "untracked_entries": 0,
+      "status_scope": "Default porcelain directory entries; counts are not file counts. No status payload or runtime state copied."
+    },
+    {
+      "name": "brake-health-service",
+      "path": "/Users/alexagizim/OpenAI/brake-health-service",
+      "resolved_path": "/Volumes/SDV-Dev/sdv/workspace/brake-health-service",
+      "head": "efdbd258b9a21b57435b2dd30bb88aa437c67ba6",
+      "branch": "main",
+      "tracked_dirty_entries": 0,
+      "untracked_entries": 0,
+      "status_scope": "Default porcelain directory entries; counts are not file counts. No status payload or runtime state copied."
+    },
+    {
+      "name": "tire-health-service",
+      "path": "/Users/alexagizim/OpenAI/tire-health-service",
+      "resolved_path": "/Volumes/SDV-Dev/sdv/workspace/tire-health-service",
+      "head": "830a07764329842b709daf5d34e4ae2b8433dc30",
+      "branch": "main",
+      "tracked_dirty_entries": 0,
+      "untracked_entries": 0,
+      "status_scope": "Default porcelain directory entries; counts are not file counts. No status payload or runtime state copied."
+    },
+    {
+      "name": "brake-health-cloud",
+      "path": "/Users/alexagizim/OpenAI/brake-health-cloud",
+      "resolved_path": "/Volumes/SDV-Dev/sdv/workspace/brake-health-cloud",
+      "head": "660b45fe3955468b4b171ce610b60777382489ff",
+      "branch": "main",
+      "tracked_dirty_entries": 0,
+      "untracked_entries": 0,
+      "status_scope": "Default porcelain directory entries; counts are not file counts. No status payload or runtime state copied."
+    },
+    {
+      "name": "tire-health-cloud",
+      "path": "/Users/alexagizim/OpenAI/tire-health-cloud",
+      "resolved_path": "/Volumes/SDV-Dev/sdv/workspace/tire-health-cloud",
+      "head": "3c5669a1350acb17dd04b6e322bc75964c8837ba",
+      "branch": "main",
+      "tracked_dirty_entries": 0,
+      "untracked_entries": 0,
+      "status_scope": "Default porcelain directory entries; counts are not file counts. No status payload or runtime state copied."
+    },
+    {
+      "name": "aosedge-domd-platform",
+      "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform",
+      "resolved_path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform",
+      "head": "1eec5875a20efacf5be81d0957f06db1b382ff65",
+      "branch": "codex/aosedge-domd-platform",
+      "tracked_dirty_entries": 45,
+      "untracked_entries": 46,
+      "status_scope": "Default porcelain directory entries; counts are not file counts. No status payload or runtime state copied."
+    }
+  ],
+  "evidence": {
+    "E1": [
+      {
+        "path": "/Users/alexagizim/OpenAI/aosedge-sdv-demo/docs/qualification/current-baseline.md",
+        "sha256": "79b937578e237cf1eddd70fb02ff70df0db35b9d039d98396b5c5272995699b7",
+        "bytes": 5694
+      },
+      {
+        "path": "/Users/alexagizim/OpenAI/aosedge-sdv-demo/docs/qualification/current-rc4.md",
+        "sha256": "4722c7d5bdf6a7f848bb8c225e42ddb427d2e533f88edfcd134a54239e188063",
+        "bytes": 4269
+      }
+    ],
+    "E2": [
+      {
+        "path": "/Users/alexagizim/OpenAI/aosedge-sdv-demo/workspace/inputs/sources.lock.json",
+        "sha256": "019f478ce882642abe72e728df4875aa39cbd5f60b5a95b3b68cd84aefdd8068",
+        "bytes": 2845
+      }
+    ],
+    "E3": [
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/docs/pi-cockpit-build-lock.md",
+        "sha256": "ed2a48dcf7263feeee4710c5bcbff9bb6dcc4a5994d7c38295831e9400dbfc5a",
+        "bytes": 2069
+      },
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/platform/manifests/pi-cockpit-lab-lock.json",
+        "sha256": "52bd49e148cfd506b0a0a2d6ff2af7bd020bced3265250a43472dbeabba54bce",
+        "bytes": 30417
+      }
+    ],
+    "E4": [
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/docs/research/rpi5-d0-verified-boot-integration-plan-20261119.md",
+        "sha256": "20e9683bacd1cb901792fc808c9b8e903b7e0243d54a8502ef2b3750e7e0a39b",
+        "bytes": 38895
+      }
+    ],
+    "E5": [
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/docs/lab-media-har-profile.md",
+        "sha256": "407d6e03dd03d3ab7080dba8aa5a28d665c5836149ff19aaec0391b6206aa538",
+        "bytes": 22894
+      }
+    ],
+    "E6": [
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/tools/integration/kuksa_google_speed.py",
+        "sha256": "77a7f56685344e84b7ed735b0ee1e716c10bca4ebbd94466611d2da84bab263e",
+        "bytes": 11536
+      },
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/platform/overlays/ivi-vehicle-data/SdvSpeedSubscriber.cpp",
+        "sha256": "c8dfb7fe61cae9a9166b7b0a6617d57878c7e8e0110e4b68d7590dfc26ddc504",
+        "bytes": 5989
+      },
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/tests/test_pi_factory_vdp_cockpit.py",
+        "sha256": "2cdb95a95e10281916b14e595e6d0b6bae5d0c80acab619130d4c71930ff8565",
+        "bytes": 8974
+      }
+    ],
+    "E7": [
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/docs/aosedge-pi-cockpit-signal-inventory.md",
+        "sha256": "3d5aa410e901a0f4b413c4bdba51663acfae545dfa5c43ea091fc09b3c13520e",
+        "bytes": 32427
+      }
+    ],
+    "E8": [
+      {
+        "path": "/Users/alexagizim/OpenAI/aosedge-sdv-demo/docs/architecture/repository-boundaries.md",
+        "sha256": "2e8ff0692927c665841c1506bb1d396fe6e51eb51a2f8f65c202e829202836b4",
+        "bytes": 7936
+      },
+      {
+        "path": "/Users/alexagizim/OpenAI/aos-vehicle-platform/docs/decisions/0001-service-manager-component-runtime.md",
+        "sha256": "68f2e5205b6cc965d7fe5f9cedade012bf6cdf8020925b6a552b02f8b85ba705",
+        "bytes": 7792
+      },
+      {
+        "path": "/Users/alexagizim/OpenAI/aos-vehicle-platform/meta-aos-vehicle-platform/recipes-aos/aos-servicemanager/files/systemd-slot-component/runtime.cpp",
+        "sha256": "ede691828372213844f7e4cd43aabeaf4dafcec0ca2bfa124cf12ebaa9eebb23",
+        "bytes": 81157
+      }
+    ],
+    "E9": [
+      {
+        "path": "/Users/alexagizim/OpenAI/aos-vehicle-platform/docs/service-runtime-inputs.md",
+        "sha256": "28fb4cd1a59b68897c752ed8a79562a7ed164c6e0ea291be6fefbf057a401df3",
+        "bytes": 3694
+      },
+      {
+        "path": "/Users/alexagizim/OpenAI/aos-vehicle-platform/authorization/aos-kuksa-compat/src/core.cpp",
+        "sha256": "1c17a645eed56e0e48cb5d3e98c12a1a90865ef140a92146c29cee0d86651ed1",
+        "bytes": 9864
+      },
+      {
+        "path": "/Users/alexagizim/OpenAI/brake-health-service/packaging/aos/config.yaml",
+        "sha256": "05e9d39e427da47b4d5a44c5ef14b93fa80291c17ec72d2089cece08825e6da8",
+        "bytes": 878
+      }
+    ],
+    "E10": [
+      {
+        "path": "/Users/alexagizim/OpenAI/CarlaSim/Docs/hardware-stand-vdp-health-design.md",
+        "sha256": "a3336a6c894f6f80810c065459f8f043ffa822772fd4220c2680fdbba6a8c223",
+        "bytes": 13601
+      },
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/docs/aosedge-pi-component-inventory.md",
+        "sha256": "fbe268547da386c68f9614bcadfb74ea56eb882f6f0643a8ac05dc50306c1417",
+        "bytes": 40048
+      }
+    ],
+    "E11": [
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/docs/research/google-sdv-guest-updates-20261118.md",
+        "sha256": "4871c08323a4f50244985222e5c5fb1f4e444365fd70ee5bc46d5e73f36473c4",
+        "bytes": 19618
+      },
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/docs/research/aosedge-har-v1-pi-qualification-20261118.md",
+        "sha256": "28f3a124932f0c64f5c9c4e0cede4f91ac0c1012e02245941dcb896bdc839018",
+        "bytes": 6782
+      }
+    ],
+    "E12": [
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/docs/research/google-sdv-guest-updates-20261118.md",
+        "sha256": "4871c08323a4f50244985222e5c5fb1f4e444365fd70ee5bc46d5e73f36473c4",
+        "bytes": 19618
+      },
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/tools/integration/stage_aosedge_s2_guests.py",
+        "sha256": "5e03d80361a19b698eca30168931bcc15912e365096c3e2631608ceca0ec5409",
+        "bytes": 10587
+      }
+    ],
+    "E13": [
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/docs/research/aosedge-cockpit-component-inventory-20261118.md",
+        "sha256": "e427f1111ace7ff92fdffee8f17ffc395b6d00c451fbb8b13c244e1e618cae1d",
+        "bytes": 7966
+      }
+    ],
+    "E14": [
+      {
+        "path": "/Volumes/SDV-Lab/sdv-carplay/.local/worktrees/aosedge-domd-platform/docs/research/aosedge-har-domd-mtls-20261118.md",
+        "sha256": "2fb94a5c1212c7fb24d7fd94a287036d1db709cc83bb7a4ab406eeb844b72cc1",
+        "bytes": 17472
+      }
+    ],
+    "E15": [
+      {
+        "path": "/Users/alexagizim/OpenAI/CarlaSim/Util/Renesas/SESSION-STATE.txt",
+        "sha256": "b3e638748d4c659f4f3ca971bcc704777baf79ff10b623efefbd4ee1490950e7",
+        "bytes": 8080
+      }
+    ],
+    "E16": [
+      {
+        "path": "/Users/alexagizim/OpenAI/brake-health-service/src/runtime/product.cpp",
+        "sha256": "f01f02347948cf2aa5b32fc92c1bd890db8f84410c1b143a6aaa5be18d0d2d70",
+        "bytes": 16077
+      },
+      {
+        "path": "/Users/alexagizim/OpenAI/tire-health-service/src/runtime.cpp",
+        "sha256": "84714750ddc054c596add69f7ba49af5e287daefcb75bba6c55237c8aa0fe199",
+        "bytes": 22212
+      },
+      {
+        "path": "/Users/alexagizim/OpenAI/brake-health-cloud/apps/backend/src/brake-data-store.ts",
+        "sha256": "fbb0d4f824226e2658ad94aa5e9f6623a99ebd6af1ac82e4d16c8e5558cd18bc",
+        "bytes": 42752
+      },
+      {
+        "path": "/Users/alexagizim/OpenAI/tire-health-cloud/src/store.mjs",
+        "sha256": "4b0e7b02850d5f65116a0b66cbc777b94e943295b28116605ac0511fb17a953a",
+        "bytes": 14766
+      },
+      {
+        "path": "/Users/alexagizim/OpenAI/carla-ego-runtime/src/qm_advisory.cpp",
+        "sha256": "71fe93a5ac4b6aa6e740035ed5877e8074d2a46201a054d1449a4b373f48142e",
+        "bytes": 15694
+      }
+    ]
+  },
+  "common_work": [
+    {
+      "id": "C01",
+      "work": "OEM product/PM",
+      "owner": "OEM",
+      "old_pm": 7.2,
+      "low_pm": 3,
+      "central_pm": 4,
+      "high_pm": 5,
+      "evidence": [
+        "E1",
+        "E8"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C02",
+      "work": "OEM architecture",
+      "owner": "OEM",
+      "old_pm": 9,
+      "low_pm": 4,
+      "central_pm": 5,
+      "high_pm": 6,
+      "evidence": [
+        "E3",
+        "E8"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C03",
+      "work": "OEM signal/interface owner",
+      "owner": "OEM",
+      "old_pm": 7.2,
+      "low_pm": 2,
+      "central_pm": 3,
+      "high_pm": 4,
+      "evidence": [
+        "E6",
+        "E7"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C04",
+      "work": "OEM independent acceptance",
+      "owner": "OEM",
+      "old_pm": 6.3,
+      "low_pm": 3,
+      "central_pm": 4,
+      "high_pm": 5,
+      "evidence": [
+        "E1",
+        "E4"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C05",
+      "work": "OEM UX/branding",
+      "owner": "OEM",
+      "old_pm": 3.6,
+      "low_pm": 1.5,
+      "central_pm": 2,
+      "high_pm": 2.5,
+      "evidence": [
+        "E5"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C06",
+      "work": "OEM security/identity decisions",
+      "owner": "OEM",
+      "old_pm": 1.8,
+      "low_pm": 1,
+      "central_pm": 1.5,
+      "high_pm": 2,
+      "evidence": [
+        "E9",
+        "E14"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C07",
+      "work": "OEM procurement/release coordination",
+      "owner": "OEM",
+      "old_pm": 0.9,
+      "low_pm": 0.5,
+      "central_pm": 0.5,
+      "high_pm": 0.5,
+      "evidence": [
+        "E3"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C08",
+      "work": "BSP/Xen/Zephyr/peripherals",
+      "owner": "Contractor",
+      "old_pm": 23,
+      "low_pm": 8,
+      "central_pm": 12,
+      "high_pm": 16,
+      "evidence": [
+        "E4",
+        "E5",
+        "E15"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C09",
+      "work": "AAOS/IVI",
+      "owner": "Contractor",
+      "old_pm": 12,
+      "low_pm": 4,
+      "central_pm": 5.5,
+      "high_pm": 7,
+      "evidence": [
+        "E3",
+        "E5",
+        "E6"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C10",
+      "work": "SDV Media/HAR",
+      "owner": "Contractor",
+      "old_pm": 7,
+      "low_pm": 2,
+      "central_pm": 3,
+      "high_pm": 4,
+      "evidence": [
+        "E4",
+        "E6",
+        "E7"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C11",
+      "work": "Data/services/backend route",
+      "owner": "Contractor",
+      "old_pm": 2,
+      "low_pm": 2,
+      "central_pm": 3,
+      "high_pm": 4,
+      "evidence": [
+        "E1",
+        "E8",
+        "E10",
+        "E16"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C12",
+      "work": "Native AAOS system A/B",
+      "owner": "Contractor",
+      "old_pm": 4,
+      "low_pm": 4,
+      "central_pm": 5.5,
+      "high_pm": 7,
+      "evidence": [
+        "E11",
+        "E12"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C13",
+      "work": "Common integration acceptance",
+      "owner": "Contractor",
+      "old_pm": 5,
+      "low_pm": 4,
+      "central_pm": 5.5,
+      "high_pm": 7,
+      "evidence": [
+        "E1",
+        "E4",
+        "E6"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    },
+    {
+      "id": "C14",
+      "work": "Common build/CI/handover",
+      "owner": "Contractor",
+      "old_pm": 2,
+      "low_pm": 2,
+      "central_pm": 2.5,
+      "high_pm": 3,
+      "evidence": [
+        "E2",
+        "E3"
+      ],
+      "estimation_status": "Expert planning assumption; not measured repository-derived productivity"
+    }
+  ],
+  "platform_work": [
+    {
+      "id": "A01",
+      "platform": "AosEdge",
+      "work": "Device model/identity/provisioning",
+      "owner": "Contractor",
+      "low_pm": 0.5,
+      "central_pm": 1,
+      "high_pm": 1.5,
+      "estimation_status": "Unvalidated planning assumption; central adapter values retained from prior model"
+    },
+    {
+      "id": "A02",
+      "platform": "AosEdge",
+      "work": "Service runtime/permissions binding",
+      "owner": "Contractor",
+      "low_pm": 0.5,
+      "central_pm": 1,
+      "high_pm": 1.5,
+      "estimation_status": "Unvalidated planning assumption; central adapter values retained from prior model"
+    },
+    {
+      "id": "A03",
+      "platform": "AosEdge",
+      "work": "VDP/AAOS installer coordination and packaging",
+      "owner": "Contractor",
+      "low_pm": 1,
+      "central_pm": 2,
+      "high_pm": 3,
+      "estimation_status": "Unvalidated planning assumption; central adapter values retained from prior model"
+    },
+    {
+      "id": "A04",
+      "platform": "AosEdge",
+      "work": "Additional adapter tests",
+      "owner": "Contractor",
+      "low_pm": 0.5,
+      "central_pm": 1,
+      "high_pm": 1.5,
+      "estimation_status": "Unvalidated planning assumption; central adapter values retained from prior model"
+    },
+    {
+      "id": "A05",
+      "platform": "AosEdge",
+      "work": "New AosCloud deployment/operations",
+      "owner": "Contractor",
+      "low_pm": 1,
+      "central_pm": 2,
+      "high_pm": 3,
+      "estimation_status": "Unvalidated planning assumption; central adapter values retained from prior model"
+    },
+    {
+      "id": "S01",
+      "platform": "Sibros",
+      "work": "New cockpit registration",
+      "owner": "Contractor",
+      "low_pm": 0.5,
+      "central_pm": 1,
+      "high_pm": 1.5,
+      "estimation_status": "Unvalidated planning assumption; central adapter values retained from prior model"
+    },
+    {
+      "id": "S02",
+      "platform": "Sibros",
+      "work": "Service runtime/identity/permissions binding",
+      "owner": "Contractor",
+      "low_pm": 2,
+      "central_pm": 4,
+      "high_pm": 6,
+      "estimation_status": "Unvalidated planning assumption; central adapter values retained from prior model"
+    },
+    {
+      "id": "S03",
+      "platform": "Sibros",
+      "work": "Agent/installer coordination",
+      "owner": "Contractor",
+      "low_pm": 1,
+      "central_pm": 2,
+      "high_pm": 3,
+      "estimation_status": "Unvalidated planning assumption; central adapter values retained from prior model"
+    },
+    {
+      "id": "S04",
+      "platform": "Sibros",
+      "work": "Packaging/release automation",
+      "owner": "Contractor",
+      "low_pm": 0.5,
+      "central_pm": 1,
+      "high_pm": 1.5,
+      "estimation_status": "Unvalidated planning assumption; central adapter values retained from prior model"
+    },
+    {
+      "id": "S05",
+      "platform": "Sibros",
+      "work": "Additional adapter tests",
+      "owner": "Contractor",
+      "low_pm": 1,
+      "central_pm": 2,
+      "high_pm": 3,
+      "estimation_status": "Unvalidated planning assumption; central adapter values retained from prior model"
+    }
+  ],
+  "financial_inputs": {
+    "oem_rate_usd_per_pm": 15000,
+    "contractor_rate_usd_per_pm": 18000,
+    "equal_calendar_months": 8,
+    "reserve_fraction": 0.2,
+    "common_fixed_purchases_usd": 139000,
+    "common_ci_backend_usd_per_month": 2500,
+    "aoscloud_infrastructure_usd_per_month": 4500,
+    "aoscloud_license_usd": 0,
+    "sibros_incremental_fee_usd": null,
+    "optional_longer_sibros_months": 1,
+    "optional_retained_oem_fte_per_extra_month": 2.5
+  },
+  "summary": {
+    "low": {
+      "common_pm": 41.0,
+      "common_oem_pm": 15.0,
+      "common_contractor_pm": 26,
+      "AosEdge": {
+        "platform_pm": 3.5,
+        "project_pm": 44.5
+      },
+      "Sibros": {
+        "platform_pm": 5.0,
+        "project_pm": 46.0
+      }
+    },
+    "central": {
+      "common_pm": 57.0,
+      "common_oem_pm": 20.0,
+      "common_contractor_pm": 37.0,
+      "AosEdge": {
+        "platform_pm": 7,
+        "project_pm": 64.0,
+        "known_labor_usd": 1092000.0,
+        "known_base_usd": 1287000.0,
+        "known_with_reserve_usd": 1544400.0,
+        "average_fte_equal_calendar": 8.0,
+        "calendar_months_status": "Equal eight-month illustration, not a sourced forecast",
+        "peak_fte": null,
+        "unique_headcount": null
+      },
+      "Sibros": {
+        "platform_pm": 10,
+        "project_pm": 67.0,
+        "known_labor_usd": 1146000.0,
+        "known_base_usd": 1305000.0,
+        "known_with_reserve_usd": 1566000.0,
+        "average_fte_equal_calendar": 8.375,
+        "calendar_months_status": "Equal eight-month illustration, not a sourced forecast",
+        "peak_fte": null,
+        "unique_headcount": null
+      }
+    },
+    "high": {
+      "common_pm": 73.0,
+      "common_oem_pm": 25.0,
+      "common_contractor_pm": 48,
+      "AosEdge": {
+        "platform_pm": 10.5,
+        "project_pm": 83.5
+      },
+      "Sibros": {
+        "platform_pm": 15.0,
+        "project_pm": 88.0
+      }
+    }
+  },
+  "comparison_status": "Provisional expert scenario; not an experimentally confirmed platform advantage. Previous platform central estimates retained.",
+  "optional_calendar_effect_with_reserve_usd": 48000.0,
+  "aos_infrastructure_break_even_usd_per_month_at_sibros_fee_zero": 6750.0,
+  "aos_effort_threshold_pm_for_lower_average_fte_at_8_vs_9_months": 59.55555555555556,
+  "public_references": [
+    {
+      "url": "https://docs.aosedge.tech/docs/aos-core/architecture/service-manager/",
+      "checked_date": "2026-11-19"
+    },
+    {
+      "url": "https://docs.aosedge.tech/docs/aos-core/architecture/service-manager/launcher",
+      "checked_date": "2026-11-19"
+    },
+    {
+      "url": "https://sibros.tech/post/sibros-and-android-integrations-capabilities",
+      "checked_date": "2026-11-19"
+    },
+    {
+      "url": "https://source.android.com/docs/automotive/sdv/core-areas/sdv-update-manager",
+      "checked_date": "2026-11-19"
+    }
+  ],
+  "source_observation_completed_utc": "2026-11-19T04:15:56.160477+00:00",
+  "verification": {
+    "report_local_links": "PASS",
+    "report_line_targets": "PASS",
+    "source_evidence_unchanged_since_capture": "PASS",
+    "old_91_and_revised_bounds": "PASS",
+    "budget_and_sensitivity_checks": "PASS",
+    "scope_boundary_review": "PASS",
+    "new_build_or_runtime_tests": "NOT_RUN",
+    "target_automotive_bsp_qualification": "NOT_RUN",
+    "sibros_sdk_adapter_proof": "NOT_RUN",
+    "independent_clean_reproduction": "NOT_RUN"
+  }
+}
