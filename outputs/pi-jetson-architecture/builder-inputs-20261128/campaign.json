@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "startedAt": "2026-11-28T04:59:10.732284+00:00",
+  "status": "PARTIAL",
+  "authorization": "Sequential VM startup for read-only input inventory. No builds or stand changes.",
+  "builders": [
+    {
+      "id": "jetson-arm64",
+      "startedAt": "2026-11-28T04:59:10.733630+00:00",
+      "status": "FAILED",
+      "controller": "/Volumes/SDV-Lab/sdv-carplay/tools/build/jetson_builder.py",
+      "guestError": "Traceback (most recent call last):\n  File \"<stdin>\", line 205, in <module>\n  File \"<stdin>\", line 197, in main\n  File \"<stdin>\", line 124, in scan\n  File \"/usr/lib/python3.10/pathlib.py\", line 1290, in exists\n    self.stat()\n  File \"/usr/lib/python3.10/pathlib.py\", line 1097, in stat\n    return self._accessor.stat(self, follow_symlinks=follow_symlinks)\nPermissionError: [Errno 13] Permission denied: '/home/builder/jetson/nfs-development/20261121T034424Z-a2aaaaf1-protocol-fix/catalog/.git'\n",
+      "error": "Guest inventory failed",
+      "stoppedAt": "2026-11-28T04:59:31.490521+00:00",
+      "sshListenersClosed": true
+    },
+    {
+      "id": "aaos-arm64",
+      "startedAt": "2026-11-28T04:59:31.491921+00:00",
+      "status": "FAILED",
+      "controller": "/Volumes/SDV-Lab/sdv-carplay/tools/backend/scripts/rpi5_builder.py",
+      "guestError": "Traceback (most recent call last):\n  File \"<stdin>\", line 205, in <module>\n  File \"<stdin>\", line 197, in main\n  File \"<stdin>\", line 124, in scan\n  File \"/usr/lib/python3.10/pathlib.py\", line 1290, in exists\n    self.stat()\n  File \"/usr/lib/python3.10/pathlib.py\", line 1097, in stat\n    return self._accessor.stat(self, follow_symlinks=follow_symlinks)\nPermissionError: [Errno 13] Permission denied: '/srv/sdv-netboot/.git'\n",
+      "error": "Guest inventory failed",
+      "stoppedAt": "2026-11-28T04:59:49.157922+00:00",
+      "sshListenersClosed": true
+    },
+    {
+      "id": "aos-yocto",
+      "startedAt": "2026-11-28T04:59:49.158960+00:00",
+      "status": "PASS",
+      "controller": "/Volumes/SDV-Dev/sdv/workspace/aosedge-sdv-demo/scripts/r6-1-builder",
+      "retainedDiskCapacityGiB": 320,
+      "capacityAdmission": "Existing expanded disk; controller default 220 GiB overridden only in this inventory process.",
+      "inventory": "aos-yocto.json",
+      "repositories": 26,
+      "androidWorkspaces": 0,
+      "metadataFiles": 224,
+      "stoppedAt": "2026-11-28T05:00:15.070810+00:00",
+      "sshListenersClosed": true
+    },
+    {
+      "id": "sdv-arm64",
+      "startedAt": "2026-11-28T05:00:15.072789+00:00",
+      "status": "FAILED",
+      "controller": "/Volumes/SDV-Lab/Xen - Renesas Gen5/tools/arm64_builder.py",
+      "guestError": "Traceback (most recent call last):\n  File \"<stdin>\", line 205, in <module>\n  File \"<stdin>\", line 197, in main\n  File \"<stdin>\", line 124, in scan\n  File \"/usr/lib/python3.10/pathlib.py\", line 1290, in exists\n    self.stat()\n  File \"/usr/lib/python3.10/pathlib.py\", line 1097, in stat\n    return self._accessor.stat(self, follow_symlinks=follow_symlinks)\nPermissionError: [Errno 13] Permission denied: '/srv/sdv/workspaces/s2-publisher-ivi/20261111T181227Z/overlay-work/work/.git'\n",
+      "error": "Guest inventory failed",
+      "stoppedAt": "2026-11-28T05:00:33.198907+00:00",
+      "sshListenersClosed": true
+    }
+  ],
+  "finishedAt": "2026-11-28T05:00:33.199617+00:00"
+}

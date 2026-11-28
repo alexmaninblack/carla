@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-11-28T05:14:05.742862+00:00",
+  "builders": [
+    {
+      "id": "jetson-arm64",
+      "processPids": [],
+      "sshListenerOpen": false,
+      "qmpSocketExists": false
+    },
+    {
+      "id": "aaos-arm64",
+      "processPids": [],
+      "sshListenerOpen": false,
+      "qmpSocketExists": false
+    },
+    {
+      "id": "aos-yocto",
+      "processPids": [],
+      "sshListenerOpen": false,
+      "qmpSocketExists": false
+    },
+    {
+      "id": "sdv-arm64",
+      "processPids": [],
+      "sshListenerOpen": false,
+      "qmpSocketExists": false
+    }
+  ],
+  "ownedDNSHelperPids": [],
+  "method": "Exact executable name and owned disk path for QEMU; exact owned DNS ports; direct TCP and QMP-path checks."
+}

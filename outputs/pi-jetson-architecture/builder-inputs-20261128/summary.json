@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "date": "2026-11-28",
+  "comment": "SPDX-License-Identifier: MIT; Copyright (C) 2026 EPAM Systems, Inc.",
+  "scope": "Sequential read-only Builder inventory. No build, fetch/sync, provisioning or stand operation was requested or executed.",
+  "builders": [
+    {
+      "id": "jetson-arm64",
+      "packages": 744,
+      "validStandaloneGitHeads": 8,
+      "unresolvedOverlayGitHeads": 0,
+      "repoProjectHeads": 0,
+      "metadataFiles": 8,
+      "stateAfter": "STOPPED"
+    },
+    {
+      "id": "aaos-arm64",
+      "packages": 824,
+      "validStandaloneGitHeads": 0,
+      "unresolvedOverlayGitHeads": 0,
+      "repoProjectHeads": 1074,
+      "metadataFiles": 31,
+      "stateAfter": "STOPPED"
+    },
+    {
+      "id": "aos-yocto",
+      "packages": 839,
+      "validStandaloneGitHeads": 26,
+      "unresolvedOverlayGitHeads": 0,
+      "repoProjectHeads": 0,
+      "metadataFiles": 224,
+      "stateAfter": "STOPPED"
+    },
+    {
+      "id": "sdv-arm64",
+      "packages": 827,
+      "validStandaloneGitHeads": 24,
+      "unresolvedOverlayGitHeads": 14,
+      "repoProjectHeads": 1180,
+      "metadataFiles": 301,
+      "stateAfter": "STOPPED"
+    }
+  ],
+  "checks": {
+    "aospManifestProjects": 1074,
+    "aospMatchingHeads": 1074,
+    "aospMismatches": [],
+    "jetsonLayers": [
+      {
+        "name": "meta-aos",
+        "expected": "176da6346b1199f854106dede4cc49604174619c",
+        "actual": "176da6346b1199f854106dede4cc49604174619c",
+        "clean": true,
+        "matches": true
+      },
+      {
+        "name": "meta-openembedded",
+        "expected": "2db6aece32c7f8ebf6015b468e1b4e21de072e3b",
+        "actual": "2db6aece32c7f8ebf6015b468e1b4e21de072e3b",
+        "clean": true,
+        "matches": true
+      },
+      {
+        "name": "meta-security",
+        "expected": "97e482b71688b62ac1109d16e89368122f039cbf",
+        "actual": "97e482b71688b62ac1109d16e89368122f039cbf",
+        "clean": true,
+        "matches": true
+      },
+      {
+        "name": "meta-selinux",
+        "expected": "536df5a4fbce3c9fd63f51580f43d248a0d1b0ef",
+        "actual": "536df5a4fbce3c9fd63f51580f43d248a0d1b0ef",
+        "clean": true,
+        "matches": true
+      },
+      {
+        "name": "meta-tegra",
+        "expected": "e7d217e24ca9943e959e80da78a6025fe1373908",
+        "actual": "e7d217e24ca9943e959e80da78a6025fe1373908",
+        "clean": true,
+        "matches": true
+      },
+      {
+        "name": "meta-tegra-community",
+        "expected": "7bb9a44281367129a5c21e722f6fa1cf192b0827",
+        "actual": "7bb9a44281367129a5c21e722f6fa1cf192b0827",
+        "clean": true,
+        "matches": true
+      },
+      {
+        "name": "meta-virtualization",
+        "expected": "6e8e75775f1c73c7d5e8ffa9b1eb6040f7d10819",
+        "actual": "6e8e75775f1c73c7d5e8ffa9b1eb6040f7d10819",
+        "clean": true,
+        "matches": true
+      },
+      {
+        "name": "poky",
+        "expected": "9517df0a9af21f1e0f9d6ba5a78c5ae1d7c83184",
+        "actual": "9517df0a9af21f1e0f9d6ba5a78c5ae1d7c83184",
+        "clean": true,
+        "matches": true
+      }
+    ],
+    "secondaryBootArchive": {
+      "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.tegraflash.tar.gz",
+      "exists": true,
+      "bytesObserved": 1131002240,
+      "recordedBytes": 1131002240,
+      "recordedSha256": "3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6",
+      "verification": "Presence and matching recorded length. Guest checksum manifest is absent; no payload rehash."
+    },
+    "standaloneMetadataFiles": 564,
+    "retainedTextSourceRecords": 204,
+    "retainedSecondarySourceFiles": 25,
+    "startupCycles": 13,
+    "cyclesWereSequential": true,
+    "allCycleSSHListenersClosed": true,
+    "collectorUnitTests": {
+      "passed": 6,
+      "failed": 0
+    },
+    "packetVerifierUnitTests": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "remaining": [
+    {
+      "area": "Kernel and other prebuilt inputs",
+      "finding": "Five of the 20 selected AAOS source-lock projects have local changes; device/brcm/rpi5-kernel alone has 96 changed paths. Text source variants were retained where readable; binaries are metadata only.",
+      "needed": "Bind the changed binary inputs to retained external artifacts and their source recipes. Do not infer clean source from matching HEADs."
+    },
+    {
+      "area": "Overlay source identity",
+      "finding": "14 SDV overlay upper directories do not independently resolve a Git HEAD in their retained layout.",
+      "needed": "Bind each relevant upper tree to its backing source and ordered patches using the build receipts. No overlay was mounted or changed."
+    },
+    {
+      "area": "Complete build environment",
+      "finding": "Installed Debian/Python versions, pipx environments, local build configurations and cache presence are recorded.",
+      "needed": "Preserve exact package/wheel archives or immutable package sources and bind build-specific environment activation. System PATH alone does not select Factory pipx or AAOS custom tools."
+    },
+    {
+      "area": "Download and sstate closure",
+      "finding": "Existing caches were inventoried without payload rehashes or BitBake execution.",
+      "needed": "Verify the exact recipe fetch closure and required cache objects before a later authorized build."
+    },
+    {
+      "area": "Jetson deployed image",
+      "finding": "The successful secondary boot archive exists; 25 retained secondary source files and 23 current guest-layer files are preserved. G011 remains an interrupted candidate.",
+      "needed": "Close original base image, secondary root, boot inputs, migration deltas and model/package provenance as a single release-specific dependency graph."
+    },
+    {
+      "area": "Models, vendor SDKs and signing",
+      "finding": "Large/restricted payloads, credentials and board state were not copied into Git.",
+      "needed": "Use versioned external storage and separate authorized provisioning. Model and GPU-plan provenance needs its own exact artifact bindings."
+    },
+    {
+      "area": "Rebuild qualification",
+      "finding": "No builds or runtime/physical-stand tests were executed.",
+      "needed": "Clean/incremental image reconstruction remains a separate task; the current authorization excludes builds."
+    }
+  ]
+}

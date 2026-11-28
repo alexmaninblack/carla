@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-11-28T05:15:23.971064+00:00",
+  "unitTests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "ruff": {
+    "status": "PASS",
+    "lineLength": 120,
+    "rules": "default plus E501"
+  },
+  "packageListsUnchangedAcrossReadPasses": true,
+  "sourceTextDigests": "Every retained UTF-8 text record is recomputed by verify_inventory.py",
+  "spelling": "Manual prose review; codespell unavailable",
+  "scope": "No image builds, runtime qualification, source fetches, package installation or physical stand operations",
+  "publication": "Local only; no DCO sign-off or push"
+}

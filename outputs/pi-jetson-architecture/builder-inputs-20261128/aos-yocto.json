@@ -1,0 +1,3218 @@
+{
+  "activeBuildProcesses": [],
+  "androidWorkspaces": [],
+  "builder": "aos-yocto",
+  "cacheLocations": [],
+  "caches": [
+    {
+      "doneStamps": 1056,
+      "exists": true,
+      "gitMirrorDirectories": 2,
+      "path": "/home/yocto/yocto-cache/downloads",
+      "regularFileBytes": 13450438694,
+      "regularFiles": 2112,
+      "topLevelEntries": 2114
+    },
+    {
+      "doneStamps": 0,
+      "exists": true,
+      "gitMirrorDirectories": 257,
+      "path": "/home/yocto/yocto-cache/sstate-cache",
+      "regularFileBytes": 0,
+      "regularFiles": 0,
+      "topLevelEntries": 257
+    }
+  ],
+  "collectedAt": 1795842004.771451,
+  "debianPackages": [
+    "adduser\t3.118ubuntu5\tall",
+    "apparmor\t3.0.4-2ubuntu2.5\tarm64",
+    "apport\t2.20.11-0ubuntu82.10\tall",
+    "apport-symptoms\t0.24\tall",
+    "apt\t2.4.14\tarm64",
+    "apt-utils\t2.4.14\tarm64",
+    "autoconf\t2.71-2\tall",
+    "automake\t1:1.16.5-1.3\tall",
+    "autotools-dev\t20220109.1\tall",
+    "base-files\t12ubuntu4.7\tarm64",
+    "base-passwd\t3.5.52build1\tarm64",
+    "bash\t5.1-6ubuntu1.1\tarm64",
+    "bash-completion\t1:2.11-5ubuntu1\tall",
+    "bc\t1.07.1-3build1\tarm64",
+    "bcache-tools\t1.0.8-4ubuntu3\tarm64",
+    "bind9-dnsutils\t1:9.18.39-0ubuntu0.22.04.7\tarm64",
+    "bind9-host\t1:9.18.39-0ubuntu0.22.04.7\tarm64",
+    "bind9-libs:arm64\t1:9.18.39-0ubuntu0.22.04.7\tarm64",
+    "binutils\t2.38-4ubuntu2.12\tarm64",
+    "binutils-aarch64-linux-gnu\t2.38-4ubuntu2.12\tarm64",
+    "binutils-common:arm64\t2.38-4ubuntu2.12\tarm64",
+    "bison\t2:3.8.2+dfsg-1ubuntu0.22.04.1\tarm64",
+    "bolt\t0.9.2-1\tarm64",
+    "bsdextrautils\t2.37.2-4ubuntu3.6\tarm64",
+    "bsdutils\t1:2.37.2-4ubuntu3.6\tarm64",
+    "btrfs-progs\t5.16.2-1\tarm64",
+    "build-essential\t12.9ubuntu3\tarm64",
+    "busybox-initramfs\t1:1.30.1-7ubuntu3.1\tarm64",
+    "busybox-static\t1:1.30.1-7ubuntu3.1\tarm64",
+    "byobu\t5.133-1\tall",
+    "bzip2\t1.0.8-5ubuntu0.1\tarm64",
+    "ca-certificates\t20260816ubuntu0.22.04.1\tall",
+    "chrpath\t0.16-2\tarm64",
+    "clang-format-15\t1:15.0.7-0ubuntu0.22.04.3\tarm64",
+    "cloud-guest-utils\t0.32-22-g45fe84a5-0ubuntu1\tall",
+    "cloud-init\t26.1-0ubuntu1~22.04.1\tall",
+    "cloud-initramfs-copymods\t0.47ubuntu1\tall",
+    "cloud-initramfs-dyn-netconf\t0.47ubuntu1\tall",
+    "cmake\t3.22.1-1ubuntu1.22.04.2\tarm64",
+    "cmake-data\t3.22.1-1ubuntu1.22.04.2\tall",
+    "coinor-libipopt-dev\t3.11.9-2.2build5\tarm64",
+    "coinor-libipopt1v5\t3.11.9-2.2build5\tarm64",
+    "command-not-found\t22.04.0\tall",
+    "console-setup\t1.205ubuntu3\tall",
+    "console-setup-linux\t1.205ubuntu3\tall",
+    "coreutils\t8.32-4.1ubuntu1.4\tarm64",
+    "cpio\t2.13+dfsg-7ubuntu0.2\tarm64",
+    "cpp\t4:11.2.0-1ubuntu1\tarm64",
+    "cpp-11\t11.4.0-1ubuntu1~22.04.3\tarm64",
+    "cron\t3.0pl1-137ubuntu3\tarm64",
+    "cryptsetup\t2:2.4.3-1ubuntu1.3\tarm64",
+    "cryptsetup-bin\t2:2.4.3-1ubuntu1.3\tarm64",
+    "cryptsetup-initramfs\t2:2.4.3-1ubuntu1.3\tall",
+    "curl\t7.81.0-1ubuntu1.30\tarm64",
+    "dash\t0.5.11+git20210903+057cd650a4ed-3build1\tarm64",
+    "dbus\t1.12.20-2ubuntu4.1\tarm64",
+    "dbus-user-session\t1.12.20-2ubuntu4.1\tarm64",
+    "debconf\t1.5.79ubuntu1\tall",
+    "debconf-i18n\t1.5.79ubuntu1\tall",
+    "debianutils\t5.5-1ubuntu2\tarm64",
+    "device-tree-compiler\t1.6.1-1\tarm64",
+    "devio\t1.2-1.2build3\tarm64",
+    "dh-elpa-helper\t2.0.9ubuntu1\tall",
+    "diffstat\t1.64-1build2\tarm64",
+    "diffutils\t1:3.8-0ubuntu2.1\tarm64",
+    "dirmngr\t2.2.27-3ubuntu2.5\tarm64",
+    "distro-info\t1.1ubuntu0.2\tarm64",
+    "distro-info-data\t2026.10.12-0ubuntu0.22.04.1\tall",
+    "dmeventd\t2:1.02.175-2.1ubuntu5\tarm64",
+    "dmidecode\t3.3-3ubuntu0.2\tarm64",
+    "dmsetup\t2:1.02.175-2.1ubuntu5\tarm64",
+    "dosfstools\t4.2-1build3\tarm64",
+    "dpkg\t1.21.1ubuntu2.6\tarm64",
+    "dpkg-dev\t1.21.1ubuntu2.6\tall",
+    "e2fsprogs\t1.46.5-2ubuntu1.2\tarm64",
+    "eatmydata\t130-2build1\tall",
+    "ed\t1.18-1\tarm64",
+    "eject\t2.37.2-4ubuntu3.6\tarm64",
+    "emacsen-common\t3.0.4\tall",
+    "ethtool\t1:5.16-1ubuntu0.2\tarm64",
+    "fakeroot\t1.28-1ubuntu1\tarm64",
+    "fdisk\t2.37.2-4ubuntu3.6\tarm64",
+    "file\t1:5.41-3ubuntu0.1\tarm64",
+    "finalrd\t9build1\tall",
+    "findutils\t4.8.0-1ubuntu3\tarm64",
+    "flash-kernel\t3.104ubuntu22\tarm64",
+    "flex\t2.6.4-8build2\tarm64",
+    "fontconfig-config\t2.13.1-4.2ubuntu5\tall",
+    "fonts-dejavu-core\t2.37-2build1\tall",
+    "fonts-font-awesome\t5.0.10+really4.7.0~dfsg-4.1\tall",
+    "fonts-lato\t2.0-2.1\tall",
+    "fonts-ubuntu-console\t0.83-6ubuntu1\tall",
+    "friendly-recovery\t0.2.42\tall",
+    "ftp\t20210827-4build1\tall",
+    "fuse3\t3.10.5-1build1\tarm64",
+    "fwupd-signed\t1.51.1~22.04.1+1.4-0ubuntu0.1\tarm64",
+    "g++\t4:11.2.0-1ubuntu1\tarm64",
+    "g++-11\t11.4.0-1ubuntu1~22.04.3\tarm64",
+    "gawk\t1:5.1.0-1ubuntu0.2\tarm64",
+    "gcc\t4:11.2.0-1ubuntu1\tarm64",
+    "gcc-11\t11.4.0-1ubuntu1~22.04.3\tarm64",
+    "gcc-11-base:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64",
+    "gcc-12-base:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64",
+    "gdisk\t1.0.8-4build1\tarm64",
+    "gettext\t0.21-4ubuntu4\tarm64",
+    "gettext-base\t0.21-4ubuntu4\tarm64",
+    "gfortran-11\t11.4.0-1ubuntu1~22.04.3\tarm64",
+    "gir1.2-glib-2.0:arm64\t1.72.0-1\tarm64",
+    "gir1.2-packagekitglib-1.0\t1.2.5-2ubuntu3.1\tarm64",
+    "git\t1:2.34.1-1ubuntu1.18\tarm64",
+    "git-man\t1:2.34.1-1ubuntu1.18\tall",
+    "gnupg\t2.2.27-3ubuntu2.5\tall",
+    "gnupg-l10n\t2.2.27-3ubuntu2.5\tall",
+    "gnupg-utils\t2.2.27-3ubuntu2.5\tarm64",
+    "gpg\t2.2.27-3ubuntu2.5\tarm64",
+    "gpg-agent\t2.2.27-3ubuntu2.5\tarm64",
+    "gpg-wks-client\t2.2.27-3ubuntu2.5\tarm64",
+    "gpg-wks-server\t2.2.27-3ubuntu2.5\tarm64",
+    "gpgconf\t2.2.27-3ubuntu2.5\tarm64",
+    "gpgsm\t2.2.27-3ubuntu2.5\tarm64",
+    "gpgv\t2.2.27-3ubuntu2.5\tarm64",
+    "grep\t3.7-1build1\tarm64",
+    "groff-base\t1.22.4-8build1\tarm64",
+    "grub-common\t2.06-2ubuntu7.2\tarm64",
+    "grub-efi-arm64\t2.06-2ubuntu14.8\tarm64",
+    "grub-efi-arm64-bin\t2.06-2ubuntu14.8\tarm64",
+    "grub-efi-arm64-signed\t1.187.12+2.06-2ubuntu14.8\tarm64",
+    "grub2-common\t2.06-2ubuntu7.2\tarm64",
+    "gzip\t1.10-4ubuntu4.2\tarm64",
+    "hdparm\t9.60+ds-1build3\tarm64",
+    "hostname\t3.23ubuntu2\tarm64",
+    "htop\t3.0.5-7build2\tarm64",
+    "ibverbs-providers:arm64\t39.0-1\tarm64",
+    "info\t6.8-4build1\tarm64",
+    "init\t1.62\tarm64",
+    "init-system-helpers\t1.62\tall",
+    "initramfs-tools\t0.140ubuntu13.5\tall",
+    "initramfs-tools-bin\t0.140ubuntu13.5\tarm64",
+    "initramfs-tools-core\t0.140ubuntu13.5\tall",
+    "install-info\t6.8-4build1\tarm64",
+    "iproute2\t5.15.0-1ubuntu2.2\tarm64",
+    "iptables\t1.8.7-1ubuntu5.2\tarm64",
+    "iputils-ping\t3:20211215-1ubuntu0.1\tarm64",
+    "iputils-tracepath\t3:20211215-1ubuntu0.1\tarm64",
+    "irqbalance\t1.8.0-1ubuntu0.2\tarm64",
+    "isc-dhcp-client\t4.4.1-2.3ubuntu2.4\tarm64",
+    "isc-dhcp-common\t4.4.1-2.3ubuntu2.4\tarm64",
+    "iso-codes\t4.9.0-1\tall",
+    "javascript-common\t11+nmu1\tall",
+    "kbd\t2.3.0-3ubuntu4.22.04\tarm64",
+    "keyboard-configuration\t1.205ubuntu3\tall",
+    "klibc-utils\t2.0.10-4ubuntu0.2\tarm64",
+    "kmod\t29-1ubuntu1.1\tarm64",
+    "kpartx\t0.8.8-1ubuntu1.22.04.4\tarm64",
+    "landscape-common\t23.02-0ubuntu1~22.04.7\tarm64",
+    "less\t590-1ubuntu0.22.04.3\tarm64",
+    "libacl1:arm64\t2.3.1-1\tarm64",
+    "libaio1:arm64\t0.3.112-13build1\tarm64",
+    "libalgorithm-diff-perl\t1.201-1\tall",
+    "libalgorithm-diff-xs-perl\t0.04-6build3\tarm64",
+    "libalgorithm-merge-perl\t0.08-3\tall",
+    "libapparmor1:arm64\t3.0.4-2ubuntu2.5\tarm64",
+    "libappstream4:arm64\t0.15.2-2\tarm64",
+    "libapt-pkg6.0:arm64\t2.4.14\tarm64",
+    "libarchive13:arm64\t3.6.0-1ubuntu1.9\tarm64",
+    "libargon2-1:arm64\t0~20171227-0.3\tarm64",
+    "libasan6:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64",
+    "libassuan0:arm64\t2.5.5-1build1\tarm64",
+    "libatasmart4:arm64\t0.19-5build2\tarm64",
+    "libatm1:arm64\t1:2.5.1-4build2\tarm64",
+    "libatomic1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64",
+    "libattr1:arm64\t1:2.5.1-1ubuntu0.1\tarm64",
+    "libaudit-common\t1:3.0.7-1ubuntu0.1\tall",
+    "libaudit1:arm64\t1:3.0.7-1ubuntu0.1\tarm64",
+    "libauthen-sasl-perl\t2.1600-1.1ubuntu0.1\tall",
+    "libbinutils:arm64\t2.38-4ubuntu2.12\tarm64",
+    "libblas-dev:arm64\t3.10.0-2ubuntu1\tarm64",
+    "libblas3:arm64\t3.10.0-2ubuntu1\tarm64",
+    "libblkid-dev:arm64\t2.37.2-4ubuntu3.6\tarm64",
+    "libblkid1:arm64\t2.37.2-4ubuntu3.6\tarm64",
+    "libblockdev-crypto2:arm64\t2.26-1ubuntu0.1\tarm64",
+    "libblockdev-fs2:arm64\t2.26-1ubuntu0.1\tarm64",
+    "libblockdev-loop2:arm64\t2.26-1ubuntu0.1\tarm64",
+    "libblockdev-part-err2:arm64\t2.26-1ubuntu0.1\tarm64",
+    "libblockdev-part2:arm64\t2.26-1ubuntu0.1\tarm64",
+    "libblockdev-swap2:arm64\t2.26-1ubuntu0.1\tarm64",
+    "libblockdev-utils2:arm64\t2.26-1ubuntu0.1\tarm64",
+    "libblockdev2:arm64\t2.26-1ubuntu0.1\tarm64",
+    "libbpf0:arm64\t1:0.5.0-1ubuntu22.04.1\tarm64",
+    "libbrotli1:arm64\t1.0.9-2build6\tarm64",
+    "libbsd0:arm64\t0.11.5-1\tarm64",
+    "libbz2-1.0:arm64\t1.0.8-5ubuntu0.1\tarm64",
+    "libc-bin\t2.35-0ubuntu3.15\tarm64",
+    "libc-dev-bin\t2.35-0ubuntu3.15\tarm64",
+    "libc-devtools\t2.35-0ubuntu3.15\tarm64",
+    "libc6:arm64\t2.35-0ubuntu3.15\tarm64",
+    "libc6-dev:arm64\t2.35-0ubuntu3.15\tarm64",
+    "libcap-dev:arm64\t1:2.44-1ubuntu0.22.04.3\tarm64",
+    "libcap-ng0:arm64\t0.7.9-2.2build3\tarm64",
+    "libcap2:arm64\t1:2.44-1ubuntu0.22.04.3\tarm64",
+    "libcap2-bin\t1:2.44-1ubuntu0.22.04.3\tarm64",
+    "libcbor0.8:arm64\t0.8.0-2ubuntu1\tarm64",
+    "libcc1-0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64",
+    "libclang-cpp15\t1:15.0.7-0ubuntu0.22.04.3\tarm64",
+    "libclone-perl\t0.45-1build3\tarm64",
+    "libcom-err2:arm64\t1.46.5-2ubuntu1.2\tarm64",
+    "libcppad-dev:arm64\t2021.00.00.8-1\tarm64",
+    "libcppad-lib340.3:arm64\t2021.00.00.8-1\tarm64",
+    "libcrypt-dev:arm64\t1:4.4.27-1\tarm64",
+    "libcrypt1:arm64\t1:4.4.27-1\tarm64",
+    "libcryptsetup12:arm64\t2:2.4.3-1ubuntu1.3\tarm64",
+    "libctf-nobfd0:arm64\t2.38-4ubuntu2.12\tarm64",
+    "libctf0:arm64\t2.38-4ubuntu2.12\tarm64",
+    "libcurl3-gnutls:arm64\t7.81.0-1ubuntu1.30\tarm64",
+    "libcurl4:arm64\t7.81.0-1ubuntu1.30\tarm64",
+    "libdata-dump-perl\t1.25-1\tall",
+    "libdb5.3:arm64\t5.3.28+dfsg1-0.8ubuntu3\tarm64",
+    "libdbus-1-3:arm64\t1.12.20-2ubuntu4.1\tarm64",
+    "libdebconfclient0:arm64\t0.261ubuntu1\tarm64",
+    "libdeflate0:arm64\t1.10-2\tarm64",
+    "libdevmapper-event1.02.1:arm64\t2:1.02.175-2.1ubuntu5\tarm64",
+    "libdevmapper1.02.1:arm64\t2:1.02.175-2.1ubuntu5\tarm64",
+    "libdns-export1110\t1:9.11.19+dfsg-2.1ubuntu3\tarm64",
+    "libdpkg-perl\t1.21.1ubuntu2.6\tall",
+    "libdrm-common\t2.4.113-2~ubuntu0.22.04.1\tall",
+    "libdrm2:arm64\t2.4.113-2~ubuntu0.22.04.1\tarm64",
+    "libdw1:arm64\t0.186-1ubuntu0.1\tarm64",
+    "libeatmydata1:arm64\t130-2build1\tarm64",
+    "libedit2:arm64\t3.1-20210910-1build1\tarm64",
+    "libefiboot-dev:arm64\t37-6ubuntu2\tarm64",
+    "libefiboot1:arm64\t37-6ubuntu2\tarm64",
+    "libefivar-dev:arm64\t37-6ubuntu2\tarm64",
+    "libefivar1:arm64\t37-6ubuntu2\tarm64",
+    "libeigen3-dev\t3.4.0-2ubuntu2\tall",
+    "libelf1:arm64\t0.186-1ubuntu0.1\tarm64",
+    "libencode-locale-perl\t1.05-1.1\tall",
+    "liberror-perl\t0.17029-1\tall",
+    "libestr0:arm64\t0.1.10-2.1build3\tarm64",
+    "libevent-2.1-7:arm64\t2.1.12-stable-1ubuntu0.2\tarm64",
+    "libevent-core-2.1-7:arm64\t2.1.12-stable-1ubuntu0.2\tarm64",
+    "libevent-dev\t2.1.12-stable-1ubuntu0.2\tarm64",
+    "libevent-extra-2.1-7:arm64\t2.1.12-stable-1ubuntu0.2\tarm64",
+    "libevent-openssl-2.1-7:arm64\t2.1.12-stable-1ubuntu0.2\tarm64",
+    "libevent-pthreads-2.1-7:arm64\t2.1.12-stable-1ubuntu0.2\tarm64",
+    "libexpat1:arm64\t2.4.7-1ubuntu0.9\tarm64",
+    "libexpat1-dev:arm64\t2.4.7-1ubuntu0.9\tarm64",
+    "libext2fs2:arm64\t1.46.5-2ubuntu1.2\tarm64",
+    "libfabric1:arm64\t1.11.0-3\tarm64",
+    "libfakeroot:arm64\t1.28-1ubuntu1\tarm64",
+    "libfastjson4:arm64\t0.99.9-1build2\tarm64",
+    "libfdisk1:arm64\t2.37.2-4ubuntu3.6\tarm64",
+    "libfdt1:arm64\t1.6.1-1\tarm64",
+    "libffi8:arm64\t3.4.2-4\tarm64",
+    "libfido2-1:arm64\t1.10.0-1\tarm64",
+    "libfile-fcntllock-perl\t0.22-3build7\tarm64",
+    "libfile-listing-perl\t6.14-1\tall",
+    "libfl-dev:arm64\t2.6.4-8build2\tarm64",
+    "libfl2:arm64\t2.6.4-8build2\tarm64",
+    "libflashrom1:arm64\t1.2-5build1\tarm64",
+    "libfont-afm-perl\t1.20-3\tall",
+    "libfontconfig1:arm64\t2.13.1-4.2ubuntu5\tarm64",
+    "libfreetype6:arm64\t2.11.1+dfsg-1ubuntu0.4\tarm64",
+    "libfribidi0:arm64\t1.0.8-2ubuntu3.1\tarm64",
+    "libftdi1-2:arm64\t1.5-5build3\tarm64",
+    "libfuse3-3:arm64\t3.10.5-1build1\tarm64",
+    "libfwupd2:arm64\t1.7.9-1~22.04.3\tarm64",
+    "libfwupdplugin5:arm64\t1.7.9-1~22.04.3\tarm64",
+    "libgcab-1.0-0:arm64\t1.4-3build2\tarm64",
+    "libgcc-11-dev:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64",
+    "libgcc-s1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64",
+    "libgcrypt20:arm64\t1.9.4-3ubuntu3.3\tarm64",
+    "libgd3:arm64\t2.3.0-2ubuntu2.3\tarm64",
+    "libgdbm-compat4:arm64\t1.23-1\tarm64",
+    "libgdbm6:arm64\t1.23-1\tarm64",
+    "libgfortran-11-dev:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64",
+    "libgfortran5:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64",
+    "libgirepository-1.0-1:arm64\t1.72.0-1\tarm64",
+    "libglib2.0-0:arm64\t2.72.4-0ubuntu2.10\tarm64",
+    "libglib2.0-bin\t2.72.4-0ubuntu2.10\tarm64",
+    "libglib2.0-data\t2.72.4-0ubuntu2.10\tall",
+    "libgmp10:arm64\t2:6.2.1+dfsg-3ubuntu1\tarm64",
+    "libgnutls30:arm64\t3.7.3-4ubuntu1.9\tarm64",
+    "libgomp1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64",
+    "libgpg-error0:arm64\t1.43-3\tarm64",
+    "libgpgme11:arm64\t1.16.0-1.2ubuntu4.2\tarm64",
+    "libgpm2:arm64\t1.20.7-10build1\tarm64",
+    "libgssapi-krb5-2:arm64\t1.19.2-2ubuntu0.10\tarm64",
+    "libgstreamer1.0-0:arm64\t1.20.3-0ubuntu1.1\tarm64",
+    "libgudev-1.0-0:arm64\t1:237-2build1\tarm64",
+    "libgusb2:arm64\t0.3.10-1\tarm64",
+    "libhogweed6:arm64\t3.7.3-1build2\tarm64",
+    "libhtml-form-perl\t6.07-1\tall",
+    "libhtml-format-perl\t2.12-1.1\tall",
+    "libhtml-parser-perl:arm64\t3.76-1ubuntu0.1\tarm64",
+    "libhtml-tagset-perl\t3.20-4\tall",
+    "libhtml-tree-perl\t5.07-2\tall",
+    "libhttp-cookies-perl\t6.10-1\tall",
+    "libhttp-daemon-perl\t6.13-1ubuntu0.2\tall",
+    "libhttp-date-perl\t6.05-1ubuntu0.1\tall",
+    "libhttp-message-perl\t6.36-1\tall",
+    "libhttp-negotiate-perl\t6.01-1\tall",
+    "libhwasan0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64",
+    "libhwloc-dev:arm64\t2.7.0-2ubuntu1\tarm64",
+    "libhwloc-plugins:arm64\t2.7.0-2ubuntu1\tarm64",
+    "libhwloc15:arm64\t2.7.0-2ubuntu1\tarm64",
+    "libibverbs-dev:arm64\t39.0-1\tarm64",
+    "libibverbs1:arm64\t39.0-1\tarm64",
+    "libicu70:arm64\t70.1-2\tarm64",
+    "libidn2-0:arm64\t2.3.2-2build1\tarm64",
+    "libinih1:arm64\t53-1ubuntu3\tarm64",
+    "libiniparser1:arm64\t4.1-4ubuntu4.2\tarm64",
+    "libintl-perl\t1.26-3build2\tall",
+    "libintl-xs-perl\t1.26-3build2\tarm64",
+    "libio-html-perl\t1.004-2\tall",
+    "libio-socket-ssl-perl\t2.074-2\tall",
+    "libip4tc2:arm64\t1.8.7-1ubuntu5.2\tarm64",
+    "libip6tc2:arm64\t1.8.7-1ubuntu5.2\tarm64",
+    "libisc-export1105:arm64\t1:9.11.19+dfsg-2.1ubuntu3\tarm64",
+    "libisl23:arm64\t0.24-2build1\tarm64",
+    "libisns0:arm64\t0.101-0ubuntu2.1\tarm64",
+    "libitm1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64",
+    "libjansson4:arm64\t2.13.1-1.1build3\tarm64",
+    "libjbig0:arm64\t2.1-3.1ubuntu0.22.04.1\tarm64",
+    "libjcat1:arm64\t0.2.3-1~ubuntu0.22.04.1\tarm64",
+    "libjpeg-turbo8:arm64\t2.1.2-0ubuntu1\tarm64",
+    "libjpeg8:arm64\t8c-2ubuntu10\tarm64",
+    "libjs-bootstrap4\t4.6.0+dfsg1-4\tall",
+    "libjs-highlight.js\t9.18.5+dfsg1-1\tall",
+    "libjs-jquery\t3.6.0+dfsg+~3.5.13-1\tall",
+    "libjs-jquery-ui\t1.13.1+dfsg-1\tall",
+    "libjs-lunr\t2.3.9~dfsg-1\tall",
+    "libjs-modernizr\t2.6.2+ds1-4\tall",
+    "libjs-popper.js\t1.16.1+ds-5\tall",
+    "libjs-sizzle\t2.3.6+ds+~2.3.3-1\tall",
+    "libjs-sphinxdoc\t4.3.2-1\tall",
+    "libjs-underscore\t1.13.2~dfsg-2\tall",
+    "libjson-c5:arm64\t0.15-3~ubuntu1.22.04.2\tarm64",
+    "libjson-glib-1.0-0:arm64\t1.6.6-1build1\tarm64",
+    "libjson-glib-1.0-common\t1.6.6-1build1\tall",
+    "libjsoncpp25:arm64\t1.9.5-3\tarm64",
+    "libk5crypto3:arm64\t1.19.2-2ubuntu0.10\tarm64",
+    "libkeyutils1:arm64\t1.6.1-2ubuntu3\tarm64",
+    "libklibc:arm64\t2.0.10-4ubuntu0.2\tarm64",
+    "libkmod2:arm64\t29-1ubuntu1.1\tarm64",
+    "libkrb5-3:arm64\t1.19.2-2ubuntu0.10\tarm64",
+    "libkrb5support0:arm64\t1.19.2-2ubuntu0.10\tarm64",
+    "libksba8:arm64\t1.6.0-2ubuntu0.2\tarm64",
+    "liblapack-dev:arm64\t3.10.0-2ubuntu1\tarm64",
+    "liblapack3:arm64\t3.10.0-2ubuntu1\tarm64",
+    "libldap-2.5-0:arm64\t2.5.20+dfsg-0ubuntu0.22.04.1\tarm64",
+    "libldap-common\t2.5.20+dfsg-0ubuntu0.22.04.1\tall",
+    "libllvm15:arm64\t1:15.0.7-0ubuntu0.22.04.3\tarm64",
+    "liblmdb0:arm64\t0.9.24-1build2\tarm64",
+    "liblocale-gettext-perl\t1.07-4build3\tarm64",
+    "liblsan0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64",
+    "libltdl-dev:arm64\t2.4.6-15build2\tarm64",
+    "libltdl7:arm64\t2.4.6-15build2\tarm64",
+    "liblvm2cmd2.03:arm64\t2.03.11-2.1ubuntu5\tarm64",
+    "liblwp-mediatypes-perl\t6.04-1\tall",
+    "liblwp-protocol-https-perl\t6.10-1\tall",
+    "liblz4-1:arm64\t1.9.3-2build2\tarm64",
+    "liblz4-tool\t1.9.3-2build2\tall",
+    "liblzma5:arm64\t5.2.5-2ubuntu1.2\tarm64",
+    "liblzo2-2:arm64\t2.10-2build3\tarm64",
+    "libmagic-mgc\t1:5.41-3ubuntu0.1\tarm64",
+    "libmagic1:arm64\t1:5.41-3ubuntu0.1\tarm64",
+    "libmailtools-perl\t2.21-1\tall",
+    "libmaxminddb0:arm64\t1.5.2-1build2\tarm64",
+    "libmbim-glib4:arm64\t1.28.0-1~ubuntu20.04.2\tarm64",
+    "libmbim-proxy\t1.28.0-1~ubuntu20.04.2\tarm64",
+    "libmd0:arm64\t1.0.4-1build1\tarm64",
+    "libmm-glib0:arm64\t1.20.0-1~ubuntu22.04.4\tarm64",
+    "libmnl0:arm64\t1.0.4-3build2\tarm64",
+    "libmodule-find-perl\t0.15-1\tall",
+    "libmodule-scandeps-perl\t1.31-1ubuntu0.1\tall",
+    "libmount1:arm64\t2.37.2-4ubuntu3.6\tarm64",
+    "libmpc3:arm64\t1.2.1-2build1\tarm64",
+    "libmpdec3:arm64\t2.5.1-2build2\tarm64",
+    "libmpfr6:arm64\t4.1.0-3build3\tarm64",
+    "libmspack0:arm64\t0.10.1-2build2\tarm64",
+    "libmumps-5.4:arm64\t5.4.1-2\tarm64",
+    "libmumps-dev:arm64\t5.4.1-2\tarm64",
+    "libmumps-headers-dev\t5.4.1-2\tall",
+    "libmumps-seq-5.4:arm64\t5.4.1-2\tarm64",
+    "libmumps-seq-dev:arm64\t5.4.1-2\tarm64",
+    "libncurses6:arm64\t6.3-2ubuntu0.3\tarm64",
+    "libncursesw6:arm64\t6.3-2ubuntu0.3\tarm64",
+    "libnet-http-perl\t6.22-1\tall",
+    "libnet-smtp-ssl-perl\t1.04-1\tall",
+    "libnet-ssleay-perl:arm64\t1.92-1build2\tarm64",
+    "libnetfilter-conntrack3:arm64\t1.0.9-1\tarm64",
+    "libnetplan0:arm64\t0.107.1-3ubuntu0.22.04.5\tarm64",
+    "libnettle8:arm64\t3.7.3-1build2\tarm64",
+    "libnewt0.52:arm64\t0.52.21-5ubuntu2\tarm64",
+    "libnfnetlink0:arm64\t1.0.1-3build3\tarm64",
+    "libnftables-dev:arm64\t1.0.2-1ubuntu3.1\tarm64",
+    "libnftables1:arm64\t1.0.2-1ubuntu3.1\tarm64",
+    "libnftnl11:arm64\t1.2.1-1build1\tarm64",
+    "libnghttp2-14:arm64\t1.43.0-1ubuntu0.4\tarm64",
+    "libnl-3-200:arm64\t3.5.0-0.1\tarm64",
+    "libnl-3-dev:arm64\t3.5.0-0.1\tarm64",
+    "libnl-genl-3-200:arm64\t3.5.0-0.1\tarm64",
+    "libnl-route-3-200:arm64\t3.5.0-0.1\tarm64",
+    "libnl-route-3-dev:arm64\t3.5.0-0.1\tarm64",
+    "libnpth0:arm64\t1.6-3build2\tarm64",
+    "libnsl-dev:arm64\t1.3.0-2build2\tarm64",
+    "libnsl2:arm64\t1.3.0-2build2\tarm64",
+    "libnspr4:arm64\t2:4.35-0ubuntu0.22.04.1\tarm64",
+    "libnss-systemd:arm64\t249.11-0ubuntu3.23\tarm64",
+    "libnss3:arm64\t2:3.98-0ubuntu0.22.04.5\tarm64",
+    "libntfs-3g89\t1:2021.8.22-3ubuntu1.4\tarm64",
+    "libnuma-dev:arm64\t2.0.14-3ubuntu2\tarm64",
+    "libnuma1:arm64\t2.0.14-3ubuntu2\tarm64",
+    "libopencv-core-dev:arm64\t4.5.4+dfsg-9ubuntu4\tarm64",
+    "libopencv-core4.5d:arm64\t4.5.4+dfsg-9ubuntu4\tarm64",
+    "libopeniscsiusr\t2.1.5-1ubuntu1.3\tarm64",
+    "libopenmpi-dev:arm64\t4.1.2-2ubuntu1\tarm64",
+    "libopenmpi3:arm64\t4.1.2-2ubuntu1\tarm64",
+    "libp11-kit0:arm64\t0.24.0-6ubuntu0.1\tarm64",
+    "libpackagekit-glib2-18:arm64\t1.2.5-2ubuntu3.1\tarm64",
+    "libpam-cap:arm64\t1:2.44-1ubuntu0.22.04.3\tarm64",
+    "libpam-modules:arm64\t1.4.0-11ubuntu2.8\tarm64",
+    "libpam-modules-bin\t1.4.0-11ubuntu2.8\tarm64",
+    "libpam-runtime\t1.4.0-11ubuntu2.8\tall",
+    "libpam-systemd:arm64\t249.11-0ubuntu3.23\tarm64",
+    "libpam0g:arm64\t1.4.0-11ubuntu2.8\tarm64",
+    "libparted-fs-resize0:arm64\t3.4-2build1\tarm64",
+    "libparted2:arm64\t3.4-2build1\tarm64",
+    "libpcap0.8:arm64\t1.10.1-4ubuntu1.22.04.2\tarm64",
+    "libpci3:arm64\t1:3.7.0-6\tarm64",
+    "libpciaccess0:arm64\t0.16-3\tarm64",
+    "libpcre2-8-0:arm64\t10.39-3ubuntu0.1\tarm64",
+    "libpcre3:arm64\t2:8.39-13ubuntu0.22.04.1\tarm64",
+    "libperl5.34:arm64\t5.34.0-3ubuntu1.9\tarm64",
+    "libpipeline1:arm64\t1.5.5-1\tarm64",
+    "libplymouth5:arm64\t0.9.5+git20211018-1ubuntu3\tarm64",
+    "libpmix-dev:arm64\t4.1.2-2ubuntu1\tarm64",
+    "libpmix2:arm64\t4.1.2-2ubuntu1\tarm64",
+    "libpng16-16:arm64\t1.6.37-3ubuntu0.7\tarm64",
+    "libpolkit-agent-1-0:arm64\t0.105-33ubuntu0.2\tarm64",
+    "libpolkit-gobject-1-0:arm64\t0.105-33ubuntu0.2\tarm64",
+    "libpopt0:arm64\t1.18-3build1\tarm64",
+    "libproc-processtable-perl:arm64\t0.634-1build1\tarm64",
+    "libprocps8:arm64\t2:3.3.17-6ubuntu2.1\tarm64",
+    "libpsl5:arm64\t0.21.0-1.2build2\tarm64",
+    "libpython3-dev:arm64\t3.10.6-1~22.04.1\tarm64",
+    "libpython3-stdlib:arm64\t3.10.6-1~22.04.1\tarm64",
+    "libpython3.10:arm64\t3.10.12-1~22.04.18\tarm64",
+    "libpython3.10-dev:arm64\t3.10.12-1~22.04.18\tarm64",
+    "libpython3.10-minimal:arm64\t3.10.12-1~22.04.18\tarm64",
+    "libpython3.10-stdlib:arm64\t3.10.12-1~22.04.18\tarm64",
+    "libqmi-glib5:arm64\t1.32.0-1ubuntu0.22.04.1\tarm64",
+    "libqmi-proxy\t1.32.0-1ubuntu0.22.04.1\tarm64",
+    "librdmacm1:arm64\t39.0-1\tarm64",
+    "libreadline8:arm64\t8.1.2-1\tarm64",
+    "librhash0:arm64\t1.4.2-1ubuntu1\tarm64",
+    "librtmp1:arm64\t2.4+20151223.gitfa8646d.1-2build4\tarm64",
+    "libsasl2-2:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64",
+    "libsasl2-modules:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64",
+    "libsasl2-modules-db:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64",
+    "libscalapack-mpi-dev:arm64\t2.1.0-4\tarm64",
+    "libscalapack-openmpi-dev:arm64\t2.1.0-4\tarm64",
+    "libscalapack-openmpi2.1:arm64\t2.1.0-4\tarm64",
+    "libscotch-6.1:arm64\t6.1.3-1\tarm64",
+    "libseccomp-dev:arm64\t2.5.3-2ubuntu3~22.04.1\tarm64",
+    "libseccomp2:arm64\t2.5.3-2ubuntu3~22.04.1\tarm64",
+    "libselinux1:arm64\t3.3-1build2\tarm64",
+    "libsemanage-common\t3.3-1build2\tall",
+    "libsemanage2:arm64\t3.3-1build2\tarm64",
+    "libsepol2:arm64\t3.3-1build1\tarm64",
+    "libsgutils2-2:arm64\t1.46-1ubuntu0.22.04.2\tarm64",
+    "libsigsegv2:arm64\t2.13-1ubuntu3\tarm64",
+    "libslang2:arm64\t2.3.2-5build4\tarm64",
+    "libsmartcols1:arm64\t2.37.2-4ubuntu3.6\tarm64",
+    "libsodium23:arm64\t1.0.18-1ubuntu0.22.04.1\tarm64",
+    "libsofthsm2\t2.6.1-2ubuntu1\tarm64",
+    "libsort-naturally-perl\t1.03-2\tall",
+    "libsqlite3-0:arm64\t3.37.2-2ubuntu0.8\tarm64",
+    "libss2:arm64\t1.46.5-2ubuntu1.2\tarm64",
+    "libssh-4:arm64\t0.9.6-2ubuntu0.22.04.8\tarm64",
+    "libssl-dev:arm64\t3.0.2-0ubuntu1.30\tarm64",
+    "libssl3:arm64\t3.0.2-0ubuntu1.30\tarm64",
+    "libstdc++-11-dev:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64",
+    "libstdc++6:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64",
+    "libstemmer0d:arm64\t2.2.0-1build1\tarm64",
+    "libsystemd-dev:arm64\t249.11-0ubuntu3.23\tarm64",
+    "libsystemd0:arm64\t249.11-0ubuntu3.23\tarm64",
+    "libtasn1-6:arm64\t4.18.0-4ubuntu0.2\tarm64",
+    "libtbb-dev:arm64\t2021.5.0-7ubuntu2\tarm64",
+    "libtbb12:arm64\t2021.5.0-7ubuntu2\tarm64",
+    "libtbb2:arm64\t2020.3-1ubuntu3\tarm64",
+    "libtbbmalloc2:arm64\t2021.5.0-7ubuntu2\tarm64",
+    "libtcl8.6:arm64\t8.6.12+dfsg-1build1\tarm64",
+    "libterm-readkey-perl\t2.38-1build4\tarm64",
+    "libtext-charwidth-perl\t0.04-10build3\tarm64",
+    "libtext-iconv-perl\t1.7-7build3\tarm64",
+    "libtext-unidecode-perl\t1.30-1\tall",
+    "libtext-wrapi18n-perl\t0.06-9\tall",
+    "libtiff5:arm64\t4.3.0-6ubuntu0.13\tarm64",
+    "libtimedate-perl\t2.3300-2\tall",
+    "libtinfo6:arm64\t6.3-2ubuntu0.3\tarm64",
+    "libtirpc-common\t1.3.2-2ubuntu0.1\tall",
+    "libtirpc-dev:arm64\t1.3.2-2ubuntu0.1\tarm64",
+    "libtirpc3:arm64\t1.3.2-2ubuntu0.1\tarm64",
+    "libtool\t2.4.6-15build2\tall",
+    "libtool-bin\t2.4.6-15build2\tarm64",
+    "libtry-tiny-perl\t0.31-1\tall",
+    "libtsan0:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64",
+    "libtss2-esys-3.0.2-0:arm64\t3.2.0-1ubuntu1.1\tarm64",
+    "libtss2-mu0:arm64\t3.2.0-1ubuntu1.1\tarm64",
+    "libtss2-sys1:arm64\t3.2.0-1ubuntu1.1\tarm64",
+    "libtss2-tcti-cmd0:arm64\t3.2.0-1ubuntu1.1\tarm64",
+    "libtss2-tcti-device0:arm64\t3.2.0-1ubuntu1.1\tarm64",
+    "libtss2-tcti-mssim0:arm64\t3.2.0-1ubuntu1.1\tarm64",
+    "libtss2-tcti-swtpm0:arm64\t3.2.0-1ubuntu1.1\tarm64",
+    "libubootenv-tool\t0.3.2-1build1\tarm64",
+    "libubootenv0.1:arm64\t0.3.2-1build1\tarm64",
+    "libubsan1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64",
+    "libuchardet0:arm64\t0.0.7-1build2\tarm64",
+    "libucx0:arm64\t1.12.1~rc2-1\tarm64",
+    "libudev1:arm64\t249.11-0ubuntu3.23\tarm64",
+    "libudisks2-0:arm64\t2.9.4-1ubuntu2.3\tarm64",
+    "libunistring2:arm64\t1.0-1\tarm64",
+    "libunwind8:arm64\t1.3.2-2build2.1\tarm64",
+    "liburcu8:arm64\t0.13.1-1\tarm64",
+    "liburi-perl\t5.10-1\tall",
+    "libusb-1.0-0:arm64\t2:1.0.25-1ubuntu2\tarm64",
+    "libutempter0:arm64\t1.2.1-2build2\tarm64",
+    "libuuid1:arm64\t2.37.2-4ubuntu3.6\tarm64",
+    "libuv1:arm64\t1.43.0-1ubuntu0.1\tarm64",
+    "libvolume-key1\t0.3.12-3.1build3\tarm64",
+    "libwebp7:arm64\t1.2.2-2ubuntu0.22.04.2\tarm64",
+    "libwrap0:arm64\t7.6.q-31build2\tarm64",
+    "libwww-perl\t6.61-1ubuntu0.1\tall",
+    "libwww-robotrules-perl\t6.02-1\tall",
+    "libx11-6:arm64\t2:1.7.5-1ubuntu0.4\tarm64",
+    "libx11-data\t2:1.7.5-1ubuntu0.4\tall",
+    "libxau6:arm64\t1:1.0.9-1build5\tarm64",
+    "libxcb1:arm64\t1.14-3ubuntu3\tarm64",
+    "libxdmcp6:arm64\t1:1.1.3-0ubuntu5\tarm64",
+    "libxext6:arm64\t2:1.3.4-1build1\tarm64",
+    "libxml-libxml-perl\t2.0207+dfsg+really+2.0134-1\tarm64",
+    "libxml-namespacesupport-perl\t1.12-1.1\tall",
+    "libxml-parser-perl:arm64\t2.46-3ubuntu0.1\tarm64",
+    "libxml-sax-base-perl\t1.09-1.1\tall",
+    "libxml-sax-expat-perl\t0.51-1\tall",
+    "libxml-sax-perl\t1.02+dfsg-3\tall",
+    "libxml2:arm64\t2.9.13+dfsg-1ubuntu0.14\tarm64",
+    "libxmlb2:arm64\t0.3.24-1~ubuntu0.22.04.1\tarm64",
+    "libxmlsec1:arm64\t1.2.33-1build2\tarm64",
+    "libxmlsec1-openssl:arm64\t1.2.33-1build2\tarm64",
+    "libxmuu1:arm64\t2:1.1.3-3\tarm64",
+    "libxnvctrl0:arm64\t510.47.03-0ubuntu1.22.04.1\tarm64",
+    "libxpm4:arm64\t1:3.5.12-1ubuntu0.22.04.4\tarm64",
+    "libxslt1.1:arm64\t1.1.34-4ubuntu0.22.04.5\tarm64",
+    "libxtables12:arm64\t1.8.7-1ubuntu5.2\tarm64",
+    "libxxhash0:arm64\t0.8.1-1\tarm64",
+    "libyajl-dev:arm64\t2.1.0-3ubuntu0.22.04.1\tarm64",
+    "libyajl2:arm64\t2.1.0-3ubuntu0.22.04.1\tarm64",
+    "libyaml-0-2:arm64\t0.2.2-1build2\tarm64",
+    "libzstd1:arm64\t1.4.8+dfsg-3build1\tarm64",
+    "linux-base\t4.5ubuntu9+22.04.1\tall",
+    "linux-headers-5.15.0-198\t5.15.0-198.208\tall",
+    "linux-headers-5.15.0-198-generic\t5.15.0-198.208\tarm64",
+    "linux-headers-generic\t5.15.0.198.171\tarm64",
+    "linux-headers-virtual\t5.15.0.198.171\tarm64",
+    "linux-image-5.15.0-198-generic\t5.15.0-198.208\tarm64",
+    "linux-image-virtual\t5.15.0.198.171\tarm64",
+    "linux-libc-dev:arm64\t5.15.0-198.208\tarm64",
+    "linux-modules-5.15.0-198-generic\t5.15.0-198.208\tarm64",
+    "linux-virtual\t5.15.0.198.171\tarm64",
+    "locales\t2.35-0ubuntu3.15\tall",
+    "login\t1:4.8.1-2ubuntu2.2\tarm64",
+    "logrotate\t3.19.0-1ubuntu1.1\tarm64",
+    "logsave\t1.46.5-2ubuntu1.2\tarm64",
+    "lsb-base\t11.1.0ubuntu4\tall",
+    "lsb-release\t11.1.0ubuntu4\tall",
+    "lshw\t02.19.git.2021.06.19.996aaad9c7-2ubuntu0.22.04.1\tarm64",
+    "lsof\t4.93.2+dfsg-1.1build2\tarm64",
+    "lto-disabled-list\t24\tall",
+    "lvm2\t2.03.11-2.1ubuntu5\tarm64",
+    "lxd-agent-loader\t0.5\tall",
+    "lz4\t1.9.3-2build2\tarm64",
+    "m4\t1.4.18-5ubuntu2\tarm64",
+    "make\t4.3-4.1build1\tarm64",
+    "man-db\t2.10.2-1\tarm64",
+    "manpages\t5.10-1ubuntu1\tall",
+    "manpages-dev\t5.10-1ubuntu1\tall",
+    "mawk\t1.3.4.20200120-3\tarm64",
+    "mdadm\t4.2-0ubuntu2\tarm64",
+    "media-types\t7.0.0\tall",
+    "mkdocs\t1.1.2+dfsg-2ubuntu1\tall",
+    "mokutil\t0.6.0-2~22.04.2\tarm64",
+    "motd-news-config\t12ubuntu4.7\tall",
+    "mount\t2.37.2-4ubuntu3.6\tarm64",
+    "mpi-default-bin\t1.14\tarm64",
+    "mpi-default-dev\t1.14\tarm64",
+    "mtd-utils\t1:2.1.4-1\tarm64",
+    "mtools\t4.0.33-1+really4.0.32-1build1\tarm64",
+    "mtr-tiny\t0.95-1\tarm64",
+    "multipath-tools\t0.8.8-1ubuntu1.22.04.4\tarm64",
+    "nano\t6.2-1ubuntu0.2\tarm64",
+    "ncurses-base\t6.3-2ubuntu0.3\tall",
+    "ncurses-bin\t6.3-2ubuntu0.3\tarm64",
+    "ncurses-term\t6.3-2ubuntu0.3\tall",
+    "needrestart\t3.5-5ubuntu2.5\tall",
+    "netbase\t6.3\tall",
+    "netcat-openbsd\t1.218-4ubuntu1\tarm64",
+    "netplan-generator\t0.107.1-3ubuntu0.22.04.5\tarm64",
+    "netplan.io\t0.107.1-3ubuntu0.22.04.5\tarm64",
+    "networkd-dispatcher\t2.1-2ubuntu0.22.04.2\tall",
+    "nftables\t1.0.2-1ubuntu3.1\tarm64",
+    "ninja-build\t1.10.1-1\tarm64",
+    "node-jquery\t3.6.0+dfsg+~3.5.13-1\tall",
+    "ntfs-3g\t1:2021.8.22-3ubuntu1.4\tarm64",
+    "ocl-icd-libopencl1:arm64\t2.2.14-3\tarm64",
+    "open-iscsi\t2.1.5-1ubuntu1.3\tarm64",
+    "open-vm-tools\t2:12.3.5-3~ubuntu0.22.04.4\tarm64",
+    "openmpi-bin\t4.1.2-2ubuntu1\tarm64",
+    "openmpi-common\t4.1.2-2ubuntu1\tall",
+    "openssh-client\t1:8.9p1-3ubuntu0.18\tarm64",
+    "openssh-server\t1:8.9p1-3ubuntu0.18\tarm64",
+    "openssh-sftp-server\t1:8.9p1-3ubuntu0.18\tarm64",
+    "openssl\t3.0.2-0ubuntu1.30\tarm64",
+    "overlayroot\t0.47ubuntu1\tall",
+    "packagekit\t1.2.5-2ubuntu3.1\tarm64",
+    "packagekit-tools\t1.2.5-2ubuntu3.1\tarm64",
+    "parted\t3.4-2build1\tarm64",
+    "passwd\t1:4.8.1-2ubuntu2.2\tarm64",
+    "pastebinit\t1.5.1-1ubuntu1\tall",
+    "patch\t2.7.6-7build2\tarm64",
+    "pci.ids\t0.0~2022.01.22-1ubuntu0.1\tall",
+    "pciutils\t1:3.7.0-6\tarm64",
+    "perl\t5.34.0-3ubuntu1.9\tarm64",
+    "perl-base\t5.34.0-3ubuntu1.9\tarm64",
+    "perl-modules-5.34\t5.34.0-3ubuntu1.9\tall",
+    "perl-openssl-defaults:arm64\t5build2\tarm64",
+    "pinentry-curses\t1.1.1-1build2\tarm64",
+    "pipx\t1.0.0-1\tall",
+    "pkexec\t0.105-33ubuntu0.2\tarm64",
+    "pkg-config\t0.29.2-1ubuntu3\tarm64",
+    "plymouth\t0.9.5+git20211018-1ubuntu3\tarm64",
+    "plymouth-theme-ubuntu-text\t0.9.5+git20211018-1ubuntu3\tarm64",
+    "policykit-1\t0.105-33ubuntu0.2\tarm64",
+    "polkitd\t0.105-33ubuntu0.2\tarm64",
+    "pollinate\t4.33-3ubuntu2.3\tall",
+    "powermgmt-base\t1.36ubuntu0.22.04.1\tall",
+    "procps\t2:3.3.17-6ubuntu2.1\tarm64",
+    "psmisc\t23.4-2build3\tarm64",
+    "publicsuffix\t20211207.1025-1\tall",
+    "python-apt-common\t2.4.0ubuntu4.1\tall",
+    "python-babel-localedata\t2.8.0+dfsg.1-7\tall",
+    "python3\t3.10.6-1~22.04.1\tarm64",
+    "python3-apport\t2.20.11-0ubuntu82.10\tall",
+    "python3-apt\t2.4.0ubuntu4.1\tarm64",
+    "python3-argcomplete\t1.8.1-1.5\tall",
+    "python3-attr\t21.2.0-1ubuntu1\tall",
+    "python3-automat\t20.2.0-1\tall",
+    "python3-babel\t2.8.0+dfsg.1-7\tall",
+    "python3-bcrypt\t3.2.0-1build1\tarm64",
+    "python3-blinker\t1.4+dfsg1-0.4\tall",
+    "python3-certifi\t2020.6.20-1\tall",
+    "python3-cffi-backend:arm64\t1.15.0-1build2\tarm64",
+    "python3-chardet\t4.0.0-1\tall",
+    "python3-click\t8.0.3-1\tall",
+    "python3-colorama\t0.4.4-1\tall",
+    "python3-commandnotfound\t22.04.0\tall",
+    "python3-configobj\t5.0.6-5ubuntu0.1\tall",
+    "python3-constantly\t15.1.0-2\tall",
+    "python3-cryptography\t3.4.8-1ubuntu2.4\tarm64",
+    "python3-dbus\t1.2.18-3build1\tarm64",
+    "python3-debconf\t1.5.79ubuntu1\tall",
+    "python3-debian\t0.1.43ubuntu1.1\tall",
+    "python3-dev\t3.10.6-1~22.04.1\tarm64",
+    "python3-distro\t1.7.0-1\tall",
+    "python3-distro-info\t1.1ubuntu0.2\tall",
+    "python3-distupgrade\t1:22.04.21\tall",
+    "python3-distutils\t3.10.8-1~22.04\tall",
+    "python3-extras\t1.0.0-4build1\tall",
+    "python3-fixtures\t3.0.0-4\tall",
+    "python3-gdbm:arm64\t3.10.8-1~22.04\tarm64",
+    "python3-gi\t3.42.1-0ubuntu1\tarm64",
+    "python3-git\t3.1.24-1\tall",
+    "python3-gitdb\t4.0.9-1\tall",
+    "python3-hamcrest\t2.0.2-2\tall",
+    "python3-httplib2\t0.20.2-2ubuntu0.1\tall",
+    "python3-hyperlink\t21.0.0-3\tall",
+    "python3-idna\t3.3-1ubuntu0.2\tall",
+    "python3-importlib-metadata\t4.6.4-1\tall",
+    "python3-incremental\t21.3.0-1\tall",
+    "python3-jeepney\t0.7.1-3\tall",
+    "python3-jinja2\t3.0.3-1ubuntu0.4\tall",
+    "python3-json-pointer\t2.0-0ubuntu1\tall",
+    "python3-jsonpatch\t1.32-2\tall",
+    "python3-jsonschema\t3.2.0-0ubuntu2\tall",
+    "python3-jwt\t2.3.0-1ubuntu0.6\tall",
+    "python3-keyring\t23.5.0-1\tall",
+    "python3-launchpadlib\t1.10.16-1\tall",
+    "python3-lazr.restfulclient\t0.14.4-1\tall",
+    "python3-lazr.uri\t1.0.6-2\tall",
+    "python3-lib2to3\t3.10.8-1~22.04\tall",
+    "python3-livereload\t2.6.3-2\tall",
+    "python3-magic\t2:0.4.24-2\tall",
+    "python3-markdown\t3.3.6-1\tall",
+    "python3-markupsafe\t2.0.1-2build1\tarm64",
+    "python3-minimal\t3.10.6-1~22.04.1\tarm64",
+    "python3-more-itertools\t8.10.0-2\tall",
+    "python3-netifaces:arm64\t0.11.0-1build2\tarm64",
+    "python3-netplan\t0.107.1-3ubuntu0.22.04.5\tarm64",
+    "python3-newt:arm64\t0.52.21-5ubuntu2\tarm64",
+    "python3-oauthlib\t3.2.0-1ubuntu0.1\tall",
+    "python3-openssl\t21.0.0-1ubuntu0.1\tall",
+    "python3-packaging\t21.3-1\tall",
+    "python3-pbr\t5.8.0-0ubuntu1\tall",
+    "python3-pexpect\t4.8.0-2ubuntu1\tall",
+    "python3-pip\t22.0.2+dfsg-1ubuntu0.7\tall",
+    "python3-pip-whl\t22.0.2+dfsg-1ubuntu0.7\tall",
+    "python3-pkg-resources\t59.6.0-1.2ubuntu0.22.04.3\tall",
+    "python3-problem-report\t2.20.11-0ubuntu82.10\tall",
+    "python3-psutil\t5.9.0-1build1\tarm64",
+    "python3-ptyprocess\t0.7.0-3\tall",
+    "python3-pyasn1\t0.4.8-1ubuntu0.3\tall",
+    "python3-pyasn1-modules\t0.2.1-1\tall",
+    "python3-pygments\t2.11.2+dfsg-2ubuntu0.1\tall",
+    "python3-pyinotify\t0.9.6-1.3\tall",
+    "python3-pyparsing\t2.4.7-1\tall",
+    "python3-pyrsistent:arm64\t0.18.1-1build1\tarm64",
+    "python3-requests\t2.25.1+dfsg-2ubuntu0.4\tall",
+    "python3-secretstorage\t3.3.1-1\tall",
+    "python3-serial\t3.5-1\tall",
+    "python3-service-identity\t18.1.0-6\tall",
+    "python3-setuptools\t59.6.0-1.2ubuntu0.22.04.3\tall",
+    "python3-setuptools-whl\t59.6.0-1.2ubuntu0.22.04.3\tall",
+    "python3-six\t1.16.0-3ubuntu1\tall",
+    "python3-smmap\t5.0.0-1\tall",
+    "python3-software-properties\t0.99.22.9\tall",
+    "python3-subunit\t1.4.0-3\tall",
+    "python3-systemd\t234-3ubuntu2\tarm64",
+    "python3-testtools\t2.5.0-3ubuntu2\tall",
+    "python3-tornado\t6.1.0-3build1\tarm64",
+    "python3-twisted\t22.1.0-2ubuntu2.7\tall",
+    "python3-tz\t2022.1-1ubuntu0.22.04.1\tall",
+    "python3-update-manager\t1:22.04.22\tall",
+    "python3-urllib3\t1.26.5-1~exp1ubuntu0.8\tall",
+    "python3-userpath\t1.8.0-1\tall",
+    "python3-venv\t3.10.6-1~22.04.1\tarm64",
+    "python3-wadllib\t1.3.6-1\tall",
+    "python3-wheel\t0.37.1-2ubuntu0.22.04.1\tall",
+    "python3-yaml\t5.4.1-1ubuntu1\tarm64",
+    "python3-zipp\t1.0.0-3ubuntu0.1\tall",
+    "python3-zope.interface\t5.4.0-1build1\tarm64",
+    "python3.10\t3.10.12-1~22.04.18\tarm64",
+    "python3.10-dev\t3.10.12-1~22.04.18\tarm64",
+    "python3.10-minimal\t3.10.12-1~22.04.18\tarm64",
+    "python3.10-venv\t3.10.12-1~22.04.18\tarm64",
+    "readline-common\t8.1.2-1\tall",
+    "rpcsvc-proto\t1.4.2-0ubuntu6\tarm64",
+    "rsync\t3.2.7-0ubuntu0.22.04.7\tarm64",
+    "rsyslog\t8.2112.0-2ubuntu2.5\tarm64",
+    "run-one\t1.17-0ubuntu1\tall",
+    "sbsigntool\t0.9.4-2ubuntu2\tarm64",
+    "screen\t4.9.0-1ubuntu0.1\tarm64",
+    "secureboot-db\t1.8\tarm64",
+    "sed\t4.8-1ubuntu2.1\tarm64",
+    "sensible-utils\t0.0.17\tall",
+    "sg3-utils\t1.46-1ubuntu0.22.04.2\tarm64",
+    "sg3-utils-udev\t1.46-1ubuntu0.22.04.2\tall",
+    "shared-mime-info\t2.1-2\tarm64",
+    "shim-signed\t1.51.4+15.8-0ubuntu1\tarm64",
+    "snapd\t2.76.3+ubuntu22.04.1\tarm64",
+    "socat\t1.7.4.1-3ubuntu4\tarm64",
+    "softhsm2\t2.6.1-2ubuntu1\tarm64",
+    "softhsm2-common\t2.6.1-2ubuntu1\tarm64",
+    "software-properties-common\t0.99.22.9\tall",
+    "sosreport\t4.11.2-0ubuntu0~22.04.1\tarm64",
+    "sphinx-rtd-theme-common\t1.0.0+dfsg-1\tall",
+    "squashfs-tools\t1:4.5-3build1\tarm64",
+    "ssh-import-id\t5.11-0ubuntu1\tall",
+    "strace\t5.16-0ubuntu3\tarm64",
+    "sudo\t1.9.9-1ubuntu2.7\tarm64",
+    "systemd\t249.11-0ubuntu3.23\tarm64",
+    "systemd-hwe-hwdb\t249.11.6\tall",
+    "systemd-sysv\t249.11-0ubuntu3.23\tarm64",
+    "systemd-timesyncd\t249.11-0ubuntu3.23\tarm64",
+    "sysvinit-utils\t3.01-1ubuntu1\tarm64",
+    "tar\t1.34+dfsg-1ubuntu0.1.22.04.6\tarm64",
+    "tcl\t8.6.11+1build2\tarm64",
+    "tcl8.6\t8.6.12+dfsg-1build1\tarm64",
+    "tcpdump\t4.99.1-3ubuntu0.2\tarm64",
+    "telnet\t0.17-44build1\tarm64",
+    "tex-common\t6.17\tall",
+    "texinfo\t6.8-4build1\tarm64",
+    "thin-provisioning-tools\t0.9.0-2ubuntu1\tarm64",
+    "time\t1.9-0.1build2\tarm64",
+    "tmux\t3.2a-4ubuntu0.2\tarm64",
+    "tnftp\t20210827-4build1\tarm64",
+    "tpm-udev\t0.6\tall",
+    "tzdata\t2026e-0ubuntu0.22.04.1\tall",
+    "u-boot-tools\t2022.01+dfsg-2ubuntu2.9\tarm64",
+    "ubuntu-advantage-tools\t37.2ubuntu~22.04.1\tall",
+    "ubuntu-keyring\t2021.03.26\tall",
+    "ubuntu-minimal\t1.481.5\tarm64",
+    "ubuntu-pro-client\t37.2ubuntu~22.04.1\tarm64",
+    "ubuntu-pro-client-l10n\t37.2ubuntu~22.04.1\tarm64",
+    "ubuntu-release-upgrader-core\t1:22.04.21\tall",
+    "ubuntu-server\t1.481.5\tarm64",
+    "ubuntu-standard\t1.481.5\tarm64",
+    "ucf\t3.0043\tall",
+    "udev\t249.11-0ubuntu3.23\tarm64",
+    "ufw\t0.36.1-4ubuntu0.1\tall",
+    "unattended-upgrades\t2.8ubuntu1\tall",
+    "unzip\t6.0-26ubuntu3.2\tarm64",
+    "update-manager-core\t1:22.04.22\tall",
+    "update-notifier-common\t3.192.54.8\tall",
+    "usb-modeswitch\t2.6.1-3ubuntu2\tarm64",
+    "usb-modeswitch-data\t20191128-4\tall",
+    "usb.ids\t2022.04.02-1\tall",
+    "usbutils\t1:014-1build1\tarm64",
+    "usrmerge\t25ubuntu2\tall",
+    "util-linux\t2.37.2-4ubuntu3.6\tarm64",
+    "uuid-dev:arm64\t2.37.2-4ubuntu3.6\tarm64",
+    "uuid-runtime\t2.37.2-4ubuntu3.6\tarm64",
+    "vim\t2:8.2.3995-1ubuntu2.36\tarm64",
+    "vim-common\t2:8.2.3995-1ubuntu2.36\tall",
+    "vim-runtime\t2:8.2.3995-1ubuntu2.36\tall",
+    "vim-tiny\t2:8.2.3995-1ubuntu2.36\tarm64",
+    "wget\t1.21.2-2ubuntu1.5\tarm64",
+    "whiptail\t0.52.21-5ubuntu2\tarm64",
+    "xauth\t1:1.1-1build2\tarm64",
+    "xdg-user-dirs\t0.17-2ubuntu4\tarm64",
+    "xfsprogs\t5.13.0-1ubuntu2.1\tarm64",
+    "xkb-data\t2.33-1\tall",
+    "xxd\t2:8.2.3995-1ubuntu2.36\tarm64",
+    "xz-utils\t5.2.5-2ubuntu1.2\tarm64",
+    "zerofree\t1.1.1-1build3\tarm64",
+    "zip\t3.0-12build2\tarm64",
+    "zlib1g:arm64\t1:1.2.11.dfsg-2ubuntu9.2\tarm64",
+    "zlib1g-dev:arm64\t1:1.2.11.dfsg-2ubuntu9.2\tarm64",
+    "zstd\t1.4.8+dfsg-3build1\tarm64"
+  ],
+  "elapsedSeconds": 6.06,
+  "expectedInputs": [],
+  "gitRepositories": [
+    {
+      "branch": "",
+      "changes": [],
+      "head": "7d50718f90c51fb7f650c9db59b28c6e0194e5d2",
+      "origin": "https://git.yoctoproject.org/poky",
+      "path": "/home/yocto/r61-build/project/yocto/poky",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "3dd635f613f7299d986a8ab6bc9f584370f8ed1d",
+      "origin": "https://git.yoctoproject.org/meta-virtualization",
+      "path": "/home/yocto/r61-build/project/yocto/meta-virtualization",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "536df5a4fbce3c9fd63f51580f43d248a0d1b0ef",
+      "origin": "https://git.yoctoproject.org/meta-selinux",
+      "path": "/home/yocto/r61-build/project/yocto/meta-selinux",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "97e482b71688b62ac1109d16e89368122f039cbf",
+      "origin": "https://git.yoctoproject.org/meta-security",
+      "path": "/home/yocto/r61-build/project/yocto/meta-security",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "ec0469748be4159fb83fb0fa0148d786484c88cf",
+      "origin": "https://git.openembedded.org/meta-openembedded",
+      "path": "/home/yocto/r61-build/project/yocto/meta-openembedded",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "c4fd56386ee30f8b46f8e4eb1220edaf510d2ac0",
+      "origin": "https://git.yoctoproject.org/meta-arm",
+      "path": "/home/yocto/r61-build/project/yocto/meta-arm",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "b13320898a2ed1cce504f90f70451638232d6a83",
+      "origin": "https://github.com/aosedge/meta-aos-vm",
+      "path": "/home/yocto/r61-build/project/yocto/meta-aos-vm",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "176da6346b1199f854106dede4cc49604174619c",
+      "origin": "https://github.com/aosedge/meta-aos",
+      "path": "/home/yocto/r61-build/project/yocto/meta-aos",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "7d50718f90c51fb7f650c9db59b28c6e0194e5d2",
+      "origin": "https://git.yoctoproject.org/poky",
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/poky",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "3dd635f613f7299d986a8ab6bc9f584370f8ed1d",
+      "origin": "https://git.yoctoproject.org/meta-virtualization",
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-virtualization",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "536df5a4fbce3c9fd63f51580f43d248a0d1b0ef",
+      "origin": "https://git.yoctoproject.org/meta-selinux",
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-selinux",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "97e482b71688b62ac1109d16e89368122f039cbf",
+      "origin": "https://git.yoctoproject.org/meta-security",
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-security",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "ec0469748be4159fb83fb0fa0148d786484c88cf",
+      "origin": "https://git.openembedded.org/meta-openembedded",
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-openembedded",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "c4fd56386ee30f8b46f8e4eb1220edaf510d2ac0",
+      "origin": "https://git.yoctoproject.org/meta-arm",
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-arm",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "b13320898a2ed1cce504f90f70451638232d6a83",
+      "origin": "https://github.com/aosedge/meta-aos-vm",
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-aos-vm",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "176da6346b1199f854106dede4cc49604174619c",
+      "origin": "https://github.com/aosedge/meta-aos",
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-aos",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "81d098e5a958710d8c12a6bfdb86c7c493274920",
+      "origin": "https://github.com/alexmaninblack/aos-vehicle-platform",
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "7d50718f90c51fb7f650c9db59b28c6e0194e5d2",
+      "origin": "https://git.yoctoproject.org/poky",
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/poky",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "3dd635f613f7299d986a8ab6bc9f584370f8ed1d",
+      "origin": "https://git.yoctoproject.org/meta-virtualization",
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-virtualization",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "536df5a4fbce3c9fd63f51580f43d248a0d1b0ef",
+      "origin": "https://git.yoctoproject.org/meta-selinux",
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-selinux",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "97e482b71688b62ac1109d16e89368122f039cbf",
+      "origin": "https://git.yoctoproject.org/meta-security",
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-security",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "ec0469748be4159fb83fb0fa0148d786484c88cf",
+      "origin": "https://git.openembedded.org/meta-openembedded",
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-openembedded",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "c4fd56386ee30f8b46f8e4eb1220edaf510d2ac0",
+      "origin": "https://git.yoctoproject.org/meta-arm",
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-arm",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "b13320898a2ed1cce504f90f70451638232d6a83",
+      "origin": "https://github.com/aosedge/meta-aos-vm",
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-aos-vm",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "176da6346b1199f854106dede4cc49604174619c",
+      "origin": "https://github.com/aosedge/meta-aos",
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-aos",
+      "statusAvailable": true
+    },
+    {
+      "branch": "",
+      "changes": [],
+      "head": "81d098e5a958710d8c12a6bfdb86c7c493274920",
+      "origin": "https://github.com/alexmaninblack/aos-vehicle-platform",
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform",
+      "statusAvailable": true
+    }
+  ],
+  "kernel": "5.15.0-198-generic",
+  "machine": "aarch64",
+  "metadataFiles": [
+    {
+      "bytes": 49787,
+      "exists": true,
+      "mtimeNs": 1793030997056000008,
+      "path": "/home/yocto/r61-build/project/yocto/poky/meta/recipes-devtools/python/python3/python3-manifest.json",
+      "sha256": "7ce2f08682323705d16dd5a680c4ffe13a09df4bf653f12969e8b506651a6c80"
+    },
+    {
+      "bytes": 49787,
+      "exists": true,
+      "mtimeNs": 1793031534980000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/poky/meta/recipes-devtools/python/python3/python3-manifest.json",
+      "sha256": "7ce2f08682323705d16dd5a680c4ffe13a09df4bf653f12969e8b506651a6c80"
+    },
+    {
+      "bytes": 1600,
+      "exists": true,
+      "mtimeNs": 1793031535828000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/build-main/conf/bblayers.conf",
+      "sha256": "2752497f9cd8255f11b4fc4385f6c0cfdff8d68658333d8ea456fae4238e2cd6",
+      "text": "# POKY_BBLAYERS_CONF_VERSION is increased each time build/conf/bblayers.conf\n# changes incompatibly\nPOKY_BBLAYERS_CONF_VERSION = \"2\"\n\nBBPATH = \"${TOPDIR}\"\nBBFILES ?= \"\"\n\nBBLAYERS ?= \" \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/poky/meta \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/poky/meta-poky \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/poky/meta-yocto-bsp \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-openembedded/meta-filesystems \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-openembedded/meta-networking \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-openembedded/meta-oe \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-openembedded/meta-perl \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-openembedded/meta-python \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-security \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-selinux \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-virtualization \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-aos \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-aos-vm/meta-aos-vm-common \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-aos-vm/meta-aos-vm-main \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform/meta-aos-vehicle-platform \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-arm/meta-arm-toolchain \\\n  /home/yocto/r61-build/factory42-7b702615e330be43/yocto/meta-arm/meta-arm \\\n  \"\n"
+    },
+    {
+      "bytes": 12596,
+      "exists": true,
+      "mtimeNs": 1793031535828000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/build-main/conf/local.conf",
+      "sha256": "505148338c26566ff2673e100e3f5199cc29faaf76380ef2804ca0a94a954e9f",
+      "text": "#\n# This file is your local configuration file and is where all local user settings\n# are placed. The comments in this file give some guide to the options a new user\n# to the system might want to change but pretty much any configuration option can\n# be set in this file. More adventurous users can look at\n# local.conf.sample.extended which contains other examples of configuration which\n# can be placed in this file but new users likely won't need any of them\n# initially. There's also site.conf.sample which contains examples of site specific\n# information such as proxy server addresses.\n#\n# Lines starting with the '#' character are commented out and in some cases the\n# default values are provided as comments to show people example syntax. Enabling\n# the option is a question of removing the # character and making any change to the\n# variable as required.\n\n#\n# Machine Selection\n#\n# You need to select a specific machine to target the build with. There are a selection\n# of emulated machines available which can boot and run in the QEMU emulator:\n#\n#MACHINE ?= \"qemuarm\"\n#MACHINE ?= \"qemuarm64\"\n#MACHINE ?= \"qemumips\"\n#MACHINE ?= \"qemumips64\"\n#MACHINE ?= \"qemuppc\"\n#MACHINE ?= \"qemux86\"\n#MACHINE ?= \"qemux86-64\"\n#\n# There are also the following hardware board target machines included for \n# demonstration purposes:\n#\n#MACHINE ?= \"beaglebone-yocto\"\n#MACHINE ?= \"genericarm64\"\n#MACHINE ?= \"genericx86\"\n#MACHINE ?= \"genericx86-64\"\n#\n# This sets the default machine to be qemux86-64 if no other machine is selected:\nMACHINE ??= \"qemux86-64\"\n\n# These are some of the more commonly used values. Looking at the files in the\n# meta/conf/machine directory, or the conf/machine directory of any additional layers\n# you add in will show all the available machines.\n\n#\n# Where to place downloads\n#\n# During a first build the system will download many different source code tarballs\n# from various upstream projects. This can take a while, particularly if your network\n# connection is slow. These are all stored in DL_DIR. When wiping and rebuilding you\n# can preserve this directory to speed up this part of subsequent builds. This directory\n# is safe to share between multiple builds on the same machine too.\n#\n# The default is a downloads directory under TOPDIR which is the build directory.\n#\n#DL_DIR ?= \"${TOPDIR}/downloads\"\n\n#\n# Where to place shared-state files\n#\n# BitBake has the capability to accelerate builds based on previously built output.\n# This is done using \"shared state\" files which can be thought of as cache objects\n# and this option determines where those files are placed.\n#\n# You can wipe out TMPDIR leaving this directory intact and the build would regenerate\n# from these files if no changes were made to the configuration. If changes were made\n# to the configuration, only shared state files where the state was still valid would\n# be used (done using checksums).\n#\n# The default is a sstate-cache directory under TOPDIR.\n#\n#SSTATE_DIR ?= \"${TOPDIR}/sstate-cache\"\n\n#\n# Where to place the build output\n#\n# This option specifies where the bulk of the building work should be done and\n# where BitBake should place its temporary files and output. Keep in mind that\n# this includes the extraction and compilation of many applications and the toolchain\n# which can use Gigabytes of hard disk space.\n#\n# The default is a tmp directory under TOPDIR.\n#\n#TMPDIR = \"${TOPDIR}/tmp\"\n\n#\n# Default policy config\n#\n# The distribution setting controls which policy settings are used as defaults.\n# The default value is fine for general Yocto project use, at least initially.\n# Ultimately when creating custom policy, people will likely end up subclassing \n# these defaults.\n#\nDISTRO ?= \"poky\"\n# As an example of a subclass there is a \"bleeding\" edge policy configuration\n# where many versions are set to the absolute latest code from the upstream \n# source control systems. This is just mentioned here as an example, its not\n# useful to most new users.\n# DISTRO ?= \"poky-bleeding\"\n\n#\n# Package Management configuration\n#\n# This variable lists which packaging formats to enable. Multiple package backends\n# can be enabled at once and the first item listed in the variable will be used\n# to generate the root filesystems.\n# Options are:\n#  - 'package_deb' for debian style deb files\n#  - 'package_ipk' for ipk files are used by opkg (a debian style embedded package manager)\n#  - 'package_rpm' for rpm style packages\n# E.g.: PACKAGE_CLASSES ?= \"package_rpm package_deb package_ipk\"\n# OE-Core defaults to ipkg, whilst Poky defaults to rpm:\n# PACKAGE_CLASSES ?= \"package_rpm\"\n\n#\n# SDK target architecture\n#\n# This variable specifies the architecture to build SDK items for and means\n# you can build the SDK packages for architectures other than the machine you are\n# running the build on (i.e. building i686 packages on an x86_64 host).\n# Supported values are i686, x86_64, aarch64\n#SDKMACHINE ?= \"i686\"\n\n#\n# Extra image configuration defaults\n#\n# The EXTRA_IMAGE_FEATURES variable allows extra packages to be added to the generated\n# images. Some of these options are added to certain image types automatically. The\n# variable can contain the following options:\n#  \"dbg-pkgs\"       - add -dbg packages for all installed packages\n#                     (adds symbol information for debugging/profiling)\n#  \"src-pkgs\"       - add -src packages for all installed packages\n#                     (adds source code for debugging)\n#  \"dev-pkgs\"       - add -dev packages for all installed packages\n#                     (useful if you want to develop against libs in the image)\n#  \"ptest-pkgs\"     - add -ptest packages for all ptest-enabled packages\n#                     (useful if you want to run the package test suites)\n#  \"tools-sdk\"      - add development tools (gcc, make, pkgconfig etc.)\n#  \"tools-debug\"    - add debugging tools (gdb, strace)\n#  \"eclipse-debug\"  - add Eclipse remote debugging support\n#  \"tools-profile\"  - add profiling tools (oprofile, lttng, valgrind)\n#  \"tools-testapps\" - add useful testing tools (ts_print, aplay, arecord etc.)\n#  \"debug-tweaks\"   - make an image suitable for development\n#                     e.g. ssh root access has a blank password\n# There are other application targets that can be used here too, see\n# meta/classes-recipe/image.bbclass and\n# meta/classes-recipe/core-image.bbclass for more details.\n# We default to enabling the debugging tweaks.\nEXTRA_IMAGE_FEATURES ?= \"debug-tweaks\"\n\n#\n# Additional image features\n#\n# The following is a list of additional classes to use when building images which\n# enable extra features. Some available options which can be included in this variable\n# are:\n#   - 'buildstats' collect build statistics\nUSER_CLASSES ?= \"buildstats\"\n\n#\n# Runtime testing of images\n#\n# The build system can test booting virtual machine images under qemu (an emulator)\n# after any root filesystems are created and run tests against those images. It can also\n# run tests against any SDK that are built. To enable this uncomment these lines.\n# See meta/classes-recipe/test{image,sdk}.bbclass for further details.\n#IMAGE_CLASSES += \"testimage testsdk\"\n#TESTIMAGE_AUTO:qemuall = \"1\"\n\n#\n# Interactive shell configuration\n#\n# Under certain circumstances the system may need input from you and to do this it\n# can launch an interactive shell. It needs to do this since the build is\n# multithreaded and needs to be able to handle the case where more than one parallel\n# process may require the user's attention. The default is iterate over the available\n# terminal types to find one that works.\n#\n# Examples of the occasions this may happen are when resolving patches which cannot\n# be applied, to use the devshell or the kernel menuconfig\n#\n# Supported values are auto, gnome, xfce, rxvt, screen, konsole (KDE 3.x only), none\n# Note: currently, Konsole support only works for KDE 3.x due to the way\n# newer Konsole versions behave\n#OE_TERMINAL = \"auto\"\n# By default disable interactive patch resolution (tasks will just fail instead):\nPATCHRESOLVE = \"noop\"\n\n#\n# Disk Space Monitoring during the build\n#\n# Monitor the disk space during the build. If there is less that 1GB of space or less\n# than 100K inodes in any key build location (TMPDIR, DL_DIR, SSTATE_DIR), gracefully\n# shutdown the build. If there is less than 100MB or 1K inodes, perform a hard halt\n# of the build. The reason for this is that running completely out of space can corrupt\n# files and damages the build in ways which may not be easily recoverable.\n# It's necessary to monitor /tmp, if there is no space left the build will fail\n# with very exotic errors.\nBB_DISKMON_DIRS ??= \"\\\n    STOPTASKS,${TMPDIR},1G,100K \\\n    STOPTASKS,${DL_DIR},1G,100K \\\n    STOPTASKS,${SSTATE_DIR},1G,100K \\\n    STOPTASKS,/tmp,100M,100K \\\n    HALT,${TMPDIR},100M,1K \\\n    HALT,${DL_DIR},100M,1K \\\n    HALT,${SSTATE_DIR},100M,1K \\\n    HALT,/tmp,10M,1K\"\n\n#\n# Shared-state files from other locations\n#\n# As mentioned above, shared state files are prebuilt cache data objects which can be\n# used to accelerate build time. This variable can be used to configure the system\n# to search other mirror locations for these objects before it builds the data itself.\n#\n# This can be a filesystem directory, or a remote url such as https or ftp. These\n# would contain the sstate-cache results from previous builds (possibly from other\n# machines). This variable works like fetcher MIRRORS/PREMIRRORS and points to the\n# cache locations to check for the shared objects.\n# NOTE: if the mirror uses the same structure as SSTATE_DIR, you need to add PATH\n# at the end as shown in the examples below. This will be substituted with the\n# correct path within the directory structure.\n#SSTATE_MIRRORS ?= \"\\\n#file://.* https://someserver.tld/share/sstate/PATH;downloadfilename=PATH \\\n#file://.* file:///some/local/dir/sstate/PATH\"\n\n#\n# Yocto Project SState Mirror\n#\n# The Yocto Project has prebuilt artefacts available for its releases, you can enable\n# use of these by uncommenting some of the following lines. This will mean the build uses\n# the network to check for artefacts at the start of builds, which does slow it down\n# initially but it will then speed up the builds by not having to build things if they are\n# present in the cache. It assumes you can download something faster than you can build it\n# which will depend on your network.\n# Note: For this to work you also need hash-equivalence passthrough to the matching server\n# There is a choice between our sstate server directly and a faster content delivery network\n# (CDN) kindly provided by JSDelivr, uncomment one of the SSTATE_MIRRORS lines, not both.\n# Using the CDN rather than the yoctoproject.org address is suggested/preferred.\n#\n#BB_HASHSERVE_UPSTREAM = 'wss://hashserv.yoctoproject.org/ws'\n#SSTATE_MIRRORS ?= \"file://.* http://sstate.yoctoproject.org/all/PATH;downloadfilename=PATH\"\n\n#\n# Qemu configuration\n#\n# By default native qemu will build with a builtin VNC server where graphical output can be\n# seen. The line below enables the SDL UI frontend too.\nPACKAGECONFIG:append:pn-qemu-system-native = \" sdl\"\n# By default libsdl2-native will be built, if you want to use your host's libSDL instead of \n# the minimal libsdl built by libsdl2-native then uncomment the ASSUME_PROVIDED line below.\n#ASSUME_PROVIDED += \"libsdl2-native\"\n\n# You can also enable the Gtk UI frontend, which takes somewhat longer to build, but adds\n# a handy set of menus for controlling the emulator.\n#PACKAGECONFIG:append:pn-qemu-system-native = \" gtk+\"\n\n#\n# Hash Equivalence\n#\n# Enable support for automatically running a local hash equivalence server and\n# instruct bitbake to use a hash equivalence aware signature generator. Hash\n# equivalence improves reuse of sstate by detecting when a given sstate\n# artifact can be reused as equivalent, even if the current task hash doesn't\n# match the one that generated the artifact.\n#\n# A shared hash equivalent server can be set with \"<HOSTNAME>:<PORT>\" format\n#\n#BB_HASHSERVE = \"auto\"\n#BB_SIGNATURE_HANDLER = \"OEEquivHash\"\n\n#\n# Memory Resident Bitbake\n#\n# Bitbake's server component can stay in memory after the UI for the current command\n# has completed. This means subsequent commands can run faster since there is no need\n# for bitbake to reload cache files and so on. Number is in seconds, after which the\n# server will shut down.\n#\n#BB_SERVER_TIMEOUT = \"60\"\n\n# CONF_VERSION is increased each time build/conf/ changes incompatibly and is used to\n# track the version of this file when it was generated. This can safely be ignored if\n# this doesn't mean anything to you.\nCONF_VERSION = \"2\"\nrequire moulin.conf\n"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793031535076000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793031535076000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793031535076000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793031535076000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793031535076000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793031535072000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793031535072000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793031535072000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793031535072000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793031535072000003,
+      "path": "/home/yocto/r61-build/factory42-7b702615e330be43/yocto/aos-vehicle-platform/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 49787,
+      "exists": true,
+      "mtimeNs": 1793031745320000003,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/poky/meta/recipes-devtools/python/python3/python3-manifest.json",
+      "sha256": "7ce2f08682323705d16dd5a680c4ffe13a09df4bf653f12969e8b506651a6c80"
+    },
+    {
+      "bytes": 1600,
+      "exists": true,
+      "mtimeNs": 1793584777460059660,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/build-main/conf/bblayers.conf",
+      "sha256": "5b6f399a5d6699470005c4a67557a522032116ce66200b514836b5641c3ab64f",
+      "text": "# POKY_BBLAYERS_CONF_VERSION is increased each time build/conf/bblayers.conf\n# changes incompatibly\nPOKY_BBLAYERS_CONF_VERSION = \"2\"\n\nBBPATH = \"${TOPDIR}\"\nBBFILES ?= \"\"\n\nBBLAYERS ?= \" \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/poky/meta \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/poky/meta-poky \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/poky/meta-yocto-bsp \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-openembedded/meta-filesystems \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-openembedded/meta-networking \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-openembedded/meta-oe \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-openembedded/meta-perl \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-openembedded/meta-python \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-security \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-selinux \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-virtualization \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-aos \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-aos-vm/meta-aos-vm-common \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-aos-vm/meta-aos-vm-main \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform/meta-aos-vehicle-platform \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-arm/meta-arm-toolchain \\\n  /home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/meta-arm/meta-arm \\\n  \"\n"
+    },
+    {
+      "bytes": 12596,
+      "exists": true,
+      "mtimeNs": 1793031746284000004,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/build-main/conf/local.conf",
+      "sha256": "505148338c26566ff2673e100e3f5199cc29faaf76380ef2804ca0a94a954e9f",
+      "text": "#\n# This file is your local configuration file and is where all local user settings\n# are placed. The comments in this file give some guide to the options a new user\n# to the system might want to change but pretty much any configuration option can\n# be set in this file. More adventurous users can look at\n# local.conf.sample.extended which contains other examples of configuration which\n# can be placed in this file but new users likely won't need any of them\n# initially. There's also site.conf.sample which contains examples of site specific\n# information such as proxy server addresses.\n#\n# Lines starting with the '#' character are commented out and in some cases the\n# default values are provided as comments to show people example syntax. Enabling\n# the option is a question of removing the # character and making any change to the\n# variable as required.\n\n#\n# Machine Selection\n#\n# You need to select a specific machine to target the build with. There are a selection\n# of emulated machines available which can boot and run in the QEMU emulator:\n#\n#MACHINE ?= \"qemuarm\"\n#MACHINE ?= \"qemuarm64\"\n#MACHINE ?= \"qemumips\"\n#MACHINE ?= \"qemumips64\"\n#MACHINE ?= \"qemuppc\"\n#MACHINE ?= \"qemux86\"\n#MACHINE ?= \"qemux86-64\"\n#\n# There are also the following hardware board target machines included for \n# demonstration purposes:\n#\n#MACHINE ?= \"beaglebone-yocto\"\n#MACHINE ?= \"genericarm64\"\n#MACHINE ?= \"genericx86\"\n#MACHINE ?= \"genericx86-64\"\n#\n# This sets the default machine to be qemux86-64 if no other machine is selected:\nMACHINE ??= \"qemux86-64\"\n\n# These are some of the more commonly used values. Looking at the files in the\n# meta/conf/machine directory, or the conf/machine directory of any additional layers\n# you add in will show all the available machines.\n\n#\n# Where to place downloads\n#\n# During a first build the system will download many different source code tarballs\n# from various upstream projects. This can take a while, particularly if your network\n# connection is slow. These are all stored in DL_DIR. When wiping and rebuilding you\n# can preserve this directory to speed up this part of subsequent builds. This directory\n# is safe to share between multiple builds on the same machine too.\n#\n# The default is a downloads directory under TOPDIR which is the build directory.\n#\n#DL_DIR ?= \"${TOPDIR}/downloads\"\n\n#\n# Where to place shared-state files\n#\n# BitBake has the capability to accelerate builds based on previously built output.\n# This is done using \"shared state\" files which can be thought of as cache objects\n# and this option determines where those files are placed.\n#\n# You can wipe out TMPDIR leaving this directory intact and the build would regenerate\n# from these files if no changes were made to the configuration. If changes were made\n# to the configuration, only shared state files where the state was still valid would\n# be used (done using checksums).\n#\n# The default is a sstate-cache directory under TOPDIR.\n#\n#SSTATE_DIR ?= \"${TOPDIR}/sstate-cache\"\n\n#\n# Where to place the build output\n#\n# This option specifies where the bulk of the building work should be done and\n# where BitBake should place its temporary files and output. Keep in mind that\n# this includes the extraction and compilation of many applications and the toolchain\n# which can use Gigabytes of hard disk space.\n#\n# The default is a tmp directory under TOPDIR.\n#\n#TMPDIR = \"${TOPDIR}/tmp\"\n\n#\n# Default policy config\n#\n# The distribution setting controls which policy settings are used as defaults.\n# The default value is fine for general Yocto project use, at least initially.\n# Ultimately when creating custom policy, people will likely end up subclassing \n# these defaults.\n#\nDISTRO ?= \"poky\"\n# As an example of a subclass there is a \"bleeding\" edge policy configuration\n# where many versions are set to the absolute latest code from the upstream \n# source control systems. This is just mentioned here as an example, its not\n# useful to most new users.\n# DISTRO ?= \"poky-bleeding\"\n\n#\n# Package Management configuration\n#\n# This variable lists which packaging formats to enable. Multiple package backends\n# can be enabled at once and the first item listed in the variable will be used\n# to generate the root filesystems.\n# Options are:\n#  - 'package_deb' for debian style deb files\n#  - 'package_ipk' for ipk files are used by opkg (a debian style embedded package manager)\n#  - 'package_rpm' for rpm style packages\n# E.g.: PACKAGE_CLASSES ?= \"package_rpm package_deb package_ipk\"\n# OE-Core defaults to ipkg, whilst Poky defaults to rpm:\n# PACKAGE_CLASSES ?= \"package_rpm\"\n\n#\n# SDK target architecture\n#\n# This variable specifies the architecture to build SDK items for and means\n# you can build the SDK packages for architectures other than the machine you are\n# running the build on (i.e. building i686 packages on an x86_64 host).\n# Supported values are i686, x86_64, aarch64\n#SDKMACHINE ?= \"i686\"\n\n#\n# Extra image configuration defaults\n#\n# The EXTRA_IMAGE_FEATURES variable allows extra packages to be added to the generated\n# images. Some of these options are added to certain image types automatically. The\n# variable can contain the following options:\n#  \"dbg-pkgs\"       - add -dbg packages for all installed packages\n#                     (adds symbol information for debugging/profiling)\n#  \"src-pkgs\"       - add -src packages for all installed packages\n#                     (adds source code for debugging)\n#  \"dev-pkgs\"       - add -dev packages for all installed packages\n#                     (useful if you want to develop against libs in the image)\n#  \"ptest-pkgs\"     - add -ptest packages for all ptest-enabled packages\n#                     (useful if you want to run the package test suites)\n#  \"tools-sdk\"      - add development tools (gcc, make, pkgconfig etc.)\n#  \"tools-debug\"    - add debugging tools (gdb, strace)\n#  \"eclipse-debug\"  - add Eclipse remote debugging support\n#  \"tools-profile\"  - add profiling tools (oprofile, lttng, valgrind)\n#  \"tools-testapps\" - add useful testing tools (ts_print, aplay, arecord etc.)\n#  \"debug-tweaks\"   - make an image suitable for development\n#                     e.g. ssh root access has a blank password\n# There are other application targets that can be used here too, see\n# meta/classes-recipe/image.bbclass and\n# meta/classes-recipe/core-image.bbclass for more details.\n# We default to enabling the debugging tweaks.\nEXTRA_IMAGE_FEATURES ?= \"debug-tweaks\"\n\n#\n# Additional image features\n#\n# The following is a list of additional classes to use when building images which\n# enable extra features. Some available options which can be included in this variable\n# are:\n#   - 'buildstats' collect build statistics\nUSER_CLASSES ?= \"buildstats\"\n\n#\n# Runtime testing of images\n#\n# The build system can test booting virtual machine images under qemu (an emulator)\n# after any root filesystems are created and run tests against those images. It can also\n# run tests against any SDK that are built. To enable this uncomment these lines.\n# See meta/classes-recipe/test{image,sdk}.bbclass for further details.\n#IMAGE_CLASSES += \"testimage testsdk\"\n#TESTIMAGE_AUTO:qemuall = \"1\"\n\n#\n# Interactive shell configuration\n#\n# Under certain circumstances the system may need input from you and to do this it\n# can launch an interactive shell. It needs to do this since the build is\n# multithreaded and needs to be able to handle the case where more than one parallel\n# process may require the user's attention. The default is iterate over the available\n# terminal types to find one that works.\n#\n# Examples of the occasions this may happen are when resolving patches which cannot\n# be applied, to use the devshell or the kernel menuconfig\n#\n# Supported values are auto, gnome, xfce, rxvt, screen, konsole (KDE 3.x only), none\n# Note: currently, Konsole support only works for KDE 3.x due to the way\n# newer Konsole versions behave\n#OE_TERMINAL = \"auto\"\n# By default disable interactive patch resolution (tasks will just fail instead):\nPATCHRESOLVE = \"noop\"\n\n#\n# Disk Space Monitoring during the build\n#\n# Monitor the disk space during the build. If there is less that 1GB of space or less\n# than 100K inodes in any key build location (TMPDIR, DL_DIR, SSTATE_DIR), gracefully\n# shutdown the build. If there is less than 100MB or 1K inodes, perform a hard halt\n# of the build. The reason for this is that running completely out of space can corrupt\n# files and damages the build in ways which may not be easily recoverable.\n# It's necessary to monitor /tmp, if there is no space left the build will fail\n# with very exotic errors.\nBB_DISKMON_DIRS ??= \"\\\n    STOPTASKS,${TMPDIR},1G,100K \\\n    STOPTASKS,${DL_DIR},1G,100K \\\n    STOPTASKS,${SSTATE_DIR},1G,100K \\\n    STOPTASKS,/tmp,100M,100K \\\n    HALT,${TMPDIR},100M,1K \\\n    HALT,${DL_DIR},100M,1K \\\n    HALT,${SSTATE_DIR},100M,1K \\\n    HALT,/tmp,10M,1K\"\n\n#\n# Shared-state files from other locations\n#\n# As mentioned above, shared state files are prebuilt cache data objects which can be\n# used to accelerate build time. This variable can be used to configure the system\n# to search other mirror locations for these objects before it builds the data itself.\n#\n# This can be a filesystem directory, or a remote url such as https or ftp. These\n# would contain the sstate-cache results from previous builds (possibly from other\n# machines). This variable works like fetcher MIRRORS/PREMIRRORS and points to the\n# cache locations to check for the shared objects.\n# NOTE: if the mirror uses the same structure as SSTATE_DIR, you need to add PATH\n# at the end as shown in the examples below. This will be substituted with the\n# correct path within the directory structure.\n#SSTATE_MIRRORS ?= \"\\\n#file://.* https://someserver.tld/share/sstate/PATH;downloadfilename=PATH \\\n#file://.* file:///some/local/dir/sstate/PATH\"\n\n#\n# Yocto Project SState Mirror\n#\n# The Yocto Project has prebuilt artefacts available for its releases, you can enable\n# use of these by uncommenting some of the following lines. This will mean the build uses\n# the network to check for artefacts at the start of builds, which does slow it down\n# initially but it will then speed up the builds by not having to build things if they are\n# present in the cache. It assumes you can download something faster than you can build it\n# which will depend on your network.\n# Note: For this to work you also need hash-equivalence passthrough to the matching server\n# There is a choice between our sstate server directly and a faster content delivery network\n# (CDN) kindly provided by JSDelivr, uncomment one of the SSTATE_MIRRORS lines, not both.\n# Using the CDN rather than the yoctoproject.org address is suggested/preferred.\n#\n#BB_HASHSERVE_UPSTREAM = 'wss://hashserv.yoctoproject.org/ws'\n#SSTATE_MIRRORS ?= \"file://.* http://sstate.yoctoproject.org/all/PATH;downloadfilename=PATH\"\n\n#\n# Qemu configuration\n#\n# By default native qemu will build with a builtin VNC server where graphical output can be\n# seen. The line below enables the SDL UI frontend too.\nPACKAGECONFIG:append:pn-qemu-system-native = \" sdl\"\n# By default libsdl2-native will be built, if you want to use your host's libSDL instead of \n# the minimal libsdl built by libsdl2-native then uncomment the ASSUME_PROVIDED line below.\n#ASSUME_PROVIDED += \"libsdl2-native\"\n\n# You can also enable the Gtk UI frontend, which takes somewhat longer to build, but adds\n# a handy set of menus for controlling the emulator.\n#PACKAGECONFIG:append:pn-qemu-system-native = \" gtk+\"\n\n#\n# Hash Equivalence\n#\n# Enable support for automatically running a local hash equivalence server and\n# instruct bitbake to use a hash equivalence aware signature generator. Hash\n# equivalence improves reuse of sstate by detecting when a given sstate\n# artifact can be reused as equivalent, even if the current task hash doesn't\n# match the one that generated the artifact.\n#\n# A shared hash equivalent server can be set with \"<HOSTNAME>:<PORT>\" format\n#\n#BB_HASHSERVE = \"auto\"\n#BB_SIGNATURE_HANDLER = \"OEEquivHash\"\n\n#\n# Memory Resident Bitbake\n#\n# Bitbake's server component can stay in memory after the UI for the current command\n# has completed. This means subsequent commands can run faster since there is no need\n# for bitbake to reload cache files and so on. Number is in seconds, after which the\n# server will shut down.\n#\n#BB_SERVER_TIMEOUT = \"60\"\n\n# CONF_VERSION is increased each time build/conf/ changes incompatibly and is used to\n# track the version of this file when it was generated. This can safely be ignored if\n# this doesn't mean anything to you.\nCONF_VERSION = \"2\"\nrequire moulin.conf\n"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793498128000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ea8e50767efa37e91f25dbdf0140acffcaa44253/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793498128000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ea8e50767efa37e91f25dbdf0140acffcaa44253/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793498128000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ea8e50767efa37e91f25dbdf0140acffcaa44253/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793498128000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ea8e50767efa37e91f25dbdf0140acffcaa44253/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793498128000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ea8e50767efa37e91f25dbdf0140acffcaa44253/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793498128000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ea8e50767efa37e91f25dbdf0140acffcaa44253/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793498128000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ea8e50767efa37e91f25dbdf0140acffcaa44253/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793498128000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ea8e50767efa37e91f25dbdf0140acffcaa44253/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793498128000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ea8e50767efa37e91f25dbdf0140acffcaa44253/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793498128000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ea8e50767efa37e91f25dbdf0140acffcaa44253/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793534101000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ca2404a319042a8aa1e28f8d8f42e65adb2bcaba/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793534101000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ca2404a319042a8aa1e28f8d8f42e65adb2bcaba/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793534101000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ca2404a319042a8aa1e28f8d8f42e65adb2bcaba/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793534101000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ca2404a319042a8aa1e28f8d8f42e65adb2bcaba/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793534101000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ca2404a319042a8aa1e28f8d8f42e65adb2bcaba/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793534101000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ca2404a319042a8aa1e28f8d8f42e65adb2bcaba/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793534101000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ca2404a319042a8aa1e28f8d8f42e65adb2bcaba/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793534101000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ca2404a319042a8aa1e28f8d8f42e65adb2bcaba/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793534101000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ca2404a319042a8aa1e28f8d8f42e65adb2bcaba/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793534101000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-ca2404a319042a8aa1e28f8d8f42e65adb2bcaba/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793507773000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-c0e99717e40c38fc85b7335d7d48dbf2b99076c1/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793507773000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-c0e99717e40c38fc85b7335d7d48dbf2b99076c1/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793507773000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-c0e99717e40c38fc85b7335d7d48dbf2b99076c1/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793507773000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-c0e99717e40c38fc85b7335d7d48dbf2b99076c1/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793507773000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-c0e99717e40c38fc85b7335d7d48dbf2b99076c1/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793507773000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-c0e99717e40c38fc85b7335d7d48dbf2b99076c1/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793507773000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-c0e99717e40c38fc85b7335d7d48dbf2b99076c1/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793507773000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-c0e99717e40c38fc85b7335d7d48dbf2b99076c1/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793507773000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-c0e99717e40c38fc85b7335d7d48dbf2b99076c1/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793507773000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-c0e99717e40c38fc85b7335d7d48dbf2b99076c1/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793512223000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-aeaa290b7d367352ff8496f630ee0c4eb91e1b72/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793512223000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-aeaa290b7d367352ff8496f630ee0c4eb91e1b72/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793512223000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-aeaa290b7d367352ff8496f630ee0c4eb91e1b72/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793512223000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-aeaa290b7d367352ff8496f630ee0c4eb91e1b72/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793512223000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-aeaa290b7d367352ff8496f630ee0c4eb91e1b72/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793512223000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-aeaa290b7d367352ff8496f630ee0c4eb91e1b72/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793512223000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-aeaa290b7d367352ff8496f630ee0c4eb91e1b72/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793512223000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-aeaa290b7d367352ff8496f630ee0c4eb91e1b72/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793512223000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-aeaa290b7d367352ff8496f630ee0c4eb91e1b72/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793512223000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-aeaa290b7d367352ff8496f630ee0c4eb91e1b72/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793516500000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-a80082e278f13d18915b5b5c3da6332c4fd647fd/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793516500000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-a80082e278f13d18915b5b5c3da6332c4fd647fd/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793516500000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-a80082e278f13d18915b5b5c3da6332c4fd647fd/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793516500000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-a80082e278f13d18915b5b5c3da6332c4fd647fd/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793516500000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-a80082e278f13d18915b5b5c3da6332c4fd647fd/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793516500000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-a80082e278f13d18915b5b5c3da6332c4fd647fd/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793516500000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-a80082e278f13d18915b5b5c3da6332c4fd647fd/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793516500000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-a80082e278f13d18915b5b5c3da6332c4fd647fd/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793516500000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-a80082e278f13d18915b5b5c3da6332c4fd647fd/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793516500000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-a80082e278f13d18915b5b5c3da6332c4fd647fd/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793584228000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-9d540803bbebef1d1270471d5c4e5233301b6547/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793584228000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-9d540803bbebef1d1270471d5c4e5233301b6547/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793584228000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-9d540803bbebef1d1270471d5c4e5233301b6547/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793584228000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-9d540803bbebef1d1270471d5c4e5233301b6547/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793584228000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-9d540803bbebef1d1270471d5c4e5233301b6547/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793584228000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-9d540803bbebef1d1270471d5c4e5233301b6547/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793584228000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-9d540803bbebef1d1270471d5c4e5233301b6547/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793584228000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-9d540803bbebef1d1270471d5c4e5233301b6547/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793584228000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-9d540803bbebef1d1270471d5c4e5233301b6547/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793584228000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-9d540803bbebef1d1270471d5c4e5233301b6547/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793536816000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-96afc48419e45c0341af6f98c47f09e56fd21a24/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793536816000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-96afc48419e45c0341af6f98c47f09e56fd21a24/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793536816000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-96afc48419e45c0341af6f98c47f09e56fd21a24/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793536816000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-96afc48419e45c0341af6f98c47f09e56fd21a24/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793536816000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-96afc48419e45c0341af6f98c47f09e56fd21a24/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793536816000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-96afc48419e45c0341af6f98c47f09e56fd21a24/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793536816000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-96afc48419e45c0341af6f98c47f09e56fd21a24/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793536816000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-96afc48419e45c0341af6f98c47f09e56fd21a24/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793536816000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-96afc48419e45c0341af6f98c47f09e56fd21a24/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793536816000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-96afc48419e45c0341af6f98c47f09e56fd21a24/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793532501000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-946205cc60576060a6f3291e439d1ab171346060/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793532501000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-946205cc60576060a6f3291e439d1ab171346060/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793532501000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-946205cc60576060a6f3291e439d1ab171346060/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793532501000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-946205cc60576060a6f3291e439d1ab171346060/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793532501000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-946205cc60576060a6f3291e439d1ab171346060/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793532501000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-946205cc60576060a6f3291e439d1ab171346060/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793532501000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-946205cc60576060a6f3291e439d1ab171346060/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793532501000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-946205cc60576060a6f3291e439d1ab171346060/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793532501000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-946205cc60576060a6f3291e439d1ab171346060/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793532501000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-946205cc60576060a6f3291e439d1ab171346060/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793498369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-8285de5dbc379a56532a019de34da23499658abd/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793498369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-8285de5dbc379a56532a019de34da23499658abd/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793498369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-8285de5dbc379a56532a019de34da23499658abd/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793498369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-8285de5dbc379a56532a019de34da23499658abd/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793498369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-8285de5dbc379a56532a019de34da23499658abd/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793498369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-8285de5dbc379a56532a019de34da23499658abd/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793498369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-8285de5dbc379a56532a019de34da23499658abd/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793498369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-8285de5dbc379a56532a019de34da23499658abd/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793498369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-8285de5dbc379a56532a019de34da23499658abd/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793498369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-8285de5dbc379a56532a019de34da23499658abd/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793030825000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-81d098e5a958710d8c12a6bfdb86c7c493274920/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793030825000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-81d098e5a958710d8c12a6bfdb86c7c493274920/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793030825000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-81d098e5a958710d8c12a6bfdb86c7c493274920/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793030825000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-81d098e5a958710d8c12a6bfdb86c7c493274920/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793030825000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-81d098e5a958710d8c12a6bfdb86c7c493274920/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793030825000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-81d098e5a958710d8c12a6bfdb86c7c493274920/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793030825000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-81d098e5a958710d8c12a6bfdb86c7c493274920/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793030825000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-81d098e5a958710d8c12a6bfdb86c7c493274920/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793030825000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-81d098e5a958710d8c12a6bfdb86c7c493274920/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793030825000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-81d098e5a958710d8c12a6bfdb86c7c493274920/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793507289000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-7c2272466e270cff4989b76be5379bb24e46dbe7/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793507289000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-7c2272466e270cff4989b76be5379bb24e46dbe7/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793507289000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-7c2272466e270cff4989b76be5379bb24e46dbe7/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793507289000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-7c2272466e270cff4989b76be5379bb24e46dbe7/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793507289000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-7c2272466e270cff4989b76be5379bb24e46dbe7/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793507289000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-7c2272466e270cff4989b76be5379bb24e46dbe7/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793507289000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-7c2272466e270cff4989b76be5379bb24e46dbe7/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793507289000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-7c2272466e270cff4989b76be5379bb24e46dbe7/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793507289000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-7c2272466e270cff4989b76be5379bb24e46dbe7/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793507289000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-7c2272466e270cff4989b76be5379bb24e46dbe7/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793498689000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-654660dfa35b0414952089ec4db46017c1ab23d1/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793498689000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-654660dfa35b0414952089ec4db46017c1ab23d1/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793498689000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-654660dfa35b0414952089ec4db46017c1ab23d1/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793498689000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-654660dfa35b0414952089ec4db46017c1ab23d1/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793498689000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-654660dfa35b0414952089ec4db46017c1ab23d1/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793498689000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-654660dfa35b0414952089ec4db46017c1ab23d1/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793498689000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-654660dfa35b0414952089ec4db46017c1ab23d1/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793498689000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-654660dfa35b0414952089ec4db46017c1ab23d1/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793498689000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-654660dfa35b0414952089ec4db46017c1ab23d1/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793498689000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-654660dfa35b0414952089ec4db46017c1ab23d1/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793539885000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-64df0da36c845dc28d50a9e5a60d006acd222643/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793539885000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-64df0da36c845dc28d50a9e5a60d006acd222643/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793539885000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-64df0da36c845dc28d50a9e5a60d006acd222643/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793539885000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-64df0da36c845dc28d50a9e5a60d006acd222643/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793539885000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-64df0da36c845dc28d50a9e5a60d006acd222643/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793539885000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-64df0da36c845dc28d50a9e5a60d006acd222643/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793539885000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-64df0da36c845dc28d50a9e5a60d006acd222643/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793539885000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-64df0da36c845dc28d50a9e5a60d006acd222643/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793539885000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-64df0da36c845dc28d50a9e5a60d006acd222643/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793539885000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-64df0da36c845dc28d50a9e5a60d006acd222643/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793498513000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-2ae946361651bc513365e09c021eb3de3d79364d/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793498513000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-2ae946361651bc513365e09c021eb3de3d79364d/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793498513000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-2ae946361651bc513365e09c021eb3de3d79364d/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793498513000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-2ae946361651bc513365e09c021eb3de3d79364d/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793498513000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-2ae946361651bc513365e09c021eb3de3d79364d/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793498513000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-2ae946361651bc513365e09c021eb3de3d79364d/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793498513000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-2ae946361651bc513365e09c021eb3de3d79364d/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793498513000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-2ae946361651bc513365e09c021eb3de3d79364d/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793498513000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-2ae946361651bc513365e09c021eb3de3d79364d/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793498513000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-2ae946361651bc513365e09c021eb3de3d79364d/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793534944000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-29bd3aa60804d873b769edd80f2d75f4d5843fb6/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793534944000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-29bd3aa60804d873b769edd80f2d75f4d5843fb6/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793534944000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-29bd3aa60804d873b769edd80f2d75f4d5843fb6/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793534944000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-29bd3aa60804d873b769edd80f2d75f4d5843fb6/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793534944000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-29bd3aa60804d873b769edd80f2d75f4d5843fb6/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793534944000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-29bd3aa60804d873b769edd80f2d75f4d5843fb6/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793534944000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-29bd3aa60804d873b769edd80f2d75f4d5843fb6/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793534944000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-29bd3aa60804d873b769edd80f2d75f4d5843fb6/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793534944000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-29bd3aa60804d873b769edd80f2d75f4d5843fb6/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793534944000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-29bd3aa60804d873b769edd80f2d75f4d5843fb6/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793537542000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1f317ac7a70ae029f409a1e9a8d5c103f0224e05/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793537542000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1f317ac7a70ae029f409a1e9a8d5c103f0224e05/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793537542000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1f317ac7a70ae029f409a1e9a8d5c103f0224e05/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793537542000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1f317ac7a70ae029f409a1e9a8d5c103f0224e05/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793537542000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1f317ac7a70ae029f409a1e9a8d5c103f0224e05/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793537542000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1f317ac7a70ae029f409a1e9a8d5c103f0224e05/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793537542000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1f317ac7a70ae029f409a1e9a8d5c103f0224e05/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793537542000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1f317ac7a70ae029f409a1e9a8d5c103f0224e05/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793537542000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1f317ac7a70ae029f409a1e9a8d5c103f0224e05/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793537542000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1f317ac7a70ae029f409a1e9a8d5c103f0224e05/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793583191000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1d42f11d51c8d52e0052a2b25ef94bc1919ba81f/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793583191000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1d42f11d51c8d52e0052a2b25ef94bc1919ba81f/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793583191000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1d42f11d51c8d52e0052a2b25ef94bc1919ba81f/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793583191000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1d42f11d51c8d52e0052a2b25ef94bc1919ba81f/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793583191000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1d42f11d51c8d52e0052a2b25ef94bc1919ba81f/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793583191000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1d42f11d51c8d52e0052a2b25ef94bc1919ba81f/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793583191000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1d42f11d51c8d52e0052a2b25ef94bc1919ba81f/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793583191000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1d42f11d51c8d52e0052a2b25ef94bc1919ba81f/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793583191000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1d42f11d51c8d52e0052a2b25ef94bc1919ba81f/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793583191000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-1d42f11d51c8d52e0052a2b25ef94bc1919ba81f/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793534369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13f670c79d1b0d37ca5f8fcc9fea21a05f3c88d5/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793534369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13f670c79d1b0d37ca5f8fcc9fea21a05f3c88d5/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793534369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13f670c79d1b0d37ca5f8fcc9fea21a05f3c88d5/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793534369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13f670c79d1b0d37ca5f8fcc9fea21a05f3c88d5/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793534369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13f670c79d1b0d37ca5f8fcc9fea21a05f3c88d5/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793534369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13f670c79d1b0d37ca5f8fcc9fea21a05f3c88d5/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793534369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13f670c79d1b0d37ca5f8fcc9fea21a05f3c88d5/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793534369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13f670c79d1b0d37ca5f8fcc9fea21a05f3c88d5/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793534369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13f670c79d1b0d37ca5f8fcc9fea21a05f3c88d5/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793534369000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13f670c79d1b0d37ca5f8fcc9fea21a05f3c88d5/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793497849000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13334966e32a4b5765df7ffbd35af59a4e189323/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793497849000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13334966e32a4b5765df7ffbd35af59a4e189323/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793497849000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13334966e32a4b5765df7ffbd35af59a4e189323/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793497849000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13334966e32a4b5765df7ffbd35af59a4e189323/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793497849000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13334966e32a4b5765df7ffbd35af59a4e189323/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793497849000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13334966e32a4b5765df7ffbd35af59a4e189323/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793497849000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13334966e32a4b5765df7ffbd35af59a4e189323/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793497849000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13334966e32a4b5765df7ffbd35af59a4e189323/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793497849000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13334966e32a4b5765df7ffbd35af59a4e189323/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793497849000000000,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform-13334966e32a4b5765df7ffbd35af59a4e189323/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "mtimeNs": 1793031745508000003,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform/providers/carla-viss-kuksa/releases/3.0.0/capability-manifest.json",
+      "sha256": "8b89a0b1afe715b86ac597628569ed46457327dbe23bf60ce18d893b1294680f"
+    },
+    {
+      "bytes": 1713,
+      "exists": true,
+      "mtimeNs": 1793031745508000003,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform/providers/carla-viss-kuksa/releases/2.0.0/capability-manifest.json",
+      "sha256": "6abda9b8771d01fa5fe2ce4280cf164973c4944739c732d0326134e4cf43e629"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793031745508000003,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform/providers/carla-viss-kuksa/releases/1.0.15/capability-manifest.json",
+      "sha256": "bbd8c0d4c7c6252021f4813018be0fcd226c06085a0ae2e202b0bdf0514e530f"
+    },
+    {
+      "bytes": 1254,
+      "exists": true,
+      "mtimeNs": 1793031745508000003,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform/providers/carla-viss-kuksa/releases/1.0.14/capability-manifest.json",
+      "sha256": "a67c7a1e137943e025da49ced2bd8abb6106a18cd2500675ce30bacde0633f55"
+    },
+    {
+      "bytes": 1253,
+      "exists": true,
+      "mtimeNs": 1793031745508000003,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform/providers/carla-viss-kuksa/releases/1.0.0/capability-manifest.json",
+      "sha256": "fcca3270d6467827d34ad28fb99c7e71a7c46ebf4c0943de153fb9ec1ecb1a9b"
+    },
+    {
+      "bytes": 6883,
+      "exists": true,
+      "mtimeNs": 1793031745504000003,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform/manifests/release-candidates/aosedge-vdp-component-1.0.0.manifest.json",
+      "sha256": "9a3f3469c0ff99e45b46e69cb25a1e714c702b2ccf2c8f3e30489e753b469d0d"
+    },
+    {
+      "bytes": 6658,
+      "exists": true,
+      "mtimeNs": 1793031745504000003,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform/manifests/release-candidates/aosedge-vdp-component-1.0.14.manifest.json",
+      "sha256": "007a825f58e72c81ace6fd98a6ca6991c3a4f0e45a107a6a36c065b9e4e8754c"
+    },
+    {
+      "bytes": 6659,
+      "exists": true,
+      "mtimeNs": 1793031745504000003,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform/manifests/release-candidates/aosedge-vdp-component-1.0.15.manifest.json",
+      "sha256": "eba26631135bb260e30b3e23a515f21bfd2b3903b05947ee6c409656fcb43752"
+    },
+    {
+      "bytes": 7430,
+      "exists": true,
+      "mtimeNs": 1793031745504000003,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform/manifests/release-candidates/aosedge-vdp-component-2.0.0.manifest.json",
+      "sha256": "40e6bffee30d8e0b5f51932d69a7a9502522f25abfd84228bb18489ffab4bc76"
+    },
+    {
+      "bytes": 8693,
+      "exists": true,
+      "mtimeNs": 1793031745504000003,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto/aos-vehicle-platform/manifests/release-candidates/aosedge-vdp-component-3.0.0.manifest.json",
+      "sha256": "2a013e0c04646dbeb488e90763c892e53b90868cd7e9e7638187ecc551eefd80"
+    },
+    {
+      "bytes": 248,
+      "exists": true,
+      "mtimeNs": 1793579890604000004,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-09/perception/rootfs/app/service-manifest.json",
+      "sha256": "8a7230b1b4a0fd77bddc3a85a55dd29ac10fafef618353c18b945789deb0e8ce"
+    },
+    {
+      "bytes": 248,
+      "exists": true,
+      "mtimeNs": 1793579892856000005,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-09/assessment/rootfs/app/service-manifest.json",
+      "sha256": "3fa08bcea05b8e458700e5ff7a81bd071a8383ac8e787dda450b627d01c17ab8"
+    },
+    {
+      "bytes": 204,
+      "exists": true,
+      "mtimeNs": 1793564833804000004,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-07/perception/rootfs/app/service-manifest.json",
+      "sha256": "6a273e198a9a1b534a6cd87fb86fce4b7b050b2b4439e502bbf30673354af92d"
+    },
+    {
+      "bytes": 204,
+      "exists": true,
+      "mtimeNs": 1793564836040000005,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-07/assessment-incomplete-header-notice/rootfs/app/service-manifest.json",
+      "sha256": "53a1270b3c2ee32824934b60b333bd51378f045415896d9082b5264e24811371"
+    },
+    {
+      "bytes": 204,
+      "exists": true,
+      "mtimeNs": 1793565125864000004,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-07/assessment/rootfs/app/service-manifest.json",
+      "sha256": "53a1270b3c2ee32824934b60b333bd51378f045415896d9082b5264e24811371"
+    },
+    {
+      "bytes": 204,
+      "exists": true,
+      "mtimeNs": 1793563271860000004,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-06/perception/rootfs/app/service-manifest.json",
+      "sha256": "b1649f9e537147609c887ea687ca854ccebdba1e08b3478f1e960838dfb180e2"
+    },
+    {
+      "bytes": 204,
+      "exists": true,
+      "mtimeNs": 1793563273992000005,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-06/assessment/rootfs/app/service-manifest.json",
+      "sha256": "c2f9a59fbcebde5c62e837530b2ef4bcaf0e3af0950970a6dd01d9dd499069d1"
+    }
+  ],
+  "osRelease": {
+    "bytes": 386,
+    "exists": true,
+    "mtimeNs": 1725967085000000000,
+    "path": "/etc/os-release",
+    "sha256": "594d5ddd35aedb47f00d9c34d140017907a5b9f93c975aba125fc924daac5c07",
+    "text": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n"
+  },
+  "pythonEnvironments": [],
+  "pythonPackages": [
+    [
+      "Automat",
+      "20.2.0"
+    ],
+    [
+      "Babel",
+      "2.8.0"
+    ],
+    [
+      "GitPython",
+      "3.1.24"
+    ],
+    [
+      "Jinja2",
+      "3.0.3"
+    ],
+    [
+      "Markdown",
+      "3.3.6"
+    ],
+    [
+      "MarkupSafe",
+      "2.0.1"
+    ],
+    [
+      "PyGObject",
+      "3.42.1"
+    ],
+    [
+      "PyHamcrest",
+      "2.0.2"
+    ],
+    [
+      "PyJWT",
+      "2.3.0"
+    ],
+    [
+      "PyYAML",
+      "5.4.1"
+    ],
+    [
+      "Pygments",
+      "2.11.2"
+    ],
+    [
+      "SecretStorage",
+      "3.3.1"
+    ],
+    [
+      "Twisted",
+      "22.1.0"
+    ],
+    [
+      "argcomplete",
+      "1.8.1"
+    ],
+    [
+      "attrs",
+      "21.2.0"
+    ],
+    [
+      "bcrypt",
+      "3.2.0"
+    ],
+    [
+      "blinker",
+      "1.4"
+    ],
+    [
+      "certifi",
+      "2020.6.20"
+    ],
+    [
+      "chardet",
+      "4.0.0"
+    ],
+    [
+      "click",
+      "8.0.3"
+    ],
+    [
+      "cloud-init",
+      "26.1"
+    ],
+    [
+      "colorama",
+      "0.4.4"
+    ],
+    [
+      "command-not-found",
+      "0.3"
+    ],
+    [
+      "configobj",
+      "5.0.6"
+    ],
+    [
+      "constantly",
+      "15.1.0"
+    ],
+    [
+      "cryptography",
+      "3.4.8"
+    ],
+    [
+      "dbus-python",
+      "1.2.18"
+    ],
+    [
+      "distro",
+      "1.7.0"
+    ],
+    [
+      "distro-info",
+      "1.1+ubuntu0.2"
+    ],
+    [
+      "extras",
+      "1.0.0"
+    ],
+    [
+      "fixtures",
+      "3.0.0"
+    ],
+    [
+      "gitdb",
+      "4.0.9"
+    ],
+    [
+      "httplib2",
+      "0.20.2"
+    ],
+    [
+      "hyperlink",
+      "21.0.0"
+    ],
+    [
+      "idna",
+      "3.3"
+    ],
+    [
+      "importlib-metadata",
+      "4.6.4"
+    ],
+    [
+      "incremental",
+      "21.3.0"
+    ],
+    [
+      "jeepney",
+      "0.7.1"
+    ],
+    [
+      "jsonpatch",
+      "1.32"
+    ],
+    [
+      "jsonpointer",
+      "2.0"
+    ],
+    [
+      "jsonschema",
+      "3.2.0"
+    ],
+    [
+      "keyring",
+      "23.5.0"
+    ],
+    [
+      "launchpadlib",
+      "1.10.16"
+    ],
+    [
+      "lazr.restfulclient",
+      "0.14.4"
+    ],
+    [
+      "lazr.uri",
+      "1.0.6"
+    ],
+    [
+      "livereload",
+      "2.6.3"
+    ],
+    [
+      "mkdocs",
+      "1.1.2"
+    ],
+    [
+      "more-itertools",
+      "8.10.0"
+    ],
+    [
+      "netifaces",
+      "0.11.0"
+    ],
+    [
+      "oauthlib",
+      "3.2.0"
+    ],
+    [
+      "packaging",
+      "21.3"
+    ],
+    [
+      "pbr",
+      "5.8.0"
+    ],
+    [
+      "pexpect",
+      "4.8.0"
+    ],
+    [
+      "pip",
+      "22.0.2"
+    ],
+    [
+      "pipx",
+      "1.0.0"
+    ],
+    [
+      "psutil",
+      "5.9.0"
+    ],
+    [
+      "ptyprocess",
+      "0.7.0"
+    ],
+    [
+      "pyOpenSSL",
+      "21.0.0"
+    ],
+    [
+      "pyasn1",
+      "0.4.8"
+    ],
+    [
+      "pyasn1-modules",
+      "0.2.1"
+    ],
+    [
+      "pyinotify",
+      "0.9.6"
+    ],
+    [
+      "pyparsing",
+      "2.4.7"
+    ],
+    [
+      "pyrsistent",
+      "0.18.1"
+    ],
+    [
+      "pyserial",
+      "3.5"
+    ],
+    [
+      "python-apt",
+      "2.4.0+ubuntu4.1"
+    ],
+    [
+      "python-debian",
+      "0.1.43+ubuntu1.1"
+    ],
+    [
+      "python-magic",
+      "0.4.24"
+    ],
+    [
+      "python-subunit",
+      "1.4.0"
+    ],
+    [
+      "pytz",
+      "2022.1"
+    ],
+    [
+      "requests",
+      "2.25.1"
+    ],
+    [
+      "service-identity",
+      "18.1.0"
+    ],
+    [
+      "setuptools",
+      "59.6.0"
+    ],
+    [
+      "six",
+      "1.16.0"
+    ],
+    [
+      "smmap",
+      "5.0.0"
+    ],
+    [
+      "sos",
+      "4.11.2"
+    ],
+    [
+      "ssh-import-id",
+      "5.11"
+    ],
+    [
+      "systemd-python",
+      "234"
+    ],
+    [
+      "testtools",
+      "2.5.0"
+    ],
+    [
+      "tornado",
+      "6.1"
+    ],
+    [
+      "ubuntu-pro-client",
+      "8001"
+    ],
+    [
+      "ufw",
+      "0.36.1"
+    ],
+    [
+      "unattended-upgrades",
+      "0.1"
+    ],
+    [
+      "urllib3",
+      "1.26.5"
+    ],
+    [
+      "userpath",
+      "1.8.0"
+    ],
+    [
+      "wadllib",
+      "1.3.6"
+    ],
+    [
+      "wheel",
+      "0.37.1"
+    ],
+    [
+      "zipp",
+      "1.0.0"
+    ],
+    [
+      "zope.interface",
+      "5.4.0"
+    ]
+  ],
+  "retainedArtifacts": [
+    {
+      "bytes": 6997147648,
+      "mtimeNs": 1793540483672695060,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/main-qemuarm64-6.1.1-vision-camera.5.img",
+      "verification": "stat only"
+    },
+    {
+      "bytes": 6997147648,
+      "mtimeNs": 1793040967578419075,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/main-qemuarm64-factory-42.img",
+      "verification": "stat only"
+    },
+    {
+      "bytes": 43015192,
+      "mtimeNs": 1793579890896000004,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-09/perception/rootfs/app/models/autodrive_fp32.onnx",
+      "verification": "stat only"
+    },
+    {
+      "bytes": 38015647,
+      "mtimeNs": 1793579890908000004,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-09/perception/rootfs/app/models/autospeed_fp32.onnx",
+      "verification": "stat only"
+    },
+    {
+      "bytes": 33266514,
+      "mtimeNs": 1793579890916000004,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-09/perception/rootfs/app/models/autosteer_fp32.onnx",
+      "verification": "stat only"
+    },
+    {
+      "bytes": 43015192,
+      "mtimeNs": 1793579890056000004,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-09/model-input/payload/models/autodrive_fp32.onnx",
+      "verification": "stat only"
+    },
+    {
+      "bytes": 38015647,
+      "mtimeNs": 1793579890212000004,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-09/model-input/payload/models/autospeed_fp32.onnx",
+      "verification": "stat only"
+    },
+    {
+      "bytes": 33266514,
+      "mtimeNs": 1793579890348000004,
+      "path": "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs/closure-09/model-input/payload/models/autosteer_fp32.onnx",
+      "verification": "stat only"
+    }
+  ],
+  "roots": [
+    "/home/yocto/r61-build",
+    "/home/yocto/yocto-cache"
+  ],
+  "scannedDirectories": 15286,
+  "schema": 1,
+  "tools": {
+    "cargo": {
+      "path": null
+    },
+    "cmake": {
+      "exit": 0,
+      "path": "/usr/bin/cmake",
+      "version": [
+        "cmake version 3.22.1",
+        "",
+        "CMake suite maintained and supported by Kitware (kitware.com/cmake)."
+      ]
+    },
+    "g++": {
+      "exit": 0,
+      "path": "/usr/bin/g++",
+      "version": [
+        "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+        "Copyright (C) 2021 Free Software Foundation, Inc.",
+        "This is free software; see the source for copying conditions.  There is NO"
+      ]
+    },
+    "gcc": {
+      "exit": 0,
+      "path": "/usr/bin/gcc",
+      "version": [
+        "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+        "Copyright (C) 2021 Free Software Foundation, Inc.",
+        "This is free software; see the source for copying conditions.  There is NO"
+      ]
+    },
+    "git": {
+      "exit": 0,
+      "path": "/usr/bin/git",
+      "version": [
+        "git version 2.34.1"
+      ]
+    },
+    "go": {
+      "path": null
+    },
+    "java": {
+      "path": null
+    },
+    "make": {
+      "exit": 0,
+      "path": "/usr/bin/make",
+      "version": [
+        "GNU Make 4.3",
+        "Built for aarch64-unknown-linux-gnu",
+        "Copyright (C) 1988-2020 Free Software Foundation, Inc."
+      ]
+    },
+    "ninja": {
+      "exit": 0,
+      "path": "/usr/bin/ninja",
+      "version": [
+        "1.10.1"
+      ]
+    },
+    "python3": {
+      "exit": 0,
+      "path": "/usr/bin/python3",
+      "version": [
+        "Python 3.10.12"
+      ]
+    },
+    "rustc": {
+      "path": null
+    }
+  },
+  "workspaceDirectories": [
+    "/home/yocto/yocto-cache",
+    "/home/yocto/r61-build",
+    "/home/yocto/r61-build/project",
+    "/home/yocto/r61-build/project/yocto",
+    "/home/yocto/r61-build/factory42-7b702615e330be43",
+    "/home/yocto/r61-build/factory42-7b702615e330be43/yocto",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/yocto",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-stage-profile-launcher-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-inputs",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-dependencies-02",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-dependencies-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-services-build",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-resource-capacity-04",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-resource-capacity-03",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-resource-capacity-02",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-resource-capacity-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-negative-fixtures-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-ingress-boundary-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-image-preprocess-03",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-image-preprocess-02",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-image-preprocess-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-fresh-probe-03",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-fresh-probe-02",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-fresh-probe-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-fota-cache-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-exchange-primitives-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-bootstrap-native-target-evidence",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-bootstrap-image-09",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-bootstrap-image-08",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-bootstrap-image-07",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-bootstrap-image-06",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-bootstrap-image-05",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-bootstrap-image-04",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-bootstrap-image-03",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-bootstrap-image-02",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/vision-bootstrap-image-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/rootfs-fota-09",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/rootfs-fota-08",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/rootfs-fota-07",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/rootfs-fota-06",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/rootfs-fota-05",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/rootfs-fota-04",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/rootfs-fota-03",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/rootfs-fota-02",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/rootfs-fota-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/native-primitives-03",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/native-primitives-02",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/native-primitives-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/factory42-gates-9426c94c066940688b91be5df17ad85a0f92c368",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-store-primitives-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-store-policy-loader-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-store-native-gate",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-resource-policy-04",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-resource-policy-03",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-resource-policy-02",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-resource-policy-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-native-resource-primitives-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-ingress-reader-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-ingress-compile-03",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-ingress-compile-02",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-ingress-compile-01",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-archive-profile-proof-02",
+    "/home/yocto/r61-build/factory42-475dc7c1ef3ac303/camera-archive-profile-proof",
+    "/home/yocto/r61-build/camera-native-evidence",
+    "/home/yocto/r61-build/camera-native-evidence/fb3beea6b657f2fd",
+    "/home/yocto/r61-build/camera-native-evidence/d6445522c40df113",
+    "/home/yocto/r61-build/camera-native-evidence/a7e04bb69136e673",
+    "/home/yocto/r61-build/camera-native-evidence/6be5e6168037a413",
+    "/home/yocto/r61-build/camera-native-evidence/1873e9588bd0e361"
+  ]
+}

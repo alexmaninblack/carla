@@ -1,0 +1,9 @@
+R6.1 builder host check passed.
+Builder storage: /Volumes/SDV-Dev/sdv/build/factory-builder
+Resources: 10 vCPUs, 24576 MiB RAM, 320 GiB sparse disk
+SSH exposure: 127.0.0.1:10024 only
+DNS exposure: 127.0.0.1:18054 only
+R6.1 builder started (PID 84940).
+DNS bridge is running (PID 84935).
+Next: ./scripts/r6-1-builder wait
+R6.1 builder stopped cleanly.

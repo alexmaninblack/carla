@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "startedAt": "2026-11-28T05:07:34.623036+00:00",
+  "status": "PASS",
+  "authorization": "Sequential VM startup for read-only input inventory. No builds or stand changes.",
+  "builders": [
+    {
+      "id": "aaos-arm64",
+      "startedAt": "2026-11-28T05:07:34.625967+00:00",
+      "status": "PASS",
+      "controller": "/Volumes/SDV-Lab/sdv-carplay/tools/backend/scripts/rpi5_builder.py",
+      "inventory": "aaos-arm64-toolchains.json",
+      "repositories": 0,
+      "androidWorkspaces": 0,
+      "metadataFiles": 0,
+      "stoppedAt": "2026-11-28T05:07:52.487021+00:00",
+      "sshListenersClosed": true
+    },
+    {
+      "id": "aos-yocto",
+      "startedAt": "2026-11-28T05:07:52.488552+00:00",
+      "status": "PASS",
+      "controller": "/Volumes/SDV-Dev/sdv/workspace/aosedge-sdv-demo/scripts/r6-1-builder",
+      "retainedDiskCapacityGiB": 320,
+      "capacityAdmission": "Existing expanded disk; controller default 220 GiB overridden only in this inventory process.",
+      "inventory": "aos-yocto-toolchains.json",
+      "repositories": 1,
+      "androidWorkspaces": 0,
+      "metadataFiles": 0,
+      "stoppedAt": "2026-11-28T05:08:12.313627+00:00",
+      "sshListenersClosed": true
+    }
+  ],
+  "guestScriptSha256": "0ab7013c72a2e5fcc570a428843b5ca55611d4dc8922cd0b5cf60cc82b3ec149",
+  "finishedAt": "2026-11-28T05:08:12.315113+00:00"
+}
