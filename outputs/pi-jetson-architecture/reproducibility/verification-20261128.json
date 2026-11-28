@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "comment": "SPDX-License-Identifier: MIT; Copyright (C) 2026 EPAM Systems, Inc.",
+  "verifiedAt": "2026-11-28T05:41:10.618499+01:00",
+  "scope": "Offline local source and metadata recovery only",
+  "originalImportedTags": [
+    {
+      "owner": "carla",
+      "ref": "refs/tags/pi-jetson-inventory-20261127",
+      "object": "e100a62f0715f38b56ec75e9e61917114a87704f",
+      "matches": true
+    },
+    {
+      "owner": "carla",
+      "ref": "refs/tags/pi-jetson-rtsp-source-snapshot-20261127",
+      "object": "bb26274e0ff805a54e6dd0fdb67149a85027eb63",
+      "matches": true
+    },
+    {
+      "owner": "sdv-carplay",
+      "ref": "refs/tags/pi-jetson-source/g011-20261127",
+      "object": "0cff02e54cb9f4ac874803bbf89395f7f7e3d988",
+      "matches": true
+    },
+    {
+      "owner": "sdv-carplay",
+      "ref": "refs/tags/pi-jetson-source/nvme-builder-20261127",
+      "object": "89527be1d9fe9ea6a0ab44a17368ca37d6aa88eb",
+      "matches": true
+    },
+    {
+      "owner": "sdv-carplay",
+      "ref": "refs/tags/pi-jetson-source/tensorrt-20261127",
+      "object": "a14bc5d98a9a2b963d5e0a77f3e89624ed86f179",
+      "matches": true
+    },
+    {
+      "owner": "aos-vehicle-platform",
+      "ref": "refs/tags/pi-jetson-source/g011-20261127",
+      "object": "a013519b905d93ad53c1d334f5b2a858ea5e312d",
+      "matches": true
+    }
+  ],
+  "verification": {
+    "integrationTags": 12,
+    "localReleaseAndInventoryFiles": 47,
+    "g011SourceFiles": 133,
+    "externalMetadataFiles": 6,
+    "externalGitInputManifests": 7,
+    "additionalOwnerArchives": 7,
+    "additionalWorktreeVariants": 19,
+    "additionalSourceEntries": 491,
+    "exactReconstructedTrees": 19,
+    "unitTests": {
+      "passed": 7,
+      "failed": 0
+    },
+    "ruff": "passed",
+    "gitDiffCheck": "passed for archive metadata; archived source bytes intentionally preserved",
+    "spelling": "Manual prose review; codespell unavailable"
+  },
+  "commands": [
+    "python3 -B outputs/pi-jetson-architecture/reproducibility/verify_release_lock.py",
+    "python3 -B -m unittest discover -s outputs/pi-jetson-architecture/reproducibility -p test_source_checkpoints.py -v",
+    "python3 -m ruff check outputs/pi-jetson-architecture/reproducibility/source_checkpoints.py outputs/pi-jetson-architecture/reproducibility/test_source_checkpoints.py outputs/pi-jetson-architecture/reproducibility/verify_release_lock.py"
+  ],
+  "unverified": [
+    "Full clean Pi or Jetson image builds",
+    "Complete toolchain, model, restricted SDK and image input closure",
+    "Historical release reconstruction",
+    "Live device and cloud state"
+  ],
+  "preservation": {
+    "ownerHeadsUnchanged": true,
+    "ownerIndexesNotWritten": true,
+    "productBranchesNotPromoted": true,
+    "runtimeNotChanged": true,
+    "push": false,
+    "dcoSignOff": false
+  },
+  "archiveCommits": [
+    {
+      "owner": "UnrealEngine5_carla",
+      "commit": "15aa121a088f7b861b325d138897748faa2ddb43",
+      "tagObject": "05ed65f33c0499b56e2718e2935ad9676d27d6ed",
+      "tagRef": "refs/tags/pi-jetson-worktree-sources-20261128"
+    },
+    {
+      "owner": "aos-vehicle-platform",
+      "commit": "82b325803fb4f5855d362a9bcab414e54ddd455e",
+      "tagObject": "f8080d82e55f64f66dfda520a75e4ec77f7aeb8d",
+      "tagRef": "refs/tags/pi-jetson-worktree-sources-20261128"
+    },
+    {
+      "owner": "aosedge-sdv-demo",
+      "commit": "91245584165661585720cef28d785d7621ecd597",
+      "tagObject": "935ba6a8c68643d0e1ce843f274d288b0160118a",
+      "tagRef": "refs/tags/pi-jetson-worktree-sources-20261128"
+    },
+    {
+      "owner": "carla",
+      "commit": "6df765d5f9f8139bf3e72af7ff9146c0f0cb2b3b",
+      "tagObject": "47ad3db34eb19acdd591b7c5cd4ce5a0ec2f3184",
+      "tagRef": "refs/tags/pi-jetson-worktree-sources-20261128"
+    },
+    {
+      "owner": "carla-ego-runtime",
+      "commit": "1d10f01074efb819043082e0a29e775d1debbc17",
+      "tagObject": "a9b95afff0f4f5d13312c9d007085a77b548ceda",
+      "tagRef": "refs/tags/pi-jetson-worktree-sources-20261128"
+    },
+    {
+      "owner": "sdv-carplay",
+      "commit": "646fd4148b591caab29e706f928aff7c0fdcbeae",
+      "tagObject": "a7ce7be5eaf0c0d40cb1ea88e041a827d6490d04",
+      "tagRef": "refs/tags/pi-jetson-worktree-sources-20261128"
+    },
+    {
+      "owner": "vision-pilot-services",
+      "commit": "4990d37a7b9bdb90e661129483d8ff6f29cd1776",
+      "tagObject": "1bdffe5eb68d848d6ded3202204382390165f19f",
+      "tagRef": "refs/tags/pi-jetson-worktree-sources-20261128"
+    }
+  ]
+}

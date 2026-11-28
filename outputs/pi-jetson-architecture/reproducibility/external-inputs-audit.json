@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "date": "2026-11-28",
+  "comment": "SPDX-License-Identifier: MIT; Copyright (C) 2026 EPAM Systems, Inc.",
+  "scope": "Read-only host inventory. Metadata digests and retained source records are checked; VM paths, image contents, models, signing and full clean builds are unverified.",
+  "gitInputs": [
+    {
+      "owner": "sdv-carplay",
+      "tag": "v0.11",
+      "commit": "2012d63026ec459704ee271f5fdc02f007ea6549",
+      "path": "platform/manifests/build-inputs/source-lock.json",
+      "sha256": "95493b28e7a4f8136fd9844c80b44c5efb09ec050164e254277190de82128122"
+    },
+    {
+      "owner": "sdv-carplay",
+      "tag": "v0.11",
+      "commit": "2012d63026ec459704ee271f5fdc02f007ea6549",
+      "path": "platform/manifests/build-inputs/resolved-manifest.xml",
+      "sha256": "eb5e04f216736925956527265e1d2d6015fe18abf7363bc602bf33e6da35d0d8"
+    },
+    {
+      "owner": "sdv-carplay",
+      "tag": "v0.11",
+      "commit": "2012d63026ec459704ee271f5fdc02f007ea6549",
+      "path": "platform/manifests/kernel-inputs/source-lock.json",
+      "sha256": "25a44b3554f2dedbca2621434abe86c7b76a8fe7e9b3275d1912e1cbc539b89b"
+    },
+    {
+      "owner": "sdv-carplay",
+      "tag": "v0.11",
+      "commit": "2012d63026ec459704ee271f5fdc02f007ea6549",
+      "path": "platform/manifests/kernel-source.json",
+      "sha256": "d8ed37b35308f8c058d2ff2380baf0e13fa6216d46f9b05c3c6e9a657c62b399"
+    },
+    {
+      "owner": "sdv-carplay",
+      "tag": "v0.11",
+      "commit": "2012d63026ec459704ee271f5fdc02f007ea6549",
+      "path": "platform/manifests/guest-audio-source.json",
+      "sha256": "55aa57614749fdb94ea532bd7d43d0db1ff847d1092a9e65f2e2ac8bf0237ea1"
+    },
+    {
+      "owner": "sdv-carplay",
+      "tag": "v0.11",
+      "commit": "2012d63026ec459704ee271f5fdc02f007ea6549",
+      "path": "platform/manifests/media-vehicle-data-lab-lock.json",
+      "sha256": "88c77db9ab13929ab981bd16243704b992bd109ae655695670b7a948c42e73fd"
+    },
+    {
+      "owner": "sdv-carplay",
+      "tag": "pi-jetson-source/nvme-builder-20261127",
+      "commit": "ebf987dde8d5ed189737e71aaebb2b0c1d4701b2",
+      "path": "platform/manifests/jetson-orin-nano-build.json",
+      "sha256": "7fe40abbad51175d7fff43d9e559220365de6a9c3c4d477b9337e569086f02c1"
+    }
+  ],
+  "metadataFiles": [
+    {
+      "root": "lab",
+      "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/builder-source-revisions.json",
+      "bytes": 794,
+      "sha256": "eed4aeb03f81f065d131ff6ddedd8ba253853b09d0f23dcdc3eec58232accf41"
+    },
+    {
+      "root": "lab",
+      "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/retained-boot-receipt.json",
+      "bytes": 2686,
+      "sha256": "a7063c373a6c00ea4c80eb8a2bc5ccfbeaf59dbf13226bff27da85d8bf9ceb3b"
+    },
+    {
+      "root": "lab",
+      "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/result.json",
+      "bytes": 1255,
+      "sha256": "89e8e3c4556875918dc0a22ecb7b44c87501482a07794bb406258beb47199d47"
+    },
+    {
+      "root": "lab",
+      "path": "Jetson Orin Nano - AosEdge/results/nvme-preparation/20261122T035714Z-nvme-camera/g011-image.log",
+      "bytes": 10524,
+      "sha256": "a69fcb60939b2044953aecf3bf7beead40395e9861ff785490a7605d66a47093"
+    },
+    {
+      "root": "lab",
+      "path": "Jetson Orin Nano - AosEdge/builds/vm/provenance.json",
+      "bytes": 897,
+      "sha256": "7f603b5d67a4a8ace3c6c5be70884a02d720e7c7233f4cdb8e1669a53f521659"
+    },
+    {
+      "root": "lab",
+      "path": "Jetson Orin Nano - AosEdge/results/attempts/20261121T001913Z-6f3d0e70/outputs/SHA256SUMS",
+      "bytes": 1390,
+      "sha256": "60603cdefd07221f8d2314152cb007be3b98cd1855db23d7ba3a0dbc030945db"
+    }
+  ],
+  "piSourceInventory": {
+    "aospRelease": "android-17.0.0_r1",
+    "availability": "Pinned Git source manifest exists. Completeness of all upstream objects, build prebuilts and guest inputs was not checked.",
+    "sourceLockProjects": 20
+  },
+  "g011": {
+    "status": "FAILED",
+    "phase": "image",
+    "imageExit": 1,
+    "nativeUnits": 87,
+    "nativeUnitFailures": 0,
+    "policy": "PASS",
+    "interpretation": "Interrupted engineering image attempt, not the successful source lineage of the migrated NVMe system."
+  },
+  "retainedNvmeInputs": {
+    "bootArchive": {
+      "path": "/home/builder/jetson/attempts/20261121T043318Z-166b709f/outputs/jetson-image-aos-jetson-orin-nano-devkit-nvme.rootfs-20261121043729.tegraflash.tar.gz",
+      "bytes": 1131002240,
+      "sha256": "3e65e3355dd8ae75da8a1224f72ddad49b0707041e4fb5fe91a491ff97d756c6"
+    },
+    "baseDisk": "/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/results/attempts/20261121T001913Z-6f3d0e70/outputs/jetson-orin-nano-aoscore-nvme.img.zst",
+    "bootArchiveAvailability": "VM-local path recorded in receipt; not checked on the host or inside the VM.",
+    "lineage": "The retained boot receipt names the earlier secondary build. Full reconstruction must follow base image, secondary root and migrated state, not substitute G011."
+  },
+  "largeArtifacts": [
+    {
+      "label": "builder base",
+      "path": "/Volumes/SDV-Lab/Raspberry Pi 5 - SDV Cockpit/builds/vm/cache/ubuntu-22.04-server-cloudimg-arm64.img",
+      "exists": true,
+      "bytesObserved": 700955648,
+      "mtimeNs": 1793103321462947237,
+      "recordedSha256": "e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed",
+      "verification": "Presence and current size only. Digest inherited from the named receipt; no image rehash performed."
+    },
+    {
+      "label": "retained Jetson base disk",
+      "path": "/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/results/attempts/20261121T001913Z-6f3d0e70/outputs/jetson-orin-nano-aoscore-nvme.img.zst",
+      "exists": true,
+      "bytesObserved": 898901256,
+      "mtimeNs": 1795220633493451691,
+      "recordedSha256": "33d90aea8673f7822a8ccff7ceb28d73229cc6543c693ceeb0f807f9d6a0e450",
+      "verification": "Presence and current size only. Digest inherited from the named receipt; no image rehash performed."
+    }
+  ],
+  "gaps": [
+    {
+      "area": "Pi full build",
+      "status": "open",
+      "required": "Close the Xen/Zephyr, DomD, DomA and DomM source, toolchain, prebuilt and signed-base dependency chain; verify its availability before an isolated build."
+    },
+    {
+      "area": "Jetson deployed-image provenance",
+      "status": "open",
+      "required": "Bind original base image, secondary NFS-root build, boot kit and migration overlays to a complete immutable recipe. G011 did not complete the image phase."
+    },
+    {
+      "area": "Model and restricted inputs",
+      "status": "open",
+      "required": "Keep models, vendor SDKs and signed binaries in authorized external storage with exact manifests and recovery checks. Source archives do not carry these inputs."
+    },
+    {
+      "area": "Build environments",
+      "status": "open",
+      "required": "Retain and pin compiler/tool packages and all fetch inputs. A VM UUID and Ubuntu base digest do not fully describe the evolved Builder."
+    },
+    {
+      "area": "Clean build qualification",
+      "status": "not-run",
+      "required": "After input closure, run isolated Pi and Jetson image rebuilds under their authorized build workflow; do not modify the retained stand."
+    },
+    {
+      "area": "Historical releases",
+      "status": "open",
+      "required": "Resolve build inputs per historical release. Tag and manifest identity checks alone do not prove reproducibility."
+    }
+  ]
+}
