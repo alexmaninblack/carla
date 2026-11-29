@@ -1,0 +1,90 @@
+"""Versioned terminal-client profile and the existing supervisor IPC contract."""
+import errno
+import json
+import os
+from pathlib import Path
+import plistlib
+import re
+import socket
+import subprocess
+
+REPO=Path(__file__).resolve().parents[2]
+DEFAULT_PROFILE=REPO/'configs/lab-local.json'
+BACKEND_SCRIPTS=REPO/'tools/backend/scripts'
+BACKEND_ENTRY=BACKEND_SCRIPTS/'aaos_netboot_live_lab.py'
+SOCKET='/tmp/sdv-lab-'+str(os.getuid())+'.sock'
+NETWORK_SOCKET='/var/run/sdv-lab-netboot.sock'
+
+
+def read_profile(path=DEFAULT_PROFILE):
+    path=Path(path)
+    if path.is_symlink() or not path.is_file():raise RuntimeError('Lab profile missing or symlinked')
+    value=json.loads(path.read_text())
+    expected={'schema':1,'volume':'/Volumes/SDV-Lab',
+              'volume_uuid':'A9523BCA-821F-4A69-B71B-514D4EC85458',
+              'backend_workspace':'/Volumes/SDV-Lab/Raspberry Pi 5 - SDV Cockpit',
+              'boot_baseline':'results/AAOS-netboot/20261029T141414Z-physical-boot',
+              'mac_address':'192.168.247.1','board_address':'192.168.247.3',
+              'excluded_address':'192.168.247.2','network_prefix':24}
+    if value!=expected:raise RuntimeError('Unsupported lab profile: target, storage or owner differs from the accepted stand')
+    return value
+
+
+def configure(path=DEFAULT_PROFILE):
+    global PROFILE,ROOT,BASE
+    PROFILE=read_profile(path)
+    ROOT=Path(PROFILE['backend_workspace'])
+    BASE=ROOT/PROFILE['boot_baseline']
+
+
+configure()
+
+
+def volume():
+    result=subprocess.run(['/usr/sbin/diskutil','info','-plist',PROFILE['volume']],
+                          capture_output=True,timeout=10)
+    if result.returncode:raise RuntimeError('External SDV-Lab SSD is unavailable')
+    value=plistlib.loads(result.stdout)
+    if value.get('VolumeUUID','').upper()!=PROFILE['volume_uuid'] or value.get('MountPoint')!=PROFILE['volume']:
+        raise RuntimeError('External SDV-Lab SSD identity mismatch')
+    for path in (ROOT,BACKEND_SCRIPTS,BACKEND_ENTRY):
+        if path.is_symlink() or not path.exists():raise RuntimeError('Selected backend source/data owner is unavailable')
+
+
+def rpc(path,request,timeout=3):
+    with socket.socket(socket.AF_UNIX) as stream:
+        stream.settimeout(timeout);stream.connect(path)
+        stream.sendall(json.dumps(request).encode()+b'\n')
+        try:stream.shutdown(socket.SHUT_WR)
+        except OSError as error:
+            # A fast local server can close after buffering its complete reply.
+            if error.errno != errno.ENOTCONN:raise
+        data=bytearray()
+        while True:
+            block=stream.recv(65536)
+            if not block:break
+            data.extend(block)
+            if len(data)>1024*1024:raise RuntimeError('IPC response bound exceeded')
+    return json.loads(data)
+
+
+def verify_supervisor(value):
+    pid=value.get('PID')
+    if not value.get('ok') or type(pid)is not int or pid<=1:raise RuntimeError('Supervisor IPC identity is missing')
+    result=subprocess.run(['/bin/ps','-p',str(pid),'-o','uid=,lstart=,command='],capture_output=True,text=True,timeout=5)
+    line=result.stdout.strip()
+    owner=line.split(maxsplit=1)[0] if line else ''
+    expected=[' '+str(path)+' --run-directory '+str(BASE)
+              for path in (BACKEND_ENTRY,ROOT/'scripts/aaos_netboot_live_lab.py')]
+    resumed = re.search(re.escape(' ' + str(BACKEND_ENTRY) + ' --resume-agl-halt ') + r'[a-f0-9]{32}' +
+                        re.escape(' --run-directory ' + str(BASE)) + r'\Z', line)
+    if result.returncode or owner!=str(os.getuid()) or not (any(line.endswith(suffix) for suffix in expected) or resumed):
+        raise RuntimeError('Supervisor socket belongs to a different source owner')
+    return value
+
+
+def bench_identity(value):
+    """Stable live identity; an asynchronously refreshed radio marker is optional telemetry."""
+    result={key:value.get(key)for key in ('PID','phase','operation','last_failure','NFS_client_state')}
+    result['Android']={key:value['Android'][key]for key in ('fingerprint','kernel','boot_id')}
+    return result

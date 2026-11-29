@@ -1,0 +1,3 @@
+# Preserve executed snapshots and diagnostic receipts verbatim.
+*.source -text
+*.json -text

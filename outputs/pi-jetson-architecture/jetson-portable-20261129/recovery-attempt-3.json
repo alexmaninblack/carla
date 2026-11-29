@@ -1,0 +1,170 @@
+{
+  "status": "FAILED",
+  "scenario": "jetson-independent-portable-environment",
+  "startedAt": "2026-11-29T02:51:44.107111+00:00",
+  "originalBuilderStopped": true,
+  "originalBuilderDiskOpenHandles": 0,
+  "restored": [
+    {
+      "name": "host-tools",
+      "bytes": 620929644,
+      "sha256": "3fe37e604bcc4a3c76504d9eb89aab626584b6ba96acd15cb62e256e57cc0640",
+      "extracted": true
+    },
+    {
+      "name": "yocto-sysroots",
+      "bytes": 4487348937,
+      "sha256": "d464cb86d26b5323cdf6f02723194aa2cca179476f70c886b7d4c9bd8b60b56e",
+      "extracted": true
+    },
+    {
+      "name": "fetch-cache",
+      "bytes": 15875669847,
+      "sha256": "e2e56567b9dc904237876209d00e19695c68739eb9143382286d90b03dd6dbd8",
+      "extracted": true
+    },
+    {
+      "name": "sstate-cache",
+      "bytes": 27018319696,
+      "sha256": "bc7dbb4a3d1264bb368ccd3d5452e1f7d7048cdf9a58c517b55ca1a1dd80a07b",
+      "extracted": true
+    },
+    {
+      "name": "layer-sources",
+      "bytes": 51828196,
+      "sha256": "9b666c2a66990d3dcddae8a5f35093e95410a36c16991f0450f7b3e94e390b7a",
+      "extracted": true
+    }
+  ],
+  "managedEvidence": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T025143Z-4dm6oge8/evidence",
+  "managedScratch": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T025143Z-4dm6oge8/scratch/preserved-diagnostic",
+  "compilationRun": false,
+  "standAccessed": false,
+  "scriptSha256": {
+    "run_recovery.py": "26e9bd6c7701712147eee4787efb3c59612bfbddcb622522e7d5417993eb3340",
+    "recovery_vm.py": "3dc6069f176d1143e51e1c31c4f9108e5877e20150e9872eeedae2525ee4f220",
+    "guest_recovery.py": "1470b8f9b2fd1a623879d3d05d2e97185c7539ac271ff41c1ae4f70ebf1328bf",
+    "cache_probes.py": "fba24933d13411412fecc66b1c8592115edb908b569eae8585ba39a4f58e8e67",
+    "qualified_tool_probes.py": "31162ba2850a622b2341d6e5ef1f6435fb707bb3c55e4f8da330e29f40c4252e"
+  },
+  "attempt1Diagnostic": "/run   rw,nosuid,nodev,noexec,relatime,size=811860k,mode=755,inode64\n700 0 0 /srv/jetson-portable\n",
+  "vmIdentity": "2b5cdeff-34a3-4526-904e-5ec50698b793",
+  "qemuCommand": [
+    "qemu-system-aarch64",
+    "-name",
+    "jetson-portable-restore-2b5cdeff",
+    "-uuid",
+    "2b5cdeff-34a3-4526-904e-5ec50698b793",
+    "-machine",
+    "virt-11.0",
+    "-accel",
+    "hvf",
+    "-cpu",
+    "host",
+    "-smp",
+    "4",
+    "-m",
+    "8192",
+    "-bios",
+    "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/47/47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d.portable-edk2.fd",
+    "-drive",
+    "if=none,file=/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T025143Z-4dm6oge8/scratch/preserved-diagnostic/recovery.qcow2,format=qcow2,id=rootdisk,discard=unmap",
+    "-device",
+    "virtio-blk-pci,drive=rootdisk",
+    "-drive",
+    "if=none,file=/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T025143Z-4dm6oge8/scratch/preserved-diagnostic/seed.iso,format=raw,readonly=on,id=seed",
+    "-device",
+    "virtio-blk-pci,drive=seed",
+    "-device",
+    "virtio-rng-pci",
+    "-netdev",
+    "user,id=net0,restrict=on,hostfwd=tcp:127.0.0.1:10039-:22",
+    "-device",
+    "virtio-net-pci,netdev=net0,mac=52:54:00:17:00:39",
+    "-display",
+    "none",
+    "-serial",
+    "file:/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T025143Z-4dm6oge8/evidence/recovery-serial.log",
+    "-qmp",
+    "unix:/tmp/jetson-portable-recovery-501.qmp,server=on,wait=off"
+  ],
+  "backingChain": [
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 123338752,
+            "filename": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T025143Z-4dm6oge8/scratch/preserved-diagnostic/recovery.qcow2",
+            "format": "file",
+            "actual-size": 134217728,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "backing-filename-format": "qcow2",
+      "virtual-size": 274877906944,
+      "filename": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T025143Z-4dm6oge8/scratch/preserved-diagnostic/recovery.qcow2",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 134217728,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "1.1",
+          "compression-type": "zlib",
+          "lazy-refcounts": false,
+          "refcount-bits": 16,
+          "corrupt": false,
+          "extended-l2": false
+        }
+      },
+      "full-backing-filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "backing-filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "dirty-flag": false
+    },
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 700955648,
+            "filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+            "format": "file",
+            "actual-size": 700956672,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "virtual-size": 2361393152,
+      "filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 700956672,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "0.10",
+          "compression-type": "zlib",
+          "refcount-bits": 16
+        }
+      },
+      "dirty-flag": false
+    }
+  ],
+  "error": "Recovery verify failed: Traceback (most recent call last):\n  File \"/opt/portable-proof-control/guest_recovery.py\", line 210, in <module>\n    main()\n  File \"/opt/portable-proof-control/guest_recovery.py\", line 205, in main\n    result = restore(request) if sys.argv[1] == 'restore' else verify(request)\n  File \"/opt/portable-proof-control/guest_recovery.py\", line 184, in verify\n    raise RuntimeError('Cache checks failed: ' + (CONTROL / 'cache-checks.stderr').read_text()[-2000:])\nRuntimeError: Cache checks failed: Traceback (most recent call last):\n  File \"/opt/portable-proof/cache_probes.py\", line 63, in <module>\n    main()\n  File \"/opt/portable-proof/cache_probes.py\", line 32, in main\n    checked(command + ['fsck', '--full', '--no-reflogs', '--no-dangling'], timeout=600)\n  File \"/opt/portable-proof/cache_probes.py\", line 19, in checked\n    raise RuntimeError('Read-only cache check failed: ' + repr(command) + '\\n' + result.stderr[-1200:])\nRuntimeError: Read-only cache check failed: ['git', '--git-dir=/home/builder/jetson/cache/downloads/git2/github.com.pocoproject.poco.git', '-c', 'gc.auto=0', '-c', 'core.fsmonitor=false', 'fsck', '--full', '--no-reflogs', '--no-dangling']\nerror in commit 381ac1d9a82c9682a5046dd51802a687a81ace91: badTimezone: invalid author/committer line - bad time zone\nwarning in blob 2195b74d5492e0d1ab5c5b0f60658ccb7924ac54: gitmodulesParse: could not parse gitmodules blob\n\n\n",
+  "stoppedAt": "2026-11-29T03:00:13.044861+00:00",
+  "recoveryProcessExited": true,
+  "originalSshClosed": true,
+  "recoverySshClosed": true
+}

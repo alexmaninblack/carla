@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: MIT
+"""Query captured compiler backends and nvcc in the already owned proof VM."""
+
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+from recovery_vm import RecoveryVM
+
+
+HERE = Path(__file__).resolve().parent
+GUEST = r'''
+import hashlib,json,os,pathlib,subprocess
+if pathlib.Path('/etc/jetson-portable-proof-id').read_text().strip()!=REQUEST['identity']:
+    raise RuntimeError('Not the owned recovery VM')
+if pathlib.Path('/sys/class/dmi/id/product_uuid').read_text().strip().lower()!=REQUEST['identity'].lower():
+    raise RuntimeError('Recovery hardware identity differs')
+root=pathlib.Path('/srv/jetson-portable')
+records=[]
+for item in REQUEST['tools']:
+    path=root/item['path'].lstrip('/')
+    if hashlib.sha256(path.read_bytes()).hexdigest()!=item['sha256']:
+        raise ValueError('Supplemental compiler payload differs from source manifest')
+    env=dict(os.environ,LC_ALL='C',PATH='/usr/bin:/bin',PYTHONDONTWRITEBYTECODE='1')
+    env.pop('LD_LIBRARY_PATH',None)
+    arguments=['LD_LIBRARY_PATH='+REQUEST['libraries']] if item['context']=='yocto' else []
+    command=['chroot','--userspec=1000:1000',str(root),'/usr/bin/env']+arguments+[item['path'],'--version']
+    result=subprocess.run(command,capture_output=True,text=True,timeout=30,env=env)
+    records.append(dict(item,command=command,exit=result.returncode,stdout=result.stdout,stderr=result.stderr))
+print(json.dumps(dict(identity=REQUEST['identity'],queries=records,compilationRun=False,standAccessed=False)))
+'''
+
+
+def main():
+    output = HERE / 'supplemental-tool-verification.json'
+    if output.exists():
+        raise ValueError('Supplemental tool proof already exists')
+    current = json.loads((HERE / 'recovery-verification.json').read_text())
+    if current['status'] != 'RUNNING':
+        raise ValueError('The main recovery scenario does not own a running VM')
+    previous = json.loads((HERE / 'recovery-resume-state.json').read_text())
+    identity = current.get('vmIdentity', previous['vmIdentity'])
+    lock = json.loads((HERE / 'portable.lock.json').read_text())
+    vm = RecoveryVM(Path(current['managedScratch']), Path(current['managedEvidence']), lock)
+    vm.identity, vm.name = identity, 'jetson-portable-restore-' + identity[:8]
+    if not vm.qmp('query-status')['running']:
+        raise ValueError('Owned recovery VM is not running')
+    group = next(g for g in lock['groups'] if g['name'] == 'yocto-sysroots')
+    tools = []
+    with gzip.open(group['manifest']['path'], 'rt') as source:
+        for line in source:
+            node = json.loads(line)
+            path = node['path']
+            backend = Path(path).name in ('cc1', 'cc1plus') and '/.debug/' not in path and any(
+                ('/' + recipe + '/') in path for recipe in ['gcc-cross-aarch64', 'gcc-for-nvcc-cross-aarch64'])
+            nvcc = path.endswith('/cuda-nvcc-native/usr/local/cuda-12.6/bin/nvcc')
+            if node['kind'] in ('file', 'hardlink') and (backend or nvcc):
+                tools.append(dict(path='/' + path, sha256=node['sha256'], context='host' if nvcc else 'yocto'))
+    if len(tools) != 5:
+        raise ValueError('Expected four compiler backends and the nvcc driver')
+    libraries = json.loads((HERE / 'source-qualified-tool-probes.json').read_text())['environment']['LD_LIBRARY_PATH']
+    script = ('REQUEST = ' + repr(dict(identity=identity, tools=tools, libraries=libraries)) + '\n' + GUEST).encode()
+    (HERE / 'supplemental-tool-guest.py.source').write_bytes(script)
+    result = subprocess.run(vm.ssh() + ['sudo -n python3 -B -'], input=script, capture_output=True, check=False, timeout=180)
+    if result.returncode:
+        output.write_text(json.dumps(dict(status='FAILED', exit=result.returncode,
+            stdout=result.stdout.decode(errors='replace'), stderr=result.stderr.decode(errors='replace'),
+            guestScriptSha256=hashlib.sha256(script).hexdigest()), indent=2) + '\n')
+        raise RuntimeError('Supplemental version query failed: ' + result.stderr.decode(errors='replace')[-1800:])
+    record = json.loads(result.stdout)
+    record.update(status='PASS' if all(r['exit'] == 0 for r in record['queries']) else 'DIAGNOSTIC',
+                  guestScriptSha256=hashlib.sha256(script).hexdigest(), sourceBaseline='Captured executable SHA-256 identities',
+                  mainLifecycleOwner='recovery-verification.json')
+    output.write_text(json.dumps(record, indent=2) + '\n')
+    print('Supplemental compiler backend/nvcc version queries: ' + record['status'])
+
+
+if __name__ == '__main__':
+    main()

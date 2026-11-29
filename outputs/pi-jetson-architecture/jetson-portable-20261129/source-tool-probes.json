@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "--version"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/gcc: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/g++",
+        "--version"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/g++: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/as",
+        "--version"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/as: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/ld",
+        "--version"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/ld: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/make",
+        "--version"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/make: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/git",
+        "--version"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/git: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "--version"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/python3: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/zstd",
+        "--version"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/zstd: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/tar",
+        "--version"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/tar: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "-print-sysroot"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/gcc: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "-print-search-dirs"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/gcc: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "-print-prog-name=cc1"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/gcc: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gcc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "aarch64-poky-linux-gcc (GCC) 13.5.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gcc",
+        "-print-search-dirs"
+      ],
+      "exit": 0,
+      "stdout": "install: /home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/\nprograms: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/bin/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/bin/\nlibraries: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/lib/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.5.0/:/not/exist/usr/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.5.0/:/not/exist/usr/lib/\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "aarch64-poky-linux-g++ (GCC) 13.5.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++",
+        "-print-search-dirs"
+      ],
+      "exit": 0,
+      "stdout": "install: /home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/\nprograms: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/bin/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/bin/\nlibraries: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/lib/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.5.0/:/not/exist/usr/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.5.0/:/not/exist/usr/lib/\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux-13.2.0/aarch64-poky-linux-gcc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "aarch64-poky-linux-gcc (GCC) 13.2.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux-13.2.0/aarch64-poky-linux-gcc",
+        "-print-search-dirs"
+      ],
+      "exit": 0,
+      "stdout": "install: /home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/\nprograms: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/bin/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/bin/\nlibraries: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/lib/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.2.0/:/not/exist/usr/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.2.0/:/not/exist/usr/lib/\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux-13.2.0/aarch64-poky-linux-g++",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "aarch64-poky-linux-g++ (GCC) 13.2.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux-13.2.0/aarch64-poky-linux-g++",
+        "-print-search-dirs"
+      ],
+      "exit": 0,
+      "stdout": "install: /home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/\nprograms: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/bin/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/bin/\nlibraries: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/lib/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.2.0/:/not/exist/usr/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.2.0/:/not/exist/usr/lib/\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/jetson/build/tmp/sysroots-components/aarch64/binutils-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-ld",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "GNU ld (GNU Binutils) 2.42.0.20240723\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "import hashlib,json,sqlite3,ssl,lzma;print(json.dumps(dict(openssl=ssl.OPENSSL_VERSION,sqlite=sqlite3.sqlite_version)))"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/python3: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/builder/jetson/sources/poky/bitbake/bin/bitbake",
+        "--version"
+      ],
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/python3: symbol lookup error: /home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE\n"
+    }
+  ],
+  "environment": {
+    "LC_ALL": "C",
+    "LD_LIBRARY_PATH": "/home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/abseil-cpp-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/acl-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/attr-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/bison-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/bzip2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/c-ares-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/cairo-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/cuda-cudart-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/cuda-driver-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/curl-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/dbus-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/dtc-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/e2fsprogs-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/elfutils-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/expat-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/file-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/flex-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/fontconfig-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/freetype-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gawk-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gdbm-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gdk-pixbuf-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gettext-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/glib-2.0-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gmp-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gnutls-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-md2man-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gobject-introspection-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/grpc-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/icu-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/kmod-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libarchive-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libbsd-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libcap-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libcap-ng-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libedit-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libffi-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libgcrypt-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libgpg-error-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libidn2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libjpeg-turbo-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libmd-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libmicrohttpd-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libmpc-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libnsl2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libpcre2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libpng-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libpthread-stubs-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libselinux-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libsemanage-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libsepol-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libsolv-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libssh2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libtasn1-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libtirpc-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libtool-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libunistring-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libx11-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxau-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxcb-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxdmcp-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxext-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxfixes-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxml2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxrender-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxslt-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libyaml-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/lua-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/lz4-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/lzlib-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/meson-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/mpfr-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/ncurses-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/nettle-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/openssl-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/opkg-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/perl-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/pixman-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/popt-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/protobuf-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/pseudo-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-build-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-calver-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-cython-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-editables-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-flit-core-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-hatch-fancy-pypi-readme-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-hatch-vcs-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-hatchling-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-importlib-metadata-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-installer-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-jinja2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-markupsafe-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-more-itertools-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-packaging-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pathlib2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pathspec-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pip-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pluggy-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pyparsing-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pyproject-hooks-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pyyaml-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-setuptools-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-setuptools-scm-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-six-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-toml-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-tomli-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-trove-classifiers-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-typing-extensions-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-wheel-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-zipp-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/re2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/readline-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/rpm-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/shadow-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/sqlite3-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/util-linux-libuuid-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/util-linux-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/wayland-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/xcb-proto-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/xz-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/zlib-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/zstd-native/usr/lib",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+  },
+  "compilationRun": false
+}

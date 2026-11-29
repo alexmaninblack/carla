@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: MIT
+"""Read restored package identities and local cache objects; never run tasks."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+
+
+def checked(command, timeout=300):
+    result = subprocess.run(command, capture_output=True, text=True, timeout=timeout,
+                            env=dict(os.environ, GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_NOSYSTEM='1',
+                                     GIT_OPTIONAL_LOCKS='0', LC_ALL='C'))
+    if result.returncode:
+        raise RuntimeError('Read-only cache check failed: ' + repr(command) + '\n' + result.stderr[-1200:])
+    return result.stdout
+
+
+def main():
+    packages = checked(['dpkg-query', '-W', '-f=${binary:Package}\t${Version}\t${Architecture}\n'])
+    root = Path('/home/builder/jetson')
+    mirrors = sorted(p for p in (root / 'cache/downloads/git2').iterdir()
+                     if p.is_dir() and (p / 'objects').is_dir())
+    layers = sorted((root / 'sources').glob('*/.git'))
+    git_checks, heartbeat = [], time.monotonic()
+    for path in mirrors + layers:
+        command = ['git', '--git-dir=' + str(path), '-c', 'gc.auto=0', '-c', 'core.fsmonitor=false']
+        checked(command + ['fsck', '--full', '--no-reflogs', '--no-dangling'], timeout=600)
+        refs = checked(command + ['for-each-ref', '--format=%(refname) %(objectname)'])
+        git_checks.append(dict(path=str(path), fsckPassed=True, refs=len(refs.splitlines()),
+                               refsSha256=hashlib.sha256(refs.encode()).hexdigest(),
+                               shallow=(path / 'shallow').exists()))
+        if time.monotonic() - heartbeat > 20:
+            print('Cache integrity: ' + str(len(git_checks)) + ' local Git stores checked', flush=True)
+            heartbeat = time.monotonic()
+    expected = json.loads(Path('/opt/portable-proof/source-fetch-lock.json').read_text())
+    commits = sorted({(r['mirror'], r['commit']) for r in expected['sources']
+                      if r.get('mirror') and r.get('commit')})
+    for mirror, commit in commits:
+        checked(['git', '--git-dir=' + mirror, 'cat-file', '-e', commit + '^{commit}'])
+    # All cache bytes are independently checked against the member manifests.
+    # Also exercise the decoder on actual compiler/binutils/kernel sstate items.
+    sstate = sorted((root / 'cache/sstate').rglob('*.tar.zst'))
+    selected = [p for p in sstate if any(('sstate:' + recipe + ':') in p.name for recipe in
+                ['gcc-cross-aarch64', 'gcc-for-nvcc-cross-aarch64', 'binutils-cross-aarch64', 'linux-tegra'])]
+    if not mirrors or not layers or not selected:
+        raise ValueError('Expected Git/layer/toolchain cache inputs are missing')
+    for path in selected:
+        checked(['zstd', '-qt', str(path)], timeout=600)
+    result = dict(packages=packages, packageCount=len(packages.splitlines()), git=git_checks,
+                  gitMirrorCount=len(mirrors), gitLayerCount=len(layers),
+                  sbomMirrorCommitPairsVerified=len(commits), sstateArchiveCount=len(sstate),
+                  sstateDecoderChecks=[str(p) for p in selected], networkFetches=0, bitbakeTasks=0,
+                  compilationRun=False)
+    print('CACHE-RESULT ' + json.dumps(result), flush=True)
+
+
+if __name__ == '__main__':
+    main()

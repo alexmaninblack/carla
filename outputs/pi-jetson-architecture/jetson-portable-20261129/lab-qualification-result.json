@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "scratch_retained": false,
+  "component": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/outputs/pi-jetson-architecture/jetson-portable-20261129/run_recovery.py",
+  "exit_code": 0,
+  "removed": [
+    {
+      "path": "preserved-diagnostic/expected-packages.txt",
+      "allocated_bytes": 28672
+    },
+    {
+      "path": "preserved-diagnostic/id_ed25519",
+      "allocated_bytes": 4096
+    },
+    {
+      "path": "preserved-diagnostic/id_ed25519.pub",
+      "allocated_bytes": 4096
+    },
+    {
+      "path": "preserved-diagnostic/known_hosts",
+      "allocated_bytes": 4096
+    },
+    {
+      "path": "preserved-diagnostic/recovery.qcow2",
+      "allocated_bytes": 56838258688
+    },
+    {
+      "path": "preserved-diagnostic/seed.iso",
+      "allocated_bytes": 921600
+    },
+    {
+      "path": "preserved-diagnostic/seed/meta-data",
+      "allocated_bytes": 4096
+    },
+    {
+      "path": "preserved-diagnostic/seed/user-data",
+      "allocated_bytes": 4096
+    }
+  ],
+  "allocated_bytes": 56839229440,
+  "filesystem_free_before": 578923524096,
+  "filesystem_free_after": 635762810880
+}

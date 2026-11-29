@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "scenario": "jetson-portable-local-quality",
+  "finishedAt": "2026-11-29T03:18:46.309117+00:00",
+  "checks": [
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_portable.py"
+      ],
+      "exitCode": 0,
+      "output": "test_absent_builder_disk_is_not_required_and_live_handles_are_refused (test_portable.RestorationTests) ... ok\ntest_bytes_and_hardlink_identity_are_both_required (test_portable.RestorationTests) ... ok\ntest_escaping_or_ambiguous_member_paths_are_rejected (test_portable.RestorationTests) ... ok\ntest_git_metadata_exception_does_not_hide_other_objects_or_rules (test_portable.RestorationTests) ... ok\ntest_recovery_refuses_active_source_endpoint_before_allocating (test_portable.RestorationTests) ... ok\ntest_ubuntu_loader_never_inherits_the_yocto_library_profile (test_portable.RestorationTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.022s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/Users/alexagizim/.cache/uv/archive-v0/yYa-rJRH3k_tOGuM/ruff-0.16.10.data/scripts/ruff",
+        "check",
+        "--no-cache",
+        "--select",
+        "E,F",
+        "--line-length",
+        "160",
+        "cache_probes.py",
+        "capture_vm.py",
+        "export_vm.py",
+        "guest_discover.py",
+        "guest_recovery.py",
+        "lab_qualified.py",
+        "prepare_bootstrap.py",
+        "prepare_lock.py",
+        "qualified_tool_probes.py",
+        "quality_gate.py",
+        "recovery_vm.py",
+        "run_recovery.py",
+        "source_guard.py",
+        "test_portable.py",
+        "tool_probes.py",
+        "verify_portable.py"
+      ],
+      "exitCode": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "/Users/alexagizim/.cache/uv/archive-v0/PyJSMRrvIRqRM08o/bin/codespell",
+        "README.md",
+        "cache_probes.py",
+        "capture_vm.py",
+        "export_vm.py",
+        "guest_discover.py",
+        "guest_recovery.py",
+        "lab_qualified.py",
+        "prepare_bootstrap.py",
+        "prepare_lock.py",
+        "qualified_tool_probes.py",
+        "quality_gate.py",
+        "recovery_vm.py",
+        "run_recovery.py",
+        "source_guard.py",
+        "test_portable.py",
+        "tool_probes.py",
+        "verify_portable.py",
+        "guest_export.py.source"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-B",
+        "verify_portable.py"
+      ],
+      "exitCode": 0,
+      "output": "{\"status\": \"PASS\", \"scenario\": \"jetson-portable-seal-verification\", \"externalObjects\": 13, \"restoredNodes\": 230552, \"restoredRegularBytes\": 55972452635, \"groups\": [{\"name\": \"host-tools\", \"nodes\": 113271, \"bytes\": 1703085054}, {\"name\": \"yocto-sysroots\", \"nodes\": 58702, \"bytes\": 10861209697}, {\"name\": \"fetch-cache\", \"nodes\": 3352, \"bytes\": 16202061342}, {\"name\": \"sstate-cache\", \"nodes\": 34092, \"bytes\": 27102784853}, {\"name\": \"layer-sources\", \"nodes\": 21135, \"bytes\": 103311689}], \"executableQueries\": 23, \"packageIdentities\": 744, \"gitMirrors\": 124, \"gitLayers\": 8, \"sbomCommitPairs\": 54, \"stockFsckStores\": 131, \"gitMetadataExceptions\": [{\"path\": \"/home/builder/jetson/cache/downloads/git2/github.com.pocoproject.poco.git\", \"fsckPassed\": true, \"strictFsckPassed\": false, \"fsckPolicy\": \"exact-metadata-exception\", \"knownMetadataDiagnostics\": [{\"object\": \"381ac1d9a82c9682a5046dd51802a687a81ace91\", \"rule\": \"badTimezone\", \"severity\": \"warning\"}, {\"object\": \"381ac1d9a82c9682a5046dd51802a687a81ace91\", \"rule\": \"badTimezone\", \"severity\": \"warning\"}, {\"object\": \"2195b74d5492e0d1ab5c5b0f60658ccb7924ac54\", \"rule\": \"gitmodulesParse\", \"severity\": \"warning\"}], \"refs\": 2616, \"refsSha256\": \"834b0ae3b567cf227f88d836e480e969c9c2122f67155a4bab2fb3c2118f5724\", \"shallow\": false}], \"sstateDecoderObjects\": 33, \"sourceBuilderDiskRequired\": false, \"compilationRun\": false, \"standAccessed\": false, \"archiveDigestWitness\": \"Every archive SHA-256 checked while streamed into independent VM\"}\n"
+    }
+  ],
+  "unitTests": 6,
+  "styleScope": "E,F with 160-column captured command literals; frozen upstream snapshots unchanged",
+  "utf8TextFiles": 62,
+  "sensitivePayloadMatches": 0,
+  "compilationRun": false,
+  "standAccessed": false,
+  "stagedWhitespaceCheck": "PASS",
+  "exactStagedBytesVerified": true,
+  "stagedScopeFiles": 64
+}
