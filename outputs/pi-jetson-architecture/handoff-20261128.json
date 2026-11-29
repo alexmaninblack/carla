@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "tag": "pi-jetson-inventory-20261128",
+  "tagObject": "81b15edc8e7996ccdbae0bac5a9aa4eda165095c",
+  "commit": "55c5d196478966b6dc44dce5b426cf1358f763cb",
+  "bundle": {
+    "file": "pi-jetson-inventory-20261128.bundle",
+    "bytes": 3140796,
+    "sha256": "78a40b0d325cec75f41a5ae84a9c47d4950367d1bec2f41ed867f8dea02cec8b",
+    "prerequisite": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a"
+  },
+  "transferVerification": "Imported into a new local clone, exported the package from the imported tag, then verified all source recovery records and all 19 source trees.",
+  "fullReleaseVerification": "Passed from the source checkout before export; unchanged external artifacts were not rehashed after transfer.",
+  "publication": "Local only; no push, PR or merge",
+  "dco": "No sign-off; author confirmation required before submission",
+  "retainedBuilderObservation": {
+    "observedAt": "2026-11-28T05:43:32+01:00",
+    "command": "vms list",
+    "states": {
+      "aaos-arm64": "STOPPED",
+      "aos-yocto": "STOPPED",
+      "sdv-arm64": "STOPPED",
+      "jetson-arm64": "STOPPED"
+    },
+    "scope": "Read-only host observation. No VM was started; guest-local input paths remain unchecked."
+  }
+}

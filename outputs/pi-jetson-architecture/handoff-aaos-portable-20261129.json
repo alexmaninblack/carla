@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "LOCAL_RESEARCH_CHECKPOINT",
+  "createdAt": "2026-11-29T08:01:18.219150+00:00",
+  "repository": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory",
+  "branch": "codex/pi-jetson-inventory-20261128",
+  "commit": "bebfea333bc54fa559720af4f2e01e3910eeec9f",
+  "tag": "pi-aaos-portable-20261129",
+  "tagObject": "6a8e81089a3381a924a988c4aef2a9145716ddc4",
+  "packet": "aaos-portable-20261129",
+  "packetFiles": 65,
+  "packetChecksumSha256": "f3e6675da5c615a0a98515da761ec05f83e5c7ed25ee925392ce2fb9db61da45",
+  "bundlePrerequisite": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a",
+  "bundle": {
+    "path": "/Volumes/SDV-Dev/sdv/notes/pi-jetson-architecture/pi-aaos-portable-20261129.bundle",
+    "bytes": 16582135,
+    "sha256": "a576804f2bd45d4cfe32eca896c3e5bf26ee31176705058622fd548ecb58a807"
+  },
+  "bundleRecoveryReceipt": "aaos-portable-bundle-verification-20261129.json",
+  "externalRoot": "/Volumes/SDV-Releases/pi-jetson-inputs",
+  "externalObjects": 16,
+  "externalBytes": 97040061877,
+  "profileArchiveBytes": 96214541992,
+  "restoredNodes": 1279579,
+  "restoredRegularBytes": 207964101223,
+  "toolQueries": 41,
+  "packageIdentities": 824,
+  "projectGitContexts": 1076,
+  "resolvedProjectHeads": 1074,
+  "downloadGitStores": 0,
+  "unitTests": 9,
+  "mirrors": [
+    "/Volumes/SDV-Dev/sdv/notes/pi-jetson-architecture",
+    "/Users/alexagizim/OpenAI/CarlaSim/outputs/pi-jetson-architecture"
+  ],
+  "buildsRun": false,
+  "standAccessed": false,
+  "privateStateCopied": false,
+  "ownedBuildersStopped": true,
+  "managedScratchRetired": true,
+  "published": false,
+  "scope": "Filtered AAOS tool/cache profile and pinned public runtime package; no image build or cache-hit qualification",
+  "deliveryLifecycleDeclarations": [
+    "/Volumes/SDV-Releases/pi-jetson-inputs/artifact-catalog/73e6bc421dcb3fac3a3f429c8e90df6a628f9854a45404b447715b6675230b37.json",
+    "/Volumes/SDV-Releases/pi-jetson-inputs/artifact-catalog/3b4d11461b8ec7408e9d03b50c4136161716e07d4e233241a90db2cfd02b5d40.json"
+  ]
+}

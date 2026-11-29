@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "status": "LOCAL_RESEARCH_CHECKPOINT",
+  "createdAt": "2026-11-28T08:58:10.267398+00:00",
+  "repository": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory",
+  "branch": "codex/pi-jetson-inventory-20261128",
+  "commit": "0d3035f91c10a17ceb34d4da941247dce5fb57e7",
+  "tag": "pi-jetson-lineage-20261128",
+  "tagObject": "8a8f10805c105eb29d8f012e3acdbf9f21dec64a",
+  "bundle": {
+    "path": "/Volumes/SDV-Dev/sdv/notes/pi-jetson-architecture/pi-jetson-lineage-20261128.bundle",
+    "bytes": 16196692,
+    "sha256": "55c1d11dbf7a068b7a82dc4602a4aa091c9ae27d10a31fa4eda24b9020a0cabd"
+  },
+  "bundlePrerequisite": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a",
+  "packet": "jetson-inputs-20261128",
+  "packetFiles": 454,
+  "packetChecksumSha256": "9ac527c4926b389b6a2840219b2d218f7727bb4eac6141a49601a1e2d97b5ed6",
+  "externalRoot": "/Volumes/SDV-Releases/pi-jetson-inputs",
+  "externalObjects": 128,
+  "externalBytes": 12399622899,
+  "recipeSources": 372,
+  "authenticatedSourceTrees": 96,
+  "restoredFetchFiles": 619,
+  "unitTests": 9,
+  "mirrors": [
+    "/Volumes/SDV-Dev/sdv/notes/pi-jetson-architecture",
+    "/Users/alexagizim/OpenAI/CarlaSim/outputs/pi-jetson-architecture"
+  ],
+  "bundleRecoveryReceipt": "jetson-lineage-bundle-verification-20261128.json",
+  "buildsRun": false,
+  "standAccessed": false,
+  "privateStateCopied": false,
+  "ownedBuildersStopped": true,
+  "published": false,
+  "scope": "Last recorded accepted NVMe lineage; explicit APP/QSPI/compiler/cache/rebuild limits in packet catalog"
+}

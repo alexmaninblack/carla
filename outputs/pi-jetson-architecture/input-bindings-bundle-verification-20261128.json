@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "tag": "pi-jetson-input-bindings-20261128",
+  "tagObject": "d4d566f890798efea0d925037e36a05515ef5374",
+  "commit": "59287a122a07706b570d296e6b89650cd4f4685c",
+  "bundle": {
+    "path": "/Volumes/SDV-Dev/sdv/notes/pi-jetson-architecture/pi-jetson-input-bindings-20261128.bundle",
+    "bytes": 8466779,
+    "sha256": "00224a0e6098848e866bcb5f2eb3e4dcc8ef35cf4ba97f610030220b7b8209c3"
+  },
+  "prerequisite": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a",
+  "recoveredTextFiles": 138,
+  "sourceAlternatesRemovedBeforeRead": true,
+  "offlineVerification": {
+    "status": "PASS",
+    "externalObjects": 4,
+    "artifactFiles": 98,
+    "kernelModules": 95,
+    "moduleVermagic": [
+      "6.18.33-v8-netboot-g1bc0869a3e52 SMP preempt mod_unload modversions aarch64"
+    ],
+    "nativeBases": 5,
+    "sourceLayers": 17,
+    "overlayBindings": 14,
+    "verifiedHistoricalLowerdirs": 13,
+    "kernelSourceFiles": 3,
+    "builtInNfsVerified": true,
+    "gitObjectIntegrityVerified": true,
+    "slotOwnerPatchReplayVerified": true,
+    "compilationRun": false,
+    "vmStarted": false,
+    "standAccessed": false,
+    "scratchCleanedOnExit": true,
+    "finishedAt": "2026-11-28T06:19:39.467689+00:00",
+    "elapsedSeconds": 9.005,
+    "lockSha256": "612465e7f350092c4a6670e0fb35c96920ac7644c46bcbd3e226d0b691e797d1"
+  },
+  "finishedAt": "2026-11-28T06:19:39.478616+00:00",
+  "elapsedSeconds": 11.264,
+  "scratchCleanedOnExit": true
+}

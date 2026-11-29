@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "tag": "pi-jetson-builder-inputs-20261128",
+  "tagObject": "e36e3d4ba3fc4c0dd3483fa1a9df62eba4cf7cdf",
+  "commit": "480dd6817232dd77e7486e12d3060ea668d17558",
+  "bundle": {
+    "file": "pi-jetson-builder-inputs-20261128.bundle",
+    "bytes": 3889805,
+    "sha256": "682d03f03cafcd6a1b3a9aff3a7b81123691bcb9e8277d0a73814708f3504d37",
+    "prerequisite": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a"
+  },
+  "verification": "Imported the transfer bundle into a disposable bare repository, extracted the packet from its tag and verified all 39 packet files, 460 text records and 13 sequential VM cycles.",
+  "vmState": "All four retained Builders stopped; exact process, QMP and SSH checks recorded in builder-inputs-20261128/post-stop.json",
+  "buildsStarted": false,
+  "standOperations": false,
+  "publication": "Local only; no push, PR, merge or DCO attestation"
+}

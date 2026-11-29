@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "tag": "pi-aaos-portable-20261129",
+  "commit": "bebfea333bc54fa559720af4f2e01e3910eeec9f",
+  "bundlePrerequisite": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a",
+  "packetFiles": 65,
+  "sourceAlternatesRemoved": true,
+  "exactRecoveredPacketBytes": true,
+  "prerequisiteRequiredForFullHistory": true,
+  "compilationRun": false,
+  "standAccessed": false
+}

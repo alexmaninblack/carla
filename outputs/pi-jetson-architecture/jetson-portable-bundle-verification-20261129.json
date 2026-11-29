@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "tag": "pi-jetson-portable-20261129",
+  "commit": "591f1d766b633467867f036c462bd55bd3fe4964",
+  "bundlePrerequisite": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a",
+  "packetFiles": 63,
+  "sourceAlternatesRemoved": true,
+  "exactRecoveredPacketBytes": true,
+  "prerequisiteRequiredForFullHistory": true,
+  "compilationRun": false,
+  "standAccessed": false
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "createdAt": "2026-11-28T06:20:28.928930+00:00",
+  "status": "LOCAL_RESEARCH_CHECKPOINT",
+  "repository": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory",
+  "branch": "codex/pi-jetson-inventory-20261128",
+  "commit": "59287a122a07706b570d296e6b89650cd4f4685c",
+  "tag": "pi-jetson-input-bindings-20261128",
+  "tagObject": "d4d566f890798efea0d925037e36a05515ef5374",
+  "bundle": {
+    "path": "/Volumes/SDV-Dev/sdv/notes/pi-jetson-architecture/pi-jetson-input-bindings-20261128.bundle",
+    "bytes": 8466779,
+    "sha256": "00224a0e6098848e866bcb5f2eb3e4dcc8ef35cf4ba97f610030220b7b8209c3"
+  },
+  "bundlePrerequisite": "86e5a2cb85726194c6cb25f396e9b1ea9c48653a",
+  "packet": "input-bindings-20261128",
+  "packetChecksumSha256": "e3d8ae60b40345a3ee9fd6e359ef16b1ad6ec680653d819e68796e1d61f039da",
+  "bundleRecoveryReceipt": "input-bindings-bundle-verification-20261128.json",
+  "mirrors": [
+    "/Volumes/SDV-Dev/sdv/notes/pi-jetson-architecture",
+    "/Users/alexagizim/OpenAI/CarlaSim/outputs/pi-jetson-architecture"
+  ],
+  "externalArtifactRoot": "/Volumes/SDV-Releases/pi-jetson-inputs",
+  "externalObjects": 4,
+  "aaosArtifactFiles": 98,
+  "overlayBindings": 14,
+  "historicalLowerdirSequencesConfirmed": 13,
+  "remainingLimits": [
+    "Historical lowerdir unknown for carplay-ota-cm-inventory-6e5hvEkK",
+    "Current kernel source patch has no new source-to-Image build proof",
+    "Other external toolchains and the complete deployed Jetson chain remain outside this checkpoint"
+  ],
+  "buildsRun": false,
+  "standAccessed": false,
+  "allOwnedBuildersStopped": true,
+  "published": false,
+  "dcoAttestationAdded": false
+}
