@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">AosEdge SDV Lab</title>
+  <desc id="description">The cockpit and ADAS computers are managed as one AosEdge Test Unit. The OEM platform team, cockpit teams, Brake and Tire suppliers, and Vision team use AosCloud to publish releases and track the status of their own software. The OEM authorizes vehicle rollout. The Xen cockpit runs Android Automotive in DomA, Google SDV Media and HAR in DomM, and AosCore, KUKSA, VDP and the two Vehicle Health services in DomD. The ADAS computer runs Vision Pilot. Four delivery paths cover VDP as a Linux component, CarPlay and DriverUI as Android APKs, HAR as a Google SDV APEX, and Brake Health, Tire Health and Vision Pilot as managed services. Physical integration of Brake and Tire Health and live Vision video is in progress.</desc>
+  <defs>
+    <radialGradient id="stage" cx="50%" cy="49%" r="73%">
+      <stop stop-color="#1b3147"/>
+      <stop offset=".6" stop-color="#0e1b2d"/>
+      <stop offset="1" stop-color="#091321"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#314c65"/>
+      <stop offset=".36" stop-color="#1b3047"/>
+      <stop offset=".71" stop-color="#243e55"/>
+      <stop offset="1" stop-color="#142a3f"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#345a71"/>
+      <stop offset="1" stop-color="#122636"/>
+    </linearGradient>
+    <linearGradient id="camera-fov" x2="0" y2="1">
+      <stop stop-color="#59dcc6" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#59dcc6" stop-opacity=".23"/>
+    </linearGradient>
+    <pattern id="tread" width="12" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <rect width="12" height="14" fill="#111c2a"/>
+      <path d="M0 0 H12 M0 7 H12" stroke="#2a3b49" stroke-width="2"/>
+    </pattern>
+    <marker id="mint-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L12 6 L0 12Z" fill="#73ddc5"/>
+    </marker>
+    <marker id="blue-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L12 6 L0 12Z" fill="#98baff"/>
+    </marker>
+    <marker id="gold-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L12 6 L0 12Z" fill="#f1bd7c"/>
+    </marker>
+    <style>
+      text { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; fill: #f4f8fe; }
+      .title { font-size: 59px; font-weight: 700; letter-spacing: -1.7px; }
+      .sub { font-size: 24px; fill: #bdccdf; letter-spacing: .1px; }
+      .kicker { font-size: 17px; font-weight: 700; letter-spacing: 1.9px; }
+      .callout { font-size: 35px; font-weight: 700; letter-spacing: -.75px; }
+      .h2 { font-size: 27px; font-weight: 680; letter-spacing: -.45px; }
+      .body { font-size: 22px; fill: #c5d2e3; }
+      .small { font-size: 20px; fill: #c5d2e3; }
+      .label { font-size: 18px; font-weight: 600; }
+      .chip-title { font-size: 23px; font-weight: 700; letter-spacing: .15px; }
+      .muted { fill: #b7cadb; }
+      .mint { fill: #83e5ce; }
+      .blue { fill: #adc7ff; }
+      .gold { fill: #f5c78f; }
+      .hairline { fill: none; stroke: #455e75; stroke-width: 1.5; }
+      .wire { fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+      .mint-wire { stroke: #73ddc5; }
+      .blue-wire { stroke: #98baff; }
+      .gold-wire { stroke: #f1bd7c; }
+      .dim-wire { stroke: #55738d; }
+      .dash { stroke-dasharray: 6 7; }
+      .architecture { font-size: 42px; font-weight: 720; letter-spacing: -.9px; }
+      .domain { font-size: 20px; font-weight: 680; }
+      .hardware { font-size: 17px; fill: #a9bfd4; }
+      .owner { font-size: 18px; font-weight: 650; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#stage)"/>
+  <path d="M76 150 H1844" stroke="#34495f" stroke-width="1.5"/>
+  <text x="74" y="89" class="title">AosEdge SDV Lab</text>
+  <text x="77" y="125" class="sub">Cockpit and ADAS / AD computers managed as one AosEdge Test Unit</text>
+  <text x="1844" y="92" text-anchor="end" class="kicker muted">DEMONSTRATION BENCH</text>
+  <g id="vehicle" transform="translate(210 -2) scale(.78)">
+    <path d="M960 204 C839 204 775 221 747 268 C722 313 714 364 715 432 V809
+             C715 881 729 931 766 970 C798 1005 857 1011 960 1011
+             C1063 1011 1122 1005 1154 970 C1191 931 1205 881 1205 809 V432
+             C1206 364 1198 313 1173 268 C1145 221 1081 204 960 204Z"
+          fill="#091522" stroke="#36516a" stroke-width="2"/>
+    <g fill="url(#tread)" stroke="#486174" stroke-width="1.5">
+      <rect x="722" y="335" width="57" height="150" rx="16"/>
+      <rect x="1141" y="335" width="57" height="150" rx="16"/>
+      <rect x="722" y="762" width="57" height="156" rx="16"/>
+      <rect x="1141" y="762" width="57" height="156" rx="16"/>
+    </g>
+    <path d="M960 213 C859 213 796 227 766 266 C744 295 739 337 742 386
+             L752 482 V804 C749 879 748 928 783 966 C813 997 868 1001 960 1001
+             C1052 1001 1107 997 1137 966 C1172 928 1171 879 1168 804 V482
+             L1178 386 C1181 337 1176 295 1154 266 C1124 227 1061 213 960 213Z"
+          fill="url(#body)" stroke="#7191a8" stroke-width="2.2"/>
+    <path d="M763 284 Q802 252 844 246 M1157 284 Q1118 252 1076 246
+             M760 308 Q773 323 798 327 L840 319
+             M1160 308 Q1147 323 1122 327 L1080 319"
+          fill="none" stroke="#7492a9" stroke-width="2" opacity=".65"/>
+    <path d="M768 281 Q803 255 830 252 Q812 269 778 289Z
+             M1152 281 Q1117 255 1090 252 Q1108 269 1142 289Z"
+          fill="#afdfff" opacity=".88"/>
+    <path d="M817 438 Q960 407 1103 438 L1136 509 L1120 801
+             Q960 832 800 801 L784 509Z"
+          fill="url(#glass)" stroke="#527a94" stroke-width="2"/>
+    <path d="M798 474 Q960 447 1122 474 M798 488 Q960 462 1122 488" fill="none" stroke="#8aaac1" stroke-width="1.5" opacity=".34"/>
+    <path d="M779 519 L755 497 L721 502 L718 514 L744 525 L778 525Z
+             M1141 519 L1165 497 L1199 502 L1202 514 L1176 525 L1142 525Z"
+          fill="#3c5e76" stroke="#7094ae" stroke-width="1.6"/>
+    <path d="M771 544 L777 798 Q777 842 802 874 M1149 544 L1143 798 Q1143 842 1118 874"
+          fill="none" stroke="#577d93" stroke-width="2"/>
+    <path d="M815 826 Q960 854 1105 826 L1120 874 Q960 902 800 874Z" fill="#1b3348" stroke="#4c718a" stroke-width="1.7"/>
+    <path d="M784 942 Q815 965 858 966 M1136 942 Q1105 965 1062 966"
+          fill="none" stroke="#e88381" stroke-width="5" stroke-linecap="round"/>
+    <path d="M852 976 Q960 984 1068 976" fill="none" stroke="#5d7e94" stroke-width="2"/>
+    <path d="M960 805 V827 M998 805 V823 M922 805 V823" stroke="#4b6a82" stroke-width="1.4"/>
+    <rect x="826" y="748" width="82" height="68" rx="19" fill="#213a50" stroke="#4c728b"/>
+    <rect x="1012" y="748" width="82" height="68" rx="19" fill="#213a50" stroke="#4c728b"/>
+    <path d="M843 752 Q867 766 892 752 M1028 752 Q1053 766 1077 752" class="hairline"/>
+  </g>
+
+
+  <g id="connections">
+    <path d="M525 363 H629 Q641 363 641 351 V236 Q641 224 653 224 H947"
+          class="wire mint-wire" marker-end="url(#mint-arrow)"/>
+    <text x="640" y="211" text-anchor="middle" class="label mint">Camera stream · RTSP</text>
+    <path d="M525 399 H696 Q707 399 707 410 V626 Q707 637 718 637 H1053 Q1064 637 1064 626 V613"
+          class="wire mint-wire" marker-end="url(#mint-arrow)"/>
+    <text x="548" y="426" class="label mint">Telemetry · VISS</text>
+    <path d="M546 299 H629 M654 299 H828 M1096 508 H1258" class="wire dim-wire"/>
+    <circle cx="546" cy="299" r="4" fill="#83e5ce"/>
+    <circle cx="1258" cy="508" r="4" fill="#adc7ff"/>
+    <path d="M1287 712 H1226 Q1215 712 1215 701 V548 Q1215 537 1204 537 H1097"
+          class="wire blue-wire" marker-end="url(#blue-arrow)"/>
+    <text x="1234" y="699" class="label blue">Wi-Fi</text>
+    <path d="M292 757 V798" class="wire gold-wire" marker-start="url(#gold-arrow)" marker-end="url(#gold-arrow)"/>
+  </g>
+
+  <g id="onboard">
+    <path d="M924 186 L994 186 L959 222Z" fill="url(#camera-fov)"/>
+    <path d="M924 186 L959 222 L994 186" fill="none" stroke="#83e5ce" stroke-opacity=".46" stroke-width="1.4"/>
+    <circle cx="959" cy="224" r="10" fill="#142e3b" stroke="#83e5ce" stroke-width="2"/>
+    <circle cx="959" cy="224" r="3.5" fill="#83e5ce"/>
+    <path d="M959 234 V269" class="wire mint-wire" marker-end="url(#mint-arrow)"/>
+    <rect x="828" y="270" width="262" height="67" rx="10" fill="#173c41" stroke="#83e5ce" stroke-width="1.8"/>
+    <text x="959" y="298" text-anchor="middle" class="chip-title mint">ADAS / AD</text>
+    <text x="959" y="322" text-anchor="middle" class="label">Vision Pilot</text>
+    <path d="M959 337 V349 Q959 357 951 357 H895 Q887 357 887 365 V399"
+          class="wire mint-wire dash" marker-end="url(#mint-arrow)"/>
+    <text x="913" y="378" class="label mint">Live Vision video</text>
+    <text x="913" y="396" class="hardware">In integration</text>
+
+    <g id="cluster-display">
+      <rect x="826" y="400" width="122" height="50" rx="8" fill="#101c2d" stroke="#a2c3fe" stroke-width="1.5"/>
+      <path d="M836 431 A14 14 0 1 1 864 431 M911 431 A14 14 0 1 1 938 431
+               M850 430 L856 420 M925 430 L931 423" fill="none" stroke="#9bc5ff" stroke-width="1.8" stroke-linecap="round"/>
+      <rect x="873" y="417" width="29" height="16" rx="3" fill="#304e72"/>
+      <path d="M880 425 H895" stroke="#b4d4ff" stroke-width="1.5"/>
+      <text x="887" y="473" text-anchor="middle" class="label blue">Cluster</text>
+    </g>
+    <g id="ivi-display">
+      <rect x="969" y="400" width="122" height="50" rx="8" fill="#101c2d" stroke="#a2c3fe" stroke-width="1.5"/>
+      <rect x="977" y="407" width="106" height="36" rx="5" fill="#223d57"/>
+      <path d="M980 433 L1010 415 L1032 424 L1056 409 M1023 441 L1048 427 L1071 434 L1081 423"
+            fill="none" stroke="#476883" stroke-width="2"/>
+      <path d="M985 433 L1005 428 L1026 435 L1048 420 L1072 423"
+            fill="none" stroke="#9fbcff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="1072" cy="423" r="3.5" fill="#86dec8"/>
+      <text x="1030" y="473" text-anchor="middle" class="label blue">Infotainment</text>
+    </g>
+    <path d="M870 493 H817 V425 H826 M956 493 H1101 V425 H1092"
+          class="wire blue-wire" marker-end="url(#blue-arrow)"/>
+    <rect x="822" y="493" width="274" height="120" rx="11" fill="#20385b" stroke="#adc7ff" stroke-width="1.8"/>
+    <text x="959" y="519" text-anchor="middle" class="label blue">COCKPIT COMPUTER</text>
+    <g fill="#29466e" stroke="#5a78a3">
+      <rect x="833" y="535" width="77" height="35" rx="5"/>
+      <rect x="920" y="535" width="77" height="35" rx="5"/>
+      <rect x="1007" y="535" width="77" height="35" rx="5"/>
+    </g>
+    <text x="871.5" y="558" text-anchor="middle" class="label">DomM</text>
+    <text x="958.5" y="558" text-anchor="middle" class="label">DomA</text>
+    <text x="1045.5" y="558" text-anchor="middle" class="label">DomD</text>
+    <rect x="833" y="577" width="251" height="24" rx="4" fill="#132942"/>
+    <text x="958.5" y="595" text-anchor="middle" class="label blue">Xen hypervisor</text>
+  </g>
+
+  <g id="adas-detail">
+    <path d="M76 185 H525" stroke="#83e5ce" stroke-width="2.5"/>
+    <text x="76" y="216" class="kicker mint">ADAS / AD COMPUTER</text>
+    <text x="76" y="262" class="architecture">Vision Pilot</text>
+    <text x="76" y="290" class="small">GPU perception · CPU assessment</text>
+    <text x="76" y="314" class="hardware">AosCore Secondary Node · Jetson Orin Nano</text>
+  </g>
+
+  <g id="carla">
+    <rect x="76" y="334" width="449" height="92" rx="12" fill="#172a3b" stroke="#4c697a" stroke-width="1.5"/>
+    <text x="97" y="363" class="kicker mint">SIMULATOR</text>
+    <text x="97" y="407" class="callout">CARLA</text>
+    <text x="245" y="374" class="small">Vehicle Gateway</text>
+    <text x="245" y="403" class="small">Driving Control</text>
+  </g>
+
+  <g id="release-ownership">
+    <path d="M88 444 H513 Q525 444 525 456 V669 H76 V456 Q76 444 88 444Z" fill="#172337" stroke="#536581" stroke-width="1.5"/>
+    <text x="96" y="475" class="kicker muted">TEAM</text>
+    <text x="260" y="475" class="kicker muted">RELEASE SCOPE</text>
+    <path d="M96 489 H481 M96 523 H481 M96 555 H481 M96 587 H481 M96 619 H481"
+          fill="none" stroke="#344960" stroke-width="1"/>
+
+    <text x="96" y="513" class="owner">OEM platform</text>
+    <text x="260" y="513" class="label blue">Vehicle Data Provider</text>
+    <text x="96" y="545" class="owner">Cockpit teams</text>
+    <text x="260" y="545" class="label blue">HAR · CarPlay · DriverUI</text>
+    <text x="96" y="577" class="owner">Brake supplier</text>
+    <text x="260" y="577" class="label blue">Brake Health</text>
+    <text x="96" y="609" class="owner">Tire supplier</text>
+    <text x="260" y="609" class="label blue">Tire Health</text>
+    <text x="96" y="641" class="owner">Vision team</text>
+    <text x="260" y="641" class="label mint">Perception · Assessment</text>
+
+    <path d="M488 507 H502 M488 539 H502 M488 571 H502 M488 603 H502 M488 635 H502
+             M502 507 V673" fill="none" stroke="#ab875d" stroke-width="1.6" stroke-linecap="round"/>
+    <g fill="#f1bd7c">
+      <circle cx="502" cy="507" r="2.8"/>
+      <circle cx="502" cy="539" r="2.8"/>
+      <circle cx="502" cy="571" r="2.8"/>
+      <circle cx="502" cy="603" r="2.8"/>
+      <circle cx="502" cy="635" r="2.8"/>
+    </g>
+
+    <rect x="76" y="667" width="449" height="90" rx="12" fill="#302725" stroke="#b88f64" stroke-width="1.5"/>
+    <path d="M502 651 V676" class="wire gold-wire" marker-end="url(#gold-arrow)"/>
+    <text x="96" y="709" class="callout gold">AosCloud</text>
+    <text x="274" y="706" class="label">Publish · track versions</text>
+    <text x="96" y="738" class="small">OEM authorizes vehicle rollout</text>
+  </g>
+
+  <g id="cockpit-detail">
+    <path d="M1287 185 H1844" stroke="#adc7ff" stroke-width="2.5"/>
+    <text x="1287" y="216" class="kicker blue">COCKPIT COMPUTER</text>
+    <text x="1287" y="262" class="architecture">AAOS + Google SDV</text>
+    <text x="1287" y="297" class="body">Multi-domain architecture on Xen</text>
+    <text x="1287" y="324" class="hardware">Demo hardware · Raspberry Pi 5</text>
+    <path d="M1287 344 H1844 M1287 438 H1844 M1287 545 H1844" class="hairline"/>
+
+    <text x="1287" y="377" class="domain blue">DomM</text>
+    <text x="1383" y="377" class="h2">Google SDV Media</text>
+    <text x="1383" y="402" class="small">HAR instrument cluster · Safety Monitor</text>
+    <text x="1383" y="427" class="small">Vehicle Data Publisher · Data Tunnel</text>
+
+    <text x="1287" y="472" class="domain blue">DomA</text>
+    <text x="1383" y="472" class="h2">Android Automotive OS</text>
+    <text x="1383" y="503" class="small">IVI with CarPlay · DriverUI layer for cluster</text>
+    <text x="1383" y="528" class="small">SDV Gateway → Vehicle HAL</text>
+
+    <text x="1287" y="579" class="domain blue">DomD</text>
+    <text x="1383" y="579" class="h2">Linux platform</text>
+    <text x="1383" y="609" class="small">AosCore Main Node · KUKSA and VDP</text>
+    <text x="1383" y="638" class="small">Brake Health · Tire Health <tspan class="hardware">· in integration</tspan></text>
+  </g>
+
+  <g id="phone">
+    <rect x="1287" y="666" width="557" height="91" rx="12" fill="#182b43" stroke="#4c6686" stroke-width="1.5"/>
+    <text x="1308" y="699" class="kicker blue">WIRELESS CARPLAY</text>
+    <text x="1308" y="734" class="h2">iPhone</text>
+    <text x="1415" y="734" class="small">Projection, audio and navigation</text>
+    <rect x="1788" y="681" width="30" height="57" rx="6" fill="none" stroke="#adc7ff" stroke-width="1.7"/>
+    <path d="M1797 688 H1809 M1797 730 H1809" stroke="#adc7ff" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <g id="aosedge-delivery">
+    <rect x="76" y="798" width="1768" height="244" rx="18" fill="#152133" stroke="#77634f" stroke-width="1.5"/>
+    <text x="99" y="844" class="callout gold">AosEdge software delivery</text>
+    <text x="590" y="843" class="body">Delivery and status across four update paths</text>
+    <text x="1821" y="844" text-anchor="end" class="hardware">Full-system OTA for DomA and DomM · in preparation</text>
+
+    <g fill="#1e2c40" stroke="#3f5871">
+      <rect x="98" y="869" width="419" height="151" rx="10"/>
+      <rect x="533" y="869" width="419" height="151" rx="10"/>
+      <rect x="968" y="869" width="419" height="151" rx="10"/>
+      <rect x="1403" y="869" width="419" height="151" rx="10"/>
+    </g>
+
+    <text x="117" y="901" class="kicker blue">COCKPIT · DOMD</text>
+    <text x="117" y="936" class="h2">Linux component</text>
+    <text x="117" y="969" class="body">Vehicle Data Provider</text>
+    <text x="117" y="998" class="small">Slot activation at Safe Stop</text>
+
+    <text x="552" y="901" class="kicker blue">COCKPIT · DOMA</text>
+    <text x="552" y="936" class="h2">Android APK</text>
+    <text x="552" y="969" class="body">CarPlay · DriverUI</text>
+    <text x="552" y="998" class="small">Android PackageInstaller</text>
+
+    <text x="987" y="901" class="kicker blue">COCKPIT · DOMM</text>
+    <text x="987" y="936" class="h2">Google SDV APEX</text>
+    <text x="987" y="969" class="body">HAR instrument cluster</text>
+    <text x="987" y="998" class="small">SDV Update Manager · DomM restart</text>
+
+    <text x="1422" y="895" class="kicker blue">DOMD <tspan class="muted">+</tspan> <tspan class="mint">ADAS / AD</tspan></text>
+    <text x="1422" y="925" class="h2">Managed SOTA services</text>
+    <text x="1422" y="953" class="label blue">DomD</text>
+    <text x="1533" y="953" class="small">Brake Health · Tire Health</text>
+    <text x="1422" y="977" class="label mint">ADAS / AD</text>
+    <text x="1533" y="977" class="small">Perception · Assessment</text>
+    <text x="1422" y="1004" class="hardware">AosCore Service Manager</text>
+  </g>
+</svg>

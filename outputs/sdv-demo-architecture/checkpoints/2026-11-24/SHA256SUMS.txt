@@ -1,0 +1,2 @@
+43d5db2e974b41f3683d222ea37970d9d3b696742123358a48358dce07f5fdf9  ./AosEdge SDV Lab - guided demo - CarPlay.pptx
+5de4d4ef65503a5adda8dbc8764b21b67cc05dbc2ff587c419c8f10079fcb73b  ./AosEdge SDV Lab - guided preview - CarPlay.mp4

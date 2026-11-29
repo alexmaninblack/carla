@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAR cluster · Vision Pilot design review</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0c1016;
+      color: #eef5fa;
+      --accent: #85dcfa;
+      --secondary: #adbcca;
+      --line: #2b3c4b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    .review {
+      max-width: 2000px;
+      margin: auto;
+      padding: 26px 28px;
+    }
+    .review-header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px 20px; }
+    .review-header h1 { font-size: 23px; letter-spacing: -.03em; margin: 0; }
+    .review-header p { color: var(--secondary); font-size: 14px; margin: 0; }
+    .review-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin: 15px 0 18px;
+      font-size: 14px;
+    }
+    .review-controls label { display: flex; align-items: center; gap: 8px; }
+    .review-controls input { accent-color: var(--accent); }
+    .review-controls select, .review-controls button {
+      font: inherit;
+      color: #eff7fb;
+      border: 1px solid #46596b;
+      border-radius: 6px;
+      background: #151e29;
+      padding: 7px 10px;
+    }
+    .review-controls button:disabled { opacity: .45; }
+    .review-controls :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .screen { position: relative; width: 100%; aspect-ratio: 8 / 3; overflow: hidden; border-radius: 12px; }
+    .capture .review { max-width: none; padding: 0; }
+    .capture .review-header, .capture .review-controls { display: none; }
+    .capture .screen { border-radius: 0; }
+    .cluster {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 1920px;
+      height: 720px;
+      overflow: hidden;
+      transform-origin: top left;
+      background:
+        radial-gradient(ellipse at 50% -15%, #1b2a3b 0%, #0d1723 42%, #080e16 74%),
+        #080e16;
+      font-variant-numeric: tabular-nums;
+    }
+    .instrument {
+      position: absolute;
+      top: 129px;
+      width: 460px;
+      height: 440px;
+      text-align: center;
+    }
+    .instrument-speed { left: 106px; }
+    .instrument-rpm { right: 106px; }
+    .instrument canvas { position: absolute; inset: 0; }
+    .instrument-name {
+      position: absolute;
+      top: 141px;
+      width: 100%;
+      color: var(--secondary);
+      letter-spacing: .15em;
+      font-size: 19px;
+      font-weight: 650;
+      text-transform: uppercase;
+    }
+    .instrument-value {
+      position: absolute;
+      top: 169px;
+      width: 100%;
+      font-size: 108px;
+      font-weight: 630;
+      letter-spacing: -.065em;
+      line-height: 1;
+    }
+    .instrument-rpm .instrument-value { font-size: 99px; top: 177px; }
+    .instrument-unit {
+      position: absolute;
+      top: 291px;
+      width: 100%;
+      font-size: 27px;
+      line-height: 1;
+      color: var(--secondary);
+    }
+    .vehicle-footer {
+      position: absolute;
+      bottom: 44px;
+      width: 460px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--secondary);
+      font-size: 21px;
+      height: 51px;
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+    }
+    .vehicle-footer.left { left: 106px; }
+    .vehicle-footer.right { right: 106px; }
+    .gear {
+      display: inline-grid;
+      place-items: center;
+      width: 41px;
+      height: 37px;
+      margin-left: 12px;
+      border-radius: 8px;
+      background: #162838;
+      border: 1px solid #365970;
+      font-size: 24px;
+      font-weight: 700;
+      color: #d9f0ff;
+    }
+    .charge {
+      display: inline-block;
+      position: relative;
+      width: 25px;
+      height: 13px;
+      border: 2px solid #a8bbc9;
+      border-radius: 3px;
+      margin-right: 11px;
+    }
+    .charge::after {
+      position: absolute; content: ""; left: 3px; height: 5px; width: 13px;
+      top: 2px; background: #a8bbc9; border-radius: 1px;
+    }
+    .vision { position: absolute; top: 46px; left: 624px; width: 672px; height: 556px; overflow: hidden; }
+    .vision-heading {
+      height: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .vision-heading h2 {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      color: #f4f8fb;
+      font-size: 32px;
+      letter-spacing: -.035em;
+      line-height: 1;
+    }
+    .camera {
+      width: 672px;
+      height: 378px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 19px;
+      background: #121e2b;
+      box-shadow: 0 18px 42px #0007;
+    }
+    .camera::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border: 1px solid #92abc274;
+      border-radius: inherit;
+    }
+    .camera video, .camera canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .lead-summary {
+      position: absolute;
+      top: 15px;
+      left: 17px;
+      display: grid;
+      gap: 3px;
+      margin: 0;
+      padding: 8px 12px;
+      border: 1px solid #5d7789;
+      border-radius: 7px;
+      background: #09131de8;
+    }
+    .lead-summary dt { color: #b9cfdf; font-size: 14px; }
+    .lead-summary dd { margin: 0; color: #f3f8fc; font-size: 18px; font-weight: 650; }
+    .camera-caption {
+      position: absolute;
+      left: 17px;
+      bottom: 14px;
+      background: #09131de8;
+      border: 1px solid #5d7789;
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .path-key::before {
+      content: "";
+      display: inline-block;
+      vertical-align: middle;
+      background: var(--accent);
+      width: 16px;
+      height: 3px;
+      margin-right: 7px;
+      border-radius: 9px;
+    }
+    .placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      padding: 25px;
+      background: #121e2b;
+    }
+    .placeholder strong { font-size: 33px; font-weight: 650; letter-spacing: -.02em; }
+    .placeholder span { color: var(--secondary); font-size: 20px; margin-top: 10px; }
+    .media-card {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      height: 64px;
+      margin: 8px 0 0;
+      padding: 0 15px 0 10px;
+      border: 1px solid #365069;
+      border-radius: 10px;
+      background: #142232;
+    }
+    .media-art {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #304f72, #31435c 50%, #223349 51%);
+      color: #e5f2fd;
+      font-size: 32px;
+      line-height: 1;
+    }
+    .media-track, .media-status { display: grid; align-content: center; gap: 4px; }
+    .media-title, .media-artist { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .media-title { font-size: 21px; font-weight: 680; }
+    .media-artist, .media-source { color: #b7c8d7; font-size: 16px; }
+    .media-status { text-align: right; }
+    .media-time { color: #e2f0fb; font-size: 18px; font-weight: 550; }
+    .health {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      height: 54px;
+      margin-top: 8px;
+    }
+    .advisory {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 13px;
+      border-left: 3px solid #e1b56d;
+      border-radius: 7px;
+      background: #22212a;
+      color: #ffdda5;
+      font-size: 18px;
+      font-weight: 620;
+    }
+    .advisory::before { content: ""; flex: 0 0 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
+    #brake-advisory { grid-column: 1; }
+    #tire-advisory { grid-column: 2; }
+    .driver-fallback {
+      position: absolute;
+      inset: 46px 624px 118px;
+      border: 1px solid #283a4a;
+      border-radius: 19px;
+    }
+  </style>
+</head>
+<body>
+  <main class="review">
+    <div class="review-header">
+      <h1>HAR cluster · Vision Pilot</h1>
+      <p>1920 × 720 design preview</p>
+    </div>
+    <div class="review-controls" aria-label="Mockup controls">
+      <label for="scenario">Display state
+        <select id="scenario">
+          <option value="matched">Matched result</option>
+          <option value="pending">Awaiting assessment</option>
+          <option value="unavailable">Vision feed unavailable</option>
+          <option value="fallback">HAR fallback · DriverUI offline</option>
+        </select>
+      </label>
+      <button id="play" type="button">Play replay</button>
+      <label for="brake"><input id="brake" type="checkbox" checked> Brake advisory</label>
+      <label for="tire"><input id="tire" type="checkbox" checked> Tire advisory</label>
+    </div>
+    <div id="screen" class="screen">
+      <section id="cluster" class="cluster" aria-label="1920 by 720 instrument cluster design">
+        <div class="instrument instrument-speed">
+          <canvas id="speed-dial" width="460" height="440" aria-hidden="true"></canvas>
+          <div class="instrument-name">Speed</div>
+          <div class="instrument-value">48</div>
+          <div class="instrument-unit">km/h</div>
+        </div>
+        <div class="instrument instrument-rpm">
+          <canvas id="rpm-dial" width="460" height="440" aria-hidden="true"></canvas>
+          <div class="instrument-name">Engine speed</div>
+          <div class="instrument-value">2.1</div>
+          <div class="instrument-unit">× 1000 rpm</div>
+        </div>
+        <div class="vehicle-footer left"><span>Gear <span class="gear">D</span></span><span>Eco</span></div>
+        <div class="vehicle-footer right"><span><span class="charge" aria-hidden="true"></span>Range</span><span>143 km</span></div>
+
+        <section id="vision" class="vision" aria-label="DriverUI content">
+          <header class="vision-heading">
+            <h2>Vision Pilot</h2>
+          </header>
+          <div class="camera" aria-label="Front camera and Vision Pilot result">
+            <video id="video" poster="carla-frame.jpg" src="carla-replay.mp4"
+                   preload="metadata" playsinline muted loop aria-label="CARLA front camera preview"></video>
+            <canvas id="path" width="704" height="396" aria-hidden="true"></canvas>
+            <dl id="lead-summary" class="lead-summary">
+              <dt>Lead vehicle</dt><dd id="lead">None detected</dd>
+            </dl>
+            <span id="camera-caption" class="camera-caption path-key">Predicted path</span>
+            <div id="vision-message" class="placeholder" role="status" hidden>
+              <strong id="vision-title"></strong>
+              <span id="vision-detail"></span>
+            </div>
+          </div>
+          <section id="media-card" class="media-card" aria-label="Now playing">
+            <div class="media-art" aria-hidden="true">♫</div>
+            <div class="media-track">
+              <div class="media-title">Brand New Me</div>
+              <div class="media-artist">Alicia Keys</div>
+            </div>
+            <div class="media-status">
+              <div class="media-source">Bluetooth</div>
+              <div class="media-time" aria-label="Playback position 1 minute 22 seconds">1:22</div>
+            </div>
+          </section>
+          <div class="health" aria-label="Vehicle Health advisories">
+            <div id="brake-advisory" class="advisory">Brake inspection recommended</div>
+            <div id="tire-advisory" class="advisory">Tire replacement recommended</div>
+          </div>
+        </section>
+        <div id="driver-fallback" class="placeholder driver-fallback" role="status" hidden>
+          <strong>Additional information unavailable</strong>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const element = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const scenario = element("scenario");
+    const screen = element("screen");
+    const cluster = element("cluster");
+    const video = element("video");
+    const play = element("play");
+    const brake = element("brake");
+    const tire = element("tire");
+
+    if (params.get("capture") === "1") document.body.classList.add("capture");
+    if (Array.from(scenario.options).some((option) => option.value === params.get("state"))) {
+      scenario.value = params.get("state");
+    }
+
+    function scaleCluster() {
+      cluster.style.transform = "scale(" + screen.clientWidth / 1920 + ")";
+    }
+    new ResizeObserver(scaleCluster).observe(screen);
+    scaleCluster();
+
+    function drawDial(id, value, max, major, minor) {
+      const canvas = element(id);
+      const context = canvas.getContext("2d");
+      const center = [230, 208];
+      const start = 143;
+      const sweep = 254;
+      const radians = (degrees) => degrees * Math.PI / 180;
+      const point = (radius, angle) => [
+        center[0] + radius * Math.cos(radians(angle)),
+        center[1] + radius * Math.sin(radians(angle)),
+      ];
+      const arc = (radius, from, to, color, width) => {
+        context.beginPath();
+        context.arc(...center, radius, radians(from), radians(to));
+        context.strokeStyle = color;
+        context.lineWidth = width;
+        context.stroke();
+      };
+      const tick = (radius1, radius2, angle, color, width) => {
+        context.beginPath();
+        context.moveTo(...point(radius1, angle));
+        context.lineTo(...point(radius2, angle));
+        context.strokeStyle = color;
+        context.lineWidth = width;
+        context.stroke();
+      };
+
+      const valueAngle = start + sweep * value / max;
+      arc(187, start, start + sweep, "#33495a", 3);
+      arc(187, start, valueAngle, "#83defb", 5);
+      arc(197, start, start + sweep, "#213547", 1);
+      tick(184, 199, valueAngle, "#dbf6ff", 4);
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.font = "500 19px system-ui";
+      for (let mark = 0; mark <= max; mark += minor) {
+        const angle = start + sweep * mark / max;
+        const isMajor = mark % major === 0;
+        tick(isMajor ? 162 : 169, 176, angle, isMajor ? "#b2c4d1" : "#5b6e7e", isMajor ? 2 : 1);
+        if (isMajor) {
+          context.fillStyle = "#bdccd6";
+          context.fillText(String(mark), ...point(140, angle));
+        }
+      }
+    }
+
+    drawDial("speed-dial", 48, 240, 40, 10);
+    drawDial("rpm-dial", 2.1, 8, 1, .25);
+
+    function drawSampleAnnotations(frame) {
+      const canvas = element("path");
+      const context = canvas.getContext("2d");
+      const shift = Math.min(7, Math.max(0, frame)) * .65;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      const tint = context.createLinearGradient(0, 202, 0, 390);
+      tint.addColorStop(0, "#70ddfc55");
+      tint.addColorStop(1, "#38c7f56e");
+      context.beginPath();
+      context.moveTo(384 + shift, 220);
+      context.bezierCurveTo(362, 248, 339, 317, 292, 396);
+      context.lineTo(443, 396);
+      context.bezierCurveTo(412, 320, 405, 261, 401 + shift, 220);
+      context.closePath();
+      context.fillStyle = tint;
+      context.fill();
+      context.strokeStyle = "#a1e7ffbb";
+      context.lineWidth = 2.5;
+      context.stroke();
+      context.beginPath();
+      context.moveTo(369, 388);
+      context.bezierCurveTo(368, 339, 380, 259, 392 + shift, 223);
+      context.setLineDash([8, 9]);
+      context.strokeStyle = "#d2f5ffde";
+      context.stroke();
+      context.setLineDash([]);
+
+      const vehicleX = 111 + shift;
+      const vehicleY = 192;
+      context.strokeStyle = "#a1e7ff";
+      context.lineWidth = 1.5;
+      context.strokeRect(vehicleX, vehicleY, 48, 13);
+      context.fillStyle = "#09131de8";
+      context.fillRect(vehicleX, vehicleY - 21, 55, 19);
+      context.font = "650 13px system-ui";
+      context.fillStyle = "#eaf6ff";
+      context.fillText("Vehicle", vehicleX + 5, vehicleY - 7);
+    }
+
+    function updateVideoFrame(_time, { mediaTime }) {
+      drawSampleAnnotations(Math.round(mediaTime * 10));
+      video.requestVideoFrameCallback(updateVideoFrame);
+    }
+    drawSampleAnnotations(0);
+    if (video.requestVideoFrameCallback) {
+      video.requestVideoFrameCallback(updateVideoFrame);
+    } else {
+      video.addEventListener("timeupdate", () => drawSampleAnnotations(Math.round(video.currentTime * 10)));
+    }
+
+    function showState() {
+      const matched = scenario.value === "matched";
+      const pending = scenario.value === "pending";
+      const fallback = scenario.value === "fallback";
+      element("vision").hidden = fallback;
+      element("driver-fallback").hidden = !fallback;
+      for (const id of ["video", "path", "camera-caption", "lead-summary"]) element(id).hidden = !matched;
+      element("vision-message").hidden = matched || fallback;
+      element("vision-title").textContent = pending ? "Awaiting Vision Pilot assessment" : "Vision Pilot unavailable";
+      element("vision-detail").textContent = pending ? "Waiting for a matched camera frame and result." : "Front camera or result feed interrupted.";
+      element("brake-advisory").style.visibility = brake.checked ? "visible" : "hidden";
+      element("tire-advisory").style.visibility = tire.checked ? "visible" : "hidden";
+      if (!matched) video.pause();
+      play.disabled = !matched;
+    }
+
+    scenario.addEventListener("change", showState);
+    brake.addEventListener("change", showState);
+    tire.addEventListener("change", showState);
+    play.addEventListener("click", async () => {
+      if (!video.paused) {
+        video.pause();
+        return;
+      }
+      try {
+        await video.play();
+      } catch {
+        play.textContent = "Replay unavailable";
+      }
+    });
+    video.addEventListener("play", () => { play.textContent = "Pause replay"; });
+    video.addEventListener("pause", () => { play.textContent = "Play replay"; });
+    showState();
+  </script>
+</body>
+</html>
