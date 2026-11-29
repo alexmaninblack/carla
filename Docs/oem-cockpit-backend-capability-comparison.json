@@ -1,0 +1,28 @@
+{
+  "SPDX-FileCopyrightText": "2026 EPAM Systems, Inc.",
+  "SPDX-License-Identifier": "MIT",
+  "prepared_utc": "2026-11-19T05:12:23.593135+00:00",
+  "scope": "Backend and vehicle runtime feature comparison, not implementation-maturity score or measured project effort",
+  "conclusion": "OTA/campaign/configuration backend exists in both; equivalent managed OCI/workload lifecycle not established for Sibros from reviewed public materials",
+  "aosedge_lab_dependency_claim": "The current released Cloud/API supports component-to-component and service-to-layer dependencies but has no documented Service-to-FOTA Vehicle Data Platform Component admission rule. Only that cross-lifecycle rejection is deferred to the AosEdge roadmap release; no project-side admission controller is planned.",
+  "local_evidence": [
+    {
+      "path": "/Users/alexagizim/OpenAI/aosedge-sdv-demo/contracts/software-delivery-dashboard/coverage-matrix.v1.json",
+      "sha256": "fc48430f50cdd8753d84333a68251ac80f192e9a676b0aaaaaf9d4d1d87f4c49"
+    },
+    {
+      "path": "/Users/alexagizim/OpenAI/aosedge-sdv-demo/apps/demo-orchestrator/src/aosedge_demo_orchestrator/service_packages.py",
+      "sha256": "20a8acd07f3e1635afadf99585f8dab4e6d32c44d6396a9537bf66134221faab"
+    },
+    {
+      "path": "/Users/alexagizim/OpenAI/aosedge-sdv-demo/docs/research/demo-foundation/automotive-orchestration-coverage-matrix.md",
+      "sha256": "abb2644a82e2b9c580c6bf38f86c9a9280d38ccc5ac7a11768800be2d40843ec"
+    }
+  ],
+  "verification": {
+    "local_links_and_line_anchors": "PASS",
+    "dependency_claim_matches_current_contract": "PASS",
+    "new_hardware_or_cloud_tests": "NOT_RUN",
+    "sibros_sdk_or_backend_code_review": "NOT_RUN"
+  }
+}

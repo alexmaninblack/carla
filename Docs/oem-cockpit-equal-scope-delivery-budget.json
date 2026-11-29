@@ -1,0 +1,577 @@
+{
+  "copyright": "2026 EPAM Systems, Inc.",
+  "license": "MIT",
+  "schema_version": 1,
+  "as_of": "2026-11-19 Asia/Tokyo",
+  "prepared_utc": "2026-11-19T05:41:52.610Z",
+  "scope": "Equal engineering prototype: 1 Main Node, 1–2 managed OCI services, VDP FOTA, AAOS system A/B, small-cohort campaign, supported service-to-layer and component-to-component dependencies. Service-to-VDP roadmap admission excluded.",
+  "default_sibros_profile": 2,
+  "profile_semantics": {
+    "1": "Equivalent runtime, authority and supported dependency mechanisms supplied",
+    "2": "Specifically missing lifecycle, authority and dependency mechanisms closed through supported integration; not a claim of product absence"
+  },
+  "inputs": {
+    "oemRate": 15000,
+    "vendorRate": 18000,
+    "reserve": 0.2,
+    "days": 20,
+    "baseMonths": 8,
+    "coreFte": 2.5,
+    "aosMonths": 8,
+    "sibReadyMonths": 8,
+    "sibGapMonths": 9,
+    "infra": 4500,
+    "ci": 2500,
+    "fee": null,
+    "cloudSetup": 10.5,
+    "cloudRoutine": 0.75,
+    "cloudUpdates": 2,
+    "license": 0
+  },
+  "work": [
+    {
+      "id": "C01",
+      "work": "OEM: продукт и управление",
+      "scope": "Общее",
+      "owner": "OEM",
+      "unit": "мес.",
+      "low": 3,
+      "high": 5,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C02",
+      "work": "OEM: архитектура",
+      "scope": "Общее",
+      "owner": "OEM",
+      "unit": "мес.",
+      "low": 4,
+      "high": 6,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C03",
+      "work": "OEM: сигналы и интерфейсы",
+      "scope": "Общее",
+      "owner": "OEM",
+      "unit": "мес.",
+      "low": 2,
+      "high": 4,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C04",
+      "work": "OEM: независимая приёмка",
+      "scope": "Общее",
+      "owner": "OEM",
+      "unit": "мес.",
+      "low": 3,
+      "high": 5,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C05",
+      "work": "OEM: UX и тема",
+      "scope": "Общее",
+      "owner": "OEM",
+      "unit": "мес.",
+      "low": 1.5,
+      "high": 2.5,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C06",
+      "work": "OEM: безопасность",
+      "scope": "Общее",
+      "owner": "OEM",
+      "unit": "мес.",
+      "low": 1,
+      "high": 2,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C07",
+      "work": "OEM: закупки и выпуск",
+      "scope": "Общее",
+      "owner": "OEM",
+      "unit": "мес.",
+      "low": 0.5,
+      "high": 0.5,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C08",
+      "work": "BSP, Xen, Zephyr и периферия",
+      "scope": "Общее",
+      "owner": "Подрядчик",
+      "unit": "мес.",
+      "low": 8,
+      "high": 16,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C09",
+      "work": "AAOS и IVI",
+      "scope": "Общее",
+      "owner": "Подрядчик",
+      "unit": "мес.",
+      "low": 4,
+      "high": 7,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C10",
+      "work": "SDV Media и HAR",
+      "scope": "Общее",
+      "owner": "Подрядчик",
+      "unit": "мес.",
+      "low": 2,
+      "high": 4,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C11",
+      "work": "Данные, сервисы и backend route",
+      "scope": "Общее",
+      "owner": "Подрядчик",
+      "unit": "мес.",
+      "low": 2,
+      "high": 4,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C12",
+      "work": "Нативный AAOS system A/B",
+      "scope": "Общее",
+      "owner": "Подрядчик",
+      "unit": "мес.",
+      "low": 4,
+      "high": 7,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C13",
+      "work": "Общие сквозные проверки",
+      "scope": "Общее",
+      "owner": "Подрядчик",
+      "unit": "мес.",
+      "low": 4,
+      "high": 7,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "C14",
+      "work": "Сборки, CI и передача",
+      "scope": "Общее",
+      "owner": "Подрядчик",
+      "unit": "мес.",
+      "low": 2,
+      "high": 3,
+      "source": "Аудит общих работ, 19.11.2026",
+      "url": ""
+    },
+    {
+      "id": "AP1",
+      "work": "Устройство, модель и provisioning",
+      "scope": "AosEdge",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 5,
+      "high": 8,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://docs.aosedge.tech/docs/aos-core/architecture/communication-manager/"
+    },
+    {
+      "id": "AP2",
+      "work": "Запуск, ресурсы и state сервисов",
+      "scope": "AosEdge",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 4,
+      "high": 7,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://docs.aosedge.tech/docs/aos-core/architecture/communication-manager/"
+    },
+    {
+      "id": "AP3",
+      "work": "Workload identity и KUKSA",
+      "scope": "AosEdge",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 6,
+      "high": 10,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://docs.aosedge.tech/docs/aos-core/architecture/communication-manager/"
+    },
+    {
+      "id": "AP4",
+      "work": "Привязка VDP installer",
+      "scope": "AosEdge",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 10,
+      "high": 16,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://docs.aosedge.tech/docs/aos-core/architecture/communication-manager/"
+    },
+    {
+      "id": "AP5",
+      "work": "Привязка native AAOS client",
+      "scope": "AosEdge",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 10,
+      "high": 18,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://docs.aosedge.tech/docs/aos-core/architecture/communication-manager/"
+    },
+    {
+      "id": "AP6",
+      "work": "Пакеты, подпись и публикация",
+      "scope": "AosEdge",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 8,
+      "high": 12,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://docs.aosedge.tech/docs/aos-core/architecture/communication-manager/"
+    },
+    {
+      "id": "AP7",
+      "work": "Проверки адаптеров",
+      "scope": "AosEdge",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 8,
+      "high": 14,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://docs.aosedge.tech/docs/aos-core/architecture/communication-manager/"
+    },
+    {
+      "id": "AP8",
+      "work": "Platform runbook и передача",
+      "scope": "AosEdge",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 4,
+      "high": 6,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://docs.aosedge.tech/docs/aos-core/architecture/communication-manager/"
+    },
+    {
+      "id": "AF1",
+      "work": "Кампании: настройка и API",
+      "scope": "AosEdge",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 8,
+      "high": 12,
+      "source": "Новая декомпозиция равного объёма",
+      "url": "https://docs.aosedge.tech/docs/aos-cloud/entities/deployable_item"
+    },
+    {
+      "id": "AF2",
+      "work": "Поддержанные зависимости: привязка",
+      "scope": "AosEdge",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 10,
+      "high": 20,
+      "source": "Новая декомпозиция равного объёма",
+      "url": "https://docs.aosedge.tech/docs/aos-cloud/entities/deployable_item"
+    },
+    {
+      "id": "SP1",
+      "work": "Устройство, модель и provisioning",
+      "scope": "Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 5,
+      "high": 8,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://sibros.tech/products/developers/apis-sdks"
+    },
+    {
+      "id": "SP2",
+      "work": "Запуск, ресурсы и state сервисов",
+      "scope": "Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 6,
+      "high": 12,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://sibros.tech/products/developers/apis-sdks"
+    },
+    {
+      "id": "SP3",
+      "work": "Workload identity и KUKSA",
+      "scope": "Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 10,
+      "high": 20,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://sibros.tech/products/developers/apis-sdks"
+    },
+    {
+      "id": "SP4",
+      "work": "Привязка VDP installer",
+      "scope": "Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 12,
+      "high": 22,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://sibros.tech/products/developers/apis-sdks"
+    },
+    {
+      "id": "SP5",
+      "work": "Привязка native AAOS client",
+      "scope": "Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 8,
+      "high": 18,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://sibros.tech/products/developers/apis-sdks"
+    },
+    {
+      "id": "SP6",
+      "work": "Пакеты, подпись и публикация",
+      "scope": "Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 10,
+      "high": 16,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://sibros.tech/products/developers/apis-sdks"
+    },
+    {
+      "id": "SP7",
+      "work": "Проверки адаптеров",
+      "scope": "Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 10,
+      "high": 16,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://sibros.tech/products/developers/apis-sdks"
+    },
+    {
+      "id": "SP8",
+      "work": "Platform runbook и передача",
+      "scope": "Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 4,
+      "high": 6,
+      "source": "Аудит адаптеров, 19.11.2026",
+      "url": "https://sibros.tech/products/developers/apis-sdks"
+    },
+    {
+      "id": "SF1",
+      "work": "Кампании: настройка и API",
+      "scope": "Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 8,
+      "high": 12,
+      "source": "Новая декомпозиция равного объёма",
+      "url": "https://sibros.tech/resource-center/vehicle-modeling"
+    },
+    {
+      "id": "SF2",
+      "work": "Поддержанные зависимости: привязка",
+      "scope": "Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 15,
+      "high": 35,
+      "source": "Новая декомпозиция равного объёма",
+      "url": "https://sibros.tech/resource-center/vehicle-modeling"
+    },
+    {
+      "id": "R1",
+      "work": "Дополнить managed container lifecycle",
+      "scope": "Дополнения Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 15,
+      "high": 30,
+      "source": "Условная работа при отсутствии готового слоя",
+      "url": ""
+    },
+    {
+      "id": "R2",
+      "work": "Дополнить workload authority",
+      "scope": "Дополнения Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 20,
+      "high": 35,
+      "source": "Условная работа при отсутствии готового слоя",
+      "url": ""
+    },
+    {
+      "id": "R3",
+      "work": "Проверить новые lifecycle/authority модули",
+      "scope": "Дополнения Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 10,
+      "high": 20,
+      "source": "Условная работа при отсутствии готового слоя",
+      "url": ""
+    },
+    {
+      "id": "R4",
+      "work": "Дополнить поддержанные зависимости",
+      "scope": "Дополнения Sibros",
+      "owner": "Подрядчик",
+      "unit": "дни",
+      "low": 20,
+      "high": 60,
+      "source": "Условная работа при отсутствии готового слоя",
+      "url": ""
+    }
+  ],
+  "purchases": [
+    [
+      "Целевые платы",
+      4,
+      6000
+    ],
+    [
+      "Дисплеи и touch",
+      4,
+      1500
+    ],
+    [
+      "Оснастка стендов",
+      2,
+      5000
+    ],
+    [
+      "Сборочные машины",
+      2,
+      6000
+    ],
+    [
+      "Хранилище и сеть",
+      1,
+      4000
+    ],
+    [
+      "Тестовые телефоны",
+      3,
+      1000
+    ],
+    [
+      "Receiver SDK и инструменты",
+      1,
+      35000
+    ],
+    [
+      "BSP и поддержка SoC",
+      1,
+      30000
+    ],
+    [
+      "Совместные рабочие сессии",
+      3,
+      5000
+    ]
+  ],
+  "group_pm": {
+    "common": 57,
+    "aos": 4.8999999999999995,
+    "sib": 6.325,
+    "gaps": 5.25
+  },
+  "results": {
+    "aos": {
+      "months": 8,
+      "common_pm": 57,
+      "platform_pm": 4.8999999999999995,
+      "cloud_pm": 0.925,
+      "extra_oem_pm": 0,
+      "total_pm": 62.824999999999996,
+      "average_fte": 7.8531249999999995,
+      "known_base": 1265850,
+      "known_with_reserve": 1519020,
+      "peak_fte": 9.4375
+    },
+    "sibros_ready": {
+      "months": 8,
+      "common_pm": 57,
+      "platform_pm": 6.325,
+      "cloud_pm": 0,
+      "extra_oem_pm": 0,
+      "total_pm": 63.325,
+      "average_fte": 7.915625,
+      "known_base": 1238850,
+      "known_with_reserve": 1486620,
+      "peak_fte": 9.7
+    },
+    "sibros_additions": {
+      "months": 9,
+      "common_pm": 57,
+      "platform_pm": 11.575,
+      "cloud_pm": 0,
+      "extra_oem_pm": 2.5,
+      "total_pm": 71.075,
+      "average_fte": 7.897222222222222,
+      "known_base": 1373350,
+      "known_with_reserve": 1648020,
+      "peak_fte": 10.193181818181818
+    }
+  },
+  "cloud_incident_policy": "No separate incident labor reserve; overall monetary reserve covers incident contingency.",
+  "verification": {
+    "arithmetic": "PASS",
+    "selector_and_input_recalculation": "PASS",
+    "blank_versus_zero_fee": "PASS",
+    "unselected_missing_gap_does_not_block": "PASS",
+    "selected_missing_gap_visible": "PASS",
+    "same_calendar_sensitivity": "PASS",
+    "cloud_incident_reserve_once": "PASS",
+    "native_excel": "NOT_RUN",
+    "hardware_or_cloud_campaigns": "NOT_RUN",
+    "sibros_sdk_equivalence": "NOT_RUN",
+    "visual_review_all_sheets": "PASS",
+    "xlsx_saved_formulas_and_cached_results": "PASS",
+    "xlsx_formula_count": 385,
+    "local_report_links_checked": 6,
+    "markdown_whitespace": "PASS"
+  },
+  "provenance": {
+    "method": "Bottom-up planning midpoints; source audit reuse; not measured vendor delivery performance",
+    "repository_audit": "oem-cockpit-repository-effort-audit.json",
+    "adapter_audit": "oem-cockpit-platform-adapter-audit.json",
+    "cloud_audit": "oem-cockpit-aoscloud-prototype-operations-audit.json",
+    "capability_audit": "oem-cockpit-backend-capability-comparison.json",
+    "report": "oem-cockpit-equal-scope-delivery-budget.md",
+    "workbook": "../outputs/cockpit-equal-scope-20261119/cockpit-equal-scope.xlsx",
+    "sibros_oem_sdk_inspected": false,
+    "conditional_packages": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "calendar_advantage": "Conditional on new platform work delaying final acceptance; not an observed result"
+  }
+}
