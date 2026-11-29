@@ -1,0 +1,86 @@
+{
+  "roots": [
+    {
+      "path": "/home/builder/android17-probe/tools",
+      "exists": true,
+      "symlink": null,
+      "bytesKiB": "1545800\t/home/builder/android17-probe/tools",
+      "exit": 0
+    },
+    {
+      "path": "/home/builder/aaos-rpi5/host-fixtures",
+      "exists": true,
+      "symlink": null,
+      "bytesKiB": "3698708\t/home/builder/aaos-rpi5/host-fixtures",
+      "exit": 1
+    },
+    {
+      "path": "/home/builder/aaos-rpi5/out",
+      "exists": true,
+      "symlink": null,
+      "bytesKiB": "102402412\t/home/builder/aaos-rpi5/out",
+      "exit": 0
+    },
+    {
+      "path": "/home/builder/android17-probe/out",
+      "exists": true,
+      "symlink": null,
+      "bytesKiB": "51596\t/home/builder/android17-probe/out",
+      "exit": 0
+    },
+    {
+      "path": "/home/builder/.cache/go-build",
+      "exists": true,
+      "symlink": null,
+      "bytesKiB": "170068\t/home/builder/.cache/go-build",
+      "exit": 0
+    }
+  ],
+  "externalSymlinks": [
+    {
+      "path": "/home/builder/aaos-rpi5/tools/rust-musl-1.93.1/share",
+      "target": "/home/builder/aaos-rpi5/host-fixtures/rust-musl/toolchain/share",
+      "exists": true
+    },
+    {
+      "path": "/home/builder/aaos-rpi5/tools/rust-musl-1.93.1/lib",
+      "target": "/home/builder/aaos-rpi5/host-fixtures/rust-musl/toolchain/lib",
+      "exists": true
+    },
+    {
+      "path": "/home/builder/aaos-rpi5/tools/rust-musl-1.93.1/etc",
+      "target": "/home/builder/aaos-rpi5/host-fixtures/rust-musl/toolchain/etc",
+      "exists": true
+    },
+    {
+      "path": "/home/builder/aaos-rpi5/source/prebuilts/rust-toolchain/linux-x86/1.93.1/lib/rustlib/aarch64-unknown-linux-musl",
+      "target": "/home/builder/aaos-rpi5/host-fixtures/rust-musl/toolchain/lib/rustlib/aarch64-unknown-linux-musl",
+      "exists": true
+    },
+    {
+      "path": "/home/builder/aaos-rpi5/source/prebuilts/rust-toolchain/linux-arm64/1.93.1",
+      "target": "/home/builder/aaos-rpi5/tools/rust-musl-1.93.1",
+      "exists": true
+    },
+    {
+      "path": "/home/builder/aaos-rpi5/source/prebuilts/jdk/jdk21/linux-arm64",
+      "target": "/usr/lib/jvm/java-21-openjdk-arm64",
+      "exists": true
+    },
+    {
+      "path": "/home/builder/aaos-rpi5/source/prebuilts/go/linux-arm64",
+      "target": "/home/builder/android17-probe/tools/go",
+      "exists": true
+    },
+    {
+      "path": "/home/builder/aaos-rpi5/source/prebuilts/rust/linux-arm64/1.93.1",
+      "target": "/home/builder/android17-probe/tools/rust-1.93.1",
+      "exists": true
+    },
+    {
+      "path": "/home/builder/aaos-rpi5/source/prebuilts/clang-tools/linux-arm64",
+      "target": "/home/builder/aaos-rpi5/tools/clang-tools-x86-emulated",
+      "exists": true
+    }
+  ]
+}

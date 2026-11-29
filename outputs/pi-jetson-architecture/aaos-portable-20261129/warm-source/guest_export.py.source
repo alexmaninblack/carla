@@ -1,0 +1,183 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: MIT
+"""Export credential-free tools and public warm caches without owner writes."""
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+import tarfile
+
+REQUEST = globals()['REQUEST']
+ROOT = Path('/home/builder/jetson')
+PEM = re.compile(rb'-----BEGIN (?:[A-Z ]*PRIVATE KEY|CERTIFICATE)-----\r?\n[\w+/=\r\n]{64,}')
+JWT = re.compile(rb'eyJ[\w-]{15,}\.[\w-]{15,}\.[\w-]{15,}')
+PRIVATE_DIRS = {'.ssh', '.gnupg', 'private', 'credentials', 'softhsm', 'ca-certificates'}
+PRIVATE_SUFFIXES = {'.pem', '.key', '.crt', '.cer', '.p12', '.pfx', '.jks', '.keystore'}
+
+
+def emit(kind, value):
+    print(kind + ' ' + json.dumps(value), file=sys.stderr, flush=True)
+
+
+def private(path):
+    return ('.environment.' in path.name or path.name.endswith(('.log', '.log.gz', '.trace', '.trace.gz')) or any(part in PRIVATE_DIRS for part in path.parts) or path.suffix.lower() in PRIVATE_SUFFIXES
+            or path.name in ('authorized_keys', 'known_hosts', 'shadow', 'gshadow', 'cacerts', 'jssecacerts', '.gitcookies', '.netrc', 'credentials.json')
+            or path.name.startswith('ssh_host_'))
+
+
+def sensitive(stream):
+    tail = b''
+    while raw := stream.read(4 * 1024**2):
+        block = tail + raw
+        if PEM.search(block) or JWT.search(block):
+            return True
+        tail = block[-32768:]
+    return False
+
+
+def unsafe_sstate(path):
+    command = ['zstd', '-qdc', str(path)] if path.name.endswith('.zst') else ['gzip', '-dc', str(path)]
+    child = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    found = False
+    try:
+        with tarfile.open(fileobj=child.stdout, mode='r|') as archive:
+            for member in archive:
+                if member.isfile() and (private(Path(member.name)) or sensitive(archive.extractfile(member))):
+                    found = True
+                    break
+    finally:
+        child.stdout.close()
+        if found:
+            child.terminate()
+        code = child.wait()
+    if code and not found:
+        raise RuntimeError('Unreadable sstate archive: ' + str(path))
+    return found
+
+
+def paths(roots):
+    seen = set()
+    for value in roots:
+        root = Path(value)
+        if not os.path.lexists(root):
+            continue
+        entries = [root]
+        if root.is_dir() and not root.is_symlink():
+            for directory, names, files in os.walk(root, followlinks=False):
+                parent = Path(directory)
+                names[:] = sorted(n for n in names if n not in PRIVATE_DIRS and n not in ('hooks', 'logs'))
+                entries.extend(parent / name for name in sorted(files))
+                entries.extend(parent / name for name in names)
+        for entry in entries:
+            canonical = entry.parent.resolve() / entry.name
+            if canonical in seen:
+                continue
+            seen.add(canonical)
+            yield canonical
+
+
+class HashReader:
+    def __init__(self, stream):
+        self.stream = stream
+        self.sha = hashlib.sha256()
+
+    def read(self, size):
+        raw = self.stream.read(size)
+        self.sha.update(raw)
+        return raw
+
+
+def main():
+    roots = REQUEST['roots']
+    allowed = [Path(value) for value in roots]
+    output = subprocess.Popen(['zstd', '-q', '-T2', '-3', '-c'], stdin=subprocess.PIPE, stdout=sys.stdout.buffer)
+    nodes, omissions, total = 0, 0, 0
+    known = {}
+    try:
+        with tarfile.open(fileobj=output.stdin, mode='w|', dereference=False) as archive:
+            for path in paths(roots):
+                # Parent resolution only handles merged-/usr aliases; it must
+                # never lead from the selected profile into user private state.
+                if not any(path == root or root in path.parents for root in allowed) and str(path) not in (
+                        '/usr/bin', '/usr/lib', '/usr/sbin'):
+                    raise ValueError('Resolved input leaves declared roots: ' + str(path))
+                if private(path) or path.name in ('lock', '.lock') or path.name.endswith('.lock'):
+                    emit('OMIT', dict(path=str(path), reason='Private or transient path; no digest retained'))
+                    omissions += 1
+                    continue
+                before = path.lstat()
+                if not (stat.S_ISREG(before.st_mode) or stat.S_ISDIR(before.st_mode) or stat.S_ISLNK(before.st_mode)):
+                    emit('OMIT', dict(path=str(path), reason='Special node; no payload retained'))
+                    omissions += 1
+                    continue
+                generated = None
+                if path.name == 'config' and ((path.parent / 'objects').is_dir()
+                                            or path.parent.name == '.git'):
+                    bare = path.parent.name != '.git'
+                    generated = ('[core]\nrepositoryformatversion = 0\nfilemode = true\nbare = '
+                                 + ('true' if bare else 'false') + '\n').encode()
+                identity = before.st_dev, before.st_ino
+                if stat.S_ISREG(before.st_mode) and generated is None and identity not in known:
+                    bad = (unsafe_sstate(path) if REQUEST['name'] == 'sstate-cache'
+                           and path.name.endswith(('.tar.zst', '.tgz', '.tar.gz')) else False)
+                    if not bad and not (REQUEST['name'] in ('repo-cache', 'download-cache') and ('/objects/' in str(path) or '/downloads/' in str(path))):
+                        with path.open('rb') as stream:
+                            bad = sensitive(stream)
+                    if bad:
+                        emit('OMIT', dict(path=str(path), reason='Sensitive material; no digest or payload retained'))
+                        omissions += 1
+                        continue
+                relative = str(path).lstrip('/')
+                member = archive.gettarinfo(str(path), arcname=relative)
+                node = dict(path=relative, mode=oct(stat.S_IMODE(before.st_mode)), uid=before.st_uid,
+                            gid=before.st_gid, mtimeNs=before.st_mtime_ns, bytes=before.st_size)
+                if generated is not None:
+                    member.size = len(generated)
+                    member.type = tarfile.REGTYPE
+                    archive.addfile(member, io.BytesIO(generated))
+                    node.update(kind='file', bytes=len(generated), sha256=hashlib.sha256(generated).hexdigest(),
+                                generated='Credential-free Git configuration; owner file unread')
+                elif member.isfile():
+                    with path.open('rb') as source:
+                        reader = HashReader(source)
+                        archive.addfile(member, reader)
+                    node.update(kind='file', sha256=reader.sha.hexdigest())
+                    known[identity] = node
+                elif member.islnk():
+                    archive.addfile(member)
+                    node.update(kind='hardlink', target=member.linkname, sha256=known[identity]['sha256'])
+                elif member.issym():
+                    archive.addfile(member)
+                    node.update(kind='symlink', target=member.linkname)
+                else:
+                    archive.addfile(member)
+                    node['kind'] = 'directory'
+                node['xattrs'] = {}
+                for name in os.listxattr(path, follow_symlinks=False):
+                    if name.startswith('system.posix_acl_') or name == 'security.capability':
+                        node['xattrs'][name] = base64.b64encode(os.getxattr(path, name, follow_symlinks=False)).decode()
+                after = path.lstat()
+                if (before.st_ino, before.st_size, before.st_mtime_ns) != (
+                        after.st_ino, after.st_size, after.st_mtime_ns):
+                    raise RuntimeError('Input changed during export: ' + str(path))
+                emit('NODE', node)
+                nodes += 1
+                total += node['bytes'] if node['kind'] == 'file' else 0
+        output.stdin.close()
+        if output.wait():
+            raise RuntimeError('Archive compression failed')
+        emit('SUMMARY', dict(nodes=nodes, omitted=omissions, regularBytes=total))
+    finally:
+        if output.poll() is None:
+            output.stdin.close()
+            output.terminate()
+            output.wait()
+
+
+main()

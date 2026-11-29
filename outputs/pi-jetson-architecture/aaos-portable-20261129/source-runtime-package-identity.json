@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "package": "libgnutls30:arm64",
+      "version": "3.7.3-4ubuntu1.9",
+      "path": "usr/lib/aarch64-linux-gnu/libgnutls.so.30.31.0",
+      "publishedPackageFileMd5": "d43c403378cc46b78305412530fb42b0",
+      "payloadRead": false
+    }
+  ],
+  "reason": "Source package identity for the required filtered runtime dependency",
+  "sourceLibraryPayloadExported": false
+}

@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "ownedQualifications": [
+    {
+      "run": "20261129T073631Z-5c0_k775",
+      "result": "FAILED",
+      "scratchExists": false
+    },
+    {
+      "run": "20261129T075428Z-1es6pulk",
+      "result": "PASS",
+      "scratchExists": false
+    }
+  ],
+  "sshPortsClosed": {
+    "10027": true,
+    "10037": true
+  },
+  "builderDnsTcpUdpReleased": true,
+  "originalBuilderQmpAbsent": true,
+  "recoveryQmpAbsent": true,
+  "diagnosticVmScratchRetired": true,
+  "ephemeralTransportRetired": true,
+  "retiredAllocatedBytes": 212332699648,
+  "sourceWarmCachesPreserved": true,
+  "externalCasPreserved": true,
+  "compilationRun": false,
+  "standAccessed": false
+}

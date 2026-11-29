@@ -1,0 +1,3 @@
+# Preserve executed source and evidence bytes.
+*.source -text
+*.json -text

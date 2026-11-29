@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "package": "libgnutls30:arm64",
+      "version": "3.7.3-4ubuntu1.9",
+      "path": "usr/lib/aarch64-linux-gnu/libgnutls.so.30.31.0",
+      "publishedPackageFileMd5": "d43c403378cc46b78305412530fb42b0",
+      "payloadRead": false
+    }
+  ],
+  "reason": "Provide the exact public Ubuntu runtime package without exporting the retained library payload",
+  "sourceLibraryPayloadExported": false,
+  "source": "Pinned public Ubuntu binary package; no retained-library payload copied",
+  "packageArchive": {
+    "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/cc/cce4bf33fa79446ddee42a992e569f12a57c1a6f8916a2e8349249be0f7ad655.libgnutls30_3.7.3-4ubuntu1.9_arm64.deb",
+    "bytes": 926354,
+    "sha256": "cce4bf33fa79446ddee42a992e569f12a57c1a6f8916a2e8349249be0f7ad655"
+  },
+  "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/g/gnutls28/libgnutls30_3.7.3-4ubuntu1.9_arm64.deb",
+  "aptMetadataChecksumMatched": true
+}

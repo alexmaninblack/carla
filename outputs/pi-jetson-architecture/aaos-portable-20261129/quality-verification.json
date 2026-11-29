@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "scenario": "aaos-portable-local-quality",
+  "finishedAt": "2026-11-29T07:59:57.175918+00:00",
+  "checks": [
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_portable.py"
+      ],
+      "exitCode": 0,
+      "output": "test_active_original_endpoint_prevents_allocation (test_portable.PortableTests) ... ok\ntest_corrupt_vendor_package_is_rejected_before_metadata_execution (test_portable.PortableTests) ... ok\ntest_original_disk_can_be_absent_but_cannot_be_live (test_portable.PortableTests) ... ok\ntest_payload_and_hardlink_relationship_both_must_match (test_portable.PortableTests) ... ok\ntest_rust_download_cache_can_have_zero_git_stores (test_portable.PortableTests) ... ok\ntest_synthetic_parents_keep_owner_permissions_without_escaping_home (test_portable.PortableTests) ... ok\ntest_tool_queries_cannot_schedule_build_or_fetch_work (test_portable.PortableTests) ... ok\ntest_unsafe_member_names_are_rejected (test_portable.PortableTests) ... ok\ntest_vendor_runtime_extract_is_scoped_and_repeat_is_verified (test_portable.PortableTests) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.009s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/Users/alexagizim/.cache/uv/archive-v0/yYa-rJRH3k_tOGuM/ruff-0.16.10.data/scripts/ruff",
+        "check",
+        "--no-cache",
+        "--select",
+        "E,F",
+        "--line-length",
+        "160",
+        "cache_probes.py",
+        "capture_vm.py",
+        "export_vm.py",
+        "export_warm.py",
+        "guest_discover.py",
+        "guest_recovery.py",
+        "guest_runtime.py",
+        "lab_qualified.py",
+        "prepare_lock.py",
+        "quality_gate.py",
+        "recovery_vm.py",
+        "run_recovery.py",
+        "source_guard.py",
+        "test_portable.py",
+        "tool_probes.py",
+        "verify_portable.py"
+      ],
+      "exitCode": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "/Users/alexagizim/.cache/uv/archive-v0/PyJSMRrvIRqRM08o/bin/codespell",
+        "README.md",
+        "cache_probes.py",
+        "capture_vm.py",
+        "export_vm.py",
+        "export_warm.py",
+        "guest_discover.py",
+        "guest_recovery.py",
+        "guest_runtime.py",
+        "lab_qualified.py",
+        "prepare_lock.py",
+        "quality_gate.py",
+        "recovery_vm.py",
+        "run_recovery.py",
+        "source_guard.py",
+        "test_portable.py",
+        "tool_probes.py",
+        "verify_portable.py",
+        "guest_export.py.source"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-B",
+        "verify_portable.py"
+      ],
+      "exitCode": 0,
+      "output": "{\"status\": \"PASS\", \"scenario\": \"aaos-portable-seal-verification\", \"externalObjects\": 16, \"restoredNodes\": 1279579, \"restoredRegularBytes\": 207964101223, \"groups\": [{\"name\": \"host-tools\", \"nodes\": 116849, \"bytes\": 3406004511}, {\"name\": \"native-runtime\", \"nodes\": 17180, \"bytes\": 5318198257}, {\"name\": \"aosp-prebuilts\", \"nodes\": 306298, \"bytes\": 66068091693}, {\"name\": \"download-cache\", \"nodes\": 3345, \"bytes\": 1152935397}, {\"name\": \"repo-cache\", \"nodes\": 67307, \"bytes\": 35689173342}, {\"name\": \"build-cache\", \"nodes\": 768600, \"bytes\": 96329698023}], \"executableQueries\": 41, \"packageIdentities\": 824, \"projectGitContexts\": 1076, \"repoObjectStores\": 1074, \"downloadGitStores\": 0, \"resolvedProjectHeads\": 1074, \"rustDownloadArchives\": 6, \"parentDirectoriesVerified\": 6, \"cacheHitQualified\": false, \"publicRuntime\": [{\"path\": \"usr/lib/aarch64-linux-gnu/libgnutls.so.30.31.0\", \"package\": \"libgnutls30:arm64\", \"version\": \"3.7.3-4ubuntu1.9\", \"packageArchiveSha256\": \"cce4bf33fa79446ddee42a992e569f12a57c1a6f8916a2e8349249be0f7ad655\", \"publishedPackageMetadataMatched\": true, \"extractedFromPinnedPublicPackage\": true, \"sameBytesVerified\": true}], \"sourceBuilderDiskRequired\": false, \"compilationRun\": false, \"standAccessed\": false, \"archiveDigestWitness\": \"Every archive SHA-256 checked while streamed into independent VM\"}\n"
+    }
+  ],
+  "unitTests": 9,
+  "styleScope": "E,F with 160-column captured command literals; frozen upstream snapshots unchanged",
+  "utf8TextFiles": 64,
+  "sensitivePayloadMatches": 0,
+  "compilationRun": false,
+  "standAccessed": false,
+  "stagedWhitespaceCheck": "PASS",
+  "exactStagedBytesVerified": true,
+  "stagedScopeFiles": 66
+}

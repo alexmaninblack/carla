@@ -1,0 +1,844 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-11-29T07:20:28.477664+00:00",
+  "objects": [
+    {
+      "name": "build-cache",
+      "roots": [
+        "/home/builder/aaos-rpi5/out/soong",
+        "/home/builder/aaos-rpi5/out/host",
+        "/home/builder/aaos-rpi5/out/targeted-go-cache",
+        "/home/builder/aaos-rpi5/out/targeted-go-modcache",
+        "/home/builder/aaos-rpi5/out/..path_interposer_intermediates",
+        "/home/builder/aaos-rpi5/out/.microfactory_Linux_intermediates",
+        "/home/builder/aaos-rpi5/out/.mk2rbc_intermediates",
+        "/home/builder/aaos-rpi5/out/.module_paths",
+        "/home/builder/aaos-rpi5/out/.path",
+        "/home/builder/aaos-rpi5/out/.rbcrun_intermediates",
+        "/home/builder/aaos-rpi5/out/.release-config_intermediates",
+        "/home/builder/aaos-rpi5/out/.soong_ui_intermediates",
+        "/home/builder/aaos-rpi5/out/bootstrap",
+        "/home/builder/aaos-rpi5/out/empty",
+        "/home/builder/aaos-rpi5/out/siso_config",
+        "/home/builder/aaos-rpi5/out/.ninja_deps",
+        "/home/builder/aaos-rpi5/out/.ninja_log",
+        "/home/builder/aaos-rpi5/out/.out-dir",
+        "/home/builder/aaos-rpi5/out/build-aosp_rpi5_car-cleanspec.ninja",
+        "/home/builder/aaos-rpi5/out/build-aosp_rpi5_car-package.ninja",
+        "/home/builder/aaos-rpi5/out/build-aosp_rpi5_car.ninja",
+        "/home/builder/aaos-rpi5/out/combined-aosp_rpi5_car.ninja"
+      ],
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e9/e9b22bd1af5b6f74c45afda8b57b60a6b2cdf875817f3be8149b84e38ba4b4a1.build-cache.tar.zst",
+        "bytes": 33691731846,
+        "sha256": "e9b22bd1af5b6f74c45afda8b57b60a6b2cdf875817f3be8149b84e38ba4b4a1"
+      },
+      "manifest": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/15/15de25d99f724fbd81573bb8696597e6555a87c307eb0c0b8c37cb2bd45fa223.build-cache.members.jsonl.gz",
+        "bytes": 33474005,
+        "sha256": "15de25d99f724fbd81573bb8696597e6555a87c307eb0c0b8c37cb2bd45fa223"
+      },
+      "summary": {
+        "nodes": 768600,
+        "omitted": 197,
+        "regularBytes": 96329698023
+      },
+      "omitted": [
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/soong.environment.available",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/soong.environment.used.aosp_rpi5_car.build",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/art/build/apex/com.android.art.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/bionic/apex/com.android.runtime.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/device/google/cuttlefish/apex/keys/com.google.cf.apex.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/apex.conscrypt.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/com.android.conscrypt.apex",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/com.android.conscrypt.apex.unsigned",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/01419da9.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/04f60c28.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/068570d1.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/073bfcc5.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/0d69c7e1.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/10531352.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/128f4b91.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/1ae85e5e.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/1b0f7e5c.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/1df5a75f.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/1e1eab7c.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/1e44ef15.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/1e8e7201.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/1ec40989.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/1f58a078.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/252252d2.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/2add47b6.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/2c63f966.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/2cc2056d.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/2d21b73c.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/2d9dafe4.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/302904dd.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/304d27c3.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/31188b5e.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/33ee480d.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/3428dc64.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/34d996fb.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/35105088.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/399e7759.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/3afde786.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/3c860d51.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/3c899c73.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/3c9a4d3b.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/41a3f684.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/47b283f6.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/48a195d8.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/4be590e0.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/4c3982f2.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/52b525c7.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/53a1b57a.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/583ac115.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/583d0756.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/595e996b.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/5a3f0ff8.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/5acf816d.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/5d139d02.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/5f47b495.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/5f9a69fa.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/5fdd185d.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/60afe812.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/6187b673.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/63a2c897.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/69105f4f.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/6b03dec0.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/6b483515.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/6c85d883.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/7892ad52.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/7a7c655d.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/7a819ef2.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/7e067d03.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/81b9768f.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/82223c44.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/83e9984f.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/85cde254.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/86212b19.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/869fbf79.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/8761519c.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/8794b4e3.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/882de061.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/88950faa.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/89c02a45.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/8d10a21f.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/8d6437c3.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/8d81b251.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/8f6cd7bb.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/9282e51c.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/9339512a.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/93851c9e.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/9479c8c3.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/9576d26b.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/9591a472.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/95aff9e3.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/985c1f52.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/98aaf404.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/99e1b953.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/9aef356c.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/9d6523ce.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/a2c66da8.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/a716d4ed.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/a81e292b.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/a9d40e02.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/ab59055e.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/b0ed035a.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/b30d5fda.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/b74d2bd5.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/b7b40cb7.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/b7db1890.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/b872f2b4.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/b92fd57f.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/b936d1c6.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/bc3f2570.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/bd43e1dd.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/bdacca6f.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/c44cc0c0.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/c491639e.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/c559d742.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/c7f1359b.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/c90bc37d.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/cb1c3204.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/cbb3f32b.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/ccc52f49.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/cf701eeb.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/d06393bb.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/d16a5865.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/d18e9066.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/d39b0a2c.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/d41b5e2a.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/d4c339cb.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/d59297b8.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/d7746a63.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/d96b65e2.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/da7377f6.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/dbc54cab.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/dbff3a01.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/dc99f41e.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/dfc0fe80.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/e071171e.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/e13665f9.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/e442e424.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/e48193cf.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/e7c037b4.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/e7dd1bc4.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/e8651083.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/ed39abd0.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/edcbddb5.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/ee37c333.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/ee532fd5.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/f013ecaf.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/f058632f.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/f459871d.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/f8fc53da.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/fb5fa911.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/fd08c599.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/fde84897.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/conscrypt/apex/com.android.conscrypt/android_common_com.android.conscrypt/image.apex/cacerts/ffa7f1eb.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/iptables/iptables/xtables.lock",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/external/iptables/iptables/xtables.lock/android_arm64_armv8-a_cortex-a76/xtables.lock",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/frameworks/av/apex/com.android.media.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/frameworks/av/apex/com.android.media.swcodec.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/frameworks/base/packages/SystemUI/shared/SystemUISharedLib/android_common/kapt/gen/stubs/com/android/systemui/shared/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/hardware/interfaces/apexkey/com.android.hardware.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/AdServices/apex/com.android.adservices.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/AppSearch/com.android.appsearch.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Bluetooth/apex/key/com.android.bt.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/ConfigInfrastructure/apex/com.android.configinfrastructure.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Connectivity/Tethering/apex/com.android.tethering.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/CrashRecovery/apex/com.android.crashrecovery.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/DeviceLock/apex/com.android.devicelock.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/DnsResolver/apex/com.android.resolv.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/ExtServices/apex/com.android.extservices.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/HealthFitness/apex/com.android.healthfitness.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/IPsec/apex/com.android.ipsec.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/NeuralNetworks/apex/com.android.neuralnetworks.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Nfc/apex/com.android.nfcservices.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/NpuManager/apex/com.android.npumanager.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/OnDevicePersonalization/apex/com.android.ondevicepersonalization.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Permission/com.android.permission.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Profiling/apex/com.android.profiling.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/RemoteKeyProvisioning/apex/com.android.rkpd.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/RuntimeI18n/apex/com.android.i18n.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Scheduling/apex/com.android.scheduling.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/SdkExtensions/com.android.sdkext.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/StatsD/apex/com.android.os.statsd.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Telephony/apex/com.android.telephonycore.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/UprobeStats/apex/com.android.uprobestats.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Uwb/apex/com.android.uwb.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Virtualization/build/apex/com.android.virt.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Virtualization/build/compos/com.android.compos.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/WebApp/apex/com.android.webapp.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Wifi/apex/com.android.wifi.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Wifi/apex/com.android.wifi/android_common_com.android.wifi/com.android.wifi.apex",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Wifi/apex/com.android.wifi/android_common_com.android.wifi/com.android.wifi.apex.unsigned",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Wifi/apex/com.android.wifi/android_common_com.android.wifi/image.apex/etc/security/cacerts_wfa/21125ccd.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Wifi/apex/com.android.wifi/android_common_com.android.wifi/image.apex/etc/security/cacerts_wfa/674b5f5b.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/Wifi/apex/com.android.wifi/android_common_com.android.wifi/image.apex/etc/security/cacerts_wfa/ea93cb5b.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/modules/adb/apex/com.android.adbd.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/packages/providers/MediaProvider/apex/com.android.mediaprovider.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/aaos-rpi5/out/soong/.intermediates/system/timezone/apex/apex.tzdata.key",
+          "reason": "Private or transient path; no digest retained"
+        }
+      ]
+    }
+  ],
+  "guestScriptSha256": "2795cc0a306cdb3f77ad694ff81422fdb575d9134baf4f3d418bc7d4d26783bb",
+  "compilationRun": false,
+  "standAccessed": false,
+  "excludedOutputRoot": "/home/builder/aaos-rpi5/out/target",
+  "stoppedAt": "2026-11-29T07:36:27.610716+00:00",
+  "sshListenersClosed": true
+}

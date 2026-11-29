@@ -1,0 +1,6 @@
+{
+  "producer": "/Volumes/SDV-Releases/pi-jetson-inputs/artifact-catalog/8f2d1b23b8a9bda80acae5b019c109beb631cc98505f2a557df717881542a863.json",
+  "consumer": "/Volumes/SDV-Releases/pi-jetson-inputs/artifact-catalog/a6155a988533ff0e372ddbce29543556b29d21cc6e95c5d8fde5565df262abc0.json",
+  "collectionInvoked": false,
+  "sourceSha256": "5c4e0454d2064e7feac0610a624bbd3d735d32ec304fc3eb02e6a29a178d31ee"
+}
