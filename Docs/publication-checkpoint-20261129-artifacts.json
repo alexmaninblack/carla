@@ -1,0 +1,278 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.; SPDX-License-Identifier: MIT",
+  "schemaVersion": 1,
+  "checkpoint": "checkpoint-20261129",
+  "scope": "Generated reports, presentation previews, demo media and offline Git bundles remain external to Git by operator direction. Their current workspace copies are retained; this manifest does not claim remote artifact replication.",
+  "artifacts": [
+    {
+      "path": "outputs/cockpit-aosedge-20261119/cockpit-aosedge-budget.xlsx",
+      "bytes": 20077,
+      "sha256": "92ed5b9ad144c16f6e6606013d748fdfc117c54627d1745dba686d9a388179db",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/cockpit-equal-scope-20261119/cockpit-equal-scope.xlsx",
+      "bytes": 25656,
+      "sha256": "28a4c2ad53a08e73343bc2c4726386b6ab85f11dcafa63cca6d60b10d84d5fb7",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/cockpit-platform-comparison-20261119/cockpit-platform-comparison.xlsx",
+      "bytes": 20672,
+      "sha256": "43979500c6e94b17f58485271856f5bd0f9676b38c67ee699e15b70b6a21cee8",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/cockpit-sibros-20261119/cockpit-sibros-budget.xlsx",
+      "bytes": 20106,
+      "sha256": "9c9306f0f48a116ea871f06cb0822f8168fb1fb8187f429cda8d114f6ead2daa",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/har-vision-pilot/carla-frame.jpg",
+      "bytes": 288719,
+      "sha256": "cd1c5256a12c726f74ca752a89eb6a6005f5abf76b679d3bdd4be4acd157b6be",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/har-vision-pilot/carla-replay.mp4",
+      "bytes": 519915,
+      "sha256": "0337f261dff3fa4a633c5f0f4172c16f821e38094970eaa905e0d4d4d9a55fb3",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/har-vision-pilot/cluster-fallback.png",
+      "bytes": 269888,
+      "sha256": "034c780ea22eb62e3b19d0e85b11391fdd92704712dc81e569828df30e639d0f",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/har-vision-pilot/cluster-vision.png",
+      "bytes": 832031,
+      "sha256": "34c8e13dd8f9a8aa7dc217ef43aa6fdb1b11d6d242da39680b011432052607e9",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/pi-aaos-portable-20261129.bundle",
+      "bytes": 16582135,
+      "sha256": "a576804f2bd45d4cfe32eca896c3e5bf26ee31176705058622fd548ecb58a807",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/pi-jetson-builder-inputs-20261128.bundle",
+      "bytes": 3889805,
+      "sha256": "682d03f03cafcd6a1b3a9aff3a7b81123691bcb9e8277d0a73814708f3504d37",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/pi-jetson-input-bindings-20261128.bundle",
+      "bytes": 8466779,
+      "sha256": "00224a0e6098848e866bcb5f2eb3e4dcc8ef35cf4ba97f610030220b7b8209c3",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/pi-jetson-inventory-20261127.bundle",
+      "bytes": 250711,
+      "sha256": "fa352a5c9e935d2c8d958d89cf7366d5b8ee6b578006d208e14ef28da26b82e7",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/pi-jetson-inventory-20261128.bundle",
+      "bytes": 3140796,
+      "sha256": "78a40b0d325cec75f41a5ae84a9c47d4950367d1bec2f41ed867f8dea02cec8b",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/pi-jetson-lineage-20261128.bundle",
+      "bytes": 16196692,
+      "sha256": "55c1d11dbf7a068b7a82dc4602a4aa091c9ae27d10a31fa4eda24b9020a0cabd",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/pi-jetson-portable-20261129.bundle",
+      "bytes": 16349114,
+      "sha256": "6620caadddcce55cff9825e76d65c69fefbde92114370d812b2c6fe6ce3e0d68",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/reproducibility/UnrealEngine5_carla-worktrees.bundle",
+      "bytes": 92343,
+      "sha256": "54e8c3225ce8f3a23967bfdea8bab7beedd1dcb2bc456e957d7077bfbcbb1720",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/reproducibility/aos-vehicle-platform-jetson-source.bundle",
+      "bytes": 2346,
+      "sha256": "4a2ee2796ac07dfb288f71f3c2a3a3d15d1d8fe262cd3e509a324f5bc652c248",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/reproducibility/aos-vehicle-platform-worktrees.bundle",
+      "bytes": 178115,
+      "sha256": "5e9fe3948be51762d803d2f084d4ec62553e0c9f143153d0d1755a4def4e3bcc",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/reproducibility/aosedge-sdv-demo-worktrees.bundle",
+      "bytes": 1256374,
+      "sha256": "83bc3e42641c1cb3c463ef3d562268ef3f5ba814c77f3f0633bf4011c2eae699",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/reproducibility/carla-ego-runtime-worktrees.bundle",
+      "bytes": 230400,
+      "sha256": "f3d98a91512319aa4f6c46c742e555fe32739d6d106e6f8706363cb0cd3ba39e",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/reproducibility/carla-rtsp-source.bundle",
+      "bytes": 7260,
+      "sha256": "db30a93aa4fee578823e7c4c99a685254de866863b96229d5658bcf1f804d9eb",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/reproducibility/carla-worktrees.bundle",
+      "bytes": 401871,
+      "sha256": "55ab2fc56fb2d0c98060ed6806d08a072040974e37c41670c94ba25613a8a8ef",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/reproducibility/sdv-carplay-jetson-source.bundle",
+      "bytes": 167987,
+      "sha256": "69349ff95780fb05c4bc1aade234eca2eed18631b12fd05baf3e291f193c9228",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/reproducibility/sdv-carplay-worktrees.bundle",
+      "bytes": 610063,
+      "sha256": "657cfe6f4235961093208f96d3871daa19d981a4f6a4d642b61c05f1122bbeef",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/pi-jetson-architecture/reproducibility/vision-pilot-services-worktrees.bundle",
+      "bytes": 121748,
+      "sha256": "adc0af5285cde2aee534eec6c87ac6c711f16eb3121d9e66d12dc5906459ec06",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - OTA preview - bottom routing.mp4",
+      "bytes": 1373250,
+      "sha256": "cadfba5b4da250d03f785519d7d0cb40b0f096d2542042abfd298b5a5341c1f1",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - OTA preview.mp4",
+      "bytes": 1371568,
+      "sha256": "0df27e8e72b292d4c4e4f02a4f6a56261d682334a37a1e039d91aab87779dadd",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - OTA scenarios - bottom routing.pptx",
+      "bytes": 629570,
+      "sha256": "55f88b5a249d3f643f20f8145f5b000ef20b45dc0d84cc4fcf1f9bde87d9ce68",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - OTA scenarios.pptx",
+      "bytes": 629359,
+      "sha256": "3d7fb5b0ee3b7989f0d2dbacd888aff1ad1a6da839d78b61a4169a40dbc8d57f",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot capture preview.mp4",
+      "bytes": 2511903,
+      "sha256": "010667e66a5aa4ceb35db57c54455751d27c62d36b4a3f3813a9fe570e5bba80",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot demo with captures.pptx",
+      "bytes": 1709547,
+      "sha256": "1fd78af067e83e083920b4d9616c1c700e434187870a016722a859740a6d0a3d",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot demo.pptx",
+      "bytes": 1783530,
+      "sha256": "9dc643cacf73aab6a4740d63616ed76f1f0bf8d294733ecb614ed09606ebb3a7",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot preview.mp4",
+      "bytes": 1927695,
+      "sha256": "5edfb873ec4db1c653f6fcc59b01308398408568a7361395ff34979f6b631d33",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot topology demo.pptx",
+      "bytes": 1814186,
+      "sha256": "1f16bf6d7bf8c334e309b4d4f833a9852e47a19d45670740697f17cd59acdeb2",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - Vision Pilot topology preview.mp4",
+      "bytes": 2227669,
+      "sha256": "6d4d8e5f12736711f190896ce7b14fff67b791c21ac0fac21dd07e8175052f84",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided demo - CarPlay.pptx",
+      "bytes": 695773,
+      "sha256": "43d5db2e974b41f3683d222ea37970d9d3b696742123358a48358dce07f5fdf9",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided demo - logos.pptx",
+      "bytes": 688835,
+      "sha256": "cf74ccc8b2ebb37936a88ab984618780c78302d6af738f19c20494ff7c89e579",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided demo.pptx",
+      "bytes": 652719,
+      "sha256": "281db4341960c1cea1ae517ae2f943f3f2c3efc1a3f3372e31cf02dacdae4b54",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided preview - CarPlay.mp4",
+      "bytes": 2019306,
+      "sha256": "5de4d4ef65503a5adda8dbc8764b21b67cc05dbc2ff587c419c8f10079fcb73b",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided preview - logos.mp4",
+      "bytes": 2012909,
+      "sha256": "610444b9c20a5cfdb4ea4dd09cdacc03dc9532ee5f59054b6c13d3e7b4c3ef25",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab - guided preview.mp4",
+      "bytes": 1981194,
+      "sha256": "662ea3dc66205bacbacdb43b658360cfb1bc356fbfcce1520a81e100d6246b36",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/AosEdge SDV Lab.pptx",
+      "bytes": 602480,
+      "sha256": "4e6896642d52cc46b60cac8b6d754c5b0f888ef67b555cfb16e03b7f66f15a5a",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/checkpoints/2026-11-24/AosEdge SDV Lab - guided demo - CarPlay.pptx",
+      "bytes": 695773,
+      "sha256": "43d5db2e974b41f3683d222ea37970d9d3b696742123358a48358dce07f5fdf9",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/checkpoints/2026-11-24/AosEdge SDV Lab - guided preview - CarPlay.mp4",
+      "bytes": 2019306,
+      "sha256": "5de4d4ef65503a5adda8dbc8764b21b67cc05dbc2ff587c419c8f10079fcb73b",
+      "storage": "retained operator workspace; outside Git"
+    },
+    {
+      "path": "outputs/sdv-demo-architecture/sdv-demo-architecture.png",
+      "bytes": 820497,
+      "sha256": "53fcd80d039f5212bf450857cc846afc1680e7a4cf06aa333ababce143b2acc4",
+      "storage": "retained operator workspace; outside Git"
+    }
+  ]
+}

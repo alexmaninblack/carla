@@ -61,3 +61,12 @@ LocalRuntime/
 /find-pinned-aos-core-api.sh
 /import-pinned-aos-core-api.sh
 /Docs/standalone-retention-audit-2026-09-26.md
+
+# Generated checkpoint deliverables remain external; commit their manifest.
+/outputs/**/*.bundle
+/outputs/**/*.xlsx
+/outputs/**/*.pptx
+/outputs/**/*.mp4
+/outputs/**/*.jpg
+/outputs/**/*.jpeg
+/outputs/**/*.png
