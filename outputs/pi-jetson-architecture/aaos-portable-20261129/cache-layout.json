@@ -1,0 +1,14 @@
+{
+  "downloadGitStores": 0,
+  "rustDownloadArchives": 6,
+  "git": [],
+  "rustArchives": [
+    "home/builder/aaos-rpi5/downloads/clippy-1.93.1-aarch64-unknown-linux-gnu.tar.xz",
+    "home/builder/aaos-rpi5/downloads/clippy-1.93.1-aarch64-unknown-linux-musl.tar.xz",
+    "home/builder/aaos-rpi5/downloads/rust-std-1.93.1-aarch64-unknown-linux-musl.tar.xz",
+    "home/builder/aaos-rpi5/downloads/rustc-1.93.1-aarch64-unknown-linux-musl.tar.xz",
+    "home/builder/aaos-rpi5/downloads/rustfmt-1.93.1-aarch64-unknown-linux-gnu.tar.xz",
+    "home/builder/aaos-rpi5/downloads/rustfmt-1.93.1-aarch64-unknown-linux-musl.tar.xz"
+  ],
+  "sourceManifestSha256": "57d952032dc20f447b4e7b96437021fe4d81e5c1365a56e6aba8e7935b6e4392"
+}

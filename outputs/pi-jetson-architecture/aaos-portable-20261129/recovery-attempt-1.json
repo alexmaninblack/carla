@@ -1,0 +1,181 @@
+{
+  "status": "FAILED",
+  "scenario": "aaos-independent-portable-environment",
+  "startedAt": "2026-11-29T07:36:32.206370+00:00",
+  "originalBuilderStopped": true,
+  "originalBuilderDiskOpenHandles": 0,
+  "restored": [
+    {
+      "name": "host-tools",
+      "bytes": 1445855117,
+      "sha256": "f5dd4f49a3f32004045df7eb6254f34b40e397e0df5f2cf9e6bed80fe8a771e1",
+      "extracted": true
+    },
+    {
+      "name": "native-runtime",
+      "bytes": 2405943644,
+      "sha256": "68395a245435ff2831c7d944c635e29fd7b64b31842d69d1f984d6a5a6d34d6f",
+      "extracted": true
+    },
+    {
+      "name": "aosp-prebuilts",
+      "bytes": 22938429314,
+      "sha256": "21d2c370f00d6ae55f040230195b967f0d0ace2e144fad87f883a492d9d70b0a",
+      "extracted": true
+    },
+    {
+      "name": "download-cache",
+      "bytes": 427220400,
+      "sha256": "7b536decd642bd3320a65a993a4b4f0740e2cf35f9fe0fa774a53e994b0c4fd8",
+      "extracted": true
+    },
+    {
+      "name": "repo-cache",
+      "bytes": 35305361671,
+      "sha256": "fc66b625bd3f259c63984e578d3cdb8865e7ae29aa29149d8f48cdeca4cdd7b3",
+      "extracted": true
+    },
+    {
+      "name": "build-cache",
+      "bytes": 33691731846,
+      "sha256": "e9b22bd1af5b6f74c45afda8b57b60a6b2cdf875817f3be8149b84e38ba4b4a1",
+      "extracted": true
+    }
+  ],
+  "originalBuilderDiskState": {
+    "pathPresent": true,
+    "openHandles": 0
+  },
+  "managedEvidence": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/aaos-portable-qualification-20261129/.local/qualification-runs/20261129T073631Z-5c0_k775/evidence",
+  "managedScratch": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/aaos-portable-qualification-20261129/.local/qualification-runs/20261129T073631Z-5c0_k775/scratch",
+  "resumedWithoutArchiveReplay": false,
+  "compilationRun": false,
+  "standAccessed": false,
+  "scriptSha256": {
+    "run_recovery.py": "986e57d892a28ab59da90bcc1294e16c44158ed30d915172e73b91f2609b5f51",
+    "recovery_vm.py": "086d52ba6f4362b2f5f69af8fe7326666f36ca927c7a72deaaff535d2755817a",
+    "guest_recovery.py": "595351be509491123d6e702b5145a7903e33c03d83a29c594d9cd05c3da5e062",
+    "cache_probes.py": "2a5e5aede69467fc466c0cbfea7a62fa98f97a5fab66956e5a0c2a5d037f88e2",
+    "tool_probes.py": "c60b3bf7cd5858582616b8ecc55aee304e18bdb015dd99d4f73ab0abbd144632",
+    "source_guard.py": "c1ef3e751268ac89f73a9060cddfd810aef6b3aad7be0043d67cbcfd45778a6f"
+  },
+  "vmIdentity": "f4a435ca-74a8-4e0f-aa54-666f38e22499",
+  "qemuCommand": [
+    "qemu-system-aarch64",
+    "-name",
+    "aaos-portable-restore-f4a435ca",
+    "-uuid",
+    "f4a435ca-74a8-4e0f-aa54-666f38e22499",
+    "-machine",
+    "virt-11.0",
+    "-accel",
+    "hvf",
+    "-cpu",
+    "host",
+    "-smp",
+    "4",
+    "-m",
+    "8192",
+    "-bios",
+    "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/47/47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d.portable-edk2.fd",
+    "-drive",
+    "if=none,file=/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/aaos-portable-qualification-20261129/.local/qualification-runs/20261129T073631Z-5c0_k775/scratch/recovery.qcow2,format=qcow2,id=rootdisk,discard=unmap",
+    "-device",
+    "virtio-blk-pci,drive=rootdisk",
+    "-drive",
+    "if=none,file=/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/aaos-portable-qualification-20261129/.local/qualification-runs/20261129T073631Z-5c0_k775/scratch/seed.iso,format=raw,readonly=on,id=seed",
+    "-device",
+    "virtio-blk-pci,drive=seed",
+    "-device",
+    "virtio-rng-pci",
+    "-netdev",
+    "user,id=net0,restrict=on,hostfwd=tcp:127.0.0.1:10037-:22",
+    "-device",
+    "virtio-net-pci,netdev=net0,mac=52:54:00:17:00:37",
+    "-display",
+    "none",
+    "-serial",
+    "file:/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/aaos-portable-qualification-20261129/.local/qualification-runs/20261129T073631Z-5c0_k775/evidence/recovery-serial.log",
+    "-qmp",
+    "unix:/tmp/aaos-portable-recovery-501.qmp,server=on,wait=off"
+  ],
+  "backingChain": [
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 204800,
+            "filename": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/aaos-portable-qualification-20261129/.local/qualification-runs/20261129T073631Z-5c0_k775/scratch/recovery.qcow2",
+            "format": "file",
+            "actual-size": 204800,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "backing-filename-format": "qcow2",
+      "virtual-size": 549755813888,
+      "filename": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/aaos-portable-qualification-20261129/.local/qualification-runs/20261129T073631Z-5c0_k775/scratch/recovery.qcow2",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 204800,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "1.1",
+          "compression-type": "zlib",
+          "lazy-refcounts": false,
+          "refcount-bits": 16,
+          "corrupt": false,
+          "extended-l2": false
+        }
+      },
+      "full-backing-filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "backing-filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "dirty-flag": false
+    },
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 700955648,
+            "filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+            "format": "file",
+            "actual-size": 700956672,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "virtual-size": 2361393152,
+      "filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 700956672,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "0.10",
+          "compression-type": "zlib",
+          "refcount-bits": 16
+        }
+      },
+      "dirty-flag": false
+    }
+  ],
+  "error": "Recovery verify failed: Traceback (most recent call last):\n  File \"/opt/portable-proof-control/guest_recovery.py\", line 295, in <module>\n    main()\n  File \"/opt/portable-proof-control/guest_recovery.py\", line 290, in main\n    result = restore(request) if sys.argv[1] == 'restore' else verify(request)\n  File \"/opt/portable-proof-control/guest_recovery.py\", line 273, in verify\n    raise RuntimeError('Cache checks failed: ' + (CONTROL / 'cache-checks.stderr').read_text()[-2000:])\nRuntimeError: Cache checks failed: Traceback (most recent call last):\n  File \"/opt/portable-proof/cache_probes.py\", line 114, in <module>\n    main()\n  File \"/opt/portable-proof/cache_probes.py\", line 91, in main\n    raise ValueError('Expected AOSP/source-download cache coverage is missing')\nValueError: Expected AOSP/source-download cache coverage is missing\n\n",
+  "stoppedAt": "2026-11-29T07:52:41.593682+00:00",
+  "recoveryProcessExited": true,
+  "originalSshClosed": true,
+  "recoverySshClosed": true
+}

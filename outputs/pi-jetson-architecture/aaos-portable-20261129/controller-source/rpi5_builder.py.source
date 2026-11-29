@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Manage the isolated ARM64 builder and run complete, bounded VM scenarios."""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path
+import plistlib
+import re
+import select
+import shlex
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import time
+
+from sdv_workspace import DATA_ROOT, SOURCE_SCRIPTS, LEGACY_SCRIPTS
+
+ROOT = DATA_ROOT
+VM = ROOT / "builds/vm"
+LOCAL, CACHE, RUN, LOGS = (VM / x for x in ("local", "cache", "run", "logs"))
+LIVE = ROOT / "results/VM/live"
+DISK = LOCAL / "ubuntu22-arm64.qcow2"
+BASE = CACHE / "ubuntu-22.04-server-cloudimg-arm64.img"
+SOURCE_BASE = Path("/Volumes/SDV-Dev/sdv/build/factory-builder/cache") / BASE.name
+BASE_URL = "https://cloud-images.ubuntu.com/releases/jammy/release-20261020/" + BASE.name
+BASE_SHA = "e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed"
+KEY = Path.home() / ".ssh/id_ed25519_rpi5_android_builder"
+KNOWN = LOCAL / "known_hosts"
+NAME = "rpi5-android17-arm64-builder"
+SSH_PORT, DNS_PORT = 10027, 18057
+DNS_HELPER = Path("/Volumes/SDV-Dev/sdv/workspace/aosedge-sdv-demo/scripts/host/aosvm-dns-bridge")
+FIRMWARE = Path("/opt/homebrew/share/qemu/edk2-aarch64-code.fd")
+QMP = Path("/tmp/rpi5-android17-builder.qmp")
+PID = RUN / "qemu.pid"
+DNS_PID = RUN / "dns.pid"
+SERIAL = LOGS / "serial.log"
+USER = "builder"
+phase = "Preparing"
+
+
+def emit(text):
+    text = re.sub(r"(?im)^.*(?:PRIVATE KEY|Authorization:|Bearer\s).*$", "[REDACTED]", str(text))
+    LIVE.mkdir(parents=True, exist_ok=True)
+    with (LIVE / "commands.log").open("a") as stream:
+        stream.write(text + "\n")
+    print(text, flush=True)
+
+
+def status(label, detail="", finished=False):
+    global phase
+    phase = label
+    LIVE.mkdir(parents=True, exist_ok=True)
+    value = {"phase": label, "detail": detail, "updated": dt.datetime.now(dt.timezone.utc).isoformat(), "finished": finished}
+    temporary = LIVE / "status.tmp"
+    temporary.write_text(json.dumps(value))
+    temporary.replace(LIVE / "status.json")
+    emit(f"\n[{value['updated']}] {label}: {detail}")
+
+
+def command(args, *, timeout=600, stdin=None, check=True, quiet=False):
+    if not quiet:
+        emit("$ " + shlex.join(map(str, args)))
+    source = open(stdin, "rb") if stdin else subprocess.DEVNULL
+    proc = subprocess.Popen(list(map(str, args)), stdin=source, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+    output, pending = bytearray(), bytearray()
+    deadline = time.monotonic() + timeout
+    heartbeat = time.monotonic()
+    try:
+        while proc.poll() is None or select.select([proc.stdout], [], [], 0)[0]:
+            if time.monotonic() > deadline:
+                os.killpg(proc.pid, signal.SIGTERM)
+                proc.wait(timeout=10)
+                raise RuntimeError("Bounded command timed out; operation must be reconciled before another attempt")
+            ready = select.select([proc.stdout], [], [], 0.25)[0]
+            if ready:
+                block = os.read(proc.stdout.fileno(), 65536)
+                if not block:
+                    break
+                output.extend(block)
+                pending.extend(block)
+                while b"\n" in pending:
+                    line, _, pending = pending.partition(b"\n")
+                    if not quiet:
+                        emit(line.decode(errors="replace"))
+            if time.monotonic() - heartbeat > 15:
+                status(phase, "Command is still running; output streams here as it arrives")
+                heartbeat = time.monotonic()
+        proc.wait(timeout=10)
+        if pending and not quiet:
+            emit(pending.decode(errors="replace"))
+    finally:
+        if stdin:
+            source.close()
+    value = output.decode(errors="replace")
+    if check and proc.returncode:
+        raise RuntimeError(f"Command exited {proc.returncode}: {args[0]}")
+    return proc.returncode, value
+
+
+def process(pid_path):
+    if not pid_path.exists():
+        return None
+    number = int(pid_path.read_text().strip())
+    result = subprocess.run(["ps", "-p", str(number), "-o", "command="], capture_output=True, text=True)
+    return (number, result.stdout.strip()) if result.returncode == 0 and result.stdout.strip() else None
+
+
+def preflight():
+    info = plistlib.loads(subprocess.check_output(["diskutil", "info", "-plist", "/Volumes/SDV-Lab"]))
+    assert os.path.ismount("/Volumes/SDV-Lab") and info["VolumeUUID"].upper() == "A9523BCA-821F-4A69-B71B-514D4EC85458"
+    assert shutil.disk_usage(ROOT).free > 400 * 1024**3, "Shared SSD has insufficient free space"
+    for path in (LOCAL, CACHE, RUN, LOGS, LIVE):
+        path.mkdir(parents=True, exist_ok=True)
+    assert subprocess.check_output(["uname", "-m"], text=True).strip() == "arm64"
+    for tool in ("qemu-system-aarch64", "qemu-img", "ssh", "ssh-keygen", "hdiutil"):
+        assert shutil.which(tool), tool + " missing"
+
+
+def prepare():
+    preflight()
+    if DISK.exists():
+        assert (LOCAL / "provenance.json").exists(), "Existing disk has no provenance; preserve and inspect"
+        emit("Existing project disk preserved; no reprovisioning")
+        return
+    status("Prepare Ubuntu disk", "Reusing the pinned official Ubuntu 22.04 ARM64 cloud image")
+    if not BASE.exists():
+        shutil.copyfile(SOURCE_BASE, BASE)
+    else:
+        emit("Reconciled: base copy exists, VM disk absent; verify copied bytes before continuing")
+    checksum = hashlib.sha256()
+    with BASE.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            checksum.update(block)
+    digest = checksum.hexdigest()
+    assert digest == BASE_SHA, "Ubuntu source image identity mismatch"
+    BASE.chmod(0o444)
+    emit("Ubuntu source SHA256 verified: " + digest)
+    if not KEY.exists():
+        command(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", NAME, "-f", KEY])
+    assert KEY.is_file() and KEY.with_suffix(".pub").is_file()
+    KEY.chmod(0o600)
+    public = KEY.with_suffix(".pub").read_text().strip()
+    seed = LOCAL / "seed"
+    seed.mkdir(mode=0o700)
+    (seed / "meta-data").write_text(f"instance-id: {NAME}-1\nlocal-hostname: {NAME}\n")
+    (seed / "network-config").write_text("version: 2\nethernets:\n  primary:\n    match:\n      name: 'e*'\n    dhcp4: true\n")
+    (seed / "user-data").write_text("#cloud-config\nusers:\n  - name: builder\n    gecos: SDV Lab isolated Android builder\n    groups: [adm, sudo]\n    sudo: ALL=(ALL) NOPASSWD:ALL\n    shell: /bin/bash\n    lock_passwd: true\n    ssh_authorized_keys:\n      - " + json.dumps(public) + "\nssh_pwauth: false\ndisable_root: true\ngrowpart:\n  mode: auto\n  devices: ['/']\nresize_rootfs: true\nwrite_files:\n  - path: /etc/systemd/resolved.conf.d/60-sdv-builder.conf\n    permissions: '0644'\n    content: |\n      [Resolve]\n      DNS=10.0.2.2:" + str(DNS_PORT) + "\n      Domains=~.\nruncmd:\n  - [systemctl, restart, systemd-resolved]\nfinal_message: SDV_ANDROID_BUILDER_CLOUD_INIT_COMPLETE\n")
+    command(["hdiutil", "makehybrid", "-quiet", "-iso", "-joliet", "-default-volume-name", "cidata", "-o", LOCAL / "seed.iso", seed])
+    command(["qemu-img", "create", "-f", "qcow2", "-F", "qcow2", "-b", BASE, DISK, "1024G"])
+    record = {"name": NAME, "guest_os": "Ubuntu 22.04 ARM64", "base_url": BASE_URL, "base_sha256": BASE_SHA,
+              "disk": str(DISK), "virtual_disk_gib": 1024, "memory_mib": 24576, "vcpus": 8,
+              "qemu_version": subprocess.check_output(["qemu-system-aarch64", "--version"], text=True).splitlines()[0],
+              "firmware_sha256": hashlib.sha256(FIRMWARE.read_bytes()).hexdigest(),
+              "dns_helper_path": str(DNS_HELPER), "dns_helper_sha256": hashlib.sha256(DNS_HELPER.read_bytes()).hexdigest(),
+              "ssh_port": SSH_PORT, "ssh_key_reference": str(KEY), "engine": "QEMU virt-11.0 / HVF", "full_aaos_build_authorized": False}
+    (LOCAL / "provenance.json").write_text(json.dumps(record, indent=2) + "\n")
+
+
+def ssh_args():
+    return ["ssh", "-p", str(SSH_PORT), "-i", str(KEY), "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
+            "-o", "StrictHostKeyChecking=yes", "-o", f'UserKnownHostsFile="{KNOWN}"', "-o", "ConnectTimeout=5", USER + "@127.0.0.1"]
+
+
+def start():
+    preflight()
+    owner = process(PID)
+    if owner:
+        assert str(DISK) in owner[1], "PID belongs to another process"
+        emit("Project VM is already running")
+        return
+    for port, kind in ((SSH_PORT, socket.SOCK_STREAM), (DNS_PORT, socket.SOCK_STREAM), (DNS_PORT, socket.SOCK_DGRAM)):
+        with socket.socket(socket.AF_INET, kind) as probe:
+            probe.bind(("127.0.0.1", port))
+    assert not QMP.exists(), "Existing QMP socket must be reconciled"
+    status("Boot Ubuntu VM", "8 vCPU / 24 GiB / ARM64 hardware virtualization; see Linux boot console")
+    dnslog = (LOGS / "dns.log").open("ab")
+    dns = subprocess.Popen([sys.executable, str(DNS_HELPER), "--listen-port", str(DNS_PORT)], stdout=dnslog, stderr=subprocess.STDOUT, start_new_session=True)
+    DNS_PID.write_text(str(dns.pid))
+    dnslog.close()
+    time.sleep(0.3)
+    assert dns.poll() is None, "DNS bridge exited; inspect dns.log"
+    args = ["qemu-system-aarch64", "-name", NAME, "-machine", "virt-11.0", "-accel", "hvf", "-cpu", "host", "-smp", "8", "-m", "24576",
+            "-bios", str(FIRMWARE), "-drive", f'if=none,file={DISK},format=qcow2,id=rootdisk,discard=unmap', "-device", "virtio-blk-pci,drive=rootdisk",
+            "-drive", f'if=none,file={LOCAL / "seed.iso"},format=raw,readonly=on,id=seed', "-device", "virtio-blk-pci,drive=seed",
+            "-netdev", f'user,id=net0,hostfwd=tcp:127.0.0.1:{SSH_PORT}-:22', "-device", "virtio-net-pci,netdev=net0,mac=52:54:00:17:00:27",
+            "-device", "virtio-rng-pci", "-display", "none", "-serial", f'file:{SERIAL}', "-qmp", f'unix:{QMP},server=on,wait=off', "-pidfile", str(PID), "-daemonize"]
+    command(args, timeout=30)
+    deadline = time.monotonic() + 180
+    while time.monotonic() < deadline:
+        text = SERIAL.read_text(errors="replace") if SERIAL.exists() else ""
+        if "SDV_ANDROID_BUILDER_CLOUD_INIT_COMPLETE" in text or KNOWN.exists():
+            try:
+                with socket.create_connection(("127.0.0.1", SSH_PORT), timeout=1) as connection:
+                    connection.settimeout(1)
+                    if connection.recv(256).startswith(b"SSH-2.0"):
+                        break
+            except OSError:
+                pass
+        assert process(PID), "VM exited during boot"
+        time.sleep(2)
+    else:
+        raise RuntimeError("Cloud-init did not finish; preserve disk and serial log")
+    if not KNOWN.exists():
+        emit("Verifying SSH host key against the VM's local serial-console fingerprint")
+        candidate = subprocess.check_output(["ssh-keyscan", "-p", str(SSH_PORT), "-t", "ed25519", "127.0.0.1"], stderr=subprocess.DEVNULL, text=True)
+        temporary = LOCAL / "known_hosts.candidate"
+        temporary.write_text(candidate)
+        fingerprint = subprocess.check_output(["ssh-keygen", "-lf", str(temporary)], text=True).split()[1]
+        assert fingerprint in text, "SSH key does not match the local boot console"
+        temporary.rename(KNOWN)
+        emit("SSH host identity verified against the console")
+    command(ssh_args() + ["cloud-init status --wait && uname -m && cat /etc/os-release"], timeout=180)
+
+
+def stop():
+    owner = process(PID)
+    if owner:
+        assert str(DISK) in owner[1] and NAME in owner[1], "Refusing to stop an unowned process"
+        status("Stop owned VM", "Graceful ACPI shutdown; disk and all build inputs are preserved")
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+            connection.settimeout(5)
+            connection.connect(str(QMP))
+            stream = connection.makefile("rwb", buffering=0)
+            stream.readline()
+            stream.write(b'{"execute":"qmp_capabilities"}\n')
+            stream.readline()
+            stream.write(b'{"execute":"system_powerdown"}\n')
+            stream.readline()
+        deadline = time.monotonic() + 90
+        while time.monotonic() < deadline and process(PID):
+            time.sleep(1)
+        assert process(PID) is None, "VM failed to shut down gracefully; no force stop performed"
+    dns = process(DNS_PID)
+    if dns:
+        assert str(DNS_HELPER) in dns[1] and str(DNS_PORT) in dns[1], "DNS helper owner mismatch"
+        os.kill(dns[0], signal.SIGTERM)
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and process(DNS_PID):
+            time.sleep(0.2)
+        assert process(DNS_PID) is None, "DNS helper still running"
+    for path in (PID, DNS_PID, QMP):
+        if path.exists():
+            path.unlink()
+    with socket.socket() as connection:
+        connection.settimeout(1)
+        assert connection.connect_ex(("127.0.0.1", SSH_PORT)) != 0, "SSH listener remains open"
+    emit("Verified: project VM and DNS helper stopped; SSH port released")
+
+
+def campaign(script, label, checks=None):
+    run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out = ROOT / "results/VM" / (run_id + "-" + label)
+    out.mkdir(parents=True, exist_ok=False)
+    record = {"scenario": label, "selected_checks": checks, "started_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "status": "FAILED", "guest_script_sha256": hashlib.sha256(script.read_bytes()).hexdigest(), "full_aaos_build_started": False}
+    start_time = time.monotonic()
+    try:
+        prepare()
+        start()
+        status(label, "Guest commands and responses are streaming below")
+        try:
+            remote = shlex.join(["env", "SDV_PROBE_CHECKS=" + checks, "bash", "-s"]) if checks else "bash -s"
+            command(ssh_args() + [remote], stdin=script, timeout=3600)
+        finally:
+            code, result = command(ssh_args() + ["if test -f ~/android17-probe/results/probe.json; then cat ~/android17-probe/results/probe.json; fi"], quiet=True, check=False)
+            if code == 0 and result.strip():
+                report = json.loads(result)
+                (out / "probe.json").write_text(result)
+                if report.get("artifacts"):
+                    scp = ["scp", "-P", str(SSH_PORT), "-i", str(KEY), "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
+                           "-o", "StrictHostKeyChecking=yes", "-o", f'UserKnownHostsFile="{KNOWN}"',
+                           USER + "@127.0.0.1:android17-probe/results/probe-artifacts.tar.gz", out / "probe-artifacts.tar.gz"]
+                    command(scp, timeout=120)
+                    data = (out / "probe-artifacts.tar.gz").read_bytes()
+                    assert len(data) == report["artifacts"]["bytes"] and hashlib.sha256(data).hexdigest() == report["artifacts"]["sha256"]
+                    emit("Exported small native artifacts; SHA256 matched at the VM-to-Mac transfer boundary")
+        record["status"] = "PASS"
+    except BaseException as error:
+        record["error"] = type(error).__name__ + ": " + str(error)
+        emit("SCENARIO FAILURE: " + record["error"])
+        raise
+    finally:
+        try:
+            stop()
+            record["cleanup"] = "Owned VM and DNS helper stopped; SSH port released"
+        except BaseException as error:
+            record["cleanup_error"] = str(error)
+            record["status"] = "FAILED"
+            raise
+        finally:
+            record["elapsed_seconds"] = round(time.monotonic() - start_time, 2)
+            (out / "scenario.json").write_text(json.dumps(record, indent=2) + "\n")
+            shutil.copyfile(LIVE / "commands.log", out / "commands.log")
+            if SERIAL.exists():
+                shutil.copyfile(SERIAL, out / "serial.log")
+            status(label + " " + record["status"], "VM stopped; evidence saved at " + str(out))
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("prepare", "start", "stop", "status", "campaign"))
+    parser.add_argument("--guest-script", type=Path)
+    parser.add_argument("--label", default="android17-small-probe")
+    parser.add_argument("--checks", help="Comma-separated small-probe check IDs; leaves other successful checks untouched")
+    args = parser.parse_args()
+    if args.action == "campaign":
+        assert args.guest_script and args.guest_script.is_file()
+        campaign(args.guest_script.resolve(), args.label, args.checks)
+    elif args.action == "status":
+        emit(json.dumps({"vm": process(PID), "dns": process(DNS_PID), "disk": str(DISK)}, indent=2))
+    else:
+        globals()[args.action]()
+
+
+if __name__ == "__main__":
+    main()

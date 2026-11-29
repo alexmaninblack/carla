@@ -1,0 +1,391 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/g++",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/clang",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Ubuntu clang version 14.0.0-1ubuntu1.1\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ld.lld",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Ubuntu LLD 14.0.0 (compatible with GNU linkers)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/as",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "GNU assembler (GNU Binutils for Ubuntu) 2.38\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `aarch64-linux-gnu'.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ld",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "GNU ld (GNU Binutils for Ubuntu) 2.38\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/make",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "GNU Make 4.3\nBuilt for aarch64-unknown-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ninja",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "1.10.1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/cmake",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "cmake version 3.22.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/rustc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/cargo",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "cargo 1.75.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ccache",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "ccache version 4.5.1\nFeatures: file-storage http-storage redis-storage\n\nCopyright (C) 2002-2007 Andrew Tridgell\nCopyright (C) 2009-2021 Joel Rosdahl and other contributors\n\nSee <https://ccache.dev/credits.html> for a complete list of contributors.\n\nThis program is free software; you can redistribute it and/or modify it under\nthe terms of the GNU General Public License as published by the Free Software\nFoundation; either version 3 of the License, or (at your option) any later\nversion.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/git",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "git version 2.34.1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Python 3.10.12\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/zstd",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "*** zstd command line interface 64-bits v1.4.8, by Yann Collet ***\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/tar",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "tar (GNU tar) 1.34\nCopyright (C) 2021 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by John Gilmore and Jay Fenlason.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/qemu-x86_64",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "qemu-x86_64 version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.31)\nCopyright (c) 2003-2021 Fabrice Bellard and the QEMU Project developers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/java",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-22.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-22.04.1-Ubuntu, mixed mode, sharing)\n"
+    },
+    {
+      "command": [
+        "/usr/bin/javac",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "javac 21.0.13.1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "-print-sysroot"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "-print-search-dirs"
+      ],
+      "exit": 0,
+      "stdout": "install: /usr/lib/gcc/aarch64-linux-gnu/11/\nprograms: =/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/\nlibraries: =/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../lib/:/lib/aarch64-linux-gnu/11/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/11/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../:/lib/:/usr/lib/\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "-print-prog-name=cc1"
+      ],
+      "exit": 0,
+      "stdout": "/usr/lib/gcc/aarch64-linux-gnu/11/cc1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/clang/host/linux-arm64/clang-r584948b/bin/clang",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Android (P113875484, -pgo, -bolt, +lto, -mlgo, based on r584948b) clang version 22.0.1 (https://android.googlesource.com/toolchain/llvm-project 2d65e4108033380e6fe8e08b1f1826cd2bfb0c99)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /home/builder/aaos-rpi5/source/prebuilts/clang/host/linux-arm64/clang-r584948b/bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/clang/host/linux-arm64/clang-r584948b/bin/clang++",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Android (P113875484, -pgo, -bolt, +lto, -mlgo, based on r584948b) clang version 22.0.1 (https://android.googlesource.com/toolchain/llvm-project 2d65e4108033380e6fe8e08b1f1826cd2bfb0c99)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /home/builder/aaos-rpi5/source/prebuilts/clang/host/linux-arm64/clang-r584948b/bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/clang/host/linux-arm64/clang-r584948b/bin/ld.lld",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "LLD 22.0.1 (/mnt/disks/build-disk/src/googleplex-android/main-llvm-toolchain/out/llvm-project/llvm 2d65e4108033380e6fe8e08b1f1826cd2bfb0c99) (compatible with GNU linkers)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/clang/host/linux-arm64/clang-r584948b/bin/llvm-ar",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 22.0.1\n  Optimized build.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/clang/host/linux-arm64/clang-r584948b/bin/llvm-readelf",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 22.0.1\n  Optimized build.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/build-tools/linux-arm64/bin/ninja",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "1.9.0.git\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/build-tools/linux-arm64/bin/make",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "GNU Make 4.3.90\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/build-tools/linux-arm64/bin/bison",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "bison (GNU Bison) 3.8.2\nWritten by Robert Corbett and Richard Stallman.\n\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/build-tools/linux-arm64/bin/flex",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "flex 2.6.4\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/build-tools/linux-arm64/bin/m4",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "m4 (GNU M4) 1.4.19\nCopyright (C) 2021 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Rene' Seindal.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/go/linux-arm64/bin/go",
+        "version"
+      ],
+      "exit": 0,
+      "stdout": "go version go1.25.4 linux/arm64\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/go/linux-arm64/bin/go",
+        "env",
+        "GOOS",
+        "GOARCH",
+        "GOROOT",
+        "GOTOOLCHAIN"
+      ],
+      "exit": 0,
+      "stdout": "linux\narm64\n/home/builder/android17-probe/tools/go\nlocal\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/jdk/jdk21/linux-arm64/bin/java",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-22.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-22.04.1-Ubuntu, mixed mode, sharing)\n"
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/rust-toolchain/linux-arm64/1.93.1/bin/rustc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "rustc 1.93.1 (01f6ddf75 2026-02-11)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/source/prebuilts/rust-toolchain/linux-arm64/1.93.1/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "exit": 0,
+      "stdout": "/home/builder/aaos-rpi5/host-fixtures/rust-musl/toolchain\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/tools/clang-tools-x86-emulated/bin/header-abi-dumper",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "OVERVIEW: header-checker\nUSAGE: header-abi-dumper [options] <source.cpp>\n\nOPTIONS:\n\nGeneric Options:\n\n  --help                       - Display available options (--help-hidden for more)\n  --help-list                  - Display list of available options (--help-list-hidden for more)\n\nheader-checker options:\n\n  -I <string>                  - <export_include_dirs>\n  --dump-function-declarations - Output the functions declared but not defined in the input file\n  --no-filter                  - Do not filter any abi\n  -o <out_dump>                - Specify the reference dump file name\n  --output-format=<value>      - Specify format of output dump file\n    =ProtobufTextFormat        -   ProtobufTextFormat\n    =Json                      -   JSON\n  --print-resource-dir         - Print real path to default resource directory\n  --root-dir=<string>          - Specify the directory that the paths in the dump files are relative to. The format is <path>:<replacement> or <path>. If this option is not specified, it defaults to current working directory.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/tools/clang-tools-x86-emulated/bin/header-abi-linker",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "OVERVIEW: header-linker\nUSAGE: header-abi-linker [options] <dump-files>\n\nOPTIONS:\n\nGeneric Options:\n\n  --help                            - Display available options (--help-hidden for more)\n  --help-list                       - Display list of available options (--help-list-hidden for more)\n\nheader-abi-linker options:\n\n  -I <string>                       - <export_include_dirs>\n  --api=<string>                    - Filter the symbols in the version script by comparing \"introduced\" tags and the specified API level.\n  --api-map=<string>                - Specify the path to the json file that maps codenames to API levels.\n  --arch=<string>                   - <arch>\n  --availability=<string>           - Specify the version to filter the ABI annotated with availability attributes.\n  --exclude-symbol-tag=<string>     - \n  --exclude-symbol-version=<string> - Specify the glob patterns of the version blocks to be excluded.\n  --include-symbol-tag=<string>     - Filter the symbols in the version script by mode tag, such as llndk, apex, and systemapi. The format is <tag>=<level> or <tag>. If this option is not specified, all mode tags are included.\n  --input-format=<value>            - Specify format of input dump files\n    =ProtobufTextFormat             -   ProtobufTextFormat\n    =Json                           -   JSON\n  --no-filter                       - Do not filter any ABI by exported headers.\n  -o <string>                       - <linked dump>\n  --output-format=<value>           - Specify format of output dump file\n    =ProtobufTextFormat             -   ProtobufTextFormat\n    =Json                           -   JSON\n  --root-dir=<string>               - Specify the directory that the paths in the dump files are relative to. The format is <path>:<replacement> or <path>. If this option is not specified, it defaults to current working directory.\n  --so=<string>                     - <path to so file>\n  --symbol-tag-policy=<value>       - Specify how to match -include-symbol-tag.\n    =MatchTagAndApi                 -   If a symbol has mode tags, match both the mode tags and the \"introduced\" tag.\n    =MatchTagOnly                   -   If a symbol has mode tags, match the mode tags and ignore the \"introduced\" tag.\n  -v <string>                       - <version_script>\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/builder/aaos-rpi5/tools/clang-tools-x86-emulated/bin/header-abi-diff",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "OVERVIEW: header-checker\nUSAGE: header-abi-diff [options]\n\nOPTIONS:\n\nColor Options:\n\n  --color                                                    - Use colors in output (default=autodetect)\n\nGeneral options:\n\n  --aarch64-neon-syntax=<value>                              - Choose style of NEON code to emit from AArch64 backend:\n    =generic                                                 -   Emit generic NEON assembly\n    =apple                                                   -   Emit Apple-style NEON assembly\n  --aarch64-use-aa                                           - Enable the use of AA during codegen.\n  --abort-on-max-devirt-iterations-reached                   - Abort when the max iterations for devirtualization CGSCC repeat pass is reached\n  --allow-ginsert-as-artifact                                - Allow G_INSERT to be considered an artifact. Hack around AMDGPU test infinite loops.\n  --arm-add-build-attributes                                 - \n  --arm-implicit-it=<value>                                  - Allow conditional instructions outside of an IT block\n    =always                                                  -   Accept in both ISAs, emit implicit ITs in Thumb\n    =never                                                   -   Warn in ARM, reject in Thumb\n    =arm                                                     -   Accept in ARM, reject in Thumb\n    =thumb                                                   -   Warn in ARM, emit implicit ITs in Thumb\n  --atomic-counter-update-promoted                           - Do counter update using atomic fetch add  for promoted counters only\n  --atomic-first-counter                                     - Use atomic fetch add for first counter in a function (usually the entry counter)\n  --bounds-checking-single-trap                              - Use one trap block per function\n  --bpf-stack-size=<int>                                     - Specify the BPF stack size limit\n  --cfg-hide-cold-paths=<number>                             - Hide blocks with relative frequency below the given value\n  --cfg-hide-deoptimize-paths                                - \n  --cfg-hide-unreachable-paths                               - \n  --check-functions-filter=<regex>                           - Only emit checks for arguments of functions whose names match the given regular expression\n  --conditional-counter-update                               - Do conditional counter updates in single byte counters mode)\n  --cost-kind=<value>                                        - Target cost kind\n    =throughput                                              -   Reciprocal throughput\n    =latency                                                 -   Instruction latency\n    =code-size                                               -   Code size\n    =size-latency                                            -   Code size and latency\n  --debug-info-correlate                                     - Use debug info to correlate profiles. (Deprecated, use -profile-correlate=debug-info)\n  --debugify-func-limit=<ulong>                              - Set max number of processed functions per pass.\n  --debugify-level=<value>                                   - Kind of debug info to add\n    =locations                                               -   Locations only\n    =location+variables                                      -   Locations and Variables\n  --debugify-quiet                                           - Suppress verbose debugify output\n  --disable-auto-upgrade-debug-info                          - Disable autoupgrade of debug info\n  --disable-i2p-p2i-opt                                      - Disables inttoptr/ptrtoint roundtrip optimization\n  --do-counter-promotion                                     - Do counter register promotion\n  --dot-cfg-mssa=<file name for generated dot file>          - file name for generated dot file\n  --emscripten-cxx-exceptions-allowed=<string>               - The list of function names in which Emscripten-style exception handling is enabled (see emscripten EMSCRIPTEN_CATCHING_ALLOWED options)\n  --enable-cse-in-irtranslator                               - Should enable CSE in irtranslator\n  --enable-cse-in-legalizer                                  - Should enable CSE in Legalizer\n  --enable-emscripten-cxx-exceptions                         - WebAssembly Emscripten-style exception handling\n  --enable-emscripten-sjlj                                   - WebAssembly Emscripten-style setjmp/longjmp handling\n  --enable-gvn-hoist                                         - Enable the GVN hoisting pass (default = off)\n  --enable-gvn-memdep                                        - \n  --enable-gvn-memoryssa                                     - \n  --enable-gvn-sink                                          - Enable the GVN sinking pass (default = off)\n  --enable-jump-table-to-switch                              - Enable JumpTableToSwitch pass (default = off)\n  --enable-load-in-loop-pre                                  - \n  --enable-load-pre                                          - \n  --enable-loop-simplifycfg-term-folding                     - \n  --enable-name-compression                                  - Enable name/filename string compression\n  --enable-split-backedge-in-load-pre                        - \n  --enable-split-loopiv-heuristic                            - Enable loop iv regalloc heuristic\n  --enable-vtable-profile-use                                - If ThinLTO and WPD is enabled and this option is true, vtable profiles will be used by ICP pass for more efficient indirect call sequence. If false, type profiles won't be used.\n  --enable-vtable-value-profiling                            - If true, the virtual table address will be instrumented to know the types of a C++ pointer. The information is used in indirect call promotion to do selective vtable-based comparison.\n  --execute-concurrency=<uint>                               - The number of threads used to process all files in parallel. Set to 0 for hardware concurrency. This flag only applies to all-TUs.\n  --executor=<string>                                        - The name of the executor to use.\n  --expand-variadics-override=<value>                        - Override the behaviour of expand-variadics\n    =unspecified                                             -   Use the implementation defaults\n    =disable                                                 -   Disable the pass entirely\n    =optimize                                                -   Optimise without changing ABI\n    =lowering                                                -   Change variadic calling convention\n  --experimental-debug-variable-locations                    - Use experimental new value-tracking variable locations\n  --experimental-debuginfo-iterators                         - Enable communicating debuginfo positions through iterators, eliminating intrinsics. Has no effect if --preserve-input-debuginfo-format=true.\n  --filter=<string>                                          - Only process files that match this filter. This flag only applies to all-TUs.\n  --force-tail-folding-style=<value>                         - Force the tail folding style\n    =none                                                    -   Disable tail folding\n    =data                                                    -   Create lane mask for data only, using active.lane.mask intrinsic\n    =data-without-lane-mask                                  -   Create lane mask with compare/stepvector\n    =data-and-control                                        -   Create lane mask using active.lane.mask intrinsic, and use it for both data and control flow\n    =data-and-control-without-rt-check                       -   Similar to data-and-control, but remove the runtime check\n    =data-with-evl                                           -   Use predicated EVL instructions for tail folding. If EVL is unsupported, fallback to data-without-lane-mask.\n  --fs-profile-debug-bw-threshold=<uint>                     - Only show debug message if the source branch weight is greater  than this value.\n  --fs-profile-debug-prob-diff-threshold=<uint>              - Only show debug message if the branch probability is greater than this value (in percentage).\n  --generate-merged-base-profiles                            - When generating nested context-sensitive profiles, always generate extra base profile for function with all its context profiles merged into it.\n  --hash-based-counter-split                                 - Rename counter variable of a comdat function based on cfg hash\n  --hot-cold-split                                           - Enable hot-cold splitting pass\n  --hwasan-percentile-cutoff-hot=<int>                       - Hot percentile cutoff.\n  --hwasan-random-rate=<number>                              - Probability value in the range [0.0, 1.0] to keep instrumentation of a function.\n  --import-all-index                                         - Import all external functions in index.\n  --instcombine-code-sinking                                 - Enable code sinking\n  --instcombine-guard-widening-window=<uint>                 - How wide an instruction window to bypass looking for another guard\n  --instcombine-max-num-phis=<uint>                          - Maximum number phis to handle in intptr/ptrint folding\n  --instcombine-max-sink-users=<uint>                        - Maximum number of undroppable users for instruction sinking\n  --instcombine-maxarray-size=<uint>                         - Maximum array size considered when doing a combine\n  --instcombine-negator-enabled                              - Should we attempt to sink negations?\n  --instcombine-negator-max-depth=<uint>                     - What is the maximal lookup depth when trying to check for viability of negation sinking.\n  --instrprof-atomic-counter-update-all                      - Make all profile counter updates atomic (for testing only)\n  --internalize-public-api-file=<filename>                   - A file containing list of symbol names to preserve\n  --internalize-public-api-list=<list>                       - A list of symbol names to preserve\n  --iterative-counter-promotion                              - Allow counter promotion across the whole loop nest.\n  --lint-abort-on-error                                      - In the Lint pass, abort on errors.\n  --lower-allow-check-percentile-cutoff-hot=<int>            - Hot percentile cutoff.\n  --lower-allow-check-random-rate=<number>                   - Probability value in the range [0.0, 1.0] of unconditional pseudo-random checks.\n  --lto-embed-bitcode=<value>                                - Embed LLVM bitcode in object files produced by LTO\n    =none                                                    -   Do not embed\n    =optimized                                               -   Embed after all optimization passes\n    =post-merge-pre-opt                                      -   Embed post merge, but before optimizations\n  --matrix-default-layout=<value>                            - Sets the default matrix layout\n    =column-major                                            -   Use column-major layout\n    =row-major                                               -   Use row-major layout\n  --matrix-print-after-transpose-opt                         - \n  --max-counter-promotions=<int>                             - Max number of allowed counter promotions\n  --max-counter-promotions-per-loop=<uint>                   - Max number counter promotions per loop to avoid increasing register pressure too much\n  --mir-strip-debugify-only                                  - Should mir-strip-debug only strip debug info from debugified modules by default\n  --misexpect-tolerance=<uint>                               - Prevents emitting diagnostics when profile counts are within N% of the threshold..\n  --no-discriminators                                        - Disable generation of discriminator information.\n  --object-size-offset-visitor-max-visit-instructions=<uint> - Maximum number of instructions for ObjectSizeOffsetVisitor to look at\n  --pgo-block-coverage                                       - Use this option to enable basic block coverage instrumentation\n  --pgo-temporal-instrumentation                             - Use this option to enable temporal instrumentation\n  --pgo-view-block-coverage-graph                            - Create a dot file of CFGs with block coverage inference information\n  --print-pipeline-passes                                    - Print a '-passes' compatible string describing the pipeline (best-effort only).\n  --profile-correlate=<value>                                - Use debug info or binary file to correlate profiles.\n    =<empty>                                                 -   No profile correlation\n    =debug-info                                              -   Use debug info to correlate\n    =binary                                                  -   Use binary to correlate\n  --riscv-add-build-attributes                               - \n  --riscv-use-aa                                             - Enable the use of AA during codegen.\n  --runtime-counter-relocation                               - Enable relocating counters at runtime.\n  --safepoint-ir-verifier-print-only                         - \n  --sample-profile-check-record-coverage=<N>                 - Emit a warning if less than N% of records in the input profile are matched to the IR.\n  --sample-profile-check-sample-coverage=<N>                 - Emit a warning if less than N% of samples in the input profile are matched to the IR.\n  --sample-profile-max-propagate-iterations=<uint>           - Maximum number of iterations to go through when propagating sample block/edge weights through the CFG.\n  --sampled-instr-burst-duration=<uint>                      - Set the profile instrumentation burst duration, which can range from 1 to the value of 'sampled-instr-period' (0 is invalid). This number of samples will be recorded for each 'sampled-instr-period' count update. Setting to 1 enables simple sampling, in which case it is recommended to set 'sampled-instr-period' to a prime number.\n  --sampled-instr-period=<uint>                              - Set the profile instrumentation sample period. A sample period of 0 is invalid. For each sample period, a fixed number of consecutive samples will be recorded. The number is controlled by 'sampled-instr-burst-duration' flag. The default sample period of 65536 is optimized for generating efficient code that leverages unsigned short integer wrapping in overflow, but this is disabled under simple sampling (burst duration = 1).\n  --sampled-instrumentation                                  - Do PGO instrumentation sampling\n  --sanitizer-early-opt-ep                                   - Insert sanitizers on OptimizerEarlyEP.\n  --skip-ret-exit-block                                      - Suppress counter promotion if exit blocks contain ret.\n  --speculative-counter-promotion-max-exiting=<uint>         - The max number of exiting blocks of a loop to allow  speculative counter promotion\n  --speculative-counter-promotion-to-loop                    - When the option is false, if the target block is in a loop, the promotion will be disallowed unless the promoted counter  update can be further/iteratively promoted into an acyclic  region.\n  --summary-file=<string>                                    - The summary file to use for function importing.\n  --sve-tail-folding=<string>                                - Control the use of vectorisation using tail-folding for SVE where the option is specified in the form (Initial)[+(Flag1|Flag2|...)]:\n                                                               disabled      (Initial) No loop types will vectorize using tail-folding\n                                                               default       (Initial) Uses the default tail-folding settings for the target CPU\n                                                               all           (Initial) All legal loop types will vectorize using tail-folding\n                                                               simple        (Initial) Use tail-folding for simple loops (not reductions or recurrences)\n                                                               reductions    Use tail-folding for loops containing reductions\n                                                               noreductions  Inverse of above\n                                                               recurrences   Use tail-folding for loops containing fixed order recurrences\n                                                               norecurrences Inverse of above\n                                                               reverse       Use tail-folding for loops requiring reversed predicates\n                                                               noreverse     Inverse of above\n  --tail-predication=<value>                                 - MVE tail-predication pass options\n    =disabled                                                -   Don't tail-predicate loops\n    =enabled-no-reductions                                   -   Enable tail-predication, but not for reduction loops\n    =enabled                                                 -   Enable tail-predication, including reduction loops\n    =force-enabled-no-reductions                             -   Enable tail-predication, but not for reduction loops, and force this which might be unsafe\n    =force-enabled                                           -   Enable tail-predication, including reduction loops, and force this which might be unsafe\n  --thinlto-assume-merged                                    - Assume the input has already undergone ThinLTO function importing and the other pre-optimization pipeline changes.\n  --type-based-intrinsic-cost                                - Calculate intrinsics cost based only on argument types\n  --ubsan-guard-checks                                       - Guard UBSAN checks with `llvm.allow.ubsan.check()`.\n  --verify-region-info                                       - Verify region info (time consuming)\n  --vp-counters-per-site=<number>                            - The average number of profile counters allocated per value profiling site.\n  --vp-static-alloc                                          - Do static counter allocation for value profiler\n  --wasm-enable-eh                                           - WebAssembly exception handling\n  --wasm-enable-sjlj                                         - WebAssembly setjmp/longjmp handling\n  --wasm-use-legacy-eh                                       - WebAssembly exception handling (legacy)\n  --wholeprogramdevirt-cutoff=<uint>                         - Max number of devirtualizations for devirt module pass\n  --write-experimental-debuginfo                             - Write debug info in the new non-intrinsic format. Has no effect if --preserve-input-debuginfo-format=true.\n  --x86-align-branch=<string>                                - Specify types of branches to align (plus separated list of types):\n                                                               jcc      indicates conditional jumps\n                                                               fused    indicates fused conditional jumps\n                                                               jmp      indicates direct unconditional jumps\n                                                               call     indicates direct and indirect calls\n                                                               ret      indicates rets\n                                                               indirect indicates indirect unconditional jumps\n  --x86-align-branch-boundary=<uint>                         - Control how the assembler should align branches with NOP. If the boundary's size is not 0, it should be a power of 2 and no less than 32. Branches will be aligned to prevent from being across or against the boundary of specified size. The default value 0 does not align branches.\n  --x86-branches-within-32B-boundaries                       - Align selected instructions to mitigate negative performance impact of Intel's micro code update for errata skx102.  May break assumptions about labels corresponding to particular instructions, and should be used with caution.\n  --x86-pad-max-prefix-size=<uint>                           - Maximum number of prefixes to use for padding\n\nGeneric Options:\n\n  --help                                                     - Display available options (--help-hidden for more)\n  --help-list                                                - Display list of available options (--help-list-hidden for more)\n  --version                                                  - Display the version of this program\n\nPolly Options:\nConfigure the polly loop optimizer\n\n  --polly                                                    - Enable the polly optimizer (with -O1, -O2 or -O3)\n  --polly-2nd-level-tiling                                   - Enable a 2nd level loop of loop tiling\n  --polly-annotate-metadata-vectorize                        - Append vectorize enable/disable metadata from polly\n  --polly-ast-print-accesses                                 - Print memory access functions\n  --polly-context=<isl parameter set>                        - Provide additional constraints on the context parameters\n  --polly-dce-precise-steps=<int>                            - The number of precise steps between two approximating iterations. (A value of -1 schedules another approximation stage before the actual dead code elimination.\n  --polly-delicm-max-ops=<int>                               - Maximum number of isl operations to invest for lifetime analysis; 0=no limit\n  --polly-detect-full-functions                              - Allow the detection of full functions\n  --polly-dump-after                                         - Dump module after Polly transformations into a file suffixed with \"-after\"\n  --polly-dump-after-file=<string>                           - Dump module after Polly transformations to the given file\n  --polly-dump-before                                        - Dump module before Polly transformations into a file suffixed with \"-before\"\n  --polly-dump-before-file=<string>                          - Dump module before Polly transformations to the given file\n  --polly-enable-simplify                                    - Simplify SCoP after optimizations\n  --polly-ignore-func=<string>                               - Ignore functions that match a regex. Multiple regexes can be comma separated. Scop detection will ignore all functions that match ANY of the regexes provided.\n  --polly-isl-arg=<argument>                                 - Option passed to ISL\n  --polly-matmul-opt                                         - Perform optimizations of matrix multiplications based on pattern matching\n  --polly-on-isl-error-abort                                 - Abort if an isl error is encountered\n  --polly-only-func=<string>                                 - Only run on functions that match a regex. Multiple regexes can be comma separated. Scop detection will run on all functions that match ANY of the regexes provided.\n  --polly-only-region=<identifier>                           - Only run on certain regions (The provided identifier must appear in the name of the region's entry block\n  --polly-only-scop-detection                                - Only run scop detection, but no other optimizations\n  --polly-optimized-scops                                    - Polly - Dump polyhedral description of Scops optimized with the isl scheduling optimizer and the set of post-scheduling transformations is applied on the schedule tree\n  --polly-parallel                                           - Generate thread parallel code (isl codegen only)\n  --polly-parallel-force                                     - Force generation of thread parallel code ignoring any cost model\n  --polly-pattern-matching-based-opts                        - Perform optimizations based on pattern matching\n  --polly-postopts                                           - Apply post-rescheduling optimizations such as tiling (requires -polly-reschedule)\n  --polly-pragma-based-opts                                  - Apply user-directed transformation from metadata\n  --polly-pragma-ignore-depcheck                             - Skip the dependency check for pragma-based transformations\n  --polly-process-unprofitable                               - Process scops that are unlikely to benefit from Polly optimizations.\n  --polly-register-tiling                                    - Enable register tiling\n  --polly-report                                             - Print information about the activities of Polly\n  --polly-reschedule                                         - Optimize SCoPs using ISL\n  --polly-show                                               - Highlight the code regions that will be optimized in a (CFG BBs and LLVM-IR instructions)\n  --polly-show-only                                          - Highlight the code regions that will be optimized in a (CFG only BBs)\n  --polly-stmt-granularity=<value>                           - Algorithm to use for splitting basic blocks into multiple statements\n    =bb                                                      -   One statement per basic block\n    =scalar-indep                                            -   Scalar independence heuristic\n    =store                                                   -   Store-level granularity\n  --polly-tc-opt                                             - Perform optimizations of tensor contractions based on pattern matching\n  --polly-tiling                                             - Enable loop tiling\n  --polly-vectorizer=<value>                                 - Select the vectorization strategy\n    =none                                                    -   No Vectorization\n    =stripmine                                               -   Strip-mine outer loops for the loop-vectorizer to trigger\n\nheader-abi-diff options:\n\n  --advice-only                                              - Advisory mode only\n  --allow-adding-removing-referenced-apis                    - Do not return a non zero status on addition or removal of functions and variables that have corresponding symbols. This option ignores the functions built in runtime libraries and may not be declared in headers.\n  --allow-adding-removing-weak-symbols                       - Do not treat addition or removal of weak symbols as incompatible changes.\n  --allow-extensions                                         - Do not return a non zero status on extensions\n  --allow-unreferenced-changes                               - Do not return a non zero status on changes to data structures which are not directly referenced by exported APIs.\n  --allow-unreferenced-elf-symbol-changes                    - Do not return a non zero status on changes to elf symbolsnot referenced by metadata in exported headers\n  --arch=<string>                                            - <arch>\n  --check-all-apis                                           - All apis, whether referenced or not, by exported symbols in the dynsym table of a shared library are checked\n  --consider-opaque-types-different                          - Consider opaque types with different names as different. This should not be used while comparing C++ library ABIs\n  --elf-unreferenced-symbol-errors                           - This option is deprecated and has no effect.\n  --ignore-linker-set-key=<string>                           - Ignore a specific type or function in the comparison.\n  --ignore-symbols=<string>                                  - ignore symbols\n  --input-format-new=<value>                                 - Specify input format of new abi dump\n    =ProtobufTextFormat                                      -   ProtobufTextFormat\n    =Json                                                    -   JSON\n  --input-format-old=<value>                                 - Specify input format of old abi dump\n    =ProtobufTextFormat                                      -   ProtobufTextFormat\n    =Json                                                    -   JSON\n  --lib=<string>                                             - <lib name>\n  --new=<string>                                             - <new dump>\n  -o <string>                                                - <compatibility report>\n  --old=<string>                                             - <old dump>\n  --target-version=<string>                                  - Load the flags for <target version> and <lib name> from config.json in the old dump's parent directory.\n  --text-format-diff=<value>                                 - Specify text format of abi-diff\n    =ProtobufTextFormat                                      -   ProtobufTextFormat\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "import hashlib,json,sqlite3,ssl,lzma;print(json.dumps(dict(openssl=ssl.OPENSSL_VERSION,sqlite=sqlite3.sqlite_version)))"
+      ],
+      "exit": 0,
+      "stdout": "{\"openssl\": \"OpenSSL 3.0.2 15 Mar 2022\", \"sqlite\": \"3.37.2\"}\n",
+      "stderr": ""
+    }
+  ],
+  "environment": {
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "GOENV": "off",
+    "GOWORK": "off",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off"
+  },
+  "compilationRun": false,
+  "bitbakeOrSoongTasks": 0
+}

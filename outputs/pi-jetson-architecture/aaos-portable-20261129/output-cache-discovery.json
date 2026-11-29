@@ -1,0 +1,87 @@
+[
+  {
+    "path": "/home/builder/aaos-rpi5/out/..path_interposer_intermediates",
+    "du": "336\t/home/builder/aaos-rpi5/out/..path_interposer_intermediates",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/.microfactory_Linux_intermediates",
+    "du": "416\t/home/builder/aaos-rpi5/out/.microfactory_Linux_intermediates",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/.mk2rbc_intermediates",
+    "du": "2272\t/home/builder/aaos-rpi5/out/.mk2rbc_intermediates",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/.module_paths",
+    "du": "40304\t/home/builder/aaos-rpi5/out/.module_paths",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/.path",
+    "du": "72\t/home/builder/aaos-rpi5/out/.path",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/.rbcrun_intermediates",
+    "du": "4352\t/home/builder/aaos-rpi5/out/.rbcrun_intermediates",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/.release-config_intermediates",
+    "du": "13832\t/home/builder/aaos-rpi5/out/.release-config_intermediates",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/.soong_ui_intermediates",
+    "du": "44772\t/home/builder/aaos-rpi5/out/.soong_ui_intermediates",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/bootstrap",
+    "du": "20\t/home/builder/aaos-rpi5/out/bootstrap",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/empty",
+    "du": "4\t/home/builder/aaos-rpi5/out/empty",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/host",
+    "du": "3244500\t/home/builder/aaos-rpi5/out/host",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/siso_config",
+    "du": "8\t/home/builder/aaos-rpi5/out/siso_config",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/soong",
+    "du": "89421720\t/home/builder/aaos-rpi5/out/soong",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/target",
+    "du": "5836944\t/home/builder/aaos-rpi5/out/target",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/targeted-go-cache",
+    "du": "2013036\t/home/builder/aaos-rpi5/out/targeted-go-cache",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/targeted-go-modcache",
+    "du": "4\t/home/builder/aaos-rpi5/out/targeted-go-modcache",
+    "exit": 0
+  },
+  {
+    "path": "/home/builder/aaos-rpi5/out/targeted-go-tmp",
+    "du": "4\t/home/builder/aaos-rpi5/out/targeted-go-tmp",
+    "exit": 0
+  }
+]

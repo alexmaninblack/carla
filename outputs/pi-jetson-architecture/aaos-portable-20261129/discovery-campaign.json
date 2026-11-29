@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-11-29T06:54:45.719477+00:00",
+  "guestScriptSha256": "a2711ada795cd293ed00b4987180932069fda973f81e4a48447e1d211e561f12",
+  "compilationRun": false,
+  "standAccessed": false,
+  "stoppedAt": "2026-11-29T06:55:32.041396+00:00",
+  "sshListenersClosed": true
+}

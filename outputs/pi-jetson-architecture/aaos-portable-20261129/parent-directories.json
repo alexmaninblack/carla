@@ -1,0 +1,44 @@
+[
+  {
+    "path": "home/builder",
+    "mode": "0o750",
+    "uid": 1000,
+    "gid": 1000,
+    "mtimeNs": 1793636970470521850
+  },
+  {
+    "path": "home/builder/.cache",
+    "mode": "0o700",
+    "uid": 1000,
+    "gid": 1000,
+    "mtimeNs": 1793103658300000018
+  },
+  {
+    "path": "home/builder/aaos-rpi5",
+    "mode": "0o775",
+    "uid": 1000,
+    "gid": 1000,
+    "mtimeNs": 1793285483497972175
+  },
+  {
+    "path": "home/builder/aaos-rpi5/source",
+    "mode": "0o775",
+    "uid": 1000,
+    "gid": 1000,
+    "mtimeNs": 1793174306708307315
+  },
+  {
+    "path": "home/builder/aaos-rpi5/out",
+    "mode": "0o775",
+    "uid": 1000,
+    "gid": 1000,
+    "mtimeNs": 1793974064744022449
+  },
+  {
+    "path": "home/builder/android17-probe",
+    "mode": "0o775",
+    "uid": 1000,
+    "gid": 1000,
+    "mtimeNs": 1793291809053474485
+  }
+]

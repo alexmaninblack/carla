@@ -1,0 +1,39 @@
+"""Explicit code/data boundary for the selected external-SSD development stand."""
+import hashlib
+import json
+from pathlib import Path
+import re
+
+SOURCE_SCRIPTS=Path(__file__).resolve().parent
+REPOSITORY=SOURCE_SCRIPTS.parents[2]
+PROFILE_PATH=REPOSITORY/'configs/lab-local.json'
+EXPECTED={'schema':1,'volume':'/Volumes/SDV-Lab',
+          'volume_uuid':'A9523BCA-821F-4A69-B71B-514D4EC85458',
+          'backend_workspace':'/Volumes/SDV-Lab/Raspberry Pi 5 - SDV Cockpit',
+          'boot_baseline':'results/AAOS-netboot/20261029T141414Z-physical-boot',
+          'mac_address':'192.168.247.1','board_address':'192.168.247.3',
+          'excluded_address':'192.168.247.2','network_prefix':24}
+if PROFILE_PATH.is_symlink() or json.loads(PROFILE_PATH.read_text())!=EXPECTED:
+    raise RuntimeError('Backend workspace profile differs from the accepted stand')
+DATA_ROOT=Path(EXPECTED['backend_workspace'])
+LEGACY_SCRIPTS=DATA_ROOT/'scripts'
+
+
+def source_root_for_hashes(hashes):
+    """Accept one complete known source family; never mix old and new files."""
+    if not hashes or any(Path(name).name!=name or not re.fullmatch(r'[0-9a-f]{64}',value)
+                         for name,value in hashes.items()):
+        raise RuntimeError('Invalid frozen source inventory')
+    for root in (SOURCE_SCRIPTS,LEGACY_SCRIPTS):
+        if all(not(root/name).is_symlink() and (root/name).is_file()and
+               hashlib.sha256((root/name).read_bytes()).hexdigest()==value for name,value in hashes.items()):
+            return root
+    raise RuntimeError('Frozen source inventory matches neither known owner')
+
+
+def inspection():
+    return {'source_scripts':str(SOURCE_SCRIPTS),'data_root':str(DATA_ROOT),
+            'profile':str(PROFILE_PATH),'legacy_source_role':'Original retained-source provenance only',
+            'Mac':EXPECTED['mac_address'],'Pi':EXPECTED['board_address'],
+            'M1_excluded':EXPECTED['excluded_address'],'services_started':False,
+            'VM_or_media_changes':False,'credentials_read':False}

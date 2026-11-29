@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "scenario": "aaos-portable-seal-verification",
+  "externalObjects": 16,
+  "restoredNodes": 1279579,
+  "restoredRegularBytes": 207964101223,
+  "groups": [
+    {
+      "name": "host-tools",
+      "nodes": 116849,
+      "bytes": 3406004511
+    },
+    {
+      "name": "native-runtime",
+      "nodes": 17180,
+      "bytes": 5318198257
+    },
+    {
+      "name": "aosp-prebuilts",
+      "nodes": 306298,
+      "bytes": 66068091693
+    },
+    {
+      "name": "download-cache",
+      "nodes": 3345,
+      "bytes": 1152935397
+    },
+    {
+      "name": "repo-cache",
+      "nodes": 67307,
+      "bytes": 35689173342
+    },
+    {
+      "name": "build-cache",
+      "nodes": 768600,
+      "bytes": 96329698023
+    }
+  ],
+  "executableQueries": 41,
+  "packageIdentities": 824,
+  "projectGitContexts": 1076,
+  "repoObjectStores": 1074,
+  "downloadGitStores": 0,
+  "resolvedProjectHeads": 1074,
+  "rustDownloadArchives": 6,
+  "parentDirectoriesVerified": 6,
+  "cacheHitQualified": false,
+  "publicRuntime": [
+    {
+      "path": "usr/lib/aarch64-linux-gnu/libgnutls.so.30.31.0",
+      "package": "libgnutls30:arm64",
+      "version": "3.7.3-4ubuntu1.9",
+      "packageArchiveSha256": "cce4bf33fa79446ddee42a992e569f12a57c1a6f8916a2e8349249be0f7ad655",
+      "publishedPackageMetadataMatched": true,
+      "extractedFromPinnedPublicPackage": true,
+      "sameBytesVerified": true
+    }
+  ],
+  "sourceBuilderDiskRequired": false,
+  "compilationRun": false,
+  "standAccessed": false,
+  "archiveDigestWitness": "Every archive SHA-256 checked while streamed into independent VM"
+}

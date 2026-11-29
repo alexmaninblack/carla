@@ -1,0 +1,6 @@
+{
+  "reason": "Classify six extracted Rust package directories using the sealed member manifest; download Git-store count is zero",
+  "previousLockSha256": "b70f7596cf0d2aee28681775cf6d5e891adcc1bba54f912c4e50748546fd7f0f",
+  "currentLockSha256": "0374c97e23d4e5a158e3898cc89a5e134c5e44dc48500259c5e3d118fa8931b3",
+  "sourceDataObjectsUnchanged": true
+}

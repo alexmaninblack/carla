@@ -1,0 +1,10 @@
+[
+  {
+    "path": "/Volumes/SDV-Lab/sdv-carplay/tools/backend/scripts/rpi5_builder.py",
+    "sha256": "312ad3654d411aa956a5c87127d9beab0b2a8fd0864c0bfe42df166b56d9e75a"
+  },
+  {
+    "path": "/Volumes/SDV-Lab/sdv-carplay/tools/backend/scripts/sdv_workspace.py",
+    "sha256": "905a7e4cfc67e7d7de60817360431001f9406e80ce1175a79457162a7825c695"
+  }
+]

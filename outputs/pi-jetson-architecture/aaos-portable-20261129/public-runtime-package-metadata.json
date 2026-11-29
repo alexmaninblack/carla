@@ -1,0 +1,8 @@
+{
+  "Package": "libgnutls30",
+  "Architecture": "arm64",
+  "Version": "3.7.3-4ubuntu1.9",
+  "Filename": "pool/main/g/gnutls28/libgnutls30_3.7.3-4ubuntu1.9_arm64.deb",
+  "Size": "926354",
+  "SHA256": "cce4bf33fa79446ddee42a992e569f12a57c1a6f8916a2e8349249be0f7ad655"
+}
