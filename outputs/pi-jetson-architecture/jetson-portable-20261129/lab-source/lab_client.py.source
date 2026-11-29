@@ -1,0 +1,569 @@
+#!/usr/bin/python3
+# Copyright (C) 2026 EPAM Systems, Inc.
+"""Terminal front end. Closing this view never shuts down the development stand."""
+import argparse
+import curses
+import json
+import os
+from pathlib import Path
+import plistlib
+import shlex
+import subprocess
+import sys
+import textwrap
+import threading
+import time
+
+from client_common import *
+import client_common
+
+
+def attach_supervisor(create=True):
+    volume()
+    try:return verify_supervisor(rpc(SOCKET,{'operation':'status'}))
+    except (FileNotFoundError,ConnectionRefusedError):
+        if not create:raise RuntimeError('Supervisor is not running; status did not start services')
+    env=dict(os.environ);env['PATH']='/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'
+    child=subprocess.Popen(['/usr/bin/python3',str(BACKEND_ENTRY),
+        '--run-directory',str(BASE)],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,start_new_session=True,env=env,cwd='/')
+    deadline=time.monotonic()+15
+    while time.monotonic()<deadline:
+        try:return verify_supervisor(rpc(SOCKET,{'operation':'status'}))
+        except (FileNotFoundError,ConnectionRefusedError):
+            if child.poll() is not None:raise RuntimeError('Supervisor exited '+str(child.returncode)+'; preserve state before another start')
+            time.sleep(.2)
+    raise RuntimeError('Supervisor did not become ready; no duplicate was started')
+
+
+def load_installer():
+    # Source is versioned; installed privileged registration is unchanged.
+    import importlib.util
+    volume();source=BACKEND_SCRIPTS/'lab_install.py'
+    if source.is_symlink() or not source.is_file():raise RuntimeError('Versioned installer source is unavailable')
+    sys.path.insert(0,str(BACKEND_SCRIPTS))
+    spec=importlib.util.spec_from_file_location('sdv_versioned_lab_install',source)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.authorize
+
+
+MESSAGES={
+ 'IDLE':'Supervisor ready - enter start to restore services',
+ 'SUPERVISOR_DISCONNECTED':'SUPERVISOR DISCONNECTED - enter start; keep the SSD connected',
+ 'STARTING':'Starting supervisor', 'STARTING_VM':'Starting or reusing the existing VM',
+ 'ADOPTING_EXISTING_NFS':'Reconciling retained services',
+ 'NFS_MIGRATION_COMPLETE':'Previous NFS owner stopped normally',
+ 'STARTING_NFS':'Starting NFS', 'STARTING_TFTP':'Starting TFTP',
+ 'STARTING_NETWORK_RULE':'Enabling the TFTP redirect',
+ 'STAND_READY':'STAND READY - Raspberry Pi can be switched on',
+ 'WAITING_FOR_PI':'Waiting for Raspberry Pi',
+ 'POWER_CYCLE_PI':'Cycle Raspberry Pi power once; boot capture is armed',
+ 'NATIVE_RADIO_COLD_READY':'Cycle Raspberry Pi power once; NFS is ready and unused',
+ 'PREPARING_THIS_BOOT':'Raspberry Pi detected - preparing this boot',
+ 'READING_FIRMWARE_DT':'Reading board configuration', 'TFTP_LOADING':'Raspberry Pi is loading files over TFTP',
+ 'ANDROID_BOOTING':'Android is booting', 'ANDROID_RUNNING':'ANDROID RUNNING',
+ 'CARPLAY_STARTING':'ANDROID READY - restoring CarPlay relay and touchscreen',
+ 'PREPARING_MEDIA_HAR_ROOT':'Preparing the separate Media/HAR test root',
+ 'MEDIA_HAR_BOOTING':'Starting the Media/HAR test host',
+ 'MEDIA_HAR_HOST_READY':'Test host ready - start guests using the trial procedure',
+ 'MEDIA_HAR_STARTING':'Starting Android, Google HAR and CarPlay',
+ 'MEDIA_HAR_RUNNING':'ANDROID AND GOOGLE HAR RUNNING',
+ 'WAITING_VERIFIED_LOADER':'Waiting for the verified bootloader; keep Mac and SSD connected',
+ 'VERIFIED_DOMD_HALTED':'Test DomD halted; keep the current microSD for the next test',
+ 'PREPARING_AGL_ROOT':'Preparing a private AGL root and guest disks',
+ 'PREPARING_AGL_BOOT':'Checking AGL firmware and U-Boot transfers',
+ 'AGL_BOOTING':'Starting Xen, Zephyr and DomD',
+ 'AGL_STARTING_GUESTS':'DomD ready - waiting for both AGL guests',
+ 'AGL_RUNNING':'AGL RUNNING - check the two HDMI displays',
+ 'AGL_RETAINED':'AGL storage retained - board state requires observation',
+ 'AGL_SHUTTING_DOWN':'Stopping both AGL guests before reboot',
+
+ 'ANDROID_STARTING_UI':'ANDROID SERVICES RUNNING - waiting for the user interface',
+ 'ANDROID_REBOOTING':'Orderly Android reboot', 'PARKING_ANDROID':'Parking Android at a fresh bootloader prompt',
+ 'DISCONNECT_PI_POWER':'DISCONNECT PI POWER, then enter poweroff',
+ 'STOPPING_SERVICES':'Stopping NFS and VM', 'SERVICES_STOPPED':'Services stopped - unmounting SSD',
+ 'SSD_STILL_IN_USE':'SSD IS STILL IN USE - do not disconnect',
+ 'SAFE_TO_DISCONNECT_SSD':'SSD UNMOUNTED - safe to disconnect and close the Mac',
+ 'ATTENTION_REQUIRED':'ATTENTION REQUIRED - see the reason below',
+}
+
+
+BOOT_PROFILES = ('carplay', 'media-har')
+RETIRED_AGL_PROFILES = ('agl', 'xen-carplay')
+BOOT_OPERATIONS = ('boot', *('boot-' + profile for profile in BOOT_PROFILES))
+RETIRED_AGL_MESSAGE = 'The AGL Cluster boot profiles are retired. Use boot media-har.'
+
+
+def boot_operation(arguments):
+    if not arguments:
+        return 'boot'
+    if len(arguments) == 1:
+        profile = arguments[0].casefold()
+        if profile in BOOT_PROFILES:
+            return 'boot-' + profile
+        if profile in RETIRED_AGL_PROFILES:
+            raise ValueError(RETIRED_AGL_MESSAGE)
+    raise ValueError('Usage: boot [carplay|media-har]')
+
+
+def request_boot_profile(operation, status):
+    if operation == 'boot':
+        # Check the saved selection at dispatch time, not the last panel frame.
+        status = verify_supervisor(rpc(SOCKET, {'operation': 'status'}))
+        profile = status.get('selected_boot_profile')
+    else:
+        profile = operation.removeprefix('boot-')
+    if profile in RETIRED_AGL_PROFILES:
+        raise RuntimeError(RETIRED_AGL_MESSAGE)
+    if profile == 'carplay' and status.get('boot_profiles') == ['media-har']:
+        raise RuntimeError('Native AAOS boot is retired. Use boot media-har for CarPlay in DomA.')
+    if operation != 'boot' and profile not in status.get('boot_profiles', ()):
+        raise RuntimeError('The connected supervisor does not support boot profiles. Use the current stand until a planned handover.')
+    return rpc(SOCKET, {'operation': operation})
+
+
+def request_provision(certificate=None, status=None):
+    request = {'operation': 'provision'}
+    if certificate is not None:
+        if not status or status.get('provision_certificate_option') is not True:
+            raise RuntimeError('The running Lab supervisor does not support -p. Use it after the next normal Lab start.')
+        if not certificate.is_file():
+            raise ValueError('OEM certificate file is unavailable')
+        request['certificate'] = str(certificate)
+    return rpc(SOCKET, request)
+
+
+def certificate_command(as_json=False):
+    interpreter = Path.home() / '.aos/venv/bin/python'
+    if not interpreter.is_file():
+        raise RuntimeError('The local Aos CLI Python environment is unavailable')
+    command = [str(interpreter), '-B', str(Path(__file__).with_name('lab_certificates.py'))]
+    if as_json:
+        command.append('--json')
+    return command
+
+
+HELP_LINES = (
+    'provision [-p FILE] | Register the active AosEdge wired Pi',
+    'certificates   | List local Aos certificates',
+    'screen on IVI   | screen off IVI',
+    'screen on cluster   | screen off cluster',
+    'har speed test   | Run the speedometer test on the cluster',
+    'start | boot media-har',
+    'park | poweroff | eject | quit',
+    'wifi status | wifi recover | wifi capture',
+    'fault wifi|bluetooth|both SECONDS (1–120) | fault status | fault restore',
+)
+
+
+class View:
+    def __init__(self,autostart):
+        self.autostart=autostart;self.snapshot={};self.seq=0;self.logs=[]
+        self.command='';self.message='';self.finished=False;self.scroll=0;self.lock=threading.RLock()
+        self.show_help=False
+        self.certificate_lines = None
+        self.certificate_offset = 0
+        self.fault_reconciling=False;self.fault_next_status=0
+        self.wifi_checking=False;self.wifi_next_check=0;self.wifi_state={'state':'NOT_CHECKED'}
+        self.har_testing=False
+
+    def request(self,command):
+        if command in ('q','quit','exit'):
+            self.finished=True;return
+        self.show_help=command in ('help','?')
+        if self.show_help:
+            self.message='Enter a command to return to the live view';return
+        if command.split()[:1]==['wifi']:
+            self.check_wifi(command.split()[1:],automatic=False);return
+        if command.split()[:1] == ['har']:
+            self.run_har(command.split()[1:])
+            return
+        if command.split()[:1] and command.split()[0].casefold()=='screen':
+            def screen():
+                try:
+                    import lab_screen
+                    result=lab_screen.request(command.split()[1:])
+                    self.message='Screen '+('IVI' if result['screen']=='ivi' else 'cluster')+': '+result['state']
+                except Exception as error:self.message=str(error)
+            threading.Thread(target=screen,daemon=True).start();return
+        if command.split()[:1]==['fault']:
+            def fault():
+                try:
+                    import lab_fault
+                    import lab_wifi
+                    with lab_wifi.exclusive():result=lab_fault.request(command.split()[1:])
+                    self.message='Fault: '+str(result.get('state','UNKNOWN'))+' '+str(result.get('mode',''))
+                except Exception as error:self.message=str(error)
+            threading.Thread(target=fault,daemon=True).start();return
+        if command=='park':
+            import lab_fault
+            if lab_fault.cached().get('state')in ('PREPARING','ACTIVE','RESTORING','RESTORE_FAILED'):
+                def restore_then_park():
+                    try:
+                        result=lab_fault.request(['restore'])
+                        if result.get('state')not in ('RESTORED','FAILED_RESTORED'):raise RuntimeError('Restore the active fault before parking')
+                        self.request('park')
+                    except Exception as error:self.message='Fault restoration: '+str(error)
+                threading.Thread(target=restore_then_park,daemon=True).start();return
+        if command=='install':
+            def install():
+                try:
+                    authorize=load_installer()
+                    self.message='Approve the one-time SDV Lab system installation dialog'
+                    p=authorize()
+                    if p.returncode:raise RuntimeError('One-time installation failed: '+p.stderr[-300:])
+                    self.message='Network service installed';self.request('start')
+                except Exception as error:self.message=str(error)
+            threading.Thread(target=install,daemon=True).start();return
+        words = command.split()
+        if words[:1] == ['certificates']:
+            if len(words) != 1:
+                self.message = 'Usage: certificates'
+                return
+            try:
+                result = subprocess.run(certificate_command(), capture_output=True, text=True,
+                                        check=True, timeout=10)
+            except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+                self.message = 'Cannot list certificates: ' + str(error)
+                return
+            self.certificate_lines = result.stdout.splitlines()
+            self.certificate_offset = 0
+            return
+        if words[:1] == ['provision']:
+            try:
+                arguments = shlex.split(command)[1:]
+                certificate = None
+                if arguments:
+                    if len(arguments) != 2 or arguments[0] not in ('-p', '--pkcs12') or not arguments[1]:
+                        raise ValueError('Usage: provision [-p FILE]')
+                    certificate = Path(arguments[1]).expanduser().absolute()
+                import lab_wifi
+                with lab_wifi.exclusive():
+                    status = attach_supervisor(create=False) if certificate is not None else None
+                    result = request_provision(certificate, status)
+                self.message = 'Accepted: provision' if result.get('ok') else result.get('error', 'Error')
+            except (ValueError, RuntimeError, OSError) as error:
+                self.message = str(error)
+            return
+        try:
+            operation = boot_operation(words[1:]) if words[:1] == ['boot'] else command
+        except ValueError as error:
+            self.message = str(error)
+            return
+        if operation not in (*BOOT_OPERATIONS, 'start', 'park', 'poweroff', 'eject'):
+            self.message='Unknown command. Enter help for commands.';return
+        try:
+            if command in ('park','poweroff','eject'):
+                import lab_screen
+                lab_screen.close_for_shutdown()
+            import lab_wifi
+            with lab_wifi.exclusive():
+                if command=='start':attach_supervisor()
+                if operation in BOOT_OPERATIONS:
+                    result = request_boot_profile(operation, self.snapshot)
+                else:
+                    result=rpc(SOCKET,{'operation':operation})
+            self.message=('Accepted: '+command) if result.get('ok') else result.get('error','Error')
+        except Exception as error:self.message=str(error)
+
+    def run_har(self, words):
+        import lab_har
+        if [word.casefold() for word in words] != ['speed', 'test']:
+            self.message = lab_har.USAGE
+            return
+        if self.har_testing:
+            self.message = 'HAR speed test is already running'
+            return
+        self.har_testing = True
+        self.message = 'HAR speed test running. Watch the cluster.'
+
+        def run():
+            try:
+                lab_har.request(words)
+                self.message = 'HAR confirmed 0 → 36 → 72 → 36 → 0'
+            except Exception as error:
+                self.message = 'HAR speed test: ' + str(error)
+            finally:
+                self.har_testing = False
+
+        threading.Thread(target=run, name='lab-har-speed').start()
+
+    def check_wifi(self,words,automatic):
+        if self.wifi_checking:
+            if not automatic:self.message='Wi-Fi check/recovery is already in progress'
+            return
+        self.wifi_checking=True
+        def check():
+            try:
+                import lab_wifi
+                self.wifi_state=lab_wifi.request(words,automatic=automatic)
+                if not automatic or self.wifi_state.get('recovered'):
+                    self.message='Wi-Fi: '+self.wifi_state['state']+(' (AP restored without reboot)' if self.wifi_state.get('recovered') else '')
+                diagnostics=self.wifi_state.get('diagnostics',{})
+                if diagnostics.get('new_capture'):
+                    self.message='Wi-Fi evidence: '+diagnostics['last_status']+' | '+diagnostics['last_report']
+            except Exception as error:
+                self.message='Wi-Fi: '+str(error)
+                try:
+                    import lab_wifi
+                    self.wifi_state=lab_wifi.cached()
+                    if self.wifi_state.get('state')not in ('RECOVERING','RECOVERY_FAILED'):
+                        self.wifi_state={'state':'CHECK_FAILED'}
+                except Exception:self.wifi_state={'state':'CHECK_FAILED'}
+            finally:
+                self.wifi_checking=False;self.wifi_next_check=time.monotonic()+lab_wifi.INTERVAL
+        threading.Thread(target=check,name='lab-wifi-check',daemon=True).start()
+
+    def poll(self):
+        try:
+            result=rpc(SOCKET,{'operation':'status','since':self.seq})
+            if result.get('ok'):
+                if (self.snapshot.get('PID') not in (None,result.get('PID')) or result.get('log_sequence',0)<self.seq):
+                    self.logs=[];self.seq=0
+                    result=rpc(SOCKET,{'operation':'status','since':0})
+                self.snapshot=result;self.logs=(self.logs+result.get('logs',[]))[-1200:]
+                self.seq=result.get('log_sequence',self.seq)
+                if (result.get('enabled') is True and result.get('phase')=='ANDROID_RUNNING' and
+                        result.get('operation') is None and not self.wifi_checking and
+                        time.monotonic()>=self.wifi_next_check):
+                    self.check_wifi(['recover'],automatic=True)
+                elif not self.wifi_checking and (not result.get('enabled') or result.get('phase')!='ANDROID_RUNNING'):
+                    self.wifi_state={'state':'WAITING_FOR_ANDROID'}
+                if self.message.startswith(('Supervisor: ','Supervisor disconnected.')):self.message='Supervisor connection restored'
+                import lab_fault
+                fault=lab_fault.cached()
+                if (fault.get('state')in ('PREPARING','ACTIVE','RESTORING') and
+                        time.time()>=fault.get('restore_due_epoch',float('inf')) and
+                        not self.fault_reconciling and time.monotonic()>=self.fault_next_status):
+                    self.fault_reconciling=True
+                    def reconcile_fault():
+                        try:lab_fault.request(['status'])
+                        except Exception as error:self.message='Fault status: '+str(error)
+                        finally:self.fault_reconciling=False;self.fault_next_status=time.monotonic()+3
+                    threading.Thread(target=reconcile_fault,daemon=True).start()
+        except (FileNotFoundError,ConnectionRefusedError):
+            self.message='Supervisor disconnected. Enter start to reconnect; keep the SSD connected.'
+            self.snapshot.update(phase='SUPERVISOR_DISCONNECTED',services={'Supervisor':'DISCONNECTED'},Pi='UNKNOWN',NFS_mounts=[],NFS_client_state='UNKNOWN')
+            self.wifi_state={'state':'UNKNOWN'}
+        except Exception as error:self.message='Supervisor: '+str(error)
+
+    def draw_certificates(self, screen, put):
+        height, width = screen.getmaxyx()
+        page_size = max(1, height - 2)
+        lines = [part for line in self.certificate_lines
+                 for part in textwrap.wrap(line, max(1, width - 1), break_on_hyphens=False)]
+        last_page = max(0, len(lines) - page_size)
+        self.certificate_offset = min(self.certificate_offset, last_page)
+        screen.erase()
+        put(0, 'AOS CERTIFICATES')
+        start = self.certificate_offset
+        for row, line in enumerate(lines[start:start + page_size], 1):
+            put(row, line)
+        put(height - 1, 'Esc/q: back  |  PgUp/PgDn or ↑/↓: scroll')
+        screen.refresh()
+        try:
+            key = screen.get_wch()
+        except curses.error:
+            time.sleep(.04)
+            return
+        if key in ('\x1b', 'q', '\x03'):
+            self.certificate_lines = None
+        elif key in (curses.KEY_PPAGE, curses.KEY_UP):
+            self.certificate_offset = max(0, start - (page_size if key == curses.KEY_PPAGE else 1))
+        elif key in (curses.KEY_NPAGE, curses.KEY_DOWN):
+            self.certificate_offset = min(last_page, start + (page_size if key == curses.KEY_NPAGE else 1))
+
+    def draw(self,screen):
+        try:curses.curs_set(1)
+        except curses.error:pass
+        screen.nodelay(True)
+        try:curses.use_default_colors()
+        except curses.error:pass
+        last=0
+        def put(y,text):
+            height,width=screen.getmaxyx()
+            if 0<=y<height:
+                try:screen.addnstr(y,0,str(text),max(1,width-1))
+                except curses.error:pass
+        while not self.finished:
+            if self.certificate_lines is not None:
+                self.draw_certificates(screen, put)
+                continue
+            if time.monotonic()-last>1:self.poll();last=time.monotonic()
+            screen.erase();height,width=screen.getmaxyx();s=self.snapshot
+            put(0,'SDV LAB  |  Mac 192.168.247.1  —  Raspberry 192.168.247.3  |  M1 .2 is not targeted')
+            put(1,MESSAGES.get(s.get('phase'),s.get('phase','Waiting')))
+            put(2,'  '.join(k+': '+str(v) for k,v in s.get('services',{}).items()))
+            put(3,'Raspberry: '+str(s.get('Pi','UNKNOWN'))+'  |  UART: '+('connected' if s.get('serial_connected') else 'waiting for USB')+'  |  Wi-Fi AP: '+('CHECKING / RECOVERING' if self.wifi_checking else self.wifi_state['state']))
+            put(4,'NFS client: '+str(s.get('NFS_client_state','—'))+'  |  VM/NFS/images: external SDV-Lab SSD')
+            row=5
+            if s.get('boot_profiles'):
+                put(row,'Boot profile: '+str(s.get('boot_profile','waiting')).upper()+'  |  boot media-har');row+=1
+            carplay=s.get('CarPlay')
+            if carplay:
+                if 'relay' in carplay:
+                    line=f"CarPlay relay: {carplay['relay']}  |  touch: {carplay.get('touch', 'PENDING')}"
+                else:
+                    line=f"CarPlay startup: {carplay.get('startup', 'UNKNOWN')}"
+                if carplay.get('bluetooth'):
+                    line+='  |  Bluetooth: '+carplay['bluetooth']
+                put(row,line);row+=1
+            diagnostics=self.wifi_state.get('diagnostics',{})
+            if diagnostics:
+                put(row,'Wi-Fi capture: '+diagnostics['state']+' | '+str(diagnostics.get('error')or diagnostics.get('last_status')or 'no new crash since arming'));row+=1
+            try:
+                import lab_fault
+                fault=lab_fault.cached()
+                if fault['state']not in ('IDLE','RESTORED'):
+                    remaining=max(0,int(fault.get('restore_due_epoch',0)-time.time()))
+                    put(row,'Fault: '+fault['state']+' '+str(fault.get('mode',''))+' | restore due in '+str(remaining)+'s; fault status / fault restore');row+=1
+            except (OSError,ValueError,KeyError):pass
+            for m in s.get('NFS_mounts',[])[:6]:
+                put(row,m['mount']+' ← '+m['source']+' ['+m['type']+']');row+=1
+            if s.get('last_failure'):
+                put(row,'Reason: '+s['last_failure']['error']);row+=1
+            if s.get('unmount_error'):
+                put(row,s['unmount_error'].replace('\n',' ')[:width-1]);row+=1
+            put(row,'─'*max(0,width-1));row+=1
+            put(row,'LAB COMMANDS' if self.show_help else 'LIVE RASPBERRY CONSOLE / SERVICE EVENTS   (PgUp/PgDn: scroll)');row+=1
+            available=max(0,height-row-4)
+            if self.show_help:
+                lines=[part for line in HELP_LINES for part in textwrap.wrap(line,max(1,width-1))]
+                for part in lines[:available]:
+                    put(row,part);row+=1
+            else:
+                end=max(0,len(self.logs)-self.scroll);start=max(0,end-available)
+                for item in self.logs[start:end]:
+                    put(row,item['time'][11:19]+' '+item['source']+' '+item['text']);row+=1
+            put(height-3,self.message)
+            put(height-2,'start  boot media-har  provision  certificates  park  poweroff  wifi  screen  har  fault  eject  help  quit')
+            put(height-1,'lab> '+self.command)
+            # Redrawing status/logs must leave the visible cursor at input.
+            try:screen.move(height-1,min(5+len(self.command),max(0,width-2)))
+            except curses.error:pass
+            screen.refresh()
+            try:key=screen.get_wch()
+            except curses.error:time.sleep(.04);continue
+            if key in ('\n','\r'):
+                command=self.command.strip();self.command=''
+                if command:self.request(command)
+            elif key in ('\b','\x7f',curses.KEY_BACKSPACE):self.command=self.command[:-1]
+            elif key==curses.KEY_PPAGE:self.scroll=min(len(self.logs),self.scroll+max(5,available))
+            elif key==curses.KEY_NPAGE:self.scroll=max(0,self.scroll-max(5,available))
+            elif key==curses.KEY_END:self.scroll=0
+            elif key=='\x03':self.finished=True
+            elif isinstance(key,str) and key.isprintable():self.command+=key
+
+
+def main():
+    if sys.argv[1:2] == ['qualify']:
+        from run_qualification import main as run_qualification
+        return run_qualification(sys.argv[2:])
+    parser=argparse.ArgumentParser(description=__doc__,
+        epilog='Use screen on|off [IVI|cluster], har speed test, or qualify -- COMMAND.')
+    parser.add_argument('command',nargs='?',choices=('status','start','boot','park','poweroff','eject','install','fault','screen','wifi','har','provision','certificates','cleanup'))
+    parser.add_argument('fault_args',nargs='*')
+    parser.add_argument('--json',action='store_true')
+    parser.add_argument('--no-start',action='store_true')
+    parser.add_argument('--agl-recovery-stage', help='One explicitly authorized reset of the exact active AGL stage')
+    parser.add_argument('--profile',type=Path,default=DEFAULT_PROFILE,help='Accepted non-secret workspace profile')
+    parser.add_argument('-p', '--pkcs12', metavar='FILE', type=Path, help='OEM certificate for provision')
+    args=parser.parse_args();client_common.configure(args.profile)
+    certificate = None
+    if args.pkcs12 is not None:
+        if args.command != 'provision':
+            parser.error('-p requires provision')
+        try:
+            certificate = args.pkcs12.expanduser().absolute()
+        except (RuntimeError, OSError) as error:
+            parser.error(str(error))
+    global ROOT,BASE
+    ROOT=client_common.ROOT;BASE=client_common.BASE
+    os.chdir('/')
+    if args.command == 'har':
+        import lab_har
+        try:
+            result = lab_har.request(args.fault_args)
+        except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as error:
+            parser.error(str(error))
+        print(json.dumps(result, indent=2))
+        return 0
+    if args.command=='wifi':
+        import lab_wifi
+        result=lab_wifi.request(args.fault_args)
+        print(json.dumps(result,indent=2));return 0 if result.get('ok',result.get('state')=='UP')else 1
+    if args.command=='screen':
+        import lab_screen
+        result=lab_screen.request(args.fault_args)
+        print(json.dumps(result,indent=2));return 0 if result.get('ok')else 1
+    if args.command=='fault':
+        import lab_fault
+        import lab_wifi
+        with lab_wifi.exclusive():result=lab_fault.request(args.fault_args)
+        print(json.dumps(result,indent=2));return 0 if result.get('ok')else 1
+    operation = args.command
+    if args.command == 'boot':
+        try:
+            operation = boot_operation(args.fault_args)
+        except ValueError as error:
+            parser.error(str(error))
+    elif args.fault_args:
+        parser.error('Extra arguments are supported only for boot, fault, screen, wifi and har')
+    if args.command == 'certificates':
+        try:
+            command = certificate_command(args.json)
+        except RuntimeError as error:
+            parser.error(str(error))
+        return subprocess.run(command).returncode
+    if args.command=='install':
+        authorize=load_installer()
+        result=authorize()
+        print(result.stdout,end='');print(result.stderr,end='',file=sys.stderr)
+        return result.returncode
+    if args.agl_recovery_stage and operation != 'boot-carplay':
+        parser.error('--agl-recovery-stage requires boot carplay')
+    attached=attach_supervisor(create=not(args.command=='status' or args.no_start))
+    if args.command:
+        if args.command in ('park','poweroff','eject'):
+            import lab_screen
+            lab_screen.close_for_shutdown()
+        if args.command=='park':
+            import lab_fault
+            if lab_fault.cached().get('state')in ('PREPARING','ACTIVE','RESTORING','RESTORE_FAILED'):
+                restored=lab_fault.request(['restore'])
+                if restored.get('state')not in ('RESTORED','FAILED_RESTORED'):raise RuntimeError('Restore the active fault before parking')
+        if args.command in ('start','boot','park','poweroff','eject'):
+            import lab_wifi
+            with lab_wifi.exclusive():
+                if args.agl_recovery_stage:
+                    if attached.get('boot_profile') != 'agl':
+                        raise RuntimeError('An active AGL profile is required for recovery')
+                    result = rpc(SOCKET, {'operation': 'boot-carplay-recovery', 'stage': args.agl_recovery_stage})
+                elif operation in BOOT_OPERATIONS:
+                    try:
+                        result = request_boot_profile(operation, attached)
+                    except RuntimeError as error:
+                        parser.error(str(error))
+                else:
+                    result = rpc(SOCKET, {'operation': operation})
+        elif args.command == 'provision':
+            try:
+                result = request_provision(certificate, attached)
+            except (ValueError, RuntimeError) as error:
+                parser.error(str(error))
+        else:result=rpc(SOCKET,{'operation':args.command})
+        print(json.dumps(result,ensure_ascii=False,indent=2));return 0 if result.get('ok') else 1
+    if not sys.stdin.isatty():raise RuntimeError('Use lab status --json without an interactive terminal')
+    view=View(not args.no_start);view.snapshot=attached
+    if not args.no_start:
+        try:rpc(NETWORK_SOCKET,{'operation':'status'})
+        except OSError:view.message='One-time installation is missing. Enter install.'
+        else:
+            if attached.get('enabled'):view.message='Connected to running development services'
+            else:view.request('start')
+    curses.wrapper(view.draw)
+    print('View closed. Development services remain running. Use park for shutdown.')
+    return 0
+
+
+if __name__=='__main__':raise SystemExit(main())

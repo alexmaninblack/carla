@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: MIT
+"""One named scenario: independent restore, read-only proof and owned shutdown."""
+
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import time
+
+from recovery_vm import RecoveryVM, port_closed
+
+
+HERE = Path(__file__).resolve().parent
+CONTROL = '/run/portable-proof'
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, indent=2) + '\n')
+
+
+def remote(vm, mode, request, evidence, source=None, timeout=7200):
+    command = vm.ssh() + ['sudo -n python3 -B ' + CONTROL + '/guest_recovery.py ' + mode + ' '
+                          + shlex.quote(json.dumps(request))]
+    name = request.get('name', mode)
+    log, error = evidence / (name + '.stdout'), evidence / (name + '.stderr')
+    stream = Path(source).open('rb') if source else subprocess.DEVNULL
+    try:
+        with log.open('wb') as out, error.open('wb') as err:
+            process = subprocess.Popen(command, stdin=stream, stdout=out, stderr=err)
+            began = heartbeat = time.monotonic()
+            while process.poll() is None:
+                time.sleep(1)
+                if time.monotonic() - heartbeat > 20:
+                    progress = str(stream.tell() // 1024**2) + ' MiB sent' if source else 'read-only validation active'
+                    print('Independent restore ' + name + ': ' + progress, flush=True)
+                    heartbeat = time.monotonic()
+                if time.monotonic() - began > timeout:
+                    process.terminate()
+                    process.wait(timeout=15)
+                    raise RuntimeError('Recovery SSH operation deadline exceeded')
+        if process.returncode:
+            raise RuntimeError('Recovery ' + name + ' failed: ' + error.read_text(errors='replace')[-2500:])
+        rows = [json.loads(line[16:]) for line in log.read_text().splitlines() if line.startswith('PORTABLE-RESULT ')]
+        if len(rows) != 1:
+            raise ValueError('Recovery result is missing or ambiguous')
+        return rows[0]
+    finally:
+        if source:
+            stream.close()
+
+
+def main():
+    if not all(os.environ.get(name) for name in ['SDV_QUALIFICATION_SCRATCH', 'SDV_QUALIFICATION_EVIDENCE']):
+        raise RuntimeError('Invoke through lab_qualified.py (Lab qualify); no unmanaged disk allocation')
+    scratch = Path(os.environ['SDV_QUALIFICATION_SCRATCH'])
+    evidence = Path(os.environ['SDV_QUALIFICATION_EVIDENCE'])
+    receipt = HERE / 'recovery-verification.json'
+    if receipt.exists():
+        raise RuntimeError('Existing recovery receipt; reconcile before another scenario')
+    lock = json.loads((HERE / 'portable.lock.json').read_text())
+    captured = json.loads((HERE / 'export-campaign.json').read_text())
+    if captured['status'] != 'PASS' or not captured['sshListenersClosed'] or not port_closed(10029):
+        raise RuntimeError('Original Builder has not been stopped after capture')
+    # No source Builder transport/controller is imported or used by recovery.
+    source_disk = Path('/Volumes/SDV-Lab/Jetson Orin Nano - AosEdge/builds/vm/local/ubuntu22-arm64.qcow2')
+    handles = subprocess.run(['/usr/sbin/lsof', '-nP', '--', str(source_disk)], capture_output=True)
+    if handles.returncode != 1 or handles.stdout or handles.stderr:
+        raise RuntimeError('Original Builder disk has a live handle')
+    if Path('/tmp/sdv-jetson-builder-' + str(os.getuid()) + '.qmp').exists():
+        raise RuntimeError('Original Builder QMP remains')
+    vm = RecoveryVM(scratch, evidence, lock)
+    report = dict(status='RUNNING', scenario='jetson-independent-portable-environment', startedAt=now(),
+                  originalBuilderStopped=True, originalBuilderDiskOpenHandles=0, restored=[],
+                  managedEvidence=str(evidence), compilationRun=False, standAccessed=False)
+    save(receipt, report)
+    try:
+        print('Starting independent VM from sealed pristine Ubuntu base', flush=True)
+        vm.start()
+        report.update(vmIdentity=vm.identity, qemuCommand=vm.command, backingChain=vm.chain)
+        subprocess.run(vm.ssh() + ['sudo -n mkdir -m 755 ' + CONTROL], check=True, timeout=30)
+        for name in ['guest_recovery.py', 'qualified_tool_probes.py', 'cache_probes.py',
+                     'source-qualified-tool-probes.json']:
+            vm.put(HERE / name, CONTROL + '/' + name)
+        vm.put(HERE.parent / 'jetson-inputs-20261128/source-fetch-lock.json', CONTROL + '/source-fetch-lock.json')
+        packages = scratch / 'expected-packages.txt'
+        packages.write_text(lock['packages'])
+        vm.put(packages, CONTROL + '/expected-packages.txt')
+        runtime = lock['bootstrap']['external']
+        vm.put(runtime['path'], CONTROL + '/bootstrap.tar.gz')
+        subprocess.run(vm.ssh() + ['sudo -n tar -xzf ' + CONTROL + '/bootstrap.tar.gz -C ' + CONTROL],
+                       check=True, timeout=60)
+        for group in lock['groups']:
+            vm.put(group['manifest']['path'], CONTROL + '/' + group['name'] + '.jsonl.gz')
+            request = dict(identity=vm.identity, name=group['name'], **{k: group['external'][k]
+                           for k in ['bytes', 'sha256']})
+            print('Restoring independent profile: ' + group['name'], flush=True)
+            report['restored'].append(remote(vm, 'restore', request, evidence, group['external']['path']))
+            save(receipt, report)
+        request = dict(identity=vm.identity, groups=[dict(name=g['name'], nodes=g['summary']['nodes'],
+                        manifestPath=CONTROL + '/' + g['name'] + '.jsonl.gz') for g in lock['groups']])
+        print('Verifying every restored node and executing version/import/cache queries only', flush=True)
+        report['verification'] = remote(vm, 'verify', request, evidence)
+        report['status'] = 'PASS'
+    except Exception as error:
+        report.update(status='FAILED', error=str(error))
+        # Preserve bounded diagnostics before gracefully stopping the owned VM.
+        if vm.process is not None and vm.process.poll() is None:
+            command = 'sudo -n tail -c 4000 ' + CONTROL + '/*stderr'
+            diagnostic = subprocess.run(vm.ssh() + [command], capture_output=True, timeout=30)
+            (evidence / 'bounded-diagnostic.txt').write_bytes(diagnostic.stdout + diagnostic.stderr)
+        raise
+    finally:
+        vm.stop()
+        report.update(stoppedAt=now(), recoveryProcessExited=vm.process is None or vm.process.poll() is not None,
+                      originalSshClosed=port_closed(10029), recoverySshClosed=port_closed(10039))
+        report['scriptSha256'] = {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in
+            ['run_recovery.py', 'recovery_vm.py', 'guest_recovery.py', 'cache_probes.py', 'qualified_tool_probes.py']}
+        save(receipt, report)
+        save(evidence / 'recovery-verification.json', report)
+    print('Independent Jetson environment proof passed; both VM endpoints closed', flush=True)
+
+
+if __name__ == '__main__':
+    main()

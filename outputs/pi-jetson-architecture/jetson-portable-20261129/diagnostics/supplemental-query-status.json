@@ -1,0 +1,9 @@
+{
+  "status": "UNQUALIFIED",
+  "countedAsProof": false,
+  "reason": "No successful result was captured; main VM entered failure shutdown during optional version queries",
+  "requestedFlags": [
+    "--version"
+  ],
+  "sourceOrObjectBuildRequested": false
+}

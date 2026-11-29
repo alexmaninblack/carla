@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/lab/lab_client.py",
+      "snapshot": "lab-source/lab_client.py.source",
+      "sha256": "e7891b519b8ad620a23fee9882eaa769cbaf92fa1ae4734e6814f1ba1143ba92"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/lab/client_common.py",
+      "snapshot": "lab-source/client_common.py.source",
+      "sha256": "25260d459394ee7703fdbaab331bacb4b890619b4d41d1b680a4f9da0b28cf29"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/lab/run_qualification.py",
+      "snapshot": "lab-source/run_qualification.py.source",
+      "sha256": "f5bfb7f3013eaf8cf996efbbeee4d98f66a1331431ea0f7424151f86e52ab0f5"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/lab/qualification_media.py",
+      "snapshot": "lab-source/qualification_media.py.source",
+      "sha256": "0707e4c237f92db924048e8c215fb14b8e7018c0a7af79837f01dc187f9acecb"
+    },
+    {
+      "path": "/Volumes/SDV-Lab/sdv-carplay/tools/lab/artifact_lifecycle.py",
+      "snapshot": "lab-source/artifact_lifecycle.py.source",
+      "sha256": "5c4e0454d2064e7feac0610a624bbd3d735d32ec304fc3eb02e6a29a178d31ee"
+    }
+  ],
+  "originalLabFilesModified": false
+}

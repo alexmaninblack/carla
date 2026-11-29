@@ -1,0 +1,137 @@
+{
+  "status": "FAILED",
+  "scenario": "jetson-independent-portable-environment",
+  "startedAt": "2026-11-29T02:48:29.970502+00:00",
+  "originalBuilderStopped": true,
+  "originalBuilderDiskOpenHandles": 0,
+  "restored": [],
+  "managedEvidence": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T024829Z-f105kiqu/evidence",
+  "compilationRun": false,
+  "standAccessed": false,
+  "vmIdentity": "2b5cdeff-34a3-4526-904e-5ec50698b793",
+  "qemuCommand": [
+    "qemu-system-aarch64",
+    "-name",
+    "jetson-portable-restore-2b5cdeff",
+    "-uuid",
+    "2b5cdeff-34a3-4526-904e-5ec50698b793",
+    "-machine",
+    "virt-11.0",
+    "-accel",
+    "hvf",
+    "-cpu",
+    "host",
+    "-smp",
+    "4",
+    "-m",
+    "8192",
+    "-bios",
+    "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/47/47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d.portable-edk2.fd",
+    "-drive",
+    "if=none,file=/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T024829Z-f105kiqu/scratch/recovery.qcow2,format=qcow2,id=rootdisk,discard=unmap",
+    "-device",
+    "virtio-blk-pci,drive=rootdisk",
+    "-drive",
+    "if=none,file=/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T024829Z-f105kiqu/scratch/seed.iso,format=raw,readonly=on,id=seed",
+    "-device",
+    "virtio-blk-pci,drive=seed",
+    "-device",
+    "virtio-rng-pci",
+    "-netdev",
+    "user,id=net0,restrict=on,hostfwd=tcp:127.0.0.1:10039-:22",
+    "-device",
+    "virtio-net-pci,netdev=net0,mac=52:54:00:17:00:39",
+    "-display",
+    "none",
+    "-serial",
+    "file:/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T024829Z-f105kiqu/evidence/recovery-serial.log",
+    "-qmp",
+    "unix:/tmp/jetson-portable-recovery-501.qmp,server=on,wait=off"
+  ],
+  "backingChain": [
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 200704,
+            "filename": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T024829Z-f105kiqu/scratch/recovery.qcow2",
+            "format": "file",
+            "actual-size": 200704,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "backing-filename-format": "qcow2",
+      "virtual-size": 274877906944,
+      "filename": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T024829Z-f105kiqu/scratch/recovery.qcow2",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 200704,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "1.1",
+          "compression-type": "zlib",
+          "lazy-refcounts": false,
+          "refcount-bits": 16,
+          "corrupt": false,
+          "extended-l2": false
+        }
+      },
+      "full-backing-filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "backing-filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "dirty-flag": false
+    },
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 700955648,
+            "filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+            "format": "file",
+            "actual-size": 700956672,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "virtual-size": 2361393152,
+      "filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 700956672,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "0.10",
+          "compression-type": "zlib",
+          "refcount-bits": 16
+        }
+      },
+      "dirty-flag": false
+    }
+  ],
+  "error": "Recovery host-tools failed: Traceback (most recent call last):\n  File \"/run/portable-proof/guest_recovery.py\", line 206, in <module>\n    main()\n  File \"/run/portable-proof/guest_recovery.py\", line 201, in main\n    result = restore(request) if sys.argv[1] == 'restore' else verify(request)\n  File \"/run/portable-proof/guest_recovery.py\", line 48, in restore\n    decoder = subprocess.Popen([str(decoder_root / 'lib/ld-linux-aarch64.so.1'), '--library-path',\n  File \"/usr/lib/python3.10/subprocess.py\", line 971, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.10/subprocess.py\", line 1863, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nPermissionError: [Errno 13] Permission denied: '/run/portable-proof/bootstrap/lib/ld-linux-aarch64.so.1'\n",
+  "stoppedAt": "2026-11-29T02:49:24.558806+00:00",
+  "recoveryProcessExited": true,
+  "originalSshClosed": true,
+  "recoverySshClosed": true,
+  "scriptSha256": {
+    "run_recovery.py": "e770e720ba768b7bc762178496395514ba9e046fb376fa8e86483e296fb3d1d9",
+    "recovery_vm.py": "5f2d8d2912e043b070ed8d459f6aa3ed4530fdb005986645aa9ad87717733715",
+    "guest_recovery.py": "1b060351a08bfbe46b8fad136f8fd3c8cbd684eb0c238d6a3256e04f6efda52a",
+    "cache_probes.py": "fba24933d13411412fecc66b1c8592115edb908b569eae8585ba39a4f58e8e67",
+    "qualified_tool_probes.py": "31162ba2850a622b2341d6e5ef1f6435fb707bb3c55e4f8da330e29f40c4252e"
+  }
+}

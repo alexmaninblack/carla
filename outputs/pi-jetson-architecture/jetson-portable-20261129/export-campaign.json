@@ -1,0 +1,1185 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-11-29T02:30:08.637956+00:00",
+  "objects": [
+    {
+      "name": "host-tools",
+      "roots": [
+        "/usr",
+        "/opt",
+        "/bin",
+        "/sbin",
+        "/lib",
+        "/lib64",
+        "/etc/alternatives",
+        "/etc/ld.so.cache",
+        "/etc/ld.so.conf",
+        "/etc/ld.so.conf.d",
+        "/etc/nsswitch.conf",
+        "/etc/os-release",
+        "/etc/debian_version",
+        "/etc/locale.alias",
+        "/etc/locale.gen",
+        "/etc/default/locale",
+        "/var/lib/dpkg/status",
+        "/var/cache/apt/archives"
+      ],
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/3f/3fe37e604bcc4a3c76504d9eb89aab626584b6ba96acd15cb62e256e57cc0640.host-tools.tar.zst",
+        "bytes": 620929644,
+        "sha256": "3fe37e604bcc4a3c76504d9eb89aab626584b6ba96acd15cb62e256e57cc0640"
+      },
+      "manifest": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f0/f08d4ec089c8e2ec7f3fdf141fa5bef7dda1e4ec29a3c9dbbebc0c6b9f0aca5f.host-tools.members.jsonl.gz",
+        "bytes": 4173609,
+        "sha256": "f08d4ec089c8e2ec7f3fdf141fa5bef7dda1e4ec29a3c9dbbebc0c6b9f0aca5f"
+      },
+      "summary": {
+        "nodes": 113271,
+        "omitted": 23,
+        "regularBytes": 1703085054
+      },
+      "omitted": [
+        {
+          "path": "/usr/lib/aarch64-linux-gnu/libgnutls.so.30.31.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/PyJWT-2.3.0.egg-info/PKG-INFO",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/certifi/cacert.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/pip/_vendor/certifi/cacert.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/conch/test/keydata.py",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/conch/test/test_keys.py",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/conch/test/__pycache__/keydata.cpython-310.pyc",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/conch/test/__pycache__/test_keys.cpython-310.pyc",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/internet/test/fake_CAs/chain.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/internet/test/fake_CAs/thing1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/internet/test/fake_CAs/thing2-duplicate.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/internet/test/fake_CAs/thing2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/test/cert.pem.no_trailing_newline",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/test/key.pem.no_trailing_newline",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/test/server.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/share/doc/libio-socket-ssl-perl/examples/simulate_proxy.pl",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/share/doc/libnet-ssleay-perl/examples/server_key.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/share/doc/python3-jwt/README.rst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/share/gnupg/sks-keyservers.netCA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/share/grub/canonical-uefi-ca.crt",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/src/linux-headers-5.15.0-198/tools/testing/selftests/rcutorture/configs/lock",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/src/linux-headers-5.15.0-204/tools/testing/selftests/rcutorture/configs/lock",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/var/cache/apt/archives/lock",
+          "reason": "Private or transient path; no digest retained"
+        }
+      ]
+    },
+    {
+      "name": "yocto-sysroots",
+      "roots": [
+        "/home/builder/jetson/build/tmp/sysroots-components",
+        "/home/builder/jetson/build/tmp/sysroots-uninative",
+        "/home/builder/jetson/build/conf"
+      ],
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/d4/d464cb86d26b5323cdf6f02723194aa2cca179476f70c886b7d4c9bd8b60b56e.yocto-sysroots.tar.zst",
+        "bytes": 4487348937,
+        "sha256": "d464cb86d26b5323cdf6f02723194aa2cca179476f70c886b7d4c9bd8b60b56e"
+      },
+      "manifest": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/cf/cfdc03898409707a774a56cc6b99267c1a0b8ec8ce20939baaa048b5dfae02db.yocto-sysroots.members.jsonl.gz",
+        "bytes": 2760623,
+        "sha256": "cfdc03898409707a774a56cc6b99267c1a0b8ec8ce20939baaa048b5dfae02db"
+      },
+      "summary": {
+        "nodes": 58702,
+        "omitted": 148,
+        "regularBytes": 10861209697
+      },
+      "omitted": [
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/ACCVRAIZ1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/AC_RAIZ_FNMT-RCM.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/ANF_Secure_Server_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Actalis_Authentication_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Amazon_Root_CA_1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Amazon_Root_CA_2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Amazon_Root_CA_3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Amazon_Root_CA_4.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/AosRootCA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Atos_TrustedRoot_Root_CA_ECC_TLS_2021.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Atos_TrustedRoot_Root_CA_RSA_TLS_2021.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/BJCA_Global_Root_CA1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/BJCA_Global_Root_CA2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Buypass_Class_2_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Buypass_Class_3_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/CA_Disig_Root_R2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/CFCA_EV_ROOT.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/COMODO_ECC_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/COMODO_RSA_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certainly_Root_E1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certainly_Root_R1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certigna_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certum_EC-384_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certum_Trusted_Network_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certum_Trusted_Network_CA_2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certum_Trusted_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_BR_Root_CA_1_2020.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_BR_Root_CA_2_2023.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_EV_Root_CA_1_2020.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_EV_Root_CA_2_2023.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_Root_Class_3_CA_2_2009.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_Root_Class_3_CA_2_EV_2009.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_Assured_ID_Root_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_Assured_ID_Root_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_Global_Root_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_Global_Root_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_TLS_ECC_P384_Root_G5.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_TLS_RSA4096_Root_G5.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_Trusted_Root_G4.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GDCA_TrustAUTH_R5_ROOT.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GTS_Root_R1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GTS_Root_R3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GTS_Root_R4.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_ECC_Root_CA_-_R4.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_ECC_Root_CA_-_R5.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_Root_CA_-_R3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_Root_CA_-_R6.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_Root_E46.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_Root_R46.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Go_Daddy_Root_Certificate_Authority_-_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/HARICA_TLS_ECC_Root_CA_2021.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/HARICA_TLS_RSA_Root_CA_2021.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Hellenic_Academic_and_Research_Institutions_RootCA_2015.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/HiPKI_Root_CA_-_G1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Hongkong_Post_Root_CA_3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/ISRG_Root_X1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/ISRG_Root_X2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/IdenTrust_Commercial_Root_CA_1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/IdenTrust_Public_Sector_Root_CA_1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Izenpe.com.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Microsec_e-Szigno_Root_CA_2009.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Microsoft_ECC_Root_Certificate_Authority_2017.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Microsoft_RSA_Root_Certificate_Authority_2017.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/NAVER_Global_Root_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/NetLock_Arany_=Class_Gold=_F\u0151tan\u00fas\u00edtv\u00e1ny.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/OISTE_Server_Root_ECC_G1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/OISTE_Server_Root_RSA_G1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/OISTE_WISeKey_Global_Root_GB_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/OISTE_WISeKey_Global_Root_GC_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/QuoVadis_Root_CA_1_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/QuoVadis_Root_CA_2_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/QuoVadis_Root_CA_3_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SECOM_TLS_ECC_Root_CA_2024.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SECOM_TLS_RSA_Root_CA_2024.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_EV_Root_Certification_Authority_ECC.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_EV_Root_Certification_Authority_RSA_R2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_Root_Certification_Authority_ECC.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_Root_Certification_Authority_RSA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_TLS_ECC_Root_CA_2022.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_TLS_RSA_Root_CA_2022.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SZAFIR_ROOT_CA2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Sectigo_Public_Server_Authentication_Root_E46.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Sectigo_Public_Server_Authentication_Root_R46.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SecureSign_Root_CA14.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SecureSign_Root_CA15.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Security_Communication_ECC_RootCA1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Security_Communication_RootCA2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Starfield_Root_Certificate_Authority_-_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Starfield_Services_Root_Certificate_Authority_-_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SwissSign_RSA_TLS_Root_CA_2022_-_1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/T-TeleSec_GlobalRoot_Class_2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/T-TeleSec_GlobalRoot_Class_3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TWCA_CYBER_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TWCA_Global_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TWCA_Root_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Telekom_Security_TLS_ECC_Root_2020.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Telekom_Security_TLS_RSA_Root_2023.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Telia_EC_TLS_Root_CA_v3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Telia_RSA_TLS_Root_CA_v3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Telia_Root_CA_v2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TrustAsia_Global_Root_CA_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TrustAsia_Global_Root_CA_G4.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TrustAsia_TLS_ECC_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TrustAsia_TLS_RSA_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TunTrust_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/UCA_Extended_Validation_Root.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/UCA_Global_G2_Root.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/USERTrust_ECC_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/USERTrust_RSA_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/ca-certificates.crt",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/certSIGN_Root_CA_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/e-Szigno_Root_CA_2017.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/e-Szigno_TLS_Root_CA_2023.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/emSign_ECC_Root_CA_-_C3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/emSign_Root_CA_-_C1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/emSign_Root_CA_-_G1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/vTrus_ECC_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/vTrus_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/cmake-native/usr/share/cmake-3.28/Templates/Windows/Windows_TemporaryKey.pfx",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gnutls-native/usr/bin/gnutls-cli",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gnutls-native/usr/lib/libgnutls.so.30.38.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/tls/example_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/tls/handshake_client_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/tls/handshake_server_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/tls/handshake_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/tls/tls_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/example_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/platform_root_cert.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/platform_root_key.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/test-file.crt",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/verify_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/x509_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/encoding/pem/pem_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/net/http/internal/testcert/testcert.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/net/smtp/smtp_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/grpc-native/usr/share/grpc/roots.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pip-native/usr/lib/python3.12/site-packages/pip/_vendor/certifi/cacert.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/shadow-native/usr/include/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/gnutls/usr/lib/libgnutls.so.30.38.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/grpc/usr/share/grpc/roots.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/openssl/usr/lib/ssl-3/private",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/shadow/sysroot-providers/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/shadow/usr/include/shadow",
+          "reason": "Private or transient path; no digest retained"
+        }
+      ]
+    },
+    {
+      "name": "fetch-cache",
+      "roots": [
+        "/home/builder/jetson/cache/downloads"
+      ],
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e2/e2e56567b9dc904237876209d00e19695c68739eb9143382286d90b03dd6dbd8.fetch-cache.tar.zst",
+        "bytes": 15875669847,
+        "sha256": "e2e56567b9dc904237876209d00e19695c68739eb9143382286d90b03dd6dbd8"
+      },
+      "manifest": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/ee/ee892c351594e4c3587104a88f31a211ce2a42b3f130e061be3225d8aa44977f.fetch-cache.members.jsonl.gz",
+        "bytes": 117630,
+        "sha256": "ee892c351594e4c3587104a88f31a211ce2a42b3f130e061be3225d8aa44977f"
+      },
+      "summary": {
+        "nodes": 3352,
+        "omitted": 0,
+        "regularBytes": 16202061342
+      },
+      "omitted": []
+    },
+    {
+      "name": "sstate-cache",
+      "roots": [
+        "/home/builder/jetson/cache/sstate"
+      ],
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/bc/bc7dbb4a3d1264bb368ccd3d5452e1f7d7048cdf9a58c517b55ca1a1dd80a07b.sstate-cache.tar.zst",
+        "bytes": 27018319696,
+        "sha256": "bc7dbb4a3d1264bb368ccd3d5452e1f7d7048cdf9a58c517b55ca1a1dd80a07b"
+      },
+      "manifest": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/5a/5ae17b522d2c1f5f9466a7513c9a553fddb1374c05cf6e873cc1b062acc4a42f.sstate-cache.members.jsonl.gz",
+        "bytes": 2047914,
+        "sha256": "5ae17b522d2c1f5f9466a7513c9a553fddb1374c05cf6e873cc1b062acc4a42f"
+      },
+      "summary": {
+        "nodes": 34092,
+        "omitted": 63,
+        "regularBytes": 27102784853
+      },
+      "omitted": [
+        {
+          "path": "/home/builder/jetson/cache/sstate/06/58/sstate:perl:armv8a-poky-linux:5.38.4:r0:armv8a:12:0658fabc36f80cc9f19cd034b5586b63a379ed47e9f073b3af492a6d3f2eb937_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/0b/42/sstate:softhsm:armv8a-poky-linux:2.6.1:r0:armv8a:12:0b423908bc6f14234de9510fb6f39e86bfc1ce0cc6cf636059501470e8282a37_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/10/2b/sstate:ca-certificates:all-poky-linux:20260816:r0:allarch:12:102b30123a1af21875ccfb0716fc06eb8f06c54121611957d7c367f36709f18e_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/16/79/sstate:openssl:armv8a-poky-linux:3.5.9:r0:armv8a:12:1679f88426247565da98acb9dce24f62e37703b766c8ab379cb665fed8bb8953_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/1b/81/sstate:grpc:armv8a-poky-linux:1.60.1:r0:armv8a:12:1b8175192d98d0c435ae93138c04adfb5f313ad67d96dd606b782b94949a0ef7_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/1e/4a/sstate:gnutls:armv8a-poky-linux:3.8.4:r0:armv8a:12:1e4ad2cd020ea8dba09a2f3bdd46494cd82892cb9f6f6084570c99aefaca0c21_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/25/03/sstate:jetson-node:armv8a-poky-linux:1.0:r0:armv8a:12:250307edd9f7bcf56a2e67e93b9ae33b942e41e3711344f252da66beb4515fed_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/35/c0/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:35c052332b4946c48ceff9245fbeff01be849f8cad3c976625c90b82a25c2bd7_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/39/09/sstate:poco:armv8a-poky-linux:1.12.5p2:r0:armv8a:12:390951ecb1a9f2b1008968f991095f8fe882ce4159f45a7597abadbe0b9227b5_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/39/29/sstate:nettle:armv8a-poky-linux:3.9.1:r0:armv8a:12:39297422c92baedc70cf65df5a6c9870dd179826ab0f26da0f72ed3d9e02e7d2_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/42/57/sstate:openssh:armv8a-poky-linux:9.6p1:r0:armv8a:12:4257ff81e8b314ed59085dc79eedaf2fbf064c746c96b42d6038c14cd9aa84d2_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/4a/8a/sstate:jetson-node:armv8a-poky-linux:1.0:r0:armv8a:12:4a8a0c9d25a0b76597e8c0a0dd0e4ef99e060b46b7e4ebcda98956623b78d20f_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/4d/36/sstate:ca-certificates:all-poky-linux:20260816:r0:allarch:12:4d36824aaf62558d9a2af310f8e76b08425458e350b53fcc20b37a75ac68bf8f_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/4e/b8/sstate:gnutls:armv8a-poky-linux:3.8.4:r0:armv8a:12:4eb84957cd92599103ecf174c7520c5c9e65f2366cf2ac5b6f0c2aa4ff51ff94_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/53/39/sstate:softhsm:armv8a-poky-linux:2.6.1:r0:armv8a:12:5339c80e06cf2d8770e09e5b55e4bd97bff8114a863522c893d5df197f48d9f4_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/54/52/sstate:libssh:armv8a-poky-linux:0.10.6:r0:armv8a:12:5452bf475b4d99d953501a8830cd0e217d5192860a11c7586b0326d1b2f44a43_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/63/6c/sstate:curl:armv8a-poky-linux:8.7.1:r0:armv8a:12:636c9961e04f4100a2b5eefb6da100e6cb4df50b7508fdc11f6b4b0a4d099c99_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/68/3e/sstate:glib-2.0:armv8a-poky-linux:2.78.6:r0:armv8a:12:683e7ba2f5445873a238f624419361c08a27a9b721653955380ca8a5c782f130_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/6c/b6/sstate:optee-os-tadevkit:armv8a_tegra-poky-linux:4.2-l4t-r36.5.2:r0:armv8a_tegra:12:6cb67292a5b83ed07c74bfa9c3bd04c16133e551fc07dbf27a8080bdda57a68e_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/6d/d1/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:6dd148453fc12ba7e05e91cb0ef1691ab584b7eb0a00433c8a4f134686186150_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/75/7f/sstate:curl:armv8a-poky-linux:8.7.1:r0:armv8a:12:757fe50347a072f5f522787406942077e43dd323347c2090f5c0455f0aac6a69_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/77/ce/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:77ce117487833b28d51a4407afc7a89756f6cc68f985deaad3ef525c5ed93d1d_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/77/ea/sstate:perl:armv8a-poky-linux:5.38.4:r0:armv8a:12:77ea04d26e82bc45e12d924ceac98400bf44684c8c0c0f0341239a5b044bbbe2_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/82/4b/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:824b27a730be01903a35888f2beca6844b57ad2b2ebc81c604ea0343503ce8e0_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/8f/5f/sstate:openssl:armv8a-poky-linux:3.5.9:r0:armv8a:12:8f5f5aab76818b70778adfd71b03397dcd85eb8fb532d46040416849c9622e32_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/8f/c8/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:8fc855ed3e62fed319f44bd768fad17e3fdfc35e946d0cf0e6effab5f291c006_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/91/69/sstate:softhsm:armv8a-poky-linux:2.6.1:r0:armv8a:12:91693825f07fa9dd9254f9bd6b7c7cb0c000fdcf75ce7c2afcb0e79072c083fe_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/9a/88/sstate:ca-certificates::20260816:r0::12:9a88fd080a7c5dfe767042908ed88cc76e0f864ec048d82b818b1552687221c3_populate_lic.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/9b/41/sstate:nettle:armv8a-poky-linux:3.9.1:r0:armv8a:12:9b411b1b8850fb23083a1e585d64b530e1e75a8cf1ef845a203d0429c971e795_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/9c/b8/sstate:softhsm:armv8a-poky-linux:2.6.1:r0:armv8a:12:9cb879fd602eae9284fb9d8b8a98d9387a99b71d949cac85c2b3b50e7cfe587e_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/9f/0c/sstate:softhsm:armv8a-poky-linux:2.6.1:r0:armv8a:12:9f0c4f826f63e247c9dd5680671796b4feff3ac8269c12eeb5890bca659b81cf_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/a0/92/sstate:ca-certificates:all-poky-linux:20260816:r0:allarch:12:a092abe832c75971db2ca3202e1fc3de4e34aea8ed33db4441bbc558df79f518_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/a1/2c/sstate:jetson-node:armv8a-poky-linux:1.0:r0:armv8a:12:a12cdbf23d4b555ead88dca32c86da70f3a1bbc2c41292163220761e249f6531_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/ac/a3/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:aca3d5501235407b8957e22802de806430bde511944ffec7ff8ffda1a2bc2286_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/b0/bd/sstate:libxml2:armv8a-poky-linux:2.12.10:r0:armv8a:12:b0bd5e7f7d38da0a749d2ebb1b933384fe2fbf6061e3fe8459a19d75d8dc3153_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/b5/e0/sstate:ca-certificates:all-poky-linux:20260816:r0:allarch:12:b5e0d540675d8e75e8c518ed851d41ea860ad4274c4a68a7da634037b7412479_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/bc/d7/sstate:python3:armv8a-poky-linux:3.12.16:r0:armv8a:12:bcd72ca80aae02cbd24c0dc27fe5c89b3c7d66973c43883c046557cdf723ada4_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/c7/c8/sstate:libssh:armv8a-poky-linux:0.10.6:r0:armv8a:12:c7c85954b9eb284bc8f92ccada1008d1ba2bef7f7021337a08c77da30f5e1f33_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/cf/bd/sstate:softhsm::2.6.1:r0::12:cfbdf8e3dc56733fd81614be9b57ad4bbc133d2059fe0596381e280fd5739ee1_populate_lic.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/d2/53/sstate:cmake:armv8a-poky-linux:3.28.3:r0:armv8a:12:d2537da6a712a152a1e30c878b67d1e2cc7310b189ba63985c8347afc4631b50_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/d8/35/sstate:libxml2:armv8a-poky-linux:2.12.10:r0:armv8a:12:d83582b6e6937e15fb38894196adf63491d8fd5e305aa9155f282be3f1454f0e_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/d9/88/sstate:poco:armv8a-poky-linux:1.12.5p2:r0:armv8a:12:d988a8cd1ab4b410a6cecb4df78e88b7da1113dd35218f846c6374e6e602de47_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/da/ca/sstate:grpc:armv8a-poky-linux:1.60.1:r0:armv8a:12:daca73f18b1c9cd5acc6433cfc41b2a032962f6a914f76c0b53a83314002ce8b_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/dc/71/sstate:gnutls:armv8a-poky-linux:3.8.4:r0:armv8a:12:dc71528e5b1bcf0106b6d6e88812f8775b8c146477d11f3bb68242055ec243da_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/dc/ea/sstate:grpc:armv8a-poky-linux:1.60.1:r0:armv8a:12:dcea4e69f773cb26ae8fbaca8a3367996c2cabc7b9c889da645d66d3efed4187_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/df/a3/sstate:grpc:armv8a-poky-linux:1.60.1:r0:armv8a:12:dfa393ca0bb2dc34bd7090e82808c477919b2a55681975877f8788b1c079c56f_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/e2/cc/sstate:linux-firmware:all-poky-linux:20240909:r0:allarch:12:e2cc644d66b57a7a70bbceb49c934fecf67843aa5176126aed8b18f74735425c_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/e3/15/sstate:python3:armv8a-poky-linux:3.12.16:r0:armv8a:12:e3153d2d1e24c17c4f8963c1f741a0098c515c8ad8092afe78367a447f4da5ec_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/ed/53/sstate:glib-2.0:armv8a-poky-linux:2.78.6:r0:armv8a:12:ed53b3e8d12b255ccb552a4d1a812428c3fbe67d7f6215f07ff884a126677f06_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/f2/ce/sstate:ca-certificates::20260816:r0::12:f2ce2442cfced8d22e02777fe61a24d07e60c7338fe2254d8ee232bcb1eacd68_populate_lic.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/f3/70/sstate:jetson-node:armv8a-poky-linux:1.0:r0:armv8a:12:f370985cd20cb9f4e49afc034e3c134339a8c7a58e30af983af2ecf97cd35eeb_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/f8/a0/sstate:gnutls:armv8a-poky-linux:3.8.4:r0:armv8a:12:f8a0ff1fcc4cc982b547c7abedab8f7ffdc8d542ec76bcc235b23a6ffe00c163_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/2d/ce/sstate:python3-pip-native:aarch64-linux:24.0:r0:aarch64:12:2dce15d9dbd4c60262028d7d1c93111c712fed41587e98789c9b6e87d92f6775_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/3e/44/sstate:go-binary-native:aarch64-linux:1.22.12:r0:aarch64:12:3e44827b8677cd02aaddb32a3994043d69176e8015e822abdb4855c832fede5c_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/71/43/sstate:cmake-native:aarch64-linux:3.28.3:r0:aarch64:12:7143968f62a83a5eaeaf15c5e3a48db020b5d9c4fd467bddda47eb2021ab5882_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/75/88/sstate:grpc-native:aarch64-linux:1.60.1:r0:aarch64:12:758875cf9e48be80eb904ce93c5236f29fc24c8e3aa2a48f815dc4fa9ad70135_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/ab/bd/sstate:gnutls-native:aarch64-linux:3.8.4:r0:aarch64:12:abbd2aee2b273f83f3be47fd7e5098d37a15abab033c992c6eca74cd578d70c8_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/ac/9c/sstate:cmake-native:aarch64-linux:3.28.3:r0:aarch64:12:ac9c3b72d251cb9f9385f99b8986758d0c250269ab8a83d6d5a0187cea10a29e_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/c2/17/sstate:gnutls-native:aarch64-linux:3.8.4:r0:aarch64:12:c217bde2aabe6710f009fb6cddcdf3b3d939f33ada777295b6cc50b361c966c5_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/d8/c7/sstate:ca-certificates-native:aarch64-linux:20260816:r0:aarch64:12:d8c7199773ea524163c0957f763e0cfcf18466ed5b98493aba609b5efff0617a_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/da/44/sstate:python3-pip-native:aarch64-linux:24.0:r0:aarch64:12:da44199d4485eccc2ba630c0bf89629f3218bf8a9efc1d9c2af0fb3bda357788_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/de/f8/sstate:ca-certificates-native:aarch64-linux:20260816:r0:aarch64:12:def8390556bc4e91c0aa254096a5769e8ee3c23d8ef27ac29c0d01d19cc59698_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/f1/ed/sstate:grpc-native:aarch64-linux:1.60.1:r0:aarch64:12:f1ed3eccb5c231746abe6d988002620f363d2109223710f055bbe71d3da1291f_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        }
+      ]
+    },
+    {
+      "name": "layer-sources",
+      "roots": [
+        "/home/builder/jetson/sources",
+        "/home/builder/jetson/meta-aos-jetson"
+      ],
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/9b/9b666c2a66990d3dcddae8a5f35093e95410a36c16991f0450f7b3e94e390b7a.layer-sources.tar.zst",
+        "bytes": 51828196,
+        "sha256": "9b666c2a66990d3dcddae8a5f35093e95410a36c16991f0450f7b3e94e390b7a"
+      },
+      "manifest": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/5c/5c69129867bb1e4bf703aeb22a5351c0e57436c5b9a009e88115b35ef54e1e18.layer-sources.members.jsonl.gz",
+        "bytes": 970928,
+        "sha256": "5c69129867bb1e4bf703aeb22a5351c0e57436c5b9a009e88115b35ef54e1e18"
+      },
+      "summary": {
+        "nodes": 21135,
+        "omitted": 26,
+        "regularBytes": 103311689
+      },
+      "omitted": [
+        {
+          "path": "/home/builder/jetson/sources/meta-aos/recipes-connectivity/kuksa-databroker/files/CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-aos/recipes-connectivity/kuksa-databroker/files/Client.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-aos/recipes-connectivity/kuksa-databroker/files/Client.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-aos/recipes-connectivity/kuksa-databroker/files/Server.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-aos/recipes-connectivity/kuksa-databroker/files/Server.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-openembedded/meta-oe/recipes-devtools/grpc/grpc/0001-Security-Update-repo-roots-to-chromium-roots-42094.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-openembedded/meta-oe/recipes-devtools/grpc/grpc/0001-security-Update-gRPC-repo-roots.-43699.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-openembedded/meta-python/recipes-devtools/python/python3-grpcio/0001-Update-gRPC-repo-roots.-43699.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-openembedded/meta-python/recipes-devtools/python/python3-grpcio/0001-Update-repo-roots-to-chromium-roots-42094.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-openembedded/meta-python/recipes-devtools/python/python3-pyjwt/CVE-2026-48524.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-hardening/recipes-extended/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-integrity/data/debug-keys/ima-local-ca.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-integrity/data/debug-keys/ima-local-ca.priv",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-integrity/data/debug-keys/privkey_ima.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-integrity/data/debug-keys/privkey_modsign.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-integrity/data/debug-keys/x509_modsign.crt",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-selinux/recipes-extended/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_ecdsa_key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_ecdsa_key.pub",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_ed25519_key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_ed25519_key.pub",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_rsa_key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_rsa_key.pub",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-devtools/python/python3-cryptography/CVE-2026-69249.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-extended/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/meta-aos-jetson/recipes-core/jetson-node/files/authorized_keys",
+          "reason": "Private or transient path; no digest retained"
+        }
+      ]
+    }
+  ],
+  "guestScriptSha256": "55b0106d1d33581fb889ca1597d02a4f7b2ab3addf72e4670499cbe96353fc6a",
+  "compilationRun": false,
+  "standAccessed": false,
+  "stoppedAt": "2026-11-29T02:44:23.644285+00:00",
+  "sshListenersClosed": true
+}

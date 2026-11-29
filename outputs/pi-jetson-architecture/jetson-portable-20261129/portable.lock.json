@@ -1,0 +1,1311 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "name": "host-tools",
+      "roots": [
+        "/usr",
+        "/opt",
+        "/bin",
+        "/sbin",
+        "/lib",
+        "/lib64",
+        "/etc/alternatives",
+        "/etc/ld.so.cache",
+        "/etc/ld.so.conf",
+        "/etc/ld.so.conf.d",
+        "/etc/nsswitch.conf",
+        "/etc/os-release",
+        "/etc/debian_version",
+        "/etc/locale.alias",
+        "/etc/locale.gen",
+        "/etc/default/locale",
+        "/var/lib/dpkg/status",
+        "/var/cache/apt/archives"
+      ],
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/3f/3fe37e604bcc4a3c76504d9eb89aab626584b6ba96acd15cb62e256e57cc0640.host-tools.tar.zst",
+        "bytes": 620929644,
+        "sha256": "3fe37e604bcc4a3c76504d9eb89aab626584b6ba96acd15cb62e256e57cc0640"
+      },
+      "manifest": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/f0/f08d4ec089c8e2ec7f3fdf141fa5bef7dda1e4ec29a3c9dbbebc0c6b9f0aca5f.host-tools.members.jsonl.gz",
+        "bytes": 4173609,
+        "sha256": "f08d4ec089c8e2ec7f3fdf141fa5bef7dda1e4ec29a3c9dbbebc0c6b9f0aca5f"
+      },
+      "summary": {
+        "nodes": 113271,
+        "omitted": 23,
+        "regularBytes": 1703085054
+      },
+      "omitted": [
+        {
+          "path": "/usr/lib/aarch64-linux-gnu/libgnutls.so.30.31.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/PyJWT-2.3.0.egg-info/PKG-INFO",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/certifi/cacert.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/pip/_vendor/certifi/cacert.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/conch/test/keydata.py",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/conch/test/test_keys.py",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/conch/test/__pycache__/keydata.cpython-310.pyc",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/conch/test/__pycache__/test_keys.cpython-310.pyc",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/internet/test/fake_CAs/chain.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/internet/test/fake_CAs/thing1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/internet/test/fake_CAs/thing2-duplicate.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/internet/test/fake_CAs/thing2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/test/cert.pem.no_trailing_newline",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/test/key.pem.no_trailing_newline",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/lib/python3/dist-packages/twisted/test/server.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/share/doc/libio-socket-ssl-perl/examples/simulate_proxy.pl",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/share/doc/libnet-ssleay-perl/examples/server_key.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/share/doc/python3-jwt/README.rst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/usr/share/gnupg/sks-keyservers.netCA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/share/grub/canonical-uefi-ca.crt",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/src/linux-headers-5.15.0-198/tools/testing/selftests/rcutorture/configs/lock",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/usr/src/linux-headers-5.15.0-204/tools/testing/selftests/rcutorture/configs/lock",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/var/cache/apt/archives/lock",
+          "reason": "Private or transient path; no digest retained"
+        }
+      ]
+    },
+    {
+      "name": "yocto-sysroots",
+      "roots": [
+        "/home/builder/jetson/build/tmp/sysroots-components",
+        "/home/builder/jetson/build/tmp/sysroots-uninative",
+        "/home/builder/jetson/build/conf"
+      ],
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/d4/d464cb86d26b5323cdf6f02723194aa2cca179476f70c886b7d4c9bd8b60b56e.yocto-sysroots.tar.zst",
+        "bytes": 4487348937,
+        "sha256": "d464cb86d26b5323cdf6f02723194aa2cca179476f70c886b7d4c9bd8b60b56e"
+      },
+      "manifest": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/cf/cfdc03898409707a774a56cc6b99267c1a0b8ec8ce20939baaa048b5dfae02db.yocto-sysroots.members.jsonl.gz",
+        "bytes": 2760623,
+        "sha256": "cfdc03898409707a774a56cc6b99267c1a0b8ec8ce20939baaa048b5dfae02db"
+      },
+      "summary": {
+        "nodes": 58702,
+        "omitted": 148,
+        "regularBytes": 10861209697
+      },
+      "omitted": [
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/ACCVRAIZ1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/AC_RAIZ_FNMT-RCM.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/ANF_Secure_Server_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Actalis_Authentication_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Amazon_Root_CA_1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Amazon_Root_CA_2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Amazon_Root_CA_3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Amazon_Root_CA_4.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/AosRootCA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Atos_TrustedRoot_Root_CA_ECC_TLS_2021.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Atos_TrustedRoot_Root_CA_RSA_TLS_2021.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/BJCA_Global_Root_CA1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/BJCA_Global_Root_CA2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Buypass_Class_2_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Buypass_Class_3_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/CA_Disig_Root_R2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/CFCA_EV_ROOT.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/COMODO_ECC_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/COMODO_RSA_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certainly_Root_E1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certainly_Root_R1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certigna_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certum_EC-384_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certum_Trusted_Network_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certum_Trusted_Network_CA_2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Certum_Trusted_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_BR_Root_CA_1_2020.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_BR_Root_CA_2_2023.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_EV_Root_CA_1_2020.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_EV_Root_CA_2_2023.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_Root_Class_3_CA_2_2009.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/D-TRUST_Root_Class_3_CA_2_EV_2009.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_Assured_ID_Root_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_Assured_ID_Root_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_Global_Root_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_Global_Root_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_TLS_ECC_P384_Root_G5.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_TLS_RSA4096_Root_G5.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/DigiCert_Trusted_Root_G4.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GDCA_TrustAUTH_R5_ROOT.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GTS_Root_R1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GTS_Root_R3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GTS_Root_R4.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_ECC_Root_CA_-_R4.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_ECC_Root_CA_-_R5.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_Root_CA_-_R3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_Root_CA_-_R6.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_Root_E46.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/GlobalSign_Root_R46.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Go_Daddy_Root_Certificate_Authority_-_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/HARICA_TLS_ECC_Root_CA_2021.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/HARICA_TLS_RSA_Root_CA_2021.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Hellenic_Academic_and_Research_Institutions_RootCA_2015.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/HiPKI_Root_CA_-_G1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Hongkong_Post_Root_CA_3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/ISRG_Root_X1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/ISRG_Root_X2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/IdenTrust_Commercial_Root_CA_1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/IdenTrust_Public_Sector_Root_CA_1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Izenpe.com.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Microsec_e-Szigno_Root_CA_2009.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Microsoft_ECC_Root_Certificate_Authority_2017.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Microsoft_RSA_Root_Certificate_Authority_2017.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/NAVER_Global_Root_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/NetLock_Arany_=Class_Gold=_F\u0151tan\u00fas\u00edtv\u00e1ny.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/OISTE_Server_Root_ECC_G1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/OISTE_Server_Root_RSA_G1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/OISTE_WISeKey_Global_Root_GB_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/OISTE_WISeKey_Global_Root_GC_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/QuoVadis_Root_CA_1_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/QuoVadis_Root_CA_2_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/QuoVadis_Root_CA_3_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SECOM_TLS_ECC_Root_CA_2024.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SECOM_TLS_RSA_Root_CA_2024.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_EV_Root_Certification_Authority_ECC.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_EV_Root_Certification_Authority_RSA_R2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_Root_Certification_Authority_ECC.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_Root_Certification_Authority_RSA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_TLS_ECC_Root_CA_2022.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SSL.com_TLS_RSA_Root_CA_2022.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SZAFIR_ROOT_CA2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Sectigo_Public_Server_Authentication_Root_E46.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Sectigo_Public_Server_Authentication_Root_R46.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SecureSign_Root_CA14.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SecureSign_Root_CA15.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Security_Communication_ECC_RootCA1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Security_Communication_RootCA2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Starfield_Root_Certificate_Authority_-_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Starfield_Services_Root_Certificate_Authority_-_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/SwissSign_RSA_TLS_Root_CA_2022_-_1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/T-TeleSec_GlobalRoot_Class_2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/T-TeleSec_GlobalRoot_Class_3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TWCA_CYBER_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TWCA_Global_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TWCA_Root_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Telekom_Security_TLS_ECC_Root_2020.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Telekom_Security_TLS_RSA_Root_2023.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Telia_EC_TLS_Root_CA_v3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Telia_RSA_TLS_Root_CA_v3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/Telia_Root_CA_v2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TrustAsia_Global_Root_CA_G3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TrustAsia_Global_Root_CA_G4.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TrustAsia_TLS_ECC_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TrustAsia_TLS_RSA_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/TunTrust_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/UCA_Extended_Validation_Root.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/UCA_Global_G2_Root.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/USERTrust_ECC_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/USERTrust_RSA_Certification_Authority.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/ca-certificates.crt",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/certSIGN_Root_CA_G2.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/e-Szigno_Root_CA_2017.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/e-Szigno_TLS_Root_CA_2023.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/emSign_ECC_Root_CA_-_C3.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/emSign_Root_CA_-_C1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/emSign_Root_CA_-_G1.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/vTrus_ECC_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/ca-certificates-native/etc/ssl/certs/vTrus_Root_CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/cmake-native/usr/share/cmake-3.28/Templates/Windows/Windows_TemporaryKey.pfx",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gnutls-native/usr/bin/gnutls-cli",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gnutls-native/usr/lib/libgnutls.so.30.38.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/tls/example_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/tls/handshake_client_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/tls/handshake_server_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/tls/handshake_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/tls/tls_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/example_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/platform_root_cert.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/platform_root_key.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/test-file.crt",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/verify_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/crypto/x509/x509_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/encoding/pem/pem_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/net/http/internal/testcert/testcert.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib/go/src/net/smtp/smtp_test.go",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/grpc-native/usr/share/grpc/roots.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pip-native/usr/lib/python3.12/site-packages/pip/_vendor/certifi/cacert.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/shadow-native/usr/include/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/gnutls/usr/lib/libgnutls.so.30.38.0",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/grpc/usr/share/grpc/roots.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/openssl/usr/lib/ssl-3/private",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/shadow/sysroot-providers/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/build/tmp/sysroots-components/armv8a/shadow/usr/include/shadow",
+          "reason": "Private or transient path; no digest retained"
+        }
+      ]
+    },
+    {
+      "name": "fetch-cache",
+      "roots": [
+        "/home/builder/jetson/cache/downloads"
+      ],
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e2/e2e56567b9dc904237876209d00e19695c68739eb9143382286d90b03dd6dbd8.fetch-cache.tar.zst",
+        "bytes": 15875669847,
+        "sha256": "e2e56567b9dc904237876209d00e19695c68739eb9143382286d90b03dd6dbd8"
+      },
+      "manifest": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/ee/ee892c351594e4c3587104a88f31a211ce2a42b3f130e061be3225d8aa44977f.fetch-cache.members.jsonl.gz",
+        "bytes": 117630,
+        "sha256": "ee892c351594e4c3587104a88f31a211ce2a42b3f130e061be3225d8aa44977f"
+      },
+      "summary": {
+        "nodes": 3352,
+        "omitted": 0,
+        "regularBytes": 16202061342
+      },
+      "omitted": []
+    },
+    {
+      "name": "sstate-cache",
+      "roots": [
+        "/home/builder/jetson/cache/sstate"
+      ],
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/bc/bc7dbb4a3d1264bb368ccd3d5452e1f7d7048cdf9a58c517b55ca1a1dd80a07b.sstate-cache.tar.zst",
+        "bytes": 27018319696,
+        "sha256": "bc7dbb4a3d1264bb368ccd3d5452e1f7d7048cdf9a58c517b55ca1a1dd80a07b"
+      },
+      "manifest": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/5a/5ae17b522d2c1f5f9466a7513c9a553fddb1374c05cf6e873cc1b062acc4a42f.sstate-cache.members.jsonl.gz",
+        "bytes": 2047914,
+        "sha256": "5ae17b522d2c1f5f9466a7513c9a553fddb1374c05cf6e873cc1b062acc4a42f"
+      },
+      "summary": {
+        "nodes": 34092,
+        "omitted": 63,
+        "regularBytes": 27102784853
+      },
+      "omitted": [
+        {
+          "path": "/home/builder/jetson/cache/sstate/06/58/sstate:perl:armv8a-poky-linux:5.38.4:r0:armv8a:12:0658fabc36f80cc9f19cd034b5586b63a379ed47e9f073b3af492a6d3f2eb937_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/0b/42/sstate:softhsm:armv8a-poky-linux:2.6.1:r0:armv8a:12:0b423908bc6f14234de9510fb6f39e86bfc1ce0cc6cf636059501470e8282a37_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/10/2b/sstate:ca-certificates:all-poky-linux:20260816:r0:allarch:12:102b30123a1af21875ccfb0716fc06eb8f06c54121611957d7c367f36709f18e_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/16/79/sstate:openssl:armv8a-poky-linux:3.5.9:r0:armv8a:12:1679f88426247565da98acb9dce24f62e37703b766c8ab379cb665fed8bb8953_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/1b/81/sstate:grpc:armv8a-poky-linux:1.60.1:r0:armv8a:12:1b8175192d98d0c435ae93138c04adfb5f313ad67d96dd606b782b94949a0ef7_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/1e/4a/sstate:gnutls:armv8a-poky-linux:3.8.4:r0:armv8a:12:1e4ad2cd020ea8dba09a2f3bdd46494cd82892cb9f6f6084570c99aefaca0c21_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/25/03/sstate:jetson-node:armv8a-poky-linux:1.0:r0:armv8a:12:250307edd9f7bcf56a2e67e93b9ae33b942e41e3711344f252da66beb4515fed_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/35/c0/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:35c052332b4946c48ceff9245fbeff01be849f8cad3c976625c90b82a25c2bd7_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/39/09/sstate:poco:armv8a-poky-linux:1.12.5p2:r0:armv8a:12:390951ecb1a9f2b1008968f991095f8fe882ce4159f45a7597abadbe0b9227b5_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/39/29/sstate:nettle:armv8a-poky-linux:3.9.1:r0:armv8a:12:39297422c92baedc70cf65df5a6c9870dd179826ab0f26da0f72ed3d9e02e7d2_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/42/57/sstate:openssh:armv8a-poky-linux:9.6p1:r0:armv8a:12:4257ff81e8b314ed59085dc79eedaf2fbf064c746c96b42d6038c14cd9aa84d2_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/4a/8a/sstate:jetson-node:armv8a-poky-linux:1.0:r0:armv8a:12:4a8a0c9d25a0b76597e8c0a0dd0e4ef99e060b46b7e4ebcda98956623b78d20f_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/4d/36/sstate:ca-certificates:all-poky-linux:20260816:r0:allarch:12:4d36824aaf62558d9a2af310f8e76b08425458e350b53fcc20b37a75ac68bf8f_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/4e/b8/sstate:gnutls:armv8a-poky-linux:3.8.4:r0:armv8a:12:4eb84957cd92599103ecf174c7520c5c9e65f2366cf2ac5b6f0c2aa4ff51ff94_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/53/39/sstate:softhsm:armv8a-poky-linux:2.6.1:r0:armv8a:12:5339c80e06cf2d8770e09e5b55e4bd97bff8114a863522c893d5df197f48d9f4_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/54/52/sstate:libssh:armv8a-poky-linux:0.10.6:r0:armv8a:12:5452bf475b4d99d953501a8830cd0e217d5192860a11c7586b0326d1b2f44a43_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/63/6c/sstate:curl:armv8a-poky-linux:8.7.1:r0:armv8a:12:636c9961e04f4100a2b5eefb6da100e6cb4df50b7508fdc11f6b4b0a4d099c99_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/68/3e/sstate:glib-2.0:armv8a-poky-linux:2.78.6:r0:armv8a:12:683e7ba2f5445873a238f624419361c08a27a9b721653955380ca8a5c782f130_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/6c/b6/sstate:optee-os-tadevkit:armv8a_tegra-poky-linux:4.2-l4t-r36.5.2:r0:armv8a_tegra:12:6cb67292a5b83ed07c74bfa9c3bd04c16133e551fc07dbf27a8080bdda57a68e_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/6d/d1/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:6dd148453fc12ba7e05e91cb0ef1691ab584b7eb0a00433c8a4f134686186150_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/75/7f/sstate:curl:armv8a-poky-linux:8.7.1:r0:armv8a:12:757fe50347a072f5f522787406942077e43dd323347c2090f5c0455f0aac6a69_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/77/ce/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:77ce117487833b28d51a4407afc7a89756f6cc68f985deaad3ef525c5ed93d1d_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/77/ea/sstate:perl:armv8a-poky-linux:5.38.4:r0:armv8a:12:77ea04d26e82bc45e12d924ceac98400bf44684c8c0c0f0341239a5b044bbbe2_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/82/4b/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:824b27a730be01903a35888f2beca6844b57ad2b2ebc81c604ea0343503ce8e0_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/8f/5f/sstate:openssl:armv8a-poky-linux:3.5.9:r0:armv8a:12:8f5f5aab76818b70778adfd71b03397dcd85eb8fb532d46040416849c9622e32_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/8f/c8/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:8fc855ed3e62fed319f44bd768fad17e3fdfc35e946d0cf0e6effab5f291c006_packagedata.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/91/69/sstate:softhsm:armv8a-poky-linux:2.6.1:r0:armv8a:12:91693825f07fa9dd9254f9bd6b7c7cb0c000fdcf75ce7c2afcb0e79072c083fe_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/9a/88/sstate:ca-certificates::20260816:r0::12:9a88fd080a7c5dfe767042908ed88cc76e0f864ec048d82b818b1552687221c3_populate_lic.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/9b/41/sstate:nettle:armv8a-poky-linux:3.9.1:r0:armv8a:12:9b411b1b8850fb23083a1e585d64b530e1e75a8cf1ef845a203d0429c971e795_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/9c/b8/sstate:softhsm:armv8a-poky-linux:2.6.1:r0:armv8a:12:9cb879fd602eae9284fb9d8b8a98d9387a99b71d949cac85c2b3b50e7cfe587e_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/9f/0c/sstate:softhsm:armv8a-poky-linux:2.6.1:r0:armv8a:12:9f0c4f826f63e247c9dd5680671796b4feff3ac8269c12eeb5890bca659b81cf_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/a0/92/sstate:ca-certificates:all-poky-linux:20260816:r0:allarch:12:a092abe832c75971db2ca3202e1fc3de4e34aea8ed33db4441bbc558df79f518_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/a1/2c/sstate:jetson-node:armv8a-poky-linux:1.0:r0:armv8a:12:a12cdbf23d4b555ead88dca32c86da70f3a1bbc2c41292163220761e249f6531_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/ac/a3/sstate:shadow:armv8a-poky-linux:4.14.2:r0:armv8a:12:aca3d5501235407b8957e22802de806430bde511944ffec7ff8ffda1a2bc2286_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/b0/bd/sstate:libxml2:armv8a-poky-linux:2.12.10:r0:armv8a:12:b0bd5e7f7d38da0a749d2ebb1b933384fe2fbf6061e3fe8459a19d75d8dc3153_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/b5/e0/sstate:ca-certificates:all-poky-linux:20260816:r0:allarch:12:b5e0d540675d8e75e8c518ed851d41ea860ad4274c4a68a7da634037b7412479_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/bc/d7/sstate:python3:armv8a-poky-linux:3.12.16:r0:armv8a:12:bcd72ca80aae02cbd24c0dc27fe5c89b3c7d66973c43883c046557cdf723ada4_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/c7/c8/sstate:libssh:armv8a-poky-linux:0.10.6:r0:armv8a:12:c7c85954b9eb284bc8f92ccada1008d1ba2bef7f7021337a08c77da30f5e1f33_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/cf/bd/sstate:softhsm::2.6.1:r0::12:cfbdf8e3dc56733fd81614be9b57ad4bbc133d2059fe0596381e280fd5739ee1_populate_lic.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/d2/53/sstate:cmake:armv8a-poky-linux:3.28.3:r0:armv8a:12:d2537da6a712a152a1e30c878b67d1e2cc7310b189ba63985c8347afc4631b50_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/d8/35/sstate:libxml2:armv8a-poky-linux:2.12.10:r0:armv8a:12:d83582b6e6937e15fb38894196adf63491d8fd5e305aa9155f282be3f1454f0e_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/d9/88/sstate:poco:armv8a-poky-linux:1.12.5p2:r0:armv8a:12:d988a8cd1ab4b410a6cecb4df78e88b7da1113dd35218f846c6374e6e602de47_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/da/ca/sstate:grpc:armv8a-poky-linux:1.60.1:r0:armv8a:12:daca73f18b1c9cd5acc6433cfc41b2a032962f6a914f76c0b53a83314002ce8b_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/dc/71/sstate:gnutls:armv8a-poky-linux:3.8.4:r0:armv8a:12:dc71528e5b1bcf0106b6d6e88812f8775b8c146477d11f3bb68242055ec243da_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/dc/ea/sstate:grpc:armv8a-poky-linux:1.60.1:r0:armv8a:12:dcea4e69f773cb26ae8fbaca8a3367996c2cabc7b9c889da645d66d3efed4187_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/df/a3/sstate:grpc:armv8a-poky-linux:1.60.1:r0:armv8a:12:dfa393ca0bb2dc34bd7090e82808c477919b2a55681975877f8788b1c079c56f_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/e2/cc/sstate:linux-firmware:all-poky-linux:20240909:r0:allarch:12:e2cc644d66b57a7a70bbceb49c934fecf67843aa5176126aed8b18f74735425c_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/e3/15/sstate:python3:armv8a-poky-linux:3.12.16:r0:armv8a:12:e3153d2d1e24c17c4f8963c1f741a0098c515c8ad8092afe78367a447f4da5ec_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/ed/53/sstate:glib-2.0:armv8a-poky-linux:2.78.6:r0:armv8a:12:ed53b3e8d12b255ccb552a4d1a812428c3fbe67d7f6215f07ff884a126677f06_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/f2/ce/sstate:ca-certificates::20260816:r0::12:f2ce2442cfced8d22e02777fe61a24d07e60c7338fe2254d8ee232bcb1eacd68_populate_lic.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/f3/70/sstate:jetson-node:armv8a-poky-linux:1.0:r0:armv8a:12:f370985cd20cb9f4e49afc034e3c134339a8c7a58e30af983af2ecf97cd35eeb_package.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/f8/a0/sstate:gnutls:armv8a-poky-linux:3.8.4:r0:armv8a:12:f8a0ff1fcc4cc982b547c7abedab8f7ffdc8d542ec76bcc235b23a6ffe00c163_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/2d/ce/sstate:python3-pip-native:aarch64-linux:24.0:r0:aarch64:12:2dce15d9dbd4c60262028d7d1c93111c712fed41587e98789c9b6e87d92f6775_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/3e/44/sstate:go-binary-native:aarch64-linux:1.22.12:r0:aarch64:12:3e44827b8677cd02aaddb32a3994043d69176e8015e822abdb4855c832fede5c_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/71/43/sstate:cmake-native:aarch64-linux:3.28.3:r0:aarch64:12:7143968f62a83a5eaeaf15c5e3a48db020b5d9c4fd467bddda47eb2021ab5882_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/75/88/sstate:grpc-native:aarch64-linux:1.60.1:r0:aarch64:12:758875cf9e48be80eb904ce93c5236f29fc24c8e3aa2a48f815dc4fa9ad70135_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/ab/bd/sstate:gnutls-native:aarch64-linux:3.8.4:r0:aarch64:12:abbd2aee2b273f83f3be47fd7e5098d37a15abab033c992c6eca74cd578d70c8_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/ac/9c/sstate:cmake-native:aarch64-linux:3.28.3:r0:aarch64:12:ac9c3b72d251cb9f9385f99b8986758d0c250269ab8a83d6d5a0187cea10a29e_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/c2/17/sstate:gnutls-native:aarch64-linux:3.8.4:r0:aarch64:12:c217bde2aabe6710f009fb6cddcdf3b3d939f33ada777295b6cc50b361c966c5_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/d8/c7/sstate:ca-certificates-native:aarch64-linux:20260816:r0:aarch64:12:d8c7199773ea524163c0957f763e0cfcf18466ed5b98493aba609b5efff0617a_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/da/44/sstate:python3-pip-native:aarch64-linux:24.0:r0:aarch64:12:da44199d4485eccc2ba630c0bf89629f3218bf8a9efc1d9c2af0fb3bda357788_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/de/f8/sstate:ca-certificates-native:aarch64-linux:20260816:r0:aarch64:12:def8390556bc4e91c0aa254096a5769e8ee3c23d8ef27ac29c0d01d19cc59698_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/cache/sstate/universal/f1/ed/sstate:grpc-native:aarch64-linux:1.60.1:r0:aarch64:12:f1ed3eccb5c231746abe6d988002620f363d2109223710f055bbe71d3da1291f_populate_sysroot.tar.zst",
+          "reason": "Sensitive material; no digest or payload retained"
+        }
+      ]
+    },
+    {
+      "name": "layer-sources",
+      "roots": [
+        "/home/builder/jetson/sources",
+        "/home/builder/jetson/meta-aos-jetson"
+      ],
+      "external": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/9b/9b666c2a66990d3dcddae8a5f35093e95410a36c16991f0450f7b3e94e390b7a.layer-sources.tar.zst",
+        "bytes": 51828196,
+        "sha256": "9b666c2a66990d3dcddae8a5f35093e95410a36c16991f0450f7b3e94e390b7a"
+      },
+      "manifest": {
+        "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/5c/5c69129867bb1e4bf703aeb22a5351c0e57436c5b9a009e88115b35ef54e1e18.layer-sources.members.jsonl.gz",
+        "bytes": 970928,
+        "sha256": "5c69129867bb1e4bf703aeb22a5351c0e57436c5b9a009e88115b35ef54e1e18"
+      },
+      "summary": {
+        "nodes": 21135,
+        "omitted": 26,
+        "regularBytes": 103311689
+      },
+      "omitted": [
+        {
+          "path": "/home/builder/jetson/sources/meta-aos/recipes-connectivity/kuksa-databroker/files/CA.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-aos/recipes-connectivity/kuksa-databroker/files/Client.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-aos/recipes-connectivity/kuksa-databroker/files/Client.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-aos/recipes-connectivity/kuksa-databroker/files/Server.key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-aos/recipes-connectivity/kuksa-databroker/files/Server.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-openembedded/meta-oe/recipes-devtools/grpc/grpc/0001-Security-Update-repo-roots-to-chromium-roots-42094.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-openembedded/meta-oe/recipes-devtools/grpc/grpc/0001-security-Update-gRPC-repo-roots.-43699.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-openembedded/meta-python/recipes-devtools/python/python3-grpcio/0001-Update-gRPC-repo-roots.-43699.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-openembedded/meta-python/recipes-devtools/python/python3-grpcio/0001-Update-repo-roots-to-chromium-roots-42094.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-openembedded/meta-python/recipes-devtools/python/python3-pyjwt/CVE-2026-48524.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-hardening/recipes-extended/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-integrity/data/debug-keys/ima-local-ca.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-integrity/data/debug-keys/ima-local-ca.priv",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-integrity/data/debug-keys/privkey_ima.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-integrity/data/debug-keys/privkey_modsign.pem",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/meta-integrity/data/debug-keys/x509_modsign.crt",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-selinux/recipes-extended/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_ecdsa_key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_ecdsa_key.pub",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_ed25519_key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_ed25519_key.pub",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_rsa_key",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-connectivity/ssh-pregen-hostkeys/ssh-pregen-hostkeys/openssh/ssh_host_rsa_key.pub",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-devtools/python/python3-cryptography/CVE-2026-69249.patch",
+          "reason": "Sensitive material; no digest or payload retained"
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/meta/recipes-extended/shadow",
+          "reason": "Private or transient path; no digest retained"
+        },
+        {
+          "path": "/home/builder/jetson/meta-aos-jetson/recipes-core/jetson-node/files/authorized_keys",
+          "reason": "Private or transient path; no digest retained"
+        }
+      ]
+    }
+  ],
+  "base": {
+    "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+    "relativePath": "sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+    "bytes": 700955648,
+    "sha256": "e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed",
+    "roles": [
+      "builder-base"
+    ]
+  },
+  "firmware": {
+    "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/47/47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d.portable-edk2.fd",
+    "bytes": 67108864,
+    "sha256": "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d"
+  },
+  "bootstrap": {
+    "external": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/65/65aa4b75e7fffe5e222a57cbfec5038b8c21ab37efce9d27459049e4044e94c9.portable-decoder.tar.gz",
+      "bytes": 3022786,
+      "sha256": "65aa4b75e7fffe5e222a57cbfec5038b8c21ab37efce9d27459049e4044e94c9"
+    },
+    "files": [
+      {
+        "path": "bootstrap/lib/ld-linux-aarch64.so.1",
+        "bytes": 187776,
+        "sha256": "3213b75b3e2a415ab89f3b73644d6c12cdecc6f04269c09281137b9aaaa0cbc4"
+      },
+      {
+        "path": "bootstrap/lib/libc.so.6",
+        "bytes": 1661968,
+        "sha256": "00da885fa75663f9c2463eac537c041b71716674cab7d7e8d5ab9b9d1f93b636"
+      },
+      {
+        "path": "bootstrap/lib/libdl.so.2",
+        "bytes": 6152,
+        "sha256": "fba60fbdc46eca334921024bf26defe0c01c2b0704e12d58e2b908c9dff87e40"
+      },
+      {
+        "path": "bootstrap/lib/libgcc_s.so.1",
+        "bytes": 84296,
+        "sha256": "d4bbb45d5d80f4b15d4bf50bfc8ded0a26a44c638859df97be40a6339adb3485"
+      },
+      {
+        "path": "bootstrap/lib/liblz4.so.1",
+        "bytes": 112632,
+        "sha256": "72a50edc3a3b9b5879b50d708ab36bc0d29e17522f7f50ff0e5328386509587c"
+      },
+      {
+        "path": "bootstrap/lib/liblz4.so.1.9.3",
+        "bytes": 112632,
+        "sha256": "72a50edc3a3b9b5879b50d708ab36bc0d29e17522f7f50ff0e5328386509587c"
+      },
+      {
+        "path": "bootstrap/lib/liblzma.so.5",
+        "bytes": 157936,
+        "sha256": "56469ac7786588ebdb34f803472b8d2eb8193c6a8da6f494ec8c2d5cddf34efb"
+      },
+      {
+        "path": "bootstrap/lib/liblzma.so.5.2.5",
+        "bytes": 157936,
+        "sha256": "56469ac7786588ebdb34f803472b8d2eb8193c6a8da6f494ec8c2d5cddf34efb"
+      },
+      {
+        "path": "bootstrap/lib/libm.so",
+        "bytes": 551064,
+        "sha256": "a3f650e70ff4a897ba4b2c1e18ce4bed425561eb4f03c1ef7f3ddc9131d7e879"
+      },
+      {
+        "path": "bootstrap/lib/libm.so.6",
+        "bytes": 551064,
+        "sha256": "a3f650e70ff4a897ba4b2c1e18ce4bed425561eb4f03c1ef7f3ddc9131d7e879"
+      },
+      {
+        "path": "bootstrap/lib/libpthread.so.0",
+        "bytes": 13752,
+        "sha256": "63c2e3d0d288006a9be6781c22e1e810a41b26a29963513dec7cdec10ee16cc8"
+      },
+      {
+        "path": "bootstrap/lib/librt.so.1",
+        "bytes": 6240,
+        "sha256": "6d399e1d104f1a4437559dcdbc5e1236c8dd3877e9675f055914629a36270571"
+      },
+      {
+        "path": "bootstrap/lib/libz.so",
+        "bytes": 104608,
+        "sha256": "8cd4dd1e893bc67102bbe7d2f0e895a98dd142857228c70bef7878a55eb58bb6"
+      },
+      {
+        "path": "bootstrap/lib/libz.so.1",
+        "bytes": 104608,
+        "sha256": "8cd4dd1e893bc67102bbe7d2f0e895a98dd142857228c70bef7878a55eb58bb6"
+      },
+      {
+        "path": "bootstrap/lib/libz.so.1.2.11",
+        "bytes": 104608,
+        "sha256": "8cd4dd1e893bc67102bbe7d2f0e895a98dd142857228c70bef7878a55eb58bb6"
+      },
+      {
+        "path": "bootstrap/lib/libzstd.so.1",
+        "bytes": 730992,
+        "sha256": "a1561916ef6f9bfdcf3246b4cb1eab98771a9f689422cae645d89e3cc589035d"
+      },
+      {
+        "path": "bootstrap/lib/libzstd.so.1.4.8",
+        "bytes": 730992,
+        "sha256": "a1561916ef6f9bfdcf3246b4cb1eab98771a9f689422cae645d89e3cc589035d"
+      },
+      {
+        "path": "bootstrap/zstd",
+        "bytes": 760200,
+        "sha256": "50eed4c67aef71f5a33e82df66788f5415840c66827b6ef2fdf799a046ad59de"
+      }
+    ],
+    "sourceArchive": {
+      "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/3f/3fe37e604bcc4a3c76504d9eb89aab626584b6ba96acd15cb62e256e57cc0640.host-tools.tar.zst",
+      "bytes": 620929644,
+      "sha256": "3fe37e604bcc4a3c76504d9eb89aab626584b6ba96acd15cb62e256e57cc0640"
+    },
+    "compilationRun": false
+  },
+  "packages": "adduser\t3.118ubuntu5\tall\napparmor\t3.0.4-2ubuntu2.5\tarm64\napport\t2.20.11-0ubuntu82.10\tall\napport-symptoms\t0.24\tall\napt\t2.4.15ubuntu0.1\tarm64\napt-utils\t2.4.15ubuntu0.1\tarm64\nbase-files\t12ubuntu4.7\tarm64\nbase-passwd\t3.5.52build1\tarm64\nbash\t5.1-6ubuntu1.1\tarm64\nbash-completion\t1:2.11-5ubuntu1\tall\nbc\t1.07.1-3build1\tarm64\nbcache-tools\t1.0.8-4ubuntu3\tarm64\nbind9-dnsutils\t1:9.18.39-0ubuntu0.22.04.8\tarm64\nbind9-host\t1:9.18.39-0ubuntu0.22.04.8\tarm64\nbind9-libs:arm64\t1:9.18.39-0ubuntu0.22.04.8\tarm64\nbinfmt-support\t2.2.1-2\tarm64\nbinutils\t2.38-4ubuntu2.12\tarm64\nbinutils-aarch64-linux-gnu\t2.38-4ubuntu2.12\tarm64\nbinutils-common:arm64\t2.38-4ubuntu2.12\tarm64\nbison\t2:3.8.2+dfsg-1ubuntu0.22.04.1\tarm64\nbmap-tools\t3.6-1\tall\nbolt\t0.9.2-1\tarm64\nbsdextrautils\t2.37.2-4ubuntu3.6\tarm64\nbsdutils\t1:2.37.2-4ubuntu3.6\tarm64\nbtrfs-progs\t5.16.2-1\tarm64\nbuild-essential\t12.9ubuntu3\tarm64\nbusybox-initramfs\t1:1.30.1-7ubuntu3.1\tarm64\nbusybox-static\t1:1.30.1-7ubuntu3.1\tarm64\nbyobu\t5.133-1\tall\nbzip2\t1.0.8-5ubuntu0.1\tarm64\nca-certificates\t20260816ubuntu0.22.04.2\tall\nchrpath\t0.16-2\tarm64\ncloud-guest-utils\t0.32-22-g45fe84a5-0ubuntu1\tall\ncloud-init\t26.1-0ubuntu1~22.04.1\tall\ncloud-initramfs-copymods\t0.47ubuntu1\tall\ncloud-initramfs-dyn-netconf\t0.47ubuntu1\tall\ncommand-not-found\t22.04.0\tall\nconsole-setup\t1.205ubuntu3\tall\nconsole-setup-linux\t1.205ubuntu3\tall\ncoreutils\t8.32-4.1ubuntu1.4\tarm64\ncpio\t2.13+dfsg-7ubuntu0.2\tarm64\ncpp\t4:11.2.0-1ubuntu1\tarm64\ncpp-11\t11.4.0-1ubuntu1~22.04.3\tarm64\ncron\t3.0pl1-137ubuntu3\tarm64\ncryptsetup\t2:2.4.3-1ubuntu1.3\tarm64\ncryptsetup-bin\t2:2.4.3-1ubuntu1.3\tarm64\ncryptsetup-initramfs\t2:2.4.3-1ubuntu1.3\tall\ncurl\t7.81.0-1ubuntu1.30\tarm64\ndash\t0.5.11+git20210903+057cd650a4ed-3build1\tarm64\ndbus\t1.12.20-2ubuntu4.1\tarm64\ndbus-user-session\t1.12.20-2ubuntu4.1\tarm64\ndebconf\t1.5.79ubuntu1\tall\ndebconf-i18n\t1.5.79ubuntu1\tall\ndebianutils\t5.5-1ubuntu2\tarm64\ndevice-tree-compiler\t1.6.1-1\tarm64\ndevio\t1.2-1.2build3\tarm64\ndiffstat\t1.64-1build2\tarm64\ndiffutils\t1:3.8-0ubuntu2.1\tarm64\ndirmngr\t2.2.27-3ubuntu2.5\tarm64\ndistro-info\t1.1ubuntu0.2\tarm64\ndistro-info-data\t2026.10.12-0ubuntu0.22.04.1\tall\ndmeventd\t2:1.02.175-2.1ubuntu5\tarm64\ndmidecode\t3.3-3ubuntu0.2\tarm64\ndmsetup\t2:1.02.175-2.1ubuntu5\tarm64\ndosfstools\t4.2-1build3\tarm64\ndpkg\t1.21.1ubuntu2.6\tarm64\ndpkg-dev\t1.21.1ubuntu2.6\tall\ne2fsprogs\t1.46.5-2ubuntu1.2\tarm64\neatmydata\t130-2build1\tall\ned\t1.18-1\tarm64\neject\t2.37.2-4ubuntu3.6\tarm64\nethtool\t1:5.16-1ubuntu0.2\tarm64\nfakeroot\t1.28-1ubuntu1\tarm64\nfdisk\t2.37.2-4ubuntu3.6\tarm64\nfile\t1:5.41-3ubuntu0.1\tarm64\nfinalrd\t9build1\tall\nfindutils\t4.8.0-1ubuntu3\tarm64\nflash-kernel\t3.104ubuntu22\tarm64\nflex\t2.6.4-8build2\tarm64\nfontconfig-config\t2.13.1-4.2ubuntu5\tall\nfonts-dejavu-core\t2.37-2build1\tall\nfonts-ubuntu-console\t0.83-6ubuntu1\tall\nfriendly-recovery\t0.2.42\tall\nftp\t20210827-4build1\tall\nfuse3\t3.10.5-1build1\tarm64\nfwupd-signed\t1.51.1~22.04.1+1.4-0ubuntu0.1\tarm64\ng++\t4:11.2.0-1ubuntu1\tarm64\ng++-11\t11.4.0-1ubuntu1~22.04.3\tarm64\ngawk\t1:5.1.0-1ubuntu0.2\tarm64\ngcc\t4:11.2.0-1ubuntu1\tarm64\ngcc-11\t11.4.0-1ubuntu1~22.04.3\tarm64\ngcc-11-base:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\ngcc-12-base:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\ngcc-12-cross-base\t12.3.0-1ubuntu1~22.04.3cross1\tall\ngdisk\t1.0.8-4build1\tarm64\ngettext-base\t0.21-4ubuntu4\tarm64\ngir1.2-glib-2.0:arm64\t1.72.0-1\tarm64\ngir1.2-packagekitglib-1.0\t1.2.5-2ubuntu3.1\tarm64\ngit\t1:2.34.1-1ubuntu1.18\tarm64\ngit-man\t1:2.34.1-1ubuntu1.18\tall\ngnupg\t2.2.27-3ubuntu2.5\tall\ngnupg-l10n\t2.2.27-3ubuntu2.5\tall\ngnupg-utils\t2.2.27-3ubuntu2.5\tarm64\ngpg\t2.2.27-3ubuntu2.5\tarm64\ngpg-agent\t2.2.27-3ubuntu2.5\tarm64\ngpg-wks-client\t2.2.27-3ubuntu2.5\tarm64\ngpg-wks-server\t2.2.27-3ubuntu2.5\tarm64\ngpgconf\t2.2.27-3ubuntu2.5\tarm64\ngpgsm\t2.2.27-3ubuntu2.5\tarm64\ngpgv\t2.2.27-3ubuntu2.5\tarm64\ngrep\t3.7-1build1\tarm64\ngroff-base\t1.22.4-8build1\tarm64\ngrub-common\t2.06-2ubuntu7.2\tarm64\ngrub-efi-arm64\t2.06-2ubuntu14.8\tarm64\ngrub-efi-arm64-bin\t2.06-2ubuntu14.8\tarm64\ngrub-efi-arm64-signed\t1.187.12+2.06-2ubuntu14.8\tarm64\ngrub2-common\t2.06-2ubuntu7.2\tarm64\ngzip\t1.10-4ubuntu4.2\tarm64\nhdparm\t9.60+ds-1build3\tarm64\nhostname\t3.23ubuntu2\tarm64\nhtop\t3.0.5-7build2\tarm64\ninfo\t6.8-4build1\tarm64\ninit\t1.62\tarm64\ninit-system-helpers\t1.62\tall\ninitramfs-tools\t0.140ubuntu13.5\tall\ninitramfs-tools-bin\t0.140ubuntu13.5\tarm64\ninitramfs-tools-core\t0.140ubuntu13.5\tall\ninstall-info\t6.8-4build1\tarm64\niproute2\t5.15.0-1ubuntu2.2\tarm64\niptables\t1.8.7-1ubuntu5.2\tarm64\niputils-ping\t3:20211215-1ubuntu0.1\tarm64\niputils-tracepath\t3:20211215-1ubuntu0.1\tarm64\nirqbalance\t1.8.0-1ubuntu0.2\tarm64\nisc-dhcp-client\t4.4.1-2.3ubuntu2.4\tarm64\nisc-dhcp-common\t4.4.1-2.3ubuntu2.4\tarm64\niso-codes\t4.9.0-1\tall\njavascript-common\t11+nmu1\tall\nkbd\t2.3.0-3ubuntu4.22.04\tarm64\nkeyboard-configuration\t1.205ubuntu3\tall\nkeyutils\t1.6.1-2ubuntu3\tarm64\nklibc-utils\t2.0.10-4ubuntu0.2\tarm64\nkmod\t29-1ubuntu1.1\tarm64\nkpartx\t0.8.8-1ubuntu1.22.04.4\tarm64\nlandscape-common\t23.02-0ubuntu1~22.04.7\tarm64\nless\t590-1ubuntu0.22.04.3\tarm64\nlibacl1:arm64\t2.3.1-1\tarm64\nlibaio1:arm64\t0.3.112-13build1\tarm64\nlibalgorithm-diff-perl\t1.201-1\tall\nlibalgorithm-diff-xs-perl\t0.04-6build3\tarm64\nlibalgorithm-merge-perl\t0.08-3\tall\nlibapparmor1:arm64\t3.0.4-2ubuntu2.5\tarm64\nlibappstream4:arm64\t0.15.2-2\tarm64\nlibapt-pkg6.0:arm64\t2.4.15ubuntu0.1\tarm64\nlibarchive13:arm64\t3.6.0-1ubuntu1.9\tarm64\nlibargon2-1:arm64\t0~20171227-0.3\tarm64\nlibasan6:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibassuan0:arm64\t2.5.5-1build1\tarm64\nlibatasmart4:arm64\t0.19-5build2\tarm64\nlibatm1:arm64\t1:2.5.1-4build2\tarm64\nlibatomic1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibattr1:arm64\t1:2.5.1-1ubuntu0.1\tarm64\nlibaudit-common\t1:3.0.7-1ubuntu0.1\tall\nlibaudit1:arm64\t1:3.0.7-1ubuntu0.1\tarm64\nlibauthen-sasl-perl\t2.1600-1.1ubuntu0.1\tall\nlibbinutils:arm64\t2.38-4ubuntu2.12\tarm64\nlibblkid1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibblockdev-crypto2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-fs2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-loop2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-part-err2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-part2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-swap2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-utils2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev2:arm64\t2.26-1ubuntu0.1\tarm64\nlibbpf0:arm64\t1:0.5.0-1ubuntu22.04.1\tarm64\nlibbrotli1:arm64\t1.0.9-2ubuntu0.1\tarm64\nlibbsd0:arm64\t0.11.5-1\tarm64\nlibbz2-1.0:arm64\t1.0.8-5ubuntu0.1\tarm64\nlibc-bin\t2.35-0ubuntu3.18\tarm64\nlibc-dev-bin\t2.35-0ubuntu3.18\tarm64\nlibc-devtools\t2.35-0ubuntu3.18\tarm64\nlibc6:arm64\t2.35-0ubuntu3.18\tarm64\nlibc6-amd64-cross\t2.35-0ubuntu1cross3\tall\nlibc6-dev:arm64\t2.35-0ubuntu3.18\tarm64\nlibcap-ng0:arm64\t0.7.9-2.2build3\tarm64\nlibcap2:arm64\t1:2.44-1ubuntu0.22.04.3\tarm64\nlibcap2-bin\t1:2.44-1ubuntu0.22.04.3\tarm64\nlibcbor0.8:arm64\t0.8.0-2ubuntu1\tarm64\nlibcc1-0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibclone-perl\t0.45-1build3\tarm64\nlibcom-err2:arm64\t1.46.5-2ubuntu1.2\tarm64\nlibcrypt-dev:arm64\t1:4.4.27-1\tarm64\nlibcrypt1:arm64\t1:4.4.27-1\tarm64\nlibcryptsetup12:arm64\t2:2.4.3-1ubuntu1.3\tarm64\nlibctf-nobfd0:arm64\t2.38-4ubuntu2.12\tarm64\nlibctf0:arm64\t2.38-4ubuntu2.12\tarm64\nlibcurl3-gnutls:arm64\t7.81.0-1ubuntu1.30\tarm64\nlibcurl4:arm64\t7.81.0-1ubuntu1.30\tarm64\nlibdata-dump-perl\t1.25-1\tall\nlibdb5.3:arm64\t5.3.28+dfsg1-0.8ubuntu3\tarm64\nlibdbus-1-3:arm64\t1.12.20-2ubuntu4.1\tarm64\nlibdebconfclient0:arm64\t0.261ubuntu1\tarm64\nlibdeflate0:arm64\t1.10-2\tarm64\nlibdevmapper-event1.02.1:arm64\t2:1.02.175-2.1ubuntu5\tarm64\nlibdevmapper1.02.1:arm64\t2:1.02.175-2.1ubuntu5\tarm64\nlibdns-export1110\t1:9.11.19+dfsg-2.1ubuntu3\tarm64\nlibdpkg-perl\t1.21.1ubuntu2.6\tall\nlibdrm-common\t2.4.113-2~ubuntu0.22.04.1\tall\nlibdrm2:arm64\t2.4.113-2~ubuntu0.22.04.1\tarm64\nlibdw1:arm64\t0.186-1ubuntu0.1\tarm64\nlibeatmydata1:arm64\t130-2build1\tarm64\nlibedit2:arm64\t3.1-20210910-1build1\tarm64\nlibefiboot1:arm64\t37-6ubuntu2\tarm64\nlibefivar1:arm64\t37-6ubuntu2\tarm64\nlibelf-dev:arm64\t0.186-1ubuntu0.1\tarm64\nlibelf1:arm64\t0.186-1ubuntu0.1\tarm64\nlibencode-locale-perl\t1.05-1.1\tall\nliberror-perl\t0.17029-1\tall\nlibestr0:arm64\t0.1.10-2.1build3\tarm64\nlibevent-core-2.1-7:arm64\t2.1.12-stable-1ubuntu0.2\tarm64\nlibexpat1:arm64\t2.4.7-1ubuntu0.9\tarm64\nlibexpat1-dev:arm64\t2.4.7-1ubuntu0.9\tarm64\nlibext2fs2:arm64\t1.46.5-2ubuntu1.2\tarm64\nlibfakeroot:arm64\t1.28-1ubuntu1\tarm64\nlibfastjson4:arm64\t0.99.9-1build2\tarm64\nlibfdisk1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibfdt1:arm64\t1.6.1-1\tarm64\nlibffi8:arm64\t3.4.2-4\tarm64\nlibfido2-1:arm64\t1.10.0-1\tarm64\nlibfile-fcntllock-perl\t0.22-3build7\tarm64\nlibfile-listing-perl\t6.14-1\tall\nlibfl-dev:arm64\t2.6.4-8build2\tarm64\nlibfl2:arm64\t2.6.4-8build2\tarm64\nlibflashrom1:arm64\t1.2-5build1\tarm64\nlibfont-afm-perl\t1.20-3\tall\nlibfontconfig1:arm64\t2.13.1-4.2ubuntu5\tarm64\nlibfreetype6:arm64\t2.11.1+dfsg-1ubuntu0.4\tarm64\nlibfribidi0:arm64\t1.0.8-2ubuntu3.1\tarm64\nlibftdi1-2:arm64\t1.5-5build3\tarm64\nlibfuse3-3:arm64\t3.10.5-1build1\tarm64\nlibfwupd2:arm64\t1.7.9-1~22.04.3\tarm64\nlibfwupdplugin5:arm64\t1.7.9-1~22.04.3\tarm64\nlibgcab-1.0-0:arm64\t1.4-3build2\tarm64\nlibgcc-11-dev:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibgcc-s1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibgcc-s1-amd64-cross\t12.3.0-1ubuntu1~22.04.3cross1\tall\nlibgcrypt20:arm64\t1.9.4-3ubuntu3.3\tarm64\nlibgd3:arm64\t2.3.0-2ubuntu2.3\tarm64\nlibgdbm-compat4:arm64\t1.23-1\tarm64\nlibgdbm6:arm64\t1.23-1\tarm64\nlibgirepository-1.0-1:arm64\t1.72.0-1\tarm64\nlibglib2.0-0:arm64\t2.72.4-0ubuntu2.10\tarm64\nlibglib2.0-bin\t2.72.4-0ubuntu2.10\tarm64\nlibglib2.0-data\t2.72.4-0ubuntu2.10\tall\nlibgmp10:arm64\t2:6.2.1+dfsg-3ubuntu1\tarm64\nlibgnutls30:arm64\t3.7.3-4ubuntu1.9\tarm64\nlibgomp1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibgpg-error0:arm64\t1.43-3\tarm64\nlibgpgme11:arm64\t1.16.0-1.2ubuntu4.2\tarm64\nlibgpm2:arm64\t1.20.7-10build1\tarm64\nlibgssapi-krb5-2:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibgstreamer1.0-0:arm64\t1.20.3-0ubuntu1.2\tarm64\nlibgudev-1.0-0:arm64\t1:237-2build1\tarm64\nlibgusb2:arm64\t0.3.10-1\tarm64\nlibhogweed6:arm64\t3.7.3-1build2\tarm64\nlibhtml-form-perl\t6.07-1\tall\nlibhtml-format-perl\t2.12-1.1\tall\nlibhtml-parser-perl:arm64\t3.76-1ubuntu0.1\tarm64\nlibhtml-tagset-perl\t3.20-4\tall\nlibhtml-tree-perl\t5.07-2\tall\nlibhttp-cookies-perl\t6.10-1\tall\nlibhttp-daemon-perl\t6.13-1ubuntu0.2\tall\nlibhttp-date-perl\t6.05-1ubuntu0.1\tall\nlibhttp-message-perl\t6.36-1\tall\nlibhttp-negotiate-perl\t6.01-1\tall\nlibhwasan0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibicu70:arm64\t70.1-2\tarm64\nlibidn2-0:arm64\t2.3.2-2build1\tarm64\nlibinih1:arm64\t53-1ubuntu3\tarm64\nlibiniparser1:arm64\t4.1-4ubuntu4.2\tarm64\nlibintl-perl\t1.26-3build2\tall\nlibintl-xs-perl\t1.26-3build2\tarm64\nlibio-html-perl\t1.004-2\tall\nlibio-socket-ssl-perl\t2.074-2\tall\nlibip4tc2:arm64\t1.8.7-1ubuntu5.2\tarm64\nlibip6tc2:arm64\t1.8.7-1ubuntu5.2\tarm64\nlibisc-export1105:arm64\t1:9.11.19+dfsg-2.1ubuntu3\tarm64\nlibisl23:arm64\t0.24-2build1\tarm64\nlibisns0:arm64\t0.101-0ubuntu2.1\tarm64\nlibitm1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibjansson4:arm64\t2.13.1-1.1build3\tarm64\nlibjbig0:arm64\t2.1-3.1ubuntu0.22.04.1\tarm64\nlibjcat1:arm64\t0.2.3-1~ubuntu0.22.04.1\tarm64\nlibjpeg-turbo8:arm64\t2.1.2-0ubuntu1\tarm64\nlibjpeg8:arm64\t8c-2ubuntu10\tarm64\nlibjs-jquery\t3.6.0+dfsg+~3.5.13-1\tall\nlibjs-sphinxdoc\t4.3.2-1\tall\nlibjs-underscore\t1.13.2~dfsg-2\tall\nlibjson-c5:arm64\t0.15-3~ubuntu1.22.04.2\tarm64\nlibjson-glib-1.0-0:arm64\t1.6.6-1build1\tarm64\nlibjson-glib-1.0-common\t1.6.6-1build1\tall\nlibk5crypto3:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibkeyutils1:arm64\t1.6.1-2ubuntu3\tarm64\nlibklibc:arm64\t2.0.10-4ubuntu0.2\tarm64\nlibkmod2:arm64\t29-1ubuntu1.1\tarm64\nlibkrb5-3:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibkrb5support0:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibksba8:arm64\t1.6.0-2ubuntu0.2\tarm64\nlibldap-2.5-0:arm64\t2.5.20+dfsg-0ubuntu0.22.04.1\tarm64\nlibldap-common\t2.5.20+dfsg-0ubuntu0.22.04.1\tall\nliblmdb0:arm64\t0.9.24-1build2\tarm64\nliblocale-gettext-perl\t1.07-4build3\tarm64\nliblsan0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nliblvm2cmd2.03:arm64\t2.03.11-2.1ubuntu5\tarm64\nliblwp-mediatypes-perl\t6.04-1\tall\nliblwp-protocol-https-perl\t6.10-1\tall\nliblz4-1:arm64\t1.9.3-2build2\tarm64\nliblz4-tool\t1.9.3-2build2\tall\nliblzma5:arm64\t5.2.5-2ubuntu1.2\tarm64\nliblzo2-2:arm64\t2.10-2build3\tarm64\nlibmagic-mgc\t1:5.41-3ubuntu0.1\tarm64\nlibmagic1:arm64\t1:5.41-3ubuntu0.1\tarm64\nlibmailtools-perl\t2.21-1\tall\nlibmaxminddb0:arm64\t1.5.2-1build2\tarm64\nlibmbim-glib4:arm64\t1.28.0-1~ubuntu20.04.2\tarm64\nlibmbim-proxy\t1.28.0-1~ubuntu20.04.2\tarm64\nlibmd0:arm64\t1.0.4-1build1\tarm64\nlibmm-glib0:arm64\t1.20.0-1~ubuntu22.04.4\tarm64\nlibmnl0:arm64\t1.0.4-3build2\tarm64\nlibmodule-find-perl\t0.15-1\tall\nlibmodule-scandeps-perl\t1.31-1ubuntu0.1\tall\nlibmount1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibmpc3:arm64\t1.2.1-2build1\tarm64\nlibmpdec3:arm64\t2.5.1-2build2\tarm64\nlibmpfr6:arm64\t4.1.0-3build3\tarm64\nlibmspack0:arm64\t0.10.1-2ubuntu0.1\tarm64\nlibncurses6:arm64\t6.3-2ubuntu0.3\tarm64\nlibncursesw6:arm64\t6.3-2ubuntu0.3\tarm64\nlibnet-http-perl\t6.22-1\tall\nlibnet-smtp-ssl-perl\t1.04-1\tall\nlibnet-ssleay-perl:arm64\t1.92-1build2\tarm64\nlibnetfilter-conntrack3:arm64\t1.0.9-1\tarm64\nlibnetplan0:arm64\t0.107.1-3ubuntu0.22.04.5\tarm64\nlibnettle8:arm64\t3.7.3-1build2\tarm64\nlibnewt0.52:arm64\t0.52.21-5ubuntu2\tarm64\nlibnfnetlink0:arm64\t1.0.1-3build3\tarm64\nlibnfsidmap1:arm64\t1:2.6.1-1ubuntu1.2\tarm64\nlibnftables1:arm64\t1.0.2-1ubuntu3.1\tarm64\nlibnftnl11:arm64\t1.2.1-1build1\tarm64\nlibnghttp2-14:arm64\t1.43.0-1ubuntu0.4\tarm64\nlibnl-3-200:arm64\t3.5.0-0.1\tarm64\nlibnl-genl-3-200:arm64\t3.5.0-0.1\tarm64\nlibnpth0:arm64\t1.6-3build2\tarm64\nlibnsl-dev:arm64\t1.3.0-2build2\tarm64\nlibnsl2:arm64\t1.3.0-2build2\tarm64\nlibnspr4:arm64\t2:4.35-0ubuntu0.22.04.1\tarm64\nlibnss-systemd:arm64\t249.11-0ubuntu3.23\tarm64\nlibnss3:arm64\t2:3.98-0ubuntu0.22.04.5\tarm64\nlibntfs-3g89\t1:2021.8.22-3ubuntu1.4\tarm64\nlibnuma1:arm64\t2.0.14-3ubuntu2\tarm64\nlibopeniscsiusr\t2.1.5-1ubuntu1.3\tarm64\nlibp11-kit0:arm64\t0.24.0-6ubuntu0.1\tarm64\nlibpackagekit-glib2-18:arm64\t1.2.5-2ubuntu3.1\tarm64\nlibpam-cap:arm64\t1:2.44-1ubuntu0.22.04.3\tarm64\nlibpam-modules:arm64\t1.4.0-11ubuntu2.8\tarm64\nlibpam-modules-bin\t1.4.0-11ubuntu2.8\tarm64\nlibpam-runtime\t1.4.0-11ubuntu2.8\tall\nlibpam-systemd:arm64\t249.11-0ubuntu3.23\tarm64\nlibpam0g:arm64\t1.4.0-11ubuntu2.8\tarm64\nlibparted-fs-resize0:arm64\t3.4-2build1\tarm64\nlibparted2:arm64\t3.4-2build1\tarm64\nlibpcap0.8:arm64\t1.10.1-4ubuntu1.22.04.2\tarm64\nlibpci3:arm64\t1:3.7.0-6\tarm64\nlibpcre2-8-0:arm64\t10.39-3ubuntu0.2\tarm64\nlibpcre3:arm64\t2:8.39-13ubuntu0.22.04.1\tarm64\nlibperl5.34:arm64\t5.34.0-3ubuntu1.10\tarm64\nlibpipeline1:arm64\t1.5.5-1\tarm64\nlibplymouth5:arm64\t0.9.5+git20211018-1ubuntu3\tarm64\nlibpng16-16:arm64\t1.6.37-3ubuntu0.7\tarm64\nlibpolkit-agent-1-0:arm64\t0.105-33ubuntu0.2\tarm64\nlibpolkit-gobject-1-0:arm64\t0.105-33ubuntu0.2\tarm64\nlibpopt0:arm64\t1.18-3build1\tarm64\nlibproc-processtable-perl:arm64\t0.634-1build1\tarm64\nlibprocps8:arm64\t2:3.3.17-6ubuntu2.1\tarm64\nlibpsl5:arm64\t0.21.0-1.2build2\tarm64\nlibpython3-dev:arm64\t3.10.6-1~22.04.1\tarm64\nlibpython3-stdlib:arm64\t3.10.6-1~22.04.1\tarm64\nlibpython3.10:arm64\t3.10.12-1~22.04.18\tarm64\nlibpython3.10-dev:arm64\t3.10.12-1~22.04.18\tarm64\nlibpython3.10-minimal:arm64\t3.10.12-1~22.04.18\tarm64\nlibpython3.10-stdlib:arm64\t3.10.12-1~22.04.18\tarm64\nlibqmi-glib5:arm64\t1.32.0-1ubuntu0.22.04.1\tarm64\nlibqmi-proxy\t1.32.0-1ubuntu0.22.04.1\tarm64\nlibreadline8:arm64\t8.1.2-1\tarm64\nlibrtmp1:arm64\t2.4+20151223.gitfa8646d.1-2build4\tarm64\nlibsasl2-2:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64\nlibsasl2-modules:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64\nlibsasl2-modules-db:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64\nlibseccomp2:arm64\t2.5.3-2ubuntu3~22.04.1\tarm64\nlibselinux1:arm64\t3.3-1build2\tarm64\nlibsemanage-common\t3.3-1build2\tall\nlibsemanage2:arm64\t3.3-1build2\tarm64\nlibsepol2:arm64\t3.3-1build1\tarm64\nlibsgutils2-2:arm64\t1.46-1ubuntu0.22.04.2\tarm64\nlibsigsegv2:arm64\t2.13-1ubuntu3\tarm64\nlibslang2:arm64\t2.3.2-5build4\tarm64\nlibsmartcols1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibsodium23:arm64\t1.0.18-1ubuntu0.22.04.1\tarm64\nlibsort-naturally-perl\t1.03-2\tall\nlibsqlite3-0:arm64\t3.37.2-2ubuntu0.8\tarm64\nlibss2:arm64\t1.46.5-2ubuntu1.2\tarm64\nlibssh-4:arm64\t0.9.6-2ubuntu0.22.04.8\tarm64\nlibssl-dev:arm64\t3.0.2-0ubuntu1.30\tarm64\nlibssl3:arm64\t3.0.2-0ubuntu1.30\tarm64\nlibstdc++-11-dev:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibstdc++6:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibstdc++6-amd64-cross\t12.3.0-1ubuntu1~22.04.3cross1\tall\nlibstemmer0d:arm64\t2.2.0-1build1\tarm64\nlibsystemd0:arm64\t249.11-0ubuntu3.23\tarm64\nlibtasn1-6:arm64\t4.18.0-4ubuntu0.2\tarm64\nlibtcl8.6:arm64\t8.6.12+dfsg-1build1\tarm64\nlibterm-readkey-perl\t2.38-1build4\tarm64\nlibtext-charwidth-perl\t0.04-10build3\tarm64\nlibtext-iconv-perl\t1.7-7build3\tarm64\nlibtext-unidecode-perl\t1.30-1\tall\nlibtext-wrapi18n-perl\t0.06-9\tall\nlibtiff5:arm64\t4.3.0-6ubuntu0.13\tarm64\nlibtimedate-perl\t2.3300-2\tall\nlibtinfo6:arm64\t6.3-2ubuntu0.3\tarm64\nlibtirpc-common\t1.3.2-2ubuntu0.1\tall\nlibtirpc-dev:arm64\t1.3.2-2ubuntu0.1\tarm64\nlibtirpc3:arm64\t1.3.2-2ubuntu0.1\tarm64\nlibtry-tiny-perl\t0.31-1\tall\nlibtsan0:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibtss2-esys-3.0.2-0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-mu0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-sys1:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-cmd0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-device0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-mssim0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-swtpm0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibubootenv-tool\t0.3.2-1build1\tarm64\nlibubootenv0.1:arm64\t0.3.2-1build1\tarm64\nlibubsan1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibuchardet0:arm64\t0.0.7-1build2\tarm64\nlibudev1:arm64\t249.11-0ubuntu3.23\tarm64\nlibudisks2-0:arm64\t2.9.4-1ubuntu2.3\tarm64\nlibunistring2:arm64\t1.0-1\tarm64\nlibunwind8:arm64\t1.3.2-2build2.1\tarm64\nliburcu8:arm64\t0.13.1-1\tarm64\nliburi-perl\t5.10-1\tall\nlibusb-1.0-0:arm64\t2:1.0.25-1ubuntu2\tarm64\nlibutempter0:arm64\t1.2.1-2build2\tarm64\nlibuuid1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibuv1:arm64\t1.43.0-1ubuntu0.1\tarm64\nlibvolume-key1\t0.3.12-3.1build3\tarm64\nlibwebp7:arm64\t1.2.2-2ubuntu0.22.04.2\tarm64\nlibwrap0:arm64\t7.6.q-31build2\tarm64\nlibwww-perl\t6.61-1ubuntu0.1\tall\nlibwww-robotrules-perl\t6.02-1\tall\nlibx11-6:arm64\t2:1.7.5-1ubuntu0.4\tarm64\nlibx11-data\t2:1.7.5-1ubuntu0.4\tall\nlibxau6:arm64\t1:1.0.9-1build5\tarm64\nlibxcb1:arm64\t1.14-3ubuntu3\tarm64\nlibxdmcp6:arm64\t1:1.1.3-0ubuntu5\tarm64\nlibxext6:arm64\t2:1.3.4-1build1\tarm64\nlibxml-libxml-perl\t2.0207+dfsg+really+2.0134-1\tarm64\nlibxml-namespacesupport-perl\t1.12-1.1\tall\nlibxml-parser-perl:arm64\t2.46-3ubuntu0.1\tarm64\nlibxml-sax-base-perl\t1.09-1.1\tall\nlibxml-sax-expat-perl\t0.51-1\tall\nlibxml-sax-perl\t1.02+dfsg-3\tall\nlibxml2:arm64\t2.9.13+dfsg-1ubuntu0.14\tarm64\nlibxmlb2:arm64\t0.3.24-1~ubuntu0.22.04.1\tarm64\nlibxmlsec1:arm64\t1.2.33-1build2\tarm64\nlibxmlsec1-openssl:arm64\t1.2.33-1build2\tarm64\nlibxmuu1:arm64\t2:1.1.3-3\tarm64\nlibxpm4:arm64\t1:3.5.12-1ubuntu0.22.04.4\tarm64\nlibxslt1.1:arm64\t1.1.34-4ubuntu0.22.04.5\tarm64\nlibxtables12:arm64\t1.8.7-1ubuntu5.2\tarm64\nlibxxhash0:arm64\t0.8.1-1\tarm64\nlibyaml-0-2:arm64\t0.2.2-1build2\tarm64\nlibzstd1:arm64\t1.4.8+dfsg-3build1\tarm64\nlinux-base\t4.5ubuntu9+22.04.1\tall\nlinux-headers-5.15.0-198\t5.15.0-198.208\tall\nlinux-headers-5.15.0-198-generic\t5.15.0-198.208\tarm64\nlinux-headers-5.15.0-204\t5.15.0-204.214\tall\nlinux-headers-5.15.0-204-generic\t5.15.0-204.214\tarm64\nlinux-headers-generic\t5.15.0.204.176\tarm64\nlinux-headers-virtual\t5.15.0.204.176\tarm64\nlinux-image-5.15.0-198-generic\t5.15.0-198.208\tarm64\nlinux-image-5.15.0-204-generic\t5.15.0-204.214\tarm64\nlinux-image-virtual\t5.15.0.204.176\tarm64\nlinux-libc-dev:arm64\t5.15.0-204.214\tarm64\nlinux-modules-5.15.0-198-generic\t5.15.0-198.208\tarm64\nlinux-modules-5.15.0-204-generic\t5.15.0-204.214\tarm64\nlinux-virtual\t5.15.0.204.176\tarm64\nlocales\t2.35-0ubuntu3.18\tall\nlogin\t1:4.8.1-2ubuntu2.2\tarm64\nlogrotate\t3.19.0-1ubuntu1.1\tarm64\nlogsave\t1.46.5-2ubuntu1.2\tarm64\nlsb-base\t11.1.0ubuntu4\tall\nlsb-release\t11.1.0ubuntu4\tall\nlshw\t02.19.git.2021.06.19.996aaad9c7-2ubuntu0.22.04.1\tarm64\nlsof\t4.93.2+dfsg-1.1build2\tarm64\nlto-disabled-list\t24\tall\nlvm2\t2.03.11-2.1ubuntu5\tarm64\nlxd-agent-loader\t0.5\tall\nlz4\t1.9.3-2build2\tarm64\nlzop\t1.04-2build2\tarm64\nm4\t1.4.18-5ubuntu2\tarm64\nmake\t4.3-4.1build1\tarm64\nman-db\t2.10.2-1\tarm64\nmanpages\t5.10-1ubuntu1\tall\nmanpages-dev\t5.10-1ubuntu1\tall\nmawk\t1.3.4.20200120-3\tarm64\nmdadm\t4.2-0ubuntu2\tarm64\nmedia-types\t7.0.0\tall\nmokutil\t0.6.0-2~22.04.2\tarm64\nmotd-news-config\t12ubuntu4.7\tall\nmount\t2.37.2-4ubuntu3.6\tarm64\nmtd-utils\t1:2.1.4-1\tarm64\nmtr-tiny\t0.95-1\tarm64\nmultipath-tools\t0.8.8-1ubuntu1.22.04.4\tarm64\nnano\t6.2-1ubuntu0.2\tarm64\nncurses-base\t6.3-2ubuntu0.3\tall\nncurses-bin\t6.3-2ubuntu0.3\tarm64\nncurses-term\t6.3-2ubuntu0.3\tall\nneedrestart\t3.5-5ubuntu2.6\tall\nnetbase\t6.3\tall\nnetcat-openbsd\t1.218-4ubuntu1\tarm64\nnetplan-generator\t0.107.1-3ubuntu0.22.04.5\tarm64\nnetplan.io\t0.107.1-3ubuntu0.22.04.5\tarm64\nnetworkd-dispatcher\t2.1-2ubuntu0.22.04.2\tall\nnfs-common\t1:2.6.1-1ubuntu1.2\tarm64\nnfs-kernel-server\t1:2.6.1-1ubuntu1.2\tarm64\nnftables\t1.0.2-1ubuntu3.1\tarm64\nninja-build\t1.10.1-1\tarm64\nntfs-3g\t1:2021.8.22-3ubuntu1.4\tarm64\nopen-iscsi\t2.1.5-1ubuntu1.3\tarm64\nopen-vm-tools\t2:12.3.5-3~ubuntu0.22.04.4\tarm64\nopenssh-client\t1:8.9p1-3ubuntu0.18\tarm64\nopenssh-server\t1:8.9p1-3ubuntu0.18\tarm64\nopenssh-sftp-server\t1:8.9p1-3ubuntu0.18\tarm64\nopenssl\t3.0.2-0ubuntu1.30\tarm64\noverlayroot\t0.47ubuntu1\tall\npackagekit\t1.2.5-2ubuntu3.1\tarm64\npackagekit-tools\t1.2.5-2ubuntu3.1\tarm64\nparted\t3.4-2build1\tarm64\npasswd\t1:4.8.1-2ubuntu2.2\tarm64\npastebinit\t1.5.1-1ubuntu1\tall\npatch\t2.7.6-7build2\tarm64\npci.ids\t0.0~2022.01.22-1ubuntu0.1\tall\npciutils\t1:3.7.0-6\tarm64\nperl\t5.34.0-3ubuntu1.10\tarm64\nperl-base\t5.34.0-3ubuntu1.10\tarm64\nperl-modules-5.34\t5.34.0-3ubuntu1.10\tall\nperl-openssl-defaults:arm64\t5build2\tarm64\npinentry-curses\t1.1.1-1build2\tarm64\npkexec\t0.105-33ubuntu0.2\tarm64\nplymouth\t0.9.5+git20211018-1ubuntu3\tarm64\nplymouth-theme-ubuntu-text\t0.9.5+git20211018-1ubuntu3\tarm64\npolicykit-1\t0.105-33ubuntu0.2\tarm64\npolkitd\t0.105-33ubuntu0.2\tarm64\npollinate\t4.33-3ubuntu2.3\tall\npowermgmt-base\t1.36ubuntu0.22.04.1\tall\nprocps\t2:3.3.17-6ubuntu2.1\tarm64\npsmisc\t23.4-2build3\tarm64\npublicsuffix\t20211207.1025-1\tall\npython-apt-common\t2.4.0ubuntu4.1\tall\npython-babel-localedata\t2.8.0+dfsg.1-7\tall\npython3\t3.10.6-1~22.04.1\tarm64\npython3-apport\t2.20.11-0ubuntu82.10\tall\npython3-apt\t2.4.0ubuntu4.1\tarm64\npython3-attr\t21.2.0-1ubuntu1\tall\npython3-automat\t20.2.0-1\tall\npython3-babel\t2.8.0+dfsg.1-7\tall\npython3-bcrypt\t3.2.0-1build1\tarm64\npython3-blinker\t1.4+dfsg1-0.4\tall\npython3-certifi\t2020.6.20-1\tall\npython3-cffi-backend:arm64\t1.15.0-1build2\tarm64\npython3-chardet\t4.0.0-1\tall\npython3-click\t8.0.3-1\tall\npython3-colorama\t0.4.4-1\tall\npython3-commandnotfound\t22.04.0\tall\npython3-configobj\t5.0.6-5ubuntu0.1\tall\npython3-constantly\t15.1.0-2\tall\npython3-cryptography\t3.4.8-1ubuntu2.4\tarm64\npython3-dbus\t1.2.18-3build1\tarm64\npython3-debconf\t1.5.79ubuntu1\tall\npython3-debian\t0.1.43ubuntu1.1\tall\npython3-dev\t3.10.6-1~22.04.1\tarm64\npython3-distro\t1.7.0-1\tall\npython3-distro-info\t1.1ubuntu0.2\tall\npython3-distupgrade\t1:22.04.21\tall\npython3-distutils\t3.10.8-1~22.04\tall\npython3-extras\t1.0.0-4build1\tall\npython3-fixtures\t3.0.0-4\tall\npython3-gdbm:arm64\t3.10.8-1~22.04\tarm64\npython3-gi\t3.42.1-0ubuntu1\tarm64\npython3-git\t3.1.24-1\tall\npython3-gitdb\t4.0.9-1\tall\npython3-hamcrest\t2.0.2-2\tall\npython3-httplib2\t0.20.2-2ubuntu0.1\tall\npython3-hyperlink\t21.0.0-3\tall\npython3-idna\t3.3-1ubuntu0.2\tall\npython3-importlib-metadata\t4.6.4-1\tall\npython3-incremental\t21.3.0-1\tall\npython3-jeepney\t0.7.1-3\tall\npython3-jinja2\t3.0.3-1ubuntu0.4\tall\npython3-json-pointer\t2.0-0ubuntu1\tall\npython3-jsonpatch\t1.32-2\tall\npython3-jsonschema\t3.2.0-0ubuntu2\tall\npython3-jwt\t2.3.0-1ubuntu0.7\tall\npython3-keyring\t23.5.0-1\tall\npython3-launchpadlib\t1.10.16-1\tall\npython3-lazr.restfulclient\t0.14.4-1\tall\npython3-lazr.uri\t1.0.6-2\tall\npython3-lib2to3\t3.10.8-1~22.04\tall\npython3-magic\t2:0.4.24-2\tall\npython3-markupsafe\t2.0.1-2build1\tarm64\npython3-minimal\t3.10.6-1~22.04.1\tarm64\npython3-more-itertools\t8.10.0-2\tall\npython3-netifaces:arm64\t0.11.0-1build2\tarm64\npython3-netplan\t0.107.1-3ubuntu0.22.04.5\tarm64\npython3-newt:arm64\t0.52.21-5ubuntu2\tarm64\npython3-oauthlib\t3.2.0-1ubuntu0.1\tall\npython3-openssl\t21.0.0-1ubuntu0.1\tall\npython3-packaging\t21.3-1\tall\npython3-pbr\t5.8.0-0ubuntu1\tall\npython3-pexpect\t4.8.0-2ubuntu1\tall\npython3-pip\t22.0.2+dfsg-1ubuntu0.7\tall\npython3-pkg-resources\t59.6.0-1.2ubuntu0.22.04.3\tall\npython3-problem-report\t2.20.11-0ubuntu82.10\tall\npython3-ptyprocess\t0.7.0-3\tall\npython3-pyasn1\t0.4.8-1ubuntu0.4\tall\npython3-pyasn1-modules\t0.2.1-1\tall\npython3-pyparsing\t2.4.7-1\tall\npython3-pyrsistent:arm64\t0.18.1-1build1\tarm64\npython3-requests\t2.25.1+dfsg-2ubuntu0.4\tall\npython3-secretstorage\t3.3.1-1\tall\npython3-serial\t3.5-1\tall\npython3-service-identity\t18.1.0-6\tall\npython3-setuptools\t59.6.0-1.2ubuntu0.22.04.3\tall\npython3-six\t1.16.0-3ubuntu1\tall\npython3-smmap\t5.0.0-1\tall\npython3-software-properties\t0.99.22.9\tall\npython3-subunit\t1.4.0-3\tall\npython3-systemd\t234-3ubuntu2\tarm64\npython3-testtools\t2.5.0-3ubuntu2\tall\npython3-twisted\t22.1.0-2ubuntu2.8\tall\npython3-tz\t2022.1-1ubuntu0.22.04.1\tall\npython3-update-manager\t1:22.04.22\tall\npython3-urllib3\t1.26.5-1~exp1ubuntu0.8\tall\npython3-wadllib\t1.3.6-1\tall\npython3-wheel\t0.37.1-2ubuntu0.22.04.1\tall\npython3-yaml\t5.4.1-1ubuntu1\tarm64\npython3-zipp\t1.0.0-3ubuntu0.1\tall\npython3-zope.interface\t5.4.0-1build1\tarm64\npython3.10\t3.10.12-1~22.04.18\tarm64\npython3.10-dev\t3.10.12-1~22.04.18\tarm64\npython3.10-minimal\t3.10.12-1~22.04.18\tarm64\nqemu-user-static\t1:6.2+dfsg-2ubuntu6.31\tarm64\nreadline-common\t8.1.2-1\tall\nrpcbind\t1.2.6-2build1\tarm64\nrpcsvc-proto\t1.4.2-0ubuntu6\tarm64\nrsync\t3.2.7-0ubuntu0.22.04.7\tarm64\nrsyslog\t8.2112.0-2ubuntu2.5\tarm64\nrun-one\t1.17-0ubuntu1\tall\nsbsigntool\t0.9.4-2ubuntu2\tarm64\nscreen\t4.9.0-1ubuntu0.1\tarm64\nsecureboot-db\t1.8\tarm64\nsed\t4.8-1ubuntu2.1\tarm64\nsensible-utils\t0.0.17\tall\nsg3-utils\t1.46-1ubuntu0.22.04.2\tarm64\nsg3-utils-udev\t1.46-1ubuntu0.22.04.2\tall\nshared-mime-info\t2.1-2\tarm64\nshim-signed\t1.51.4+15.8-0ubuntu1\tarm64\nsnapd\t2.76.3+ubuntu22.04.1\tarm64\nsocat\t1.7.4.1-3ubuntu4\tarm64\nsoftware-properties-common\t0.99.22.9\tall\nsosreport\t4.11.2-0ubuntu0~22.04.2\tarm64\nsquashfs-tools\t1:4.5-3build1\tarm64\nssh-import-id\t5.11-0ubuntu1\tall\nstrace\t5.16-0ubuntu3\tarm64\nsudo\t1.9.9-1ubuntu2.7\tarm64\nsystemd\t249.11-0ubuntu3.23\tarm64\nsystemd-hwe-hwdb\t249.11.6\tall\nsystemd-sysv\t249.11-0ubuntu3.23\tarm64\nsystemd-timesyncd\t249.11-0ubuntu3.23\tarm64\nsysvinit-utils\t3.01-1ubuntu1\tarm64\ntar\t1.34+dfsg-1ubuntu0.1.22.04.6\tarm64\ntcl\t8.6.11+1build2\tarm64\ntcl8.6\t8.6.12+dfsg-1build1\tarm64\ntcpdump\t4.99.1-3ubuntu0.2\tarm64\ntelnet\t0.17-44build1\tarm64\ntex-common\t6.17\tall\ntexinfo\t6.8-4build1\tarm64\nthin-provisioning-tools\t0.9.0-2ubuntu1\tarm64\ntime\t1.9-0.1build2\tarm64\ntmux\t3.2a-4ubuntu0.2\tarm64\ntnftp\t20210827-4build1\tarm64\ntpm-udev\t0.6\tall\ntzdata\t2026e-0ubuntu0.22.04.1\tall\nu-boot-tools\t2022.01+dfsg-2ubuntu2.9\tarm64\nubuntu-advantage-tools\t37.2ubuntu~22.04.1\tall\nubuntu-keyring\t2021.03.26\tall\nubuntu-minimal\t1.481.5\tarm64\nubuntu-pro-client\t37.2ubuntu~22.04.1\tarm64\nubuntu-pro-client-l10n\t37.2ubuntu~22.04.1\tarm64\nubuntu-release-upgrader-core\t1:22.04.21\tall\nubuntu-server\t1.481.5\tarm64\nubuntu-standard\t1.481.5\tarm64\nucf\t3.0043\tall\nudev\t249.11-0ubuntu3.23\tarm64\nudisks2\t2.9.4-1ubuntu2.3\tarm64\nufw\t0.36.1-4ubuntu0.1\tall\nunattended-upgrades\t2.8ubuntu1\tall\nunzip\t6.0-26ubuntu3.2\tarm64\nupdate-manager-core\t1:22.04.22\tall\nupdate-notifier-common\t3.192.54.8\tall\nusb-modeswitch\t2.6.1-3ubuntu2\tarm64\nusb-modeswitch-data\t20191128-4\tall\nusb.ids\t2022.04.02-1\tall\nusbutils\t1:014-1build1\tarm64\nusrmerge\t25ubuntu2\tall\nutil-linux\t2.37.2-4ubuntu3.6\tarm64\nuuid-runtime\t2.37.2-4ubuntu3.6\tarm64\nvim\t2:8.2.3995-1ubuntu2.36\tarm64\nvim-common\t2:8.2.3995-1ubuntu2.36\tall\nvim-runtime\t2:8.2.3995-1ubuntu2.36\tall\nvim-tiny\t2:8.2.3995-1ubuntu2.36\tarm64\nwget\t1.21.2-2ubuntu1.5\tarm64\nwhiptail\t0.52.21-5ubuntu2\tarm64\nxauth\t1:1.1-1build2\tarm64\nxdg-user-dirs\t0.17-2ubuntu4\tarm64\nxfsprogs\t5.13.0-1ubuntu2.1\tarm64\nxkb-data\t2.33-1\tall\nxxd\t2:8.2.3995-1ubuntu2.36\tarm64\nxz-utils\t5.2.5-2ubuntu1.2\tarm64\nzerofree\t1.1.1-1build3\tarm64\nzlib1g:arm64\t1:1.2.11.dfsg-2ubuntu9.2\tarm64\nzlib1g-dev:arm64\t1:1.2.11.dfsg-2ubuntu9.2\tarm64\nzstd\t1.4.8+dfsg-3build1\tarm64\n",
+  "sourceQualifiedProbeSha256": "31162ba2850a622b2341d6e5ef1f6435fb707bb3c55e4f8da330e29f40c4252e",
+  "hostQemuVersion": "QEMU emulator version 11.0.3\nCopyright (c) 2003-2026 Fabrice Bellard and the QEMU Project developers\n",
+  "machine": "virt-11.0",
+  "accelerator": "hvf",
+  "cpu": "host",
+  "guestArchitecture": "aarch64",
+  "profileRoot": "/srv/jetson-portable",
+  "restoredPath": "/home/builder/jetson",
+  "originalBuilderDiskRequired": false,
+  "originalBuilderCredentialsRequired": false,
+  "compileOrBitbakeTasksAuthorized": false,
+  "network": "user,restrict=on; SSH loopback only"
+}

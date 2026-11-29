@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "roots": [
+    {
+      "path": "/usr",
+      "exists": true,
+      "symlink": null,
+      "du": {
+        "exit": 0,
+        "stdout": "1799280\t/usr\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "/usr/local",
+      "exists": true,
+      "symlink": null,
+      "du": {
+        "exit": 0,
+        "stdout": "60\t/usr/local\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "/opt",
+      "exists": true,
+      "symlink": null,
+      "du": {
+        "exit": 0,
+        "stdout": "4\t/opt\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "/home/builder/jetson/cache/downloads",
+      "exists": true,
+      "symlink": null,
+      "du": {
+        "exit": 0,
+        "stdout": "15841552\t/home/builder/jetson/cache/downloads\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "/home/builder/jetson/cache/sstate",
+      "exists": true,
+      "symlink": null,
+      "du": {
+        "exit": 0,
+        "stdout": "29139348\t/home/builder/jetson/cache/sstate\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components",
+      "exists": true,
+      "symlink": null,
+      "du": {
+        "exit": 0,
+        "stdout": "10614444\t/home/builder/jetson/build/tmp/sysroots-components\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-uninative",
+      "exists": true,
+      "symlink": null,
+      "du": {
+        "exit": 0,
+        "stdout": "132384\t/home/builder/jetson/build/tmp/sysroots-uninative\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "/home/builder/jetson/sources",
+      "exists": true,
+      "symlink": null,
+      "du": {
+        "exit": 0,
+        "stdout": "166820\t/home/builder/jetson/sources\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "/var/cache/apt/archives",
+      "exists": true,
+      "symlink": null,
+      "du": {
+        "exit": 1,
+        "stdout": "100548\t/var/cache/apt/archives\n",
+        "stderr": "du: cannot read directory '/var/cache/apt/archives/partial': Permission denied\n"
+      }
+    }
+  ],
+  "tools": {
+    "gcc": {
+      "path": "/usr/bin/gcc",
+      "version": {
+        "exit": 0,
+        "stdout": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "stderr": ""
+      }
+    },
+    "g++": {
+      "path": "/usr/bin/g++",
+      "version": {
+        "exit": 0,
+        "stdout": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "stderr": ""
+      }
+    },
+    "as": {
+      "path": "/usr/bin/as",
+      "version": {
+        "exit": 0,
+        "stdout": "GNU assembler (GNU Binutils for Ubuntu) 2.38\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `aarch64-linux-gnu'.\n",
+        "stderr": ""
+      }
+    },
+    "ld": {
+      "path": "/usr/bin/ld",
+      "version": {
+        "exit": 0,
+        "stdout": "GNU ld (GNU Binutils for Ubuntu) 2.38\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n",
+        "stderr": ""
+      }
+    },
+    "make": {
+      "path": "/usr/bin/make",
+      "version": {
+        "exit": 0,
+        "stdout": "GNU Make 4.3\nBuilt for aarch64-unknown-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+        "stderr": ""
+      }
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "version": {
+        "exit": 0,
+        "stdout": "git version 2.34.1\n",
+        "stderr": ""
+      }
+    },
+    "python3": {
+      "path": "/usr/bin/python3",
+      "version": {
+        "exit": 0,
+        "stdout": "Python 3.10.12\n",
+        "stderr": ""
+      }
+    },
+    "ninja": {
+      "path": "/usr/bin/ninja",
+      "version": {
+        "exit": 0,
+        "stdout": "1.10.1\n",
+        "stderr": ""
+      }
+    },
+    "cmake": {
+      "path": null,
+      "version": null
+    },
+    "zstd": {
+      "path": "/usr/bin/zstd",
+      "version": {
+        "exit": 0,
+        "stdout": "*** zstd command line interface 64-bits v1.4.8, by Yann Collet ***\n",
+        "stderr": ""
+      }
+    },
+    "tar": {
+      "path": "/usr/bin/tar",
+      "version": {
+        "exit": 0,
+        "stdout": "tar (GNU tar) 1.34\nCopyright (C) 2021 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by John Gilmore and Jay Fenlason.\n",
+        "stderr": ""
+      }
+    },
+    "qemu-img": {
+      "path": null,
+      "version": null
+    }
+  },
+  "packages": {
+    "exit": 0,
+    "stdout": "adduser\t3.118ubuntu5\tall\napparmor\t3.0.4-2ubuntu2.5\tarm64\napport\t2.20.11-0ubuntu82.10\tall\napport-symptoms\t0.24\tall\napt\t2.4.15ubuntu0.1\tarm64\napt-utils\t2.4.15ubuntu0.1\tarm64\nbase-files\t12ubuntu4.7\tarm64\nbase-passwd\t3.5.52build1\tarm64\nbash\t5.1-6ubuntu1.1\tarm64\nbash-completion\t1:2.11-5ubuntu1\tall\nbc\t1.07.1-3build1\tarm64\nbcache-tools\t1.0.8-4ubuntu3\tarm64\nbind9-dnsutils\t1:9.18.39-0ubuntu0.22.04.8\tarm64\nbind9-host\t1:9.18.39-0ubuntu0.22.04.8\tarm64\nbind9-libs:arm64\t1:9.18.39-0ubuntu0.22.04.8\tarm64\nbinfmt-support\t2.2.1-2\tarm64\nbinutils\t2.38-4ubuntu2.12\tarm64\nbinutils-aarch64-linux-gnu\t2.38-4ubuntu2.12\tarm64\nbinutils-common:arm64\t2.38-4ubuntu2.12\tarm64\nbison\t2:3.8.2+dfsg-1ubuntu0.22.04.1\tarm64\nbmap-tools\t3.6-1\tall\nbolt\t0.9.2-1\tarm64\nbsdextrautils\t2.37.2-4ubuntu3.6\tarm64\nbsdutils\t1:2.37.2-4ubuntu3.6\tarm64\nbtrfs-progs\t5.16.2-1\tarm64\nbuild-essential\t12.9ubuntu3\tarm64\nbusybox-initramfs\t1:1.30.1-7ubuntu3.1\tarm64\nbusybox-static\t1:1.30.1-7ubuntu3.1\tarm64\nbyobu\t5.133-1\tall\nbzip2\t1.0.8-5ubuntu0.1\tarm64\nca-certificates\t20260816ubuntu0.22.04.2\tall\nchrpath\t0.16-2\tarm64\ncloud-guest-utils\t0.32-22-g45fe84a5-0ubuntu1\tall\ncloud-init\t26.1-0ubuntu1~22.04.1\tall\ncloud-initramfs-copymods\t0.47ubuntu1\tall\ncloud-initramfs-dyn-netconf\t0.47ubuntu1\tall\ncommand-not-found\t22.04.0\tall\nconsole-setup\t1.205ubuntu3\tall\nconsole-setup-linux\t1.205ubuntu3\tall\ncoreutils\t8.32-4.1ubuntu1.4\tarm64\ncpio\t2.13+dfsg-7ubuntu0.2\tarm64\ncpp\t4:11.2.0-1ubuntu1\tarm64\ncpp-11\t11.4.0-1ubuntu1~22.04.3\tarm64\ncron\t3.0pl1-137ubuntu3\tarm64\ncryptsetup\t2:2.4.3-1ubuntu1.3\tarm64\ncryptsetup-bin\t2:2.4.3-1ubuntu1.3\tarm64\ncryptsetup-initramfs\t2:2.4.3-1ubuntu1.3\tall\ncurl\t7.81.0-1ubuntu1.30\tarm64\ndash\t0.5.11+git20210903+057cd650a4ed-3build1\tarm64\ndbus\t1.12.20-2ubuntu4.1\tarm64\ndbus-user-session\t1.12.20-2ubuntu4.1\tarm64\ndebconf\t1.5.79ubuntu1\tall\ndebconf-i18n\t1.5.79ubuntu1\tall\ndebianutils\t5.5-1ubuntu2\tarm64\ndevice-tree-compiler\t1.6.1-1\tarm64\ndevio\t1.2-1.2build3\tarm64\ndiffstat\t1.64-1build2\tarm64\ndiffutils\t1:3.8-0ubuntu2.1\tarm64\ndirmngr\t2.2.27-3ubuntu2.5\tarm64\ndistro-info\t1.1ubuntu0.2\tarm64\ndistro-info-data\t2026.10.12-0ubuntu0.22.04.1\tall\ndmeventd\t2:1.02.175-2.1ubuntu5\tarm64\ndmidecode\t3.3-3ubuntu0.2\tarm64\ndmsetup\t2:1.02.175-2.1ubuntu5\tarm64\ndosfstools\t4.2-1build3\tarm64\ndpkg\t1.21.1ubuntu2.6\tarm64\ndpkg-dev\t1.21.1ubuntu2.6\tall\ne2fsprogs\t1.46.5-2ubuntu1.2\tarm64\neatmydata\t130-2build1\tall\ned\t1.18-1\tarm64\neject\t2.37.2-4ubuntu3.6\tarm64\nethtool\t1:5.16-1ubuntu0.2\tarm64\nfakeroot\t1.28-1ubuntu1\tarm64\nfdisk\t2.37.2-4ubuntu3.6\tarm64\nfile\t1:5.41-3ubuntu0.1\tarm64\nfinalrd\t9build1\tall\nfindutils\t4.8.0-1ubuntu3\tarm64\nflash-kernel\t3.104ubuntu22\tarm64\nflex\t2.6.4-8build2\tarm64\nfontconfig-config\t2.13.1-4.2ubuntu5\tall\nfonts-dejavu-core\t2.37-2build1\tall\nfonts-ubuntu-console\t0.83-6ubuntu1\tall\nfriendly-recovery\t0.2.42\tall\nftp\t20210827-4build1\tall\nfuse3\t3.10.5-1build1\tarm64\nfwupd-signed\t1.51.1~22.04.1+1.4-0ubuntu0.1\tarm64\ng++\t4:11.2.0-1ubuntu1\tarm64\ng++-11\t11.4.0-1ubuntu1~22.04.3\tarm64\ngawk\t1:5.1.0-1ubuntu0.2\tarm64\ngcc\t4:11.2.0-1ubuntu1\tarm64\ngcc-11\t11.4.0-1ubuntu1~22.04.3\tarm64\ngcc-11-base:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\ngcc-12-base:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\ngcc-12-cross-base\t12.3.0-1ubuntu1~22.04.3cross1\tall\ngdisk\t1.0.8-4build1\tarm64\ngettext-base\t0.21-4ubuntu4\tarm64\ngir1.2-glib-2.0:arm64\t1.72.0-1\tarm64\ngir1.2-packagekitglib-1.0\t1.2.5-2ubuntu3.1\tarm64\ngit\t1:2.34.1-1ubuntu1.18\tarm64\ngit-man\t1:2.34.1-1ubuntu1.18\tall\ngnupg\t2.2.27-3ubuntu2.5\tall\ngnupg-l10n\t2.2.27-3ubuntu2.5\tall\ngnupg-utils\t2.2.27-3ubuntu2.5\tarm64\ngpg\t2.2.27-3ubuntu2.5\tarm64\ngpg-agent\t2.2.27-3ubuntu2.5\tarm64\ngpg-wks-client\t2.2.27-3ubuntu2.5\tarm64\ngpg-wks-server\t2.2.27-3ubuntu2.5\tarm64\ngpgconf\t2.2.27-3ubuntu2.5\tarm64\ngpgsm\t2.2.27-3ubuntu2.5\tarm64\ngpgv\t2.2.27-3ubuntu2.5\tarm64\ngrep\t3.7-1build1\tarm64\ngroff-base\t1.22.4-8build1\tarm64\ngrub-common\t2.06-2ubuntu7.2\tarm64\ngrub-efi-arm64\t2.06-2ubuntu14.8\tarm64\ngrub-efi-arm64-bin\t2.06-2ubuntu14.8\tarm64\ngrub-efi-arm64-signed\t1.187.12+2.06-2ubuntu14.8\tarm64\ngrub2-common\t2.06-2ubuntu7.2\tarm64\ngzip\t1.10-4ubuntu4.2\tarm64\nhdparm\t9.60+ds-1build3\tarm64\nhostname\t3.23ubuntu2\tarm64\nhtop\t3.0.5-7build2\tarm64\ninfo\t6.8-4build1\tarm64\ninit\t1.62\tarm64\ninit-system-helpers\t1.62\tall\ninitramfs-tools\t0.140ubuntu13.5\tall\ninitramfs-tools-bin\t0.140ubuntu13.5\tarm64\ninitramfs-tools-core\t0.140ubuntu13.5\tall\ninstall-info\t6.8-4build1\tarm64\niproute2\t5.15.0-1ubuntu2.2\tarm64\niptables\t1.8.7-1ubuntu5.2\tarm64\niputils-ping\t3:20211215-1ubuntu0.1\tarm64\niputils-tracepath\t3:20211215-1ubuntu0.1\tarm64\nirqbalance\t1.8.0-1ubuntu0.2\tarm64\nisc-dhcp-client\t4.4.1-2.3ubuntu2.4\tarm64\nisc-dhcp-common\t4.4.1-2.3ubuntu2.4\tarm64\niso-codes\t4.9.0-1\tall\njavascript-common\t11+nmu1\tall\nkbd\t2.3.0-3ubuntu4.22.04\tarm64\nkeyboard-configuration\t1.205ubuntu3\tall\nkeyutils\t1.6.1-2ubuntu3\tarm64\nklibc-utils\t2.0.10-4ubuntu0.2\tarm64\nkmod\t29-1ubuntu1.1\tarm64\nkpartx\t0.8.8-1ubuntu1.22.04.4\tarm64\nlandscape-common\t23.02-0ubuntu1~22.04.7\tarm64\nless\t590-1ubuntu0.22.04.3\tarm64\nlibacl1:arm64\t2.3.1-1\tarm64\nlibaio1:arm64\t0.3.112-13build1\tarm64\nlibalgorithm-diff-perl\t1.201-1\tall\nlibalgorithm-diff-xs-perl\t0.04-6build3\tarm64\nlibalgorithm-merge-perl\t0.08-3\tall\nlibapparmor1:arm64\t3.0.4-2ubuntu2.5\tarm64\nlibappstream4:arm64\t0.15.2-2\tarm64\nlibapt-pkg6.0:arm64\t2.4.15ubuntu0.1\tarm64\nlibarchive13:arm64\t3.6.0-1ubuntu1.9\tarm64\nlibargon2-1:arm64\t0~20171227-0.3\tarm64\nlibasan6:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibassuan0:arm64\t2.5.5-1build1\tarm64\nlibatasmart4:arm64\t0.19-5build2\tarm64\nlibatm1:arm64\t1:2.5.1-4build2\tarm64\nlibatomic1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibattr1:arm64\t1:2.5.1-1ubuntu0.1\tarm64\nlibaudit-common\t1:3.0.7-1ubuntu0.1\tall\nlibaudit1:arm64\t1:3.0.7-1ubuntu0.1\tarm64\nlibauthen-sasl-perl\t2.1600-1.1ubuntu0.1\tall\nlibbinutils:arm64\t2.38-4ubuntu2.12\tarm64\nlibblkid1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibblockdev-crypto2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-fs2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-loop2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-part-err2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-part2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-swap2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-utils2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev2:arm64\t2.26-1ubuntu0.1\tarm64\nlibbpf0:arm64\t1:0.5.0-1ubuntu22.04.1\tarm64\nlibbrotli1:arm64\t1.0.9-2ubuntu0.1\tarm64\nlibbsd0:arm64\t0.11.5-1\tarm64\nlibbz2-1.0:arm64\t1.0.8-5ubuntu0.1\tarm64\nlibc-bin\t2.35-0ubuntu3.18\tarm64\nlibc-dev-bin\t2.35-0ubuntu3.18\tarm64\nlibc-devtools\t2.35-0ubuntu3.18\tarm64\nlibc6:arm64\t2.35-0ubuntu3.18\tarm64\nlibc6-amd64-cross\t2.35-0ubuntu1cross3\tall\nlibc6-dev:arm64\t2.35-0ubuntu3.18\tarm64\nlibcap-ng0:arm64\t0.7.9-2.2build3\tarm64\nlibcap2:arm64\t1:2.44-1ubuntu0.22.04.3\tarm64\nlibcap2-bin\t1:2.44-1ubuntu0.22.04.3\tarm64\nlibcbor0.8:arm64\t0.8.0-2ubuntu1\tarm64\nlibcc1-0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibclone-perl\t0.45-1build3\tarm64\nlibcom-err2:arm64\t1.46.5-2ubuntu1.2\tarm64\nlibcrypt-dev:arm64\t1:4.4.27-1\tarm64\nlibcrypt1:arm64\t1:4.4.27-1\tarm64\nlibcryptsetup12:arm64\t2:2.4.3-1ubuntu1.3\tarm64\nlibctf-nobfd0:arm64\t2.38-4ubuntu2.12\tarm64\nlibctf0:arm64\t2.38-4ubuntu2.12\tarm64\nlibcurl3-gnutls:arm64\t7.81.0-1ubuntu1.30\tarm64\nlibcurl4:arm64\t7.81.0-1ubuntu1.30\tarm64\nlibdata-dump-perl\t1.25-1\tall\nlibdb5.3:arm64\t5.3.28+dfsg1-0.8ubuntu3\tarm64\nlibdbus-1-3:arm64\t1.12.20-2ubuntu4.1\tarm64\nlibdebconfclient0:arm64\t0.261ubuntu1\tarm64\nlibdeflate0:arm64\t1.10-2\tarm64\nlibdevmapper-event1.02.1:arm64\t2:1.02.175-2.1ubuntu5\tarm64\nlibdevmapper1.02.1:arm64\t2:1.02.175-2.1ubuntu5\tarm64\nlibdns-export1110\t1:9.11.19+dfsg-2.1ubuntu3\tarm64\nlibdpkg-perl\t1.21.1ubuntu2.6\tall\nlibdrm-common\t2.4.113-2~ubuntu0.22.04.1\tall\nlibdrm2:arm64\t2.4.113-2~ubuntu0.22.04.1\tarm64\nlibdw1:arm64\t0.186-1ubuntu0.1\tarm64\nlibeatmydata1:arm64\t130-2build1\tarm64\nlibedit2:arm64\t3.1-20210910-1build1\tarm64\nlibefiboot1:arm64\t37-6ubuntu2\tarm64\nlibefivar1:arm64\t37-6ubuntu2\tarm64\nlibelf-dev:arm64\t0.186-1ubuntu0.1\tarm64\nlibelf1:arm64\t0.186-1ubuntu0.1\tarm64\nlibencode-locale-perl\t1.05-1.1\tall\nliberror-perl\t0.17029-1\tall\nlibestr0:arm64\t0.1.10-2.1build3\tarm64\nlibevent-core-2.1-7:arm64\t2.1.12-stable-1ubuntu0.2\tarm64\nlibexpat1:arm64\t2.4.7-1ubuntu0.9\tarm64\nlibexpat1-dev:arm64\t2.4.7-1ubuntu0.9\tarm64\nlibext2fs2:arm64\t1.46.5-2ubuntu1.2\tarm64\nlibfakeroot:arm64\t1.28-1ubuntu1\tarm64\nlibfastjson4:arm64\t0.99.9-1build2\tarm64\nlibfdisk1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibfdt1:arm64\t1.6.1-1\tarm64\nlibffi8:arm64\t3.4.2-4\tarm64\nlibfido2-1:arm64\t1.10.0-1\tarm64\nlibfile-fcntllock-perl\t0.22-3build7\tarm64\nlibfile-listing-perl\t6.14-1\tall\nlibfl-dev:arm64\t2.6.4-8build2\tarm64\nlibfl2:arm64\t2.6.4-8build2\tarm64\nlibflashrom1:arm64\t1.2-5build1\tarm64\nlibfont-afm-perl\t1.20-3\tall\nlibfontconfig1:arm64\t2.13.1-4.2ubuntu5\tarm64\nlibfreetype6:arm64\t2.11.1+dfsg-1ubuntu0.4\tarm64\nlibfribidi0:arm64\t1.0.8-2ubuntu3.1\tarm64\nlibftdi1-2:arm64\t1.5-5build3\tarm64\nlibfuse3-3:arm64\t3.10.5-1build1\tarm64\nlibfwupd2:arm64\t1.7.9-1~22.04.3\tarm64\nlibfwupdplugin5:arm64\t1.7.9-1~22.04.3\tarm64\nlibgcab-1.0-0:arm64\t1.4-3build2\tarm64\nlibgcc-11-dev:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibgcc-s1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibgcc-s1-amd64-cross\t12.3.0-1ubuntu1~22.04.3cross1\tall\nlibgcrypt20:arm64\t1.9.4-3ubuntu3.3\tarm64\nlibgd3:arm64\t2.3.0-2ubuntu2.3\tarm64\nlibgdbm-compat4:arm64\t1.23-1\tarm64\nlibgdbm6:arm64\t1.23-1\tarm64\nlibgirepository-1.0-1:arm64\t1.72.0-1\tarm64\nlibglib2.0-0:arm64\t2.72.4-0ubuntu2.10\tarm64\nlibglib2.0-bin\t2.72.4-0ubuntu2.10\tarm64\nlibglib2.0-data\t2.72.4-0ubuntu2.10\tall\nlibgmp10:arm64\t2:6.2.1+dfsg-3ubuntu1\tarm64\nlibgnutls30:arm64\t3.7.3-4ubuntu1.9\tarm64\nlibgomp1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibgpg-error0:arm64\t1.43-3\tarm64\nlibgpgme11:arm64\t1.16.0-1.2ubuntu4.2\tarm64\nlibgpm2:arm64\t1.20.7-10build1\tarm64\nlibgssapi-krb5-2:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibgstreamer1.0-0:arm64\t1.20.3-0ubuntu1.2\tarm64\nlibgudev-1.0-0:arm64\t1:237-2build1\tarm64\nlibgusb2:arm64\t0.3.10-1\tarm64\nlibhogweed6:arm64\t3.7.3-1build2\tarm64\nlibhtml-form-perl\t6.07-1\tall\nlibhtml-format-perl\t2.12-1.1\tall\nlibhtml-parser-perl:arm64\t3.76-1ubuntu0.1\tarm64\nlibhtml-tagset-perl\t3.20-4\tall\nlibhtml-tree-perl\t5.07-2\tall\nlibhttp-cookies-perl\t6.10-1\tall\nlibhttp-daemon-perl\t6.13-1ubuntu0.2\tall\nlibhttp-date-perl\t6.05-1ubuntu0.1\tall\nlibhttp-message-perl\t6.36-1\tall\nlibhttp-negotiate-perl\t6.01-1\tall\nlibhwasan0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibicu70:arm64\t70.1-2\tarm64\nlibidn2-0:arm64\t2.3.2-2build1\tarm64\nlibinih1:arm64\t53-1ubuntu3\tarm64\nlibiniparser1:arm64\t4.1-4ubuntu4.2\tarm64\nlibintl-perl\t1.26-3build2\tall\nlibintl-xs-perl\t1.26-3build2\tarm64\nlibio-html-perl\t1.004-2\tall\nlibio-socket-ssl-perl\t2.074-2\tall\nlibip4tc2:arm64\t1.8.7-1ubuntu5.2\tarm64\nlibip6tc2:arm64\t1.8.7-1ubuntu5.2\tarm64\nlibisc-export1105:arm64\t1:9.11.19+dfsg-2.1ubuntu3\tarm64\nlibisl23:arm64\t0.24-2build1\tarm64\nlibisns0:arm64\t0.101-0ubuntu2.1\tarm64\nlibitm1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibjansson4:arm64\t2.13.1-1.1build3\tarm64\nlibjbig0:arm64\t2.1-3.1ubuntu0.22.04.1\tarm64\nlibjcat1:arm64\t0.2.3-1~ubuntu0.22.04.1\tarm64\nlibjpeg-turbo8:arm64\t2.1.2-0ubuntu1\tarm64\nlibjpeg8:arm64\t8c-2ubuntu10\tarm64\nlibjs-jquery\t3.6.0+dfsg+~3.5.13-1\tall\nlibjs-sphinxdoc\t4.3.2-1\tall\nlibjs-underscore\t1.13.2~dfsg-2\tall\nlibjson-c5:arm64\t0.15-3~ubuntu1.22.04.2\tarm64\nlibjson-glib-1.0-0:arm64\t1.6.6-1build1\tarm64\nlibjson-glib-1.0-common\t1.6.6-1build1\tall\nlibk5crypto3:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibkeyutils1:arm64\t1.6.1-2ubuntu3\tarm64\nlibklibc:arm64\t2.0.10-4ubuntu0.2\tarm64\nlibkmod2:arm64\t29-1ubuntu1.1\tarm64\nlibkrb5-3:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibkrb5support0:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibksba8:arm64\t1.6.0-2ubuntu0.2\tarm64\nlibldap-2.5-0:arm64\t2.5.20+dfsg-0ubuntu0.22.04.1\tarm64\nlibldap-common\t2.5.20+dfsg-0ubuntu0.22.04.1\tall\nliblmdb0:arm64\t0.9.24-1build2\tarm64\nliblocale-gettext-perl\t1.07-4build3\tarm64\nliblsan0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nliblvm2cmd2.03:arm64\t2.03.11-2.1ubuntu5\tarm64\nliblwp-mediatypes-perl\t6.04-1\tall\nliblwp-protocol-https-perl\t6.10-1\tall\nliblz4-1:arm64\t1.9.3-2build2\tarm64\nliblz4-tool\t1.9.3-2build2\tall\nliblzma5:arm64\t5.2.5-2ubuntu1.2\tarm64\nliblzo2-2:arm64\t2.10-2build3\tarm64\nlibmagic-mgc\t1:5.41-3ubuntu0.1\tarm64\nlibmagic1:arm64\t1:5.41-3ubuntu0.1\tarm64\nlibmailtools-perl\t2.21-1\tall\nlibmaxminddb0:arm64\t1.5.2-1build2\tarm64\nlibmbim-glib4:arm64\t1.28.0-1~ubuntu20.04.2\tarm64\nlibmbim-proxy\t1.28.0-1~ubuntu20.04.2\tarm64\nlibmd0:arm64\t1.0.4-1build1\tarm64\nlibmm-glib0:arm64\t1.20.0-1~ubuntu22.04.4\tarm64\nlibmnl0:arm64\t1.0.4-3build2\tarm64\nlibmodule-find-perl\t0.15-1\tall\nlibmodule-scandeps-perl\t1.31-1ubuntu0.1\tall\nlibmount1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibmpc3:arm64\t1.2.1-2build1\tarm64\nlibmpdec3:arm64\t2.5.1-2build2\tarm64\nlibmpfr6:arm64\t4.1.0-3build3\tarm64\nlibmspack0:arm64\t0.10.1-2ubuntu0.1\tarm64\nlibncurses6:arm64\t6.3-2ubuntu0.3\tarm64\nlibncursesw6:arm64\t6.3-2ubuntu0.3\tarm64\nlibnet-http-perl\t6.22-1\tall\nlibnet-smtp-ssl-perl\t1.04-1\tall\nlibnet-ssleay-perl:arm64\t1.92-1build2\tarm64\nlibnetfilter-conntrack3:arm64\t1.0.9-1\tarm64\nlibnetplan0:arm64\t0.107.1-3ubuntu0.22.04.5\tarm64\nlibnettle8:arm64\t3.7.3-1build2\tarm64\nlibnewt0.52:arm64\t0.52.21-5ubuntu2\tarm64\nlibnfnetlink0:arm64\t1.0.1-3build3\tarm64\nlibnfsidmap1:arm64\t1:2.6.1-1ubuntu1.2\tarm64\nlibnftables1:arm64\t1.0.2-1ubuntu3.1\tarm64\nlibnftnl11:arm64\t1.2.1-1build1\tarm64\nlibnghttp2-14:arm64\t1.43.0-1ubuntu0.4\tarm64\nlibnl-3-200:arm64\t3.5.0-0.1\tarm64\nlibnl-genl-3-200:arm64\t3.5.0-0.1\tarm64\nlibnpth0:arm64\t1.6-3build2\tarm64\nlibnsl-dev:arm64\t1.3.0-2build2\tarm64\nlibnsl2:arm64\t1.3.0-2build2\tarm64\nlibnspr4:arm64\t2:4.35-0ubuntu0.22.04.1\tarm64\nlibnss-systemd:arm64\t249.11-0ubuntu3.23\tarm64\nlibnss3:arm64\t2:3.98-0ubuntu0.22.04.5\tarm64\nlibntfs-3g89\t1:2021.8.22-3ubuntu1.4\tarm64\nlibnuma1:arm64\t2.0.14-3ubuntu2\tarm64\nlibopeniscsiusr\t2.1.5-1ubuntu1.3\tarm64\nlibp11-kit0:arm64\t0.24.0-6ubuntu0.1\tarm64\nlibpackagekit-glib2-18:arm64\t1.2.5-2ubuntu3.1\tarm64\nlibpam-cap:arm64\t1:2.44-1ubuntu0.22.04.3\tarm64\nlibpam-modules:arm64\t1.4.0-11ubuntu2.8\tarm64\nlibpam-modules-bin\t1.4.0-11ubuntu2.8\tarm64\nlibpam-runtime\t1.4.0-11ubuntu2.8\tall\nlibpam-systemd:arm64\t249.11-0ubuntu3.23\tarm64\nlibpam0g:arm64\t1.4.0-11ubuntu2.8\tarm64\nlibparted-fs-resize0:arm64\t3.4-2build1\tarm64\nlibparted2:arm64\t3.4-2build1\tarm64\nlibpcap0.8:arm64\t1.10.1-4ubuntu1.22.04.2\tarm64\nlibpci3:arm64\t1:3.7.0-6\tarm64\nlibpcre2-8-0:arm64\t10.39-3ubuntu0.2\tarm64\nlibpcre3:arm64\t2:8.39-13ubuntu0.22.04.1\tarm64\nlibperl5.34:arm64\t5.34.0-3ubuntu1.10\tarm64\nlibpipeline1:arm64\t1.5.5-1\tarm64\nlibplymouth5:arm64\t0.9.5+git20211018-1ubuntu3\tarm64\nlibpng16-16:arm64\t1.6.37-3ubuntu0.7\tarm64\nlibpolkit-agent-1-0:arm64\t0.105-33ubuntu0.2\tarm64\nlibpolkit-gobject-1-0:arm64\t0.105-33ubuntu0.2\tarm64\nlibpopt0:arm64\t1.18-3build1\tarm64\nlibproc-processtable-perl:arm64\t0.634-1build1\tarm64\nlibprocps8:arm64\t2:3.3.17-6ubuntu2.1\tarm64\nlibpsl5:arm64\t0.21.0-1.2build2\tarm64\nlibpython3-dev:arm64\t3.10.6-1~22.04.1\tarm64\nlibpython3-stdlib:arm64\t3.10.6-1~22.04.1\tarm64\nlibpython3.10:arm64\t3.10.12-1~22.04.18\tarm64\nlibpython3.10-dev:arm64\t3.10.12-1~22.04.18\tarm64\nlibpython3.10-minimal:arm64\t3.10.12-1~22.04.18\tarm64\nlibpython3.10-stdlib:arm64\t3.10.12-1~22.04.18\tarm64\nlibqmi-glib5:arm64\t1.32.0-1ubuntu0.22.04.1\tarm64\nlibqmi-proxy\t1.32.0-1ubuntu0.22.04.1\tarm64\nlibreadline8:arm64\t8.1.2-1\tarm64\nlibrtmp1:arm64\t2.4+20151223.gitfa8646d.1-2build4\tarm64\nlibsasl2-2:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64\nlibsasl2-modules:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64\nlibsasl2-modules-db:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64\nlibseccomp2:arm64\t2.5.3-2ubuntu3~22.04.1\tarm64\nlibselinux1:arm64\t3.3-1build2\tarm64\nlibsemanage-common\t3.3-1build2\tall\nlibsemanage2:arm64\t3.3-1build2\tarm64\nlibsepol2:arm64\t3.3-1build1\tarm64\nlibsgutils2-2:arm64\t1.46-1ubuntu0.22.04.2\tarm64\nlibsigsegv2:arm64\t2.13-1ubuntu3\tarm64\nlibslang2:arm64\t2.3.2-5build4\tarm64\nlibsmartcols1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibsodium23:arm64\t1.0.18-1ubuntu0.22.04.1\tarm64\nlibsort-naturally-perl\t1.03-2\tall\nlibsqlite3-0:arm64\t3.37.2-2ubuntu0.8\tarm64\nlibss2:arm64\t1.46.5-2ubuntu1.2\tarm64\nlibssh-4:arm64\t0.9.6-2ubuntu0.22.04.8\tarm64\nlibssl-dev:arm64\t3.0.2-0ubuntu1.30\tarm64\nlibssl3:arm64\t3.0.2-0ubuntu1.30\tarm64\nlibstdc++-11-dev:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibstdc++6:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibstdc++6-amd64-cross\t12.3.0-1ubuntu1~22.04.3cross1\tall\nlibstemmer0d:arm64\t2.2.0-1build1\tarm64\nlibsystemd0:arm64\t249.11-0ubuntu3.23\tarm64\nlibtasn1-6:arm64\t4.18.0-4ubuntu0.2\tarm64\nlibtcl8.6:arm64\t8.6.12+dfsg-1build1\tarm64\nlibterm-readkey-perl\t2.38-1build4\tarm64\nlibtext-charwidth-perl\t0.04-10build3\tarm64\nlibtext-iconv-perl\t1.7-7build3\tarm64\nlibtext-unidecode-perl\t1.30-1\tall\nlibtext-wrapi18n-perl\t0.06-9\tall\nlibtiff5:arm64\t4.3.0-6ubuntu0.13\tarm64\nlibtimedate-perl\t2.3300-2\tall\nlibtinfo6:arm64\t6.3-2ubuntu0.3\tarm64\nlibtirpc-common\t1.3.2-2ubuntu0.1\tall\nlibtirpc-dev:arm64\t1.3.2-2ubuntu0.1\tarm64\nlibtirpc3:arm64\t1.3.2-2ubuntu0.1\tarm64\nlibtry-tiny-perl\t0.31-1\tall\nlibtsan0:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibtss2-esys-3.0.2-0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-mu0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-sys1:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-cmd0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-device0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-mssim0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-swtpm0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibubootenv-tool\t0.3.2-1build1\tarm64\nlibubootenv0.1:arm64\t0.3.2-1build1\tarm64\nlibubsan1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibuchardet0:arm64\t0.0.7-1build2\tarm64\nlibudev1:arm64\t249.11-0ubuntu3.23\tarm64\nlibudisks2-0:arm64\t2.9.4-1ubuntu2.3\tarm64\nlibunistring2:arm64\t1.0-1\tarm64\nlibunwind8:arm64\t1.3.2-2build2.1\tarm64\nliburcu8:arm64\t0.13.1-1\tarm64\nliburi-perl\t5.10-1\tall\nlibusb-1.0-0:arm64\t2:1.0.25-1ubuntu2\tarm64\nlibutempter0:arm64\t1.2.1-2build2\tarm64\nlibuuid1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibuv1:arm64\t1.43.0-1ubuntu0.1\tarm64\nlibvolume-key1\t0.3.12-3.1build3\tarm64\nlibwebp7:arm64\t1.2.2-2ubuntu0.22.04.2\tarm64\nlibwrap0:arm64\t7.6.q-31build2\tarm64\nlibwww-perl\t6.61-1ubuntu0.1\tall\nlibwww-robotrules-perl\t6.02-1\tall\nlibx11-6:arm64\t2:1.7.5-1ubuntu0.4\tarm64\nlibx11-data\t2:1.7.5-1ubuntu0.4\tall\nlibxau6:arm64\t1:1.0.9-1build5\tarm64\nlibxcb1:arm64\t1.14-3ubuntu3\tarm64\nlibxdmcp6:arm64\t1:1.1.3-0ubuntu5\tarm64\nlibxext6:arm64\t2:1.3.4-1build1\tarm64\nlibxml-libxml-perl\t2.0207+dfsg+really+2.0134-1\tarm64\nlibxml-namespacesupport-perl\t1.12-1.1\tall\nlibxml-parser-perl:arm64\t2.46-3ubuntu0.1\tarm64\nlibxml-sax-base-perl\t1.09-1.1\tall\nlibxml-sax-expat-perl\t0.51-1\tall\nlibxml-sax-perl\t1.02+dfsg-3\tall\nlibxml2:arm64\t2.9.13+dfsg-1ubuntu0.14\tarm64\nlibxmlb2:arm64\t0.3.24-1~ubuntu0.22.04.1\tarm64\nlibxmlsec1:arm64\t1.2.33-1build2\tarm64\nlibxmlsec1-openssl:arm64\t1.2.33-1build2\tarm64\nlibxmuu1:arm64\t2:1.1.3-3\tarm64\nlibxpm4:arm64\t1:3.5.12-1ubuntu0.22.04.4\tarm64\nlibxslt1.1:arm64\t1.1.34-4ubuntu0.22.04.5\tarm64\nlibxtables12:arm64\t1.8.7-1ubuntu5.2\tarm64\nlibxxhash0:arm64\t0.8.1-1\tarm64\nlibyaml-0-2:arm64\t0.2.2-1build2\tarm64\nlibzstd1:arm64\t1.4.8+dfsg-3build1\tarm64\nlinux-base\t4.5ubuntu9+22.04.1\tall\nlinux-headers-5.15.0-198\t5.15.0-198.208\tall\nlinux-headers-5.15.0-198-generic\t5.15.0-198.208\tarm64\nlinux-headers-5.15.0-204\t5.15.0-204.214\tall\nlinux-headers-5.15.0-204-generic\t5.15.0-204.214\tarm64\nlinux-headers-generic\t5.15.0.204.176\tarm64\nlinux-headers-virtual\t5.15.0.204.176\tarm64\nlinux-image-5.15.0-198-generic\t5.15.0-198.208\tarm64\nlinux-image-5.15.0-204-generic\t5.15.0-204.214\tarm64\nlinux-image-virtual\t5.15.0.204.176\tarm64\nlinux-libc-dev:arm64\t5.15.0-204.214\tarm64\nlinux-modules-5.15.0-198-generic\t5.15.0-198.208\tarm64\nlinux-modules-5.15.0-204-generic\t5.15.0-204.214\tarm64\nlinux-virtual\t5.15.0.204.176\tarm64\nlocales\t2.35-0ubuntu3.18\tall\nlogin\t1:4.8.1-2ubuntu2.2\tarm64\nlogrotate\t3.19.0-1ubuntu1.1\tarm64\nlogsave\t1.46.5-2ubuntu1.2\tarm64\nlsb-base\t11.1.0ubuntu4\tall\nlsb-release\t11.1.0ubuntu4\tall\nlshw\t02.19.git.2021.06.19.996aaad9c7-2ubuntu0.22.04.1\tarm64\nlsof\t4.93.2+dfsg-1.1build2\tarm64\nlto-disabled-list\t24\tall\nlvm2\t2.03.11-2.1ubuntu5\tarm64\nlxd-agent-loader\t0.5\tall\nlz4\t1.9.3-2build2\tarm64\nlzop\t1.04-2build2\tarm64\nm4\t1.4.18-5ubuntu2\tarm64\nmake\t4.3-4.1build1\tarm64\nman-db\t2.10.2-1\tarm64\nmanpages\t5.10-1ubuntu1\tall\nmanpages-dev\t5.10-1ubuntu1\tall\nmawk\t1.3.4.20200120-3\tarm64\nmdadm\t4.2-0ubuntu2\tarm64\nmedia-types\t7.0.0\tall\nmokutil\t0.6.0-2~22.04.2\tarm64\nmotd-news-config\t12ubuntu4.7\tall\nmount\t2.37.2-4ubuntu3.6\tarm64\nmtd-utils\t1:2.1.4-1\tarm64\nmtr-tiny\t0.95-1\tarm64\nmultipath-tools\t0.8.8-1ubuntu1.22.04.4\tarm64\nnano\t6.2-1ubuntu0.2\tarm64\nncurses-base\t6.3-2ubuntu0.3\tall\nncurses-bin\t6.3-2ubuntu0.3\tarm64\nncurses-term\t6.3-2ubuntu0.3\tall\nneedrestart\t3.5-5ubuntu2.6\tall\nnetbase\t6.3\tall\nnetcat-openbsd\t1.218-4ubuntu1\tarm64\nnetplan-generator\t0.107.1-3ubuntu0.22.04.5\tarm64\nnetplan.io\t0.107.1-3ubuntu0.22.04.5\tarm64\nnetworkd-dispatcher\t2.1-2ubuntu0.22.04.2\tall\nnfs-common\t1:2.6.1-1ubuntu1.2\tarm64\nnfs-kernel-server\t1:2.6.1-1ubuntu1.2\tarm64\nnftables\t1.0.2-1ubuntu3.1\tarm64\nninja-build\t1.10.1-1\tarm64\nntfs-3g\t1:2021.8.22-3ubuntu1.4\tarm64\nopen-iscsi\t2.1.5-1ubuntu1.3\tarm64\nopen-vm-tools\t2:12.3.5-3~ubuntu0.22.04.4\tarm64\nopenssh-client\t1:8.9p1-3ubuntu0.18\tarm64\nopenssh-server\t1:8.9p1-3ubuntu0.18\tarm64\nopenssh-sftp-server\t1:8.9p1-3ubuntu0.18\tarm64\nopenssl\t3.0.2-0ubuntu1.30\tarm64\noverlayroot\t0.47ubuntu1\tall\npackagekit\t1.2.5-2ubuntu3.1\tarm64\npackagekit-tools\t1.2.5-2ubuntu3.1\tarm64\nparted\t3.4-2build1\tarm64\npasswd\t1:4.8.1-2ubuntu2.2\tarm64\npastebinit\t1.5.1-1ubuntu1\tall\npatch\t2.7.6-7build2\tarm64\npci.ids\t0.0~2022.01.22-1ubuntu0.1\tall\npciutils\t1:3.7.0-6\tarm64\nperl\t5.34.0-3ubuntu1.10\tarm64\nperl-base\t5.34.0-3ubuntu1.10\tarm64\nperl-modules-5.34\t5.34.0-3ubuntu1.10\tall\nperl-openssl-defaults:arm64\t5build2\tarm64\npinentry-curses\t1.1.1-1build2\tarm64\npkexec\t0.105-33ubuntu0.2\tarm64\nplymouth\t0.9.5+git20211018-1ubuntu3\tarm64\nplymouth-theme-ubuntu-text\t0.9.5+git20211018-1ubuntu3\tarm64\npolicykit-1\t0.105-33ubuntu0.2\tarm64\npolkitd\t0.105-33ubuntu0.2\tarm64\npollinate\t4.33-3ubuntu2.3\tall\npowermgmt-base\t1.36ubuntu0.22.04.1\tall\nprocps\t2:3.3.17-6ubuntu2.1\tarm64\npsmisc\t23.4-2build3\tarm64\npublicsuffix\t20211207.1025-1\tall\npython-apt-common\t2.4.0ubuntu4.1\tall\npython-babel-localedata\t2.8.0+dfsg.1-7\tall\npython3\t3.10.6-1~22.04.1\tarm64\npython3-apport\t2.20.11-0ubuntu82.10\tall\npython3-apt\t2.4.0ubuntu4.1\tarm64\npython3-attr\t21.2.0-1ubuntu1\tall\npython3-automat\t20.2.0-1\tall\npython3-babel\t2.8.0+dfsg.1-7\tall\npython3-bcrypt\t3.2.0-1build1\tarm64\npython3-blinker\t1.4+dfsg1-0.4\tall\npython3-certifi\t2020.6.20-1\tall\npython3-cffi-backend:arm64\t1.15.0-1build2\tarm64\npython3-chardet\t4.0.0-1\tall\npython3-click\t8.0.3-1\tall\npython3-colorama\t0.4.4-1\tall\npython3-commandnotfound\t22.04.0\tall\npython3-configobj\t5.0.6-5ubuntu0.1\tall\npython3-constantly\t15.1.0-2\tall\npython3-cryptography\t3.4.8-1ubuntu2.4\tarm64\npython3-dbus\t1.2.18-3build1\tarm64\npython3-debconf\t1.5.79ubuntu1\tall\npython3-debian\t0.1.43ubuntu1.1\tall\npython3-dev\t3.10.6-1~22.04.1\tarm64\npython3-distro\t1.7.0-1\tall\npython3-distro-info\t1.1ubuntu0.2\tall\npython3-distupgrade\t1:22.04.21\tall\npython3-distutils\t3.10.8-1~22.04\tall\npython3-extras\t1.0.0-4build1\tall\npython3-fixtures\t3.0.0-4\tall\npython3-gdbm:arm64\t3.10.8-1~22.04\tarm64\npython3-gi\t3.42.1-0ubuntu1\tarm64\npython3-git\t3.1.24-1\tall\npython3-gitdb\t4.0.9-1\tall\npython3-hamcrest\t2.0.2-2\tall\npython3-httplib2\t0.20.2-2ubuntu0.1\tall\npython3-hyperlink\t21.0.0-3\tall\npython3-idna\t3.3-1ubuntu0.2\tall\npython3-importlib-metadata\t4.6.4-1\tall\npython3-incremental\t21.3.0-1\tall\npython3-jeepney\t0.7.1-3\tall\npython3-jinja2\t3.0.3-1ubuntu0.4\tall\npython3-json-pointer\t2.0-0ubuntu1\tall\npython3-jsonpatch\t1.32-2\tall\npython3-jsonschema\t3.2.0-0ubuntu2\tall\npython3-jwt\t2.3.0-1ubuntu0.7\tall\npython3-keyring\t23.5.0-1\tall\npython3-launchpadlib\t1.10.16-1\tall\npython3-lazr.restfulclient\t0.14.4-1\tall\npython3-lazr.uri\t1.0.6-2\tall\npython3-lib2to3\t3.10.8-1~22.04\tall\npython3-magic\t2:0.4.24-2\tall\npython3-markupsafe\t2.0.1-2build1\tarm64\npython3-minimal\t3.10.6-1~22.04.1\tarm64\npython3-more-itertools\t8.10.0-2\tall\npython3-netifaces:arm64\t0.11.0-1build2\tarm64\npython3-netplan\t0.107.1-3ubuntu0.22.04.5\tarm64\npython3-newt:arm64\t0.52.21-5ubuntu2\tarm64\npython3-oauthlib\t3.2.0-1ubuntu0.1\tall\npython3-openssl\t21.0.0-1ubuntu0.1\tall\npython3-packaging\t21.3-1\tall\npython3-pbr\t5.8.0-0ubuntu1\tall\npython3-pexpect\t4.8.0-2ubuntu1\tall\npython3-pip\t22.0.2+dfsg-1ubuntu0.7\tall\npython3-pkg-resources\t59.6.0-1.2ubuntu0.22.04.3\tall\npython3-problem-report\t2.20.11-0ubuntu82.10\tall\npython3-ptyprocess\t0.7.0-3\tall\npython3-pyasn1\t0.4.8-1ubuntu0.4\tall\npython3-pyasn1-modules\t0.2.1-1\tall\npython3-pyparsing\t2.4.7-1\tall\npython3-pyrsistent:arm64\t0.18.1-1build1\tarm64\npython3-requests\t2.25.1+dfsg-2ubuntu0.4\tall\npython3-secretstorage\t3.3.1-1\tall\npython3-serial\t3.5-1\tall\npython3-service-identity\t18.1.0-6\tall\npython3-setuptools\t59.6.0-1.2ubuntu0.22.04.3\tall\npython3-six\t1.16.0-3ubuntu1\tall\npython3-smmap\t5.0.0-1\tall\npython3-software-properties\t0.99.22.9\tall\npython3-subunit\t1.4.0-3\tall\npython3-systemd\t234-3ubuntu2\tarm64\npython3-testtools\t2.5.0-3ubuntu2\tall\npython3-twisted\t22.1.0-2ubuntu2.8\tall\npython3-tz\t2022.1-1ubuntu0.22.04.1\tall\npython3-update-manager\t1:22.04.22\tall\npython3-urllib3\t1.26.5-1~exp1ubuntu0.8\tall\npython3-wadllib\t1.3.6-1\tall\npython3-wheel\t0.37.1-2ubuntu0.22.04.1\tall\npython3-yaml\t5.4.1-1ubuntu1\tarm64\npython3-zipp\t1.0.0-3ubuntu0.1\tall\npython3-zope.interface\t5.4.0-1build1\tarm64\npython3.10\t3.10.12-1~22.04.18\tarm64\npython3.10-dev\t3.10.12-1~22.04.18\tarm64\npython3.10-minimal\t3.10.12-1~22.04.18\tarm64\nqemu-user-static\t1:6.2+dfsg-2ubuntu6.31\tarm64\nreadline-common\t8.1.2-1\tall\nrpcbind\t1.2.6-2build1\tarm64\nrpcsvc-proto\t1.4.2-0ubuntu6\tarm64\nrsync\t3.2.7-0ubuntu0.22.04.7\tarm64\nrsyslog\t8.2112.0-2ubuntu2.5\tarm64\nrun-one\t1.17-0ubuntu1\tall\nsbsigntool\t0.9.4-2ubuntu2\tarm64\nscreen\t4.9.0-1ubuntu0.1\tarm64\nsecureboot-db\t1.8\tarm64\nsed\t4.8-1ubuntu2.1\tarm64\nsensible-utils\t0.0.17\tall\nsg3-utils\t1.46-1ubuntu0.22.04.2\tarm64\nsg3-utils-udev\t1.46-1ubuntu0.22.04.2\tall\nshared-mime-info\t2.1-2\tarm64\nshim-signed\t1.51.4+15.8-0ubuntu1\tarm64\nsnapd\t2.76.3+ubuntu22.04.1\tarm64\nsocat\t1.7.4.1-3ubuntu4\tarm64\nsoftware-properties-common\t0.99.22.9\tall\nsosreport\t4.11.2-0ubuntu0~22.04.2\tarm64\nsquashfs-tools\t1:4.5-3build1\tarm64\nssh-import-id\t5.11-0ubuntu1\tall\nstrace\t5.16-0ubuntu3\tarm64\nsudo\t1.9.9-1ubuntu2.7\tarm64\nsystemd\t249.11-0ubuntu3.23\tarm64\nsystemd-hwe-hwdb\t249.11.6\tall\nsystemd-sysv\t249.11-0ubuntu3.23\tarm64\nsystemd-timesyncd\t249.11-0ubuntu3.23\tarm64\nsysvinit-utils\t3.01-1ubuntu1\tarm64\ntar\t1.34+dfsg-1ubuntu0.1.22.04.6\tarm64\ntcl\t8.6.11+1build2\tarm64\ntcl8.6\t8.6.12+dfsg-1build1\tarm64\ntcpdump\t4.99.1-3ubuntu0.2\tarm64\ntelnet\t0.17-44build1\tarm64\ntex-common\t6.17\tall\ntexinfo\t6.8-4build1\tarm64\nthin-provisioning-tools\t0.9.0-2ubuntu1\tarm64\ntime\t1.9-0.1build2\tarm64\ntmux\t3.2a-4ubuntu0.2\tarm64\ntnftp\t20210827-4build1\tarm64\ntpm-udev\t0.6\tall\ntzdata\t2026e-0ubuntu0.22.04.1\tall\nu-boot-tools\t2022.01+dfsg-2ubuntu2.9\tarm64\nubuntu-advantage-tools\t37.2ubuntu~22.04.1\tall\nubuntu-keyring\t2021.03.26\tall\nubuntu-minimal\t1.481.5\tarm64\nubuntu-pro-client\t37.2ubuntu~22.04.1\tarm64\nubuntu-pro-client-l10n\t37.2ubuntu~22.04.1\tarm64\nubuntu-release-upgrader-core\t1:22.04.21\tall\nubuntu-server\t1.481.5\tarm64\nubuntu-standard\t1.481.5\tarm64\nucf\t3.0043\tall\nudev\t249.11-0ubuntu3.23\tarm64\nudisks2\t2.9.4-1ubuntu2.3\tarm64\nufw\t0.36.1-4ubuntu0.1\tall\nunattended-upgrades\t2.8ubuntu1\tall\nunzip\t6.0-26ubuntu3.2\tarm64\nupdate-manager-core\t1:22.04.22\tall\nupdate-notifier-common\t3.192.54.8\tall\nusb-modeswitch\t2.6.1-3ubuntu2\tarm64\nusb-modeswitch-data\t20191128-4\tall\nusb.ids\t2022.04.02-1\tall\nusbutils\t1:014-1build1\tarm64\nusrmerge\t25ubuntu2\tall\nutil-linux\t2.37.2-4ubuntu3.6\tarm64\nuuid-runtime\t2.37.2-4ubuntu3.6\tarm64\nvim\t2:8.2.3995-1ubuntu2.36\tarm64\nvim-common\t2:8.2.3995-1ubuntu2.36\tall\nvim-runtime\t2:8.2.3995-1ubuntu2.36\tall\nvim-tiny\t2:8.2.3995-1ubuntu2.36\tarm64\nwget\t1.21.2-2ubuntu1.5\tarm64\nwhiptail\t0.52.21-5ubuntu2\tarm64\nxauth\t1:1.1-1build2\tarm64\nxdg-user-dirs\t0.17-2ubuntu4\tarm64\nxfsprogs\t5.13.0-1ubuntu2.1\tarm64\nxkb-data\t2.33-1\tall\nxxd\t2:8.2.3995-1ubuntu2.36\tarm64\nxz-utils\t5.2.5-2ubuntu1.2\tarm64\nzerofree\t1.1.1-1build3\tarm64\nzlib1g:arm64\t1:1.2.11.dfsg-2ubuntu9.2\tarm64\nzlib1g-dev:arm64\t1:1.2.11.dfsg-2ubuntu9.2\tarm64\nzstd\t1.4.8+dfsg-3build1\tarm64\n",
+    "stderr": ""
+  },
+  "toolchainFiles": [
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/cc1",
+      "bytes": 29757288,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/gcc",
+      "bytes": 1686464,
+      "symlink": "../../../../../bin/aarch64-poky-linux/aarch64-poky-linux-gcc"
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/aarch64-poky-linux-gcc",
+      "bytes": 1686464,
+      "symlink": "../../../../../bin/aarch64-poky-linux/aarch64-poky-linux-gcc"
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/cc1plus",
+      "bytes": 32034552,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++",
+      "bytes": 1686464,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gcc",
+      "bytes": 1686464,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-stashed-builddir-aarch64-poky-linux/gcc/cc1",
+      "bytes": 33665176,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-stashed-builddir-aarch64-poky-linux/gcc/as",
+      "bytes": 3605,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-stashed-builddir-aarch64-poky-linux/gcc/cc1plus",
+      "bytes": 36125448,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-stashed-builddir-aarch64-poky-linux/gcc/cc1",
+      "bytes": 33719328,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-stashed-builddir-aarch64-poky-linux/gcc/as",
+      "bytes": 3605,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-stashed-builddir-aarch64-poky-linux/gcc/cc1plus",
+      "bytes": 36250872,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/cc1",
+      "bytes": 29712216,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/gcc",
+      "bytes": 1686464,
+      "symlink": "../../../../../bin/aarch64-poky-linux/aarch64-poky-linux-gcc-13.2.0"
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/aarch64-poky-linux-gcc",
+      "bytes": 1686464,
+      "symlink": "../../../../../bin/aarch64-poky-linux/aarch64-poky-linux-gcc-13.2.0"
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/cc1plus",
+      "bytes": 31919848,
+      "symlink": null
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux-13.2.0/aarch64-poky-linux-g++",
+      "bytes": 1686464,
+      "symlink": "../aarch64-poky-linux/aarch64-poky-linux-g++-13.2.0"
+    },
+    {
+      "path": "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux-13.2.0/aarch64-poky-linux-gcc",
+      "bytes": 1686464,
+      "symlink": "../aarch64-poky-linux/aarch64-poky-linux-gcc-13.2.0"
+    }
+  ],
+  "activeWorkers": [],
+  "gccSearch": {
+    "-print-search-dirs": {
+      "exit": 0,
+      "stdout": "install: /usr/lib/gcc/aarch64-linux-gnu/11/\nprograms: =/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/\nlibraries: =/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../lib/:/lib/aarch64-linux-gnu/11/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/11/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../:/lib/:/usr/lib/\n",
+      "stderr": ""
+    },
+    "-print-sysroot": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "-print-prog-name=cc1": {
+      "exit": 0,
+      "stdout": "/usr/lib/gcc/aarch64-linux-gnu/11/cc1\n",
+      "stderr": ""
+    },
+    "-print-prog-name=cc1plus": {
+      "exit": 0,
+      "stdout": "/usr/lib/gcc/aarch64-linux-gnu/11/cc1plus\n",
+      "stderr": ""
+    }
+  }
+}

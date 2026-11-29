@@ -1,0 +1,100 @@
+# SPDX-FileCopyrightText: 2026 EPAM Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Retain the newest sealed DomA fixture from each local qualification lineage."""
+
+from contextlib import contextmanager
+import fcntl
+import json
+from pathlib import Path
+import re
+import stat
+import subprocess
+
+from artifact_lifecycle import atomic, collect, declare
+
+
+FIXTURE = 'evidence/doma.raw'
+MARKER = 'doma-fixture.json'
+VARIANTS = {'carplay', 'driverui-nvme'}
+
+
+def publish_doma_fixture(evidence, variant):
+    """Mark a self-contained test fixture after its producer has verified AVB."""
+    if variant not in VARIANTS:
+        raise ValueError('Unknown DomA qualification variant')
+    atomic(evidence / MARKER, {'variant': variant})
+
+
+def paths(directory):
+    owner = directory.parent.parent
+    worktrees = owner.parent
+    local = (worktrees.parent if worktrees.name == 'worktrees'
+             and worktrees.parent.name == '.local' else owner / '.local')
+    return owner, local / 'qualification-media'
+
+
+@contextmanager
+def workload(directory):
+    """Keep the collector out while any managed host qualification is using media."""
+    _, storage = paths(directory)
+    storage.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with (storage / 'workloads.lock').open('a') as stream:
+        fcntl.flock(stream, fcntl.LOCK_SH)
+        yield
+
+
+def register(catalog, owner, work):
+    marker = work / 'evidence' / MARKER
+    if not marker.exists():
+        return
+    fixture = work / FIXTURE
+    receipt = fixture.with_name('receipt.json')
+    for path in (marker, fixture, receipt):
+        if path.resolve(strict=True) != path or not path.is_file():
+            raise ValueError('DomA qualification output is not a private file')
+    mode = fixture.stat().st_mode
+    if not stat.S_ISREG(mode) or mode & 0o222:
+        raise ValueError('DomA qualification output has not been sealed')
+    declaration = json.loads(marker.read_text())
+    seal = json.loads(receipt.read_text())
+    if not isinstance(declaration, dict) or not isinstance(seal, dict):
+        raise ValueError('DomA qualification receipt has the wrong format')
+    variant = declaration.get('variant')
+    base = seal.get('baseAvbDigest')
+    if (not isinstance(variant, str) or variant not in VARIANTS or not isinstance(base, str) or
+            any(not isinstance(seal.get(key), str) or
+                not re.fullmatch(r'[a-f0-9]{64}', seal[key])
+                for key in ('avbDigest', 'baseAvbDigest')) or
+            not isinstance(seal.get('partitions'), dict) or not seal['partitions']):
+        raise ValueError('DomA qualification AVB receipt is incomplete')
+    declare(catalog, work, f'doma-qualification/{owner}/{variant}/{base}',
+            ('result.json', 'result', 'PASS'), outputs=(FIXTURE,))
+
+
+def after_success(directory, work):
+    """Collect declared fixtures after a successful run, under the host workload lease."""
+    owner, storage = paths(directory)
+    catalog = storage / 'catalog'
+    register(catalog, owner, work)
+    if not catalog.is_dir():
+        return
+    with (storage / 'workloads.lock').open('a') as stream:
+        try:
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        # An external consumer can also pass an older image to its own command.
+        # The lifecycle checks the exact file, open handles and hard links.
+        commands = subprocess.check_output(['/bin/ps', '-axo', 'command='],
+                                           text=True, timeout=8)
+        protected = []
+        for record in catalog.glob('*.json'):
+            if record.name == 'latest.json':
+                continue
+            row = json.loads(record.read_text())
+            if not isinstance(row, dict) or not isinstance(row.get('work'), str):
+                raise ValueError('Invalid DomA qualification declaration')
+            path = Path(row['work']) / FIXTURE
+            if str(path) in commands:
+                protected.append(path)
+        return collect(catalog, protected, allow_superseded=True)

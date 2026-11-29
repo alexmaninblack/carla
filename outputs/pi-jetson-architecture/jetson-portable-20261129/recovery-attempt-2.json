@@ -1,0 +1,23 @@
+{
+  "status": "FAILED",
+  "scenario": "jetson-independent-portable-environment",
+  "startedAt": "2026-11-29T02:50:17.629856+00:00",
+  "originalBuilderStopped": true,
+  "originalBuilderDiskOpenHandles": 0,
+  "restored": [],
+  "managedEvidence": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T025017Z-qxhsuco4/evidence",
+  "compilationRun": false,
+  "standAccessed": false,
+  "error": "Command '['ssh', '-p', '10039', '-i', '/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T025017Z-qxhsuco4/scratch/preserved-diagnostic/id_ed25519', '-o', 'IdentitiesOnly=yes', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=5', '-o', 'UserKnownHostsFile=\"/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T025017Z-qxhsuco4/scratch/preserved-diagnostic/known_hosts\"', 'builder@127.0.0.1', 'findmnt -no TARGET,OPTIONS /run; sudo -n stat -c \"%a %u %g %n\" /run/portable-proof/bootstrap/lib/ld-linux-aarch64.so.1']' returned non-zero exit status 1.",
+  "stoppedAt": "2026-11-29T02:51:01.749013+00:00",
+  "recoveryProcessExited": true,
+  "originalSshClosed": true,
+  "recoverySshClosed": true,
+  "scriptSha256": {
+    "run_recovery.py": "302854233ffbbb76525f2ef693ed1f1d9106fac36c2378831f95018477576b8f",
+    "recovery_vm.py": "3dc6069f176d1143e51e1c31c4f9108e5877e20150e9872eeedae2525ee4f220",
+    "guest_recovery.py": "1470b8f9b2fd1a623879d3d05d2e97185c7539ac271ff41c1ae4f70ebf1328bf",
+    "cache_probes.py": "fba24933d13411412fecc66b1c8592115edb908b569eae8585ba39a4f58e8e67",
+    "qualified_tool_probes.py": "31162ba2850a622b2341d6e5ef1f6435fb707bb3c55e4f8da330e29f40c4252e"
+  }
+}

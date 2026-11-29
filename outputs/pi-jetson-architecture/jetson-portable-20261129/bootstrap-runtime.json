@@ -1,0 +1,105 @@
+{
+  "external": {
+    "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/65/65aa4b75e7fffe5e222a57cbfec5038b8c21ab37efce9d27459049e4044e94c9.portable-decoder.tar.gz",
+    "bytes": 3022786,
+    "sha256": "65aa4b75e7fffe5e222a57cbfec5038b8c21ab37efce9d27459049e4044e94c9"
+  },
+  "files": [
+    {
+      "path": "bootstrap/lib/ld-linux-aarch64.so.1",
+      "bytes": 187776,
+      "sha256": "3213b75b3e2a415ab89f3b73644d6c12cdecc6f04269c09281137b9aaaa0cbc4"
+    },
+    {
+      "path": "bootstrap/lib/libc.so.6",
+      "bytes": 1661968,
+      "sha256": "00da885fa75663f9c2463eac537c041b71716674cab7d7e8d5ab9b9d1f93b636"
+    },
+    {
+      "path": "bootstrap/lib/libdl.so.2",
+      "bytes": 6152,
+      "sha256": "fba60fbdc46eca334921024bf26defe0c01c2b0704e12d58e2b908c9dff87e40"
+    },
+    {
+      "path": "bootstrap/lib/libgcc_s.so.1",
+      "bytes": 84296,
+      "sha256": "d4bbb45d5d80f4b15d4bf50bfc8ded0a26a44c638859df97be40a6339adb3485"
+    },
+    {
+      "path": "bootstrap/lib/liblz4.so.1",
+      "bytes": 112632,
+      "sha256": "72a50edc3a3b9b5879b50d708ab36bc0d29e17522f7f50ff0e5328386509587c"
+    },
+    {
+      "path": "bootstrap/lib/liblz4.so.1.9.3",
+      "bytes": 112632,
+      "sha256": "72a50edc3a3b9b5879b50d708ab36bc0d29e17522f7f50ff0e5328386509587c"
+    },
+    {
+      "path": "bootstrap/lib/liblzma.so.5",
+      "bytes": 157936,
+      "sha256": "56469ac7786588ebdb34f803472b8d2eb8193c6a8da6f494ec8c2d5cddf34efb"
+    },
+    {
+      "path": "bootstrap/lib/liblzma.so.5.2.5",
+      "bytes": 157936,
+      "sha256": "56469ac7786588ebdb34f803472b8d2eb8193c6a8da6f494ec8c2d5cddf34efb"
+    },
+    {
+      "path": "bootstrap/lib/libm.so",
+      "bytes": 551064,
+      "sha256": "a3f650e70ff4a897ba4b2c1e18ce4bed425561eb4f03c1ef7f3ddc9131d7e879"
+    },
+    {
+      "path": "bootstrap/lib/libm.so.6",
+      "bytes": 551064,
+      "sha256": "a3f650e70ff4a897ba4b2c1e18ce4bed425561eb4f03c1ef7f3ddc9131d7e879"
+    },
+    {
+      "path": "bootstrap/lib/libpthread.so.0",
+      "bytes": 13752,
+      "sha256": "63c2e3d0d288006a9be6781c22e1e810a41b26a29963513dec7cdec10ee16cc8"
+    },
+    {
+      "path": "bootstrap/lib/librt.so.1",
+      "bytes": 6240,
+      "sha256": "6d399e1d104f1a4437559dcdbc5e1236c8dd3877e9675f055914629a36270571"
+    },
+    {
+      "path": "bootstrap/lib/libz.so",
+      "bytes": 104608,
+      "sha256": "8cd4dd1e893bc67102bbe7d2f0e895a98dd142857228c70bef7878a55eb58bb6"
+    },
+    {
+      "path": "bootstrap/lib/libz.so.1",
+      "bytes": 104608,
+      "sha256": "8cd4dd1e893bc67102bbe7d2f0e895a98dd142857228c70bef7878a55eb58bb6"
+    },
+    {
+      "path": "bootstrap/lib/libz.so.1.2.11",
+      "bytes": 104608,
+      "sha256": "8cd4dd1e893bc67102bbe7d2f0e895a98dd142857228c70bef7878a55eb58bb6"
+    },
+    {
+      "path": "bootstrap/lib/libzstd.so.1",
+      "bytes": 730992,
+      "sha256": "a1561916ef6f9bfdcf3246b4cb1eab98771a9f689422cae645d89e3cc589035d"
+    },
+    {
+      "path": "bootstrap/lib/libzstd.so.1.4.8",
+      "bytes": 730992,
+      "sha256": "a1561916ef6f9bfdcf3246b4cb1eab98771a9f689422cae645d89e3cc589035d"
+    },
+    {
+      "path": "bootstrap/zstd",
+      "bytes": 760200,
+      "sha256": "50eed4c67aef71f5a33e82df66788f5415840c66827b6ef2fdf799a046ad59de"
+    }
+  ],
+  "sourceArchive": {
+    "path": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/3f/3fe37e604bcc4a3c76504d9eb89aab626584b6ba96acd15cb62e256e57cc0640.host-tools.tar.zst",
+    "bytes": 620929644,
+    "sha256": "3fe37e604bcc4a3c76504d9eb89aab626584b6ba96acd15cb62e256e57cc0640"
+  },
+  "compilationRun": false
+}

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "ownedQualifications": [
+    {
+      "run": "20261129T024829Z-f105kiqu",
+      "result": "FAILED",
+      "scratchExists": false
+    },
+    {
+      "run": "20261129T025017Z-qxhsuco4",
+      "result": "FAILED",
+      "scratchExists": false
+    },
+    {
+      "run": "20261129T025143Z-4dm6oge8",
+      "result": "FAILED",
+      "scratchExists": false
+    },
+    {
+      "run": "20261129T030212Z-8x0gi1md",
+      "result": "FAILED",
+      "scratchExists": false
+    },
+    {
+      "run": "20261129T030920Z-cdvo75xz",
+      "result": "PASS",
+      "scratchExists": false
+    }
+  ],
+  "sshPortsClosed": {
+    "10029": true,
+    "10039": true
+  },
+  "recoveryQmpAbsent": true,
+  "originalBuilderStopped": true,
+  "diagnosticVmScratchRetired": true,
+  "ephemeralTransportRetired": true,
+  "retiredAllocatedBytes": 56839229440,
+  "externalCasPreserved": true,
+  "sourceCachesPreserved": true,
+  "standAccessed": false,
+  "compilationRun": false
+}

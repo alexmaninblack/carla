@@ -1,0 +1,2265 @@
+{
+  "status": "PASS",
+  "scenario": "jetson-independent-portable-environment",
+  "startedAt": "2026-11-29T03:09:20.683343+00:00",
+  "originalBuilderStopped": true,
+  "originalBuilderDiskOpenHandles": 0,
+  "restored": [
+    {
+      "name": "host-tools",
+      "bytes": 620929644,
+      "sha256": "3fe37e604bcc4a3c76504d9eb89aab626584b6ba96acd15cb62e256e57cc0640",
+      "extracted": true
+    },
+    {
+      "name": "yocto-sysroots",
+      "bytes": 4487348937,
+      "sha256": "d464cb86d26b5323cdf6f02723194aa2cca179476f70c886b7d4c9bd8b60b56e",
+      "extracted": true
+    },
+    {
+      "name": "fetch-cache",
+      "bytes": 15875669847,
+      "sha256": "e2e56567b9dc904237876209d00e19695c68739eb9143382286d90b03dd6dbd8",
+      "extracted": true
+    },
+    {
+      "name": "sstate-cache",
+      "bytes": 27018319696,
+      "sha256": "bc7dbb4a3d1264bb368ccd3d5452e1f7d7048cdf9a58c517b55ca1a1dd80a07b",
+      "extracted": true
+    },
+    {
+      "name": "layer-sources",
+      "bytes": 51828196,
+      "sha256": "9b666c2a66990d3dcddae8a5f35093e95410a36c16991f0450f7b3e94e390b7a",
+      "extracted": true
+    }
+  ],
+  "originalBuilderDiskState": {
+    "pathPresent": true,
+    "openHandles": 0
+  },
+  "managedEvidence": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T030920Z-cdvo75xz/evidence",
+  "managedScratch": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T030920Z-cdvo75xz/scratch/preserved-diagnostic",
+  "resumedWithoutArchiveReplay": true,
+  "compilationRun": false,
+  "standAccessed": false,
+  "scriptSha256": {
+    "run_recovery.py": "d80bb5f56c131c384c3dcafc3bac59fec9f38ea7f98033707962dbbcab559ae3",
+    "recovery_vm.py": "3dc6069f176d1143e51e1c31c4f9108e5877e20150e9872eeedae2525ee4f220",
+    "guest_recovery.py": "4c747be8be71832331deca819911d7021ba5617efabec054354c63efe04de0cf",
+    "cache_probes.py": "9c408105e44f360f287f360a77500d13af7f695fd1b3f1d831886f6995935e94",
+    "qualified_tool_probes.py": "31162ba2850a622b2341d6e5ef1f6435fb707bb3c55e4f8da330e29f40c4252e",
+    "source_guard.py": "c1ef3e751268ac89f73a9060cddfd810aef6b3aad7be0043d67cbcfd45778a6f"
+  },
+  "attempt1Diagnostic": "/run   rw,nosuid,nodev,noexec,relatime,size=811864k,mode=755,inode64\n755 0 0 /srv/jetson-portable\n",
+  "vmIdentity": "2b5cdeff-34a3-4526-904e-5ec50698b793",
+  "qemuCommand": [
+    "qemu-system-aarch64",
+    "-name",
+    "jetson-portable-restore-2b5cdeff",
+    "-uuid",
+    "2b5cdeff-34a3-4526-904e-5ec50698b793",
+    "-machine",
+    "virt-11.0",
+    "-accel",
+    "hvf",
+    "-cpu",
+    "host",
+    "-smp",
+    "4",
+    "-m",
+    "8192",
+    "-bios",
+    "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/47/47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d.portable-edk2.fd",
+    "-drive",
+    "if=none,file=/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T030920Z-cdvo75xz/scratch/preserved-diagnostic/recovery.qcow2,format=qcow2,id=rootdisk,discard=unmap",
+    "-device",
+    "virtio-blk-pci,drive=rootdisk",
+    "-drive",
+    "if=none,file=/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T030920Z-cdvo75xz/scratch/preserved-diagnostic/seed.iso,format=raw,readonly=on,id=seed",
+    "-device",
+    "virtio-blk-pci,drive=seed",
+    "-device",
+    "virtio-rng-pci",
+    "-netdev",
+    "user,id=net0,restrict=on,hostfwd=tcp:127.0.0.1:10039-:22",
+    "-device",
+    "virtio-net-pci,netdev=net0,mac=52:54:00:17:00:39",
+    "-display",
+    "none",
+    "-serial",
+    "file:/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T030920Z-cdvo75xz/evidence/recovery-serial.log",
+    "-qmp",
+    "unix:/tmp/jetson-portable-recovery-501.qmp,server=on,wait=off"
+  ],
+  "backingChain": [
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 56840486912,
+            "filename": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T030920Z-cdvo75xz/scratch/preserved-diagnostic/recovery.qcow2",
+            "format": "file",
+            "actual-size": 56845271040,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "backing-filename-format": "qcow2",
+      "virtual-size": 274877906944,
+      "filename": "/Volumes/SDV-Dev/sdv/worktrees/pi-jetson-inventory/.tmp/jetson-portable-qualification-20261129/.local/qualification-runs/20261129T030920Z-cdvo75xz/scratch/preserved-diagnostic/recovery.qcow2",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 56845271040,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "1.1",
+          "compression-type": "zlib",
+          "lazy-refcounts": false,
+          "refcount-bits": 16,
+          "corrupt": false,
+          "extended-l2": false
+        }
+      },
+      "full-backing-filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "backing-filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "dirty-flag": false
+    },
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 700955648,
+            "filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+            "format": "file",
+            "actual-size": 700956672,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "virtual-size": 2361393152,
+      "filename": "/Volumes/SDV-Releases/pi-jetson-inputs/sha256/e7/e720ae083f93baae47ac9b76a096243fe1027f60998cf1127a47a74c880f64ed.ubuntu-22.04-server-cloudimg-arm64.img",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 700956672,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "0.10",
+          "compression-type": "zlib",
+          "refcount-bits": 16
+        }
+      },
+      "dirty-flag": false
+    }
+  ],
+  "verification": {
+    "status": "PASS",
+    "groups": [
+      {
+        "name": "host-tools",
+        "nodes": 113271,
+        "files": 94737,
+        "links": 6749,
+        "regularBytes": 1703085054,
+        "seconds": 6.668,
+        "byteDigestsVerified": true,
+        "permissionsAndOwnershipVerified": true
+      },
+      {
+        "name": "yocto-sysroots",
+        "nodes": 58702,
+        "files": 49781,
+        "links": 2242,
+        "regularBytes": 10861209697,
+        "seconds": 11.275,
+        "byteDigestsVerified": true,
+        "permissionsAndOwnershipVerified": true
+      },
+      {
+        "name": "fetch-cache",
+        "nodes": 3352,
+        "files": 2232,
+        "links": 0,
+        "regularBytes": 16202061342,
+        "seconds": 9.865,
+        "byteDigestsVerified": true,
+        "permissionsAndOwnershipVerified": true
+      },
+      {
+        "name": "sstate-cache",
+        "nodes": 34092,
+        "files": 20500,
+        "links": 0,
+        "regularBytes": 27102784853,
+        "seconds": 18.233,
+        "byteDigestsVerified": true,
+        "permissionsAndOwnershipVerified": true
+      },
+      {
+        "name": "layer-sources",
+        "nodes": 21135,
+        "files": 16215,
+        "links": 30,
+        "regularBytes": 103311689,
+        "seconds": 1.364,
+        "byteDigestsVerified": true,
+        "permissionsAndOwnershipVerified": true
+      }
+    ],
+    "executableProbes": {
+      "schema": 1,
+      "commands": [
+        {
+          "command": [
+            "/usr/bin/gcc",
+            "--version"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/g++",
+            "--version"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/as",
+            "--version"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "GNU assembler (GNU Binutils for Ubuntu) 2.38\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `aarch64-linux-gnu'.\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/ld",
+            "--version"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "GNU ld (GNU Binutils for Ubuntu) 2.38\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/make",
+            "--version"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "GNU Make 4.3\nBuilt for aarch64-unknown-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/git",
+            "--version"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "git version 2.34.1\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "--version"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "Python 3.10.12\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/zstd",
+            "--version"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "*** zstd command line interface 64-bits v1.4.8, by Yann Collet ***\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/tar",
+            "--version"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "tar (GNU tar) 1.34\nCopyright (C) 2021 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by John Gilmore and Jay Fenlason.\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/gcc",
+            "-print-sysroot"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/gcc",
+            "-print-search-dirs"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "install: /usr/lib/gcc/aarch64-linux-gnu/11/\nprograms: =/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/\nlibraries: =/usr/lib/gcc/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../aarch64-linux-gnu/11/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../lib/:/lib/aarch64-linux-gnu/11/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/11/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/lib/:/usr/lib/gcc/aarch64-linux-gnu/11/../../../:/lib/:/usr/lib/\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/gcc",
+            "-print-prog-name=cc1"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "/usr/lib/gcc/aarch64-linux-gnu/11/cc1\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gcc",
+            "--version"
+          ],
+          "context": "yocto",
+          "exit": 0,
+          "stdout": "aarch64-poky-linux-gcc (GCC) 13.5.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gcc",
+            "-print-search-dirs"
+          ],
+          "context": "yocto",
+          "exit": 0,
+          "stdout": "install: /home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/\nprograms: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/bin/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/bin/\nlibraries: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/lib/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.5.0/:/not/exist/usr/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.5.0/:/not/exist/usr/lib/\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++",
+            "--version"
+          ],
+          "context": "yocto",
+          "exit": 0,
+          "stdout": "aarch64-poky-linux-g++ (GCC) 13.5.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++",
+            "-print-search-dirs"
+          ],
+          "context": "yocto",
+          "exit": 0,
+          "stdout": "install: /home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/\nprograms: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/bin/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/bin/\nlibraries: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/lib/aarch64-poky-linux/13.5.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.5.0/../../../../../aarch64-poky-linux/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.5.0/:/not/exist/usr/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.5.0/:/not/exist/usr/lib/\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux-13.2.0/aarch64-poky-linux-gcc",
+            "--version"
+          ],
+          "context": "yocto",
+          "exit": 0,
+          "stdout": "aarch64-poky-linux-gcc (GCC) 13.2.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux-13.2.0/aarch64-poky-linux-gcc",
+            "-print-search-dirs"
+          ],
+          "context": "yocto",
+          "exit": 0,
+          "stdout": "install: /home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/\nprograms: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/bin/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/bin/\nlibraries: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/lib/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.2.0/:/not/exist/usr/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.2.0/:/not/exist/usr/lib/\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux-13.2.0/aarch64-poky-linux-g++",
+            "--version"
+          ],
+          "context": "yocto",
+          "exit": 0,
+          "stdout": "aarch64-poky-linux-g++ (GCC) 13.2.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux-13.2.0/aarch64-poky-linux-g++",
+            "-print-search-dirs"
+          ],
+          "context": "yocto",
+          "exit": 0,
+          "stdout": "install: /home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/\nprograms: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../libexec/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/bin/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/bin/\nlibraries: =/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/lib/aarch64-poky-linux/13.2.0/:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gcc-for-nvcc-cross-aarch64/usr/bin/aarch64-poky-linux/../../lib/aarch64-poky-linux/gcc/aarch64-poky-linux/13.2.0/../../../../../aarch64-poky-linux/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.2.0/:/not/exist/usr/lib/:/not/exist/usr/lib/aarch64-poky-linux/13.2.0/:/not/exist/usr/lib/\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/home/builder/jetson/build/tmp/sysroots-components/aarch64/binutils-cross-aarch64/usr/bin/aarch64-poky-linux/aarch64-poky-linux-ld",
+            "--version"
+          ],
+          "context": "yocto",
+          "exit": 0,
+          "stdout": "GNU ld (GNU Binutils) 2.42.0.20240723\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "-B",
+            "-c",
+            "import hashlib,json,sqlite3,ssl,lzma;print(json.dumps(dict(openssl=ssl.OPENSSL_VERSION,sqlite=sqlite3.sqlite_version)))"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "{\"openssl\": \"OpenSSL 3.0.2 15 Mar 2022\", \"sqlite\": \"3.37.2\"}\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "-B",
+            "/home/builder/jetson/sources/poky/bitbake/bin/bitbake",
+            "--version"
+          ],
+          "context": "host",
+          "exit": 0,
+          "stdout": "BitBake Build Tool Core version 2.8.1\n",
+          "stderr": ""
+        }
+      ],
+      "environment": {
+        "LC_ALL": "C",
+        "LD_LIBRARY_PATH": "/home/builder/jetson/build/tmp/sysroots-uninative/aarch64-linux/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/abseil-cpp-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/acl-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/attr-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/bison-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/bzip2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/c-ares-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/cairo-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/cuda-cudart-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/cuda-driver-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/curl-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/dbus-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/dtc-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/e2fsprogs-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/elfutils-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/expat-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/file-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/flex-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/fontconfig-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/freetype-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gawk-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gdbm-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gdk-pixbuf-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gettext-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/glib-2.0-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gmp-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gnutls-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-binary-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/go-md2man-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/gobject-introspection-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/grpc-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/icu-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/kmod-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libarchive-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libbsd-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libcap-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libcap-ng-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libedit-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libffi-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libgcrypt-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libgpg-error-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libidn2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libjpeg-turbo-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libmd-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libmicrohttpd-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libmpc-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libnsl2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libpcre2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libpng-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libpthread-stubs-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libselinux-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libsemanage-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libsepol-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libsolv-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libssh2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libtasn1-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libtirpc-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libtool-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libunistring-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libx11-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxau-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxcb-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxdmcp-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxext-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxfixes-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxml2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxrender-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libxslt-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/libyaml-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/lua-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/lz4-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/lzlib-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/meson-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/mpfr-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/ncurses-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/nettle-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/openssl-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/opkg-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/perl-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/pixman-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/popt-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/protobuf-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/pseudo-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-build-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-calver-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-cython-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-editables-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-flit-core-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-hatch-fancy-pypi-readme-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-hatch-vcs-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-hatchling-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-importlib-metadata-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-installer-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-jinja2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-markupsafe-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-more-itertools-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-packaging-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pathlib2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pathspec-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pip-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pluggy-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pyparsing-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pyproject-hooks-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-pyyaml-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-setuptools-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-setuptools-scm-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-six-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-toml-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-tomli-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-trove-classifiers-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-typing-extensions-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-wheel-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/python3-zipp-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/re2-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/readline-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/rpm-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/shadow-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/sqlite3-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/util-linux-libuuid-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/util-linux-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/wayland-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/xcb-proto-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/xz-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/zlib-native/usr/lib:/home/builder/jetson/build/tmp/sysroots-components/aarch64/zstd-native/usr/lib",
+        "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+      },
+      "compilationRun": false
+    },
+    "cacheChecks": {
+      "packages": "adduser\t3.118ubuntu5\tall\napparmor\t3.0.4-2ubuntu2.5\tarm64\napport\t2.20.11-0ubuntu82.10\tall\napport-symptoms\t0.24\tall\napt\t2.4.15ubuntu0.1\tarm64\napt-utils\t2.4.15ubuntu0.1\tarm64\nbase-files\t12ubuntu4.7\tarm64\nbase-passwd\t3.5.52build1\tarm64\nbash\t5.1-6ubuntu1.1\tarm64\nbash-completion\t1:2.11-5ubuntu1\tall\nbc\t1.07.1-3build1\tarm64\nbcache-tools\t1.0.8-4ubuntu3\tarm64\nbind9-dnsutils\t1:9.18.39-0ubuntu0.22.04.8\tarm64\nbind9-host\t1:9.18.39-0ubuntu0.22.04.8\tarm64\nbind9-libs:arm64\t1:9.18.39-0ubuntu0.22.04.8\tarm64\nbinfmt-support\t2.2.1-2\tarm64\nbinutils\t2.38-4ubuntu2.12\tarm64\nbinutils-aarch64-linux-gnu\t2.38-4ubuntu2.12\tarm64\nbinutils-common:arm64\t2.38-4ubuntu2.12\tarm64\nbison\t2:3.8.2+dfsg-1ubuntu0.22.04.1\tarm64\nbmap-tools\t3.6-1\tall\nbolt\t0.9.2-1\tarm64\nbsdextrautils\t2.37.2-4ubuntu3.6\tarm64\nbsdutils\t1:2.37.2-4ubuntu3.6\tarm64\nbtrfs-progs\t5.16.2-1\tarm64\nbuild-essential\t12.9ubuntu3\tarm64\nbusybox-initramfs\t1:1.30.1-7ubuntu3.1\tarm64\nbusybox-static\t1:1.30.1-7ubuntu3.1\tarm64\nbyobu\t5.133-1\tall\nbzip2\t1.0.8-5ubuntu0.1\tarm64\nca-certificates\t20260816ubuntu0.22.04.2\tall\nchrpath\t0.16-2\tarm64\ncloud-guest-utils\t0.32-22-g45fe84a5-0ubuntu1\tall\ncloud-init\t26.1-0ubuntu1~22.04.1\tall\ncloud-initramfs-copymods\t0.47ubuntu1\tall\ncloud-initramfs-dyn-netconf\t0.47ubuntu1\tall\ncommand-not-found\t22.04.0\tall\nconsole-setup\t1.205ubuntu3\tall\nconsole-setup-linux\t1.205ubuntu3\tall\ncoreutils\t8.32-4.1ubuntu1.4\tarm64\ncpio\t2.13+dfsg-7ubuntu0.2\tarm64\ncpp\t4:11.2.0-1ubuntu1\tarm64\ncpp-11\t11.4.0-1ubuntu1~22.04.3\tarm64\ncron\t3.0pl1-137ubuntu3\tarm64\ncryptsetup\t2:2.4.3-1ubuntu1.3\tarm64\ncryptsetup-bin\t2:2.4.3-1ubuntu1.3\tarm64\ncryptsetup-initramfs\t2:2.4.3-1ubuntu1.3\tall\ncurl\t7.81.0-1ubuntu1.30\tarm64\ndash\t0.5.11+git20210903+057cd650a4ed-3build1\tarm64\ndbus\t1.12.20-2ubuntu4.1\tarm64\ndbus-user-session\t1.12.20-2ubuntu4.1\tarm64\ndebconf\t1.5.79ubuntu1\tall\ndebconf-i18n\t1.5.79ubuntu1\tall\ndebianutils\t5.5-1ubuntu2\tarm64\ndevice-tree-compiler\t1.6.1-1\tarm64\ndevio\t1.2-1.2build3\tarm64\ndiffstat\t1.64-1build2\tarm64\ndiffutils\t1:3.8-0ubuntu2.1\tarm64\ndirmngr\t2.2.27-3ubuntu2.5\tarm64\ndistro-info\t1.1ubuntu0.2\tarm64\ndistro-info-data\t2026.10.12-0ubuntu0.22.04.1\tall\ndmeventd\t2:1.02.175-2.1ubuntu5\tarm64\ndmidecode\t3.3-3ubuntu0.2\tarm64\ndmsetup\t2:1.02.175-2.1ubuntu5\tarm64\ndosfstools\t4.2-1build3\tarm64\ndpkg\t1.21.1ubuntu2.6\tarm64\ndpkg-dev\t1.21.1ubuntu2.6\tall\ne2fsprogs\t1.46.5-2ubuntu1.2\tarm64\neatmydata\t130-2build1\tall\ned\t1.18-1\tarm64\neject\t2.37.2-4ubuntu3.6\tarm64\nethtool\t1:5.16-1ubuntu0.2\tarm64\nfakeroot\t1.28-1ubuntu1\tarm64\nfdisk\t2.37.2-4ubuntu3.6\tarm64\nfile\t1:5.41-3ubuntu0.1\tarm64\nfinalrd\t9build1\tall\nfindutils\t4.8.0-1ubuntu3\tarm64\nflash-kernel\t3.104ubuntu22\tarm64\nflex\t2.6.4-8build2\tarm64\nfontconfig-config\t2.13.1-4.2ubuntu5\tall\nfonts-dejavu-core\t2.37-2build1\tall\nfonts-ubuntu-console\t0.83-6ubuntu1\tall\nfriendly-recovery\t0.2.42\tall\nftp\t20210827-4build1\tall\nfuse3\t3.10.5-1build1\tarm64\nfwupd-signed\t1.51.1~22.04.1+1.4-0ubuntu0.1\tarm64\ng++\t4:11.2.0-1ubuntu1\tarm64\ng++-11\t11.4.0-1ubuntu1~22.04.3\tarm64\ngawk\t1:5.1.0-1ubuntu0.2\tarm64\ngcc\t4:11.2.0-1ubuntu1\tarm64\ngcc-11\t11.4.0-1ubuntu1~22.04.3\tarm64\ngcc-11-base:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\ngcc-12-base:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\ngcc-12-cross-base\t12.3.0-1ubuntu1~22.04.3cross1\tall\ngdisk\t1.0.8-4build1\tarm64\ngettext-base\t0.21-4ubuntu4\tarm64\ngir1.2-glib-2.0:arm64\t1.72.0-1\tarm64\ngir1.2-packagekitglib-1.0\t1.2.5-2ubuntu3.1\tarm64\ngit\t1:2.34.1-1ubuntu1.18\tarm64\ngit-man\t1:2.34.1-1ubuntu1.18\tall\ngnupg\t2.2.27-3ubuntu2.5\tall\ngnupg-l10n\t2.2.27-3ubuntu2.5\tall\ngnupg-utils\t2.2.27-3ubuntu2.5\tarm64\ngpg\t2.2.27-3ubuntu2.5\tarm64\ngpg-agent\t2.2.27-3ubuntu2.5\tarm64\ngpg-wks-client\t2.2.27-3ubuntu2.5\tarm64\ngpg-wks-server\t2.2.27-3ubuntu2.5\tarm64\ngpgconf\t2.2.27-3ubuntu2.5\tarm64\ngpgsm\t2.2.27-3ubuntu2.5\tarm64\ngpgv\t2.2.27-3ubuntu2.5\tarm64\ngrep\t3.7-1build1\tarm64\ngroff-base\t1.22.4-8build1\tarm64\ngrub-common\t2.06-2ubuntu7.2\tarm64\ngrub-efi-arm64\t2.06-2ubuntu14.8\tarm64\ngrub-efi-arm64-bin\t2.06-2ubuntu14.8\tarm64\ngrub-efi-arm64-signed\t1.187.12+2.06-2ubuntu14.8\tarm64\ngrub2-common\t2.06-2ubuntu7.2\tarm64\ngzip\t1.10-4ubuntu4.2\tarm64\nhdparm\t9.60+ds-1build3\tarm64\nhostname\t3.23ubuntu2\tarm64\nhtop\t3.0.5-7build2\tarm64\ninfo\t6.8-4build1\tarm64\ninit\t1.62\tarm64\ninit-system-helpers\t1.62\tall\ninitramfs-tools\t0.140ubuntu13.5\tall\ninitramfs-tools-bin\t0.140ubuntu13.5\tarm64\ninitramfs-tools-core\t0.140ubuntu13.5\tall\ninstall-info\t6.8-4build1\tarm64\niproute2\t5.15.0-1ubuntu2.2\tarm64\niptables\t1.8.7-1ubuntu5.2\tarm64\niputils-ping\t3:20211215-1ubuntu0.1\tarm64\niputils-tracepath\t3:20211215-1ubuntu0.1\tarm64\nirqbalance\t1.8.0-1ubuntu0.2\tarm64\nisc-dhcp-client\t4.4.1-2.3ubuntu2.4\tarm64\nisc-dhcp-common\t4.4.1-2.3ubuntu2.4\tarm64\niso-codes\t4.9.0-1\tall\njavascript-common\t11+nmu1\tall\nkbd\t2.3.0-3ubuntu4.22.04\tarm64\nkeyboard-configuration\t1.205ubuntu3\tall\nkeyutils\t1.6.1-2ubuntu3\tarm64\nklibc-utils\t2.0.10-4ubuntu0.2\tarm64\nkmod\t29-1ubuntu1.1\tarm64\nkpartx\t0.8.8-1ubuntu1.22.04.4\tarm64\nlandscape-common\t23.02-0ubuntu1~22.04.7\tarm64\nless\t590-1ubuntu0.22.04.3\tarm64\nlibacl1:arm64\t2.3.1-1\tarm64\nlibaio1:arm64\t0.3.112-13build1\tarm64\nlibalgorithm-diff-perl\t1.201-1\tall\nlibalgorithm-diff-xs-perl\t0.04-6build3\tarm64\nlibalgorithm-merge-perl\t0.08-3\tall\nlibapparmor1:arm64\t3.0.4-2ubuntu2.5\tarm64\nlibappstream4:arm64\t0.15.2-2\tarm64\nlibapt-pkg6.0:arm64\t2.4.15ubuntu0.1\tarm64\nlibarchive13:arm64\t3.6.0-1ubuntu1.9\tarm64\nlibargon2-1:arm64\t0~20171227-0.3\tarm64\nlibasan6:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibassuan0:arm64\t2.5.5-1build1\tarm64\nlibatasmart4:arm64\t0.19-5build2\tarm64\nlibatm1:arm64\t1:2.5.1-4build2\tarm64\nlibatomic1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibattr1:arm64\t1:2.5.1-1ubuntu0.1\tarm64\nlibaudit-common\t1:3.0.7-1ubuntu0.1\tall\nlibaudit1:arm64\t1:3.0.7-1ubuntu0.1\tarm64\nlibauthen-sasl-perl\t2.1600-1.1ubuntu0.1\tall\nlibbinutils:arm64\t2.38-4ubuntu2.12\tarm64\nlibblkid1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibblockdev-crypto2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-fs2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-loop2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-part-err2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-part2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-swap2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev-utils2:arm64\t2.26-1ubuntu0.1\tarm64\nlibblockdev2:arm64\t2.26-1ubuntu0.1\tarm64\nlibbpf0:arm64\t1:0.5.0-1ubuntu22.04.1\tarm64\nlibbrotli1:arm64\t1.0.9-2ubuntu0.1\tarm64\nlibbsd0:arm64\t0.11.5-1\tarm64\nlibbz2-1.0:arm64\t1.0.8-5ubuntu0.1\tarm64\nlibc-bin\t2.35-0ubuntu3.18\tarm64\nlibc-dev-bin\t2.35-0ubuntu3.18\tarm64\nlibc-devtools\t2.35-0ubuntu3.18\tarm64\nlibc6:arm64\t2.35-0ubuntu3.18\tarm64\nlibc6-amd64-cross\t2.35-0ubuntu1cross3\tall\nlibc6-dev:arm64\t2.35-0ubuntu3.18\tarm64\nlibcap-ng0:arm64\t0.7.9-2.2build3\tarm64\nlibcap2:arm64\t1:2.44-1ubuntu0.22.04.3\tarm64\nlibcap2-bin\t1:2.44-1ubuntu0.22.04.3\tarm64\nlibcbor0.8:arm64\t0.8.0-2ubuntu1\tarm64\nlibcc1-0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibclone-perl\t0.45-1build3\tarm64\nlibcom-err2:arm64\t1.46.5-2ubuntu1.2\tarm64\nlibcrypt-dev:arm64\t1:4.4.27-1\tarm64\nlibcrypt1:arm64\t1:4.4.27-1\tarm64\nlibcryptsetup12:arm64\t2:2.4.3-1ubuntu1.3\tarm64\nlibctf-nobfd0:arm64\t2.38-4ubuntu2.12\tarm64\nlibctf0:arm64\t2.38-4ubuntu2.12\tarm64\nlibcurl3-gnutls:arm64\t7.81.0-1ubuntu1.30\tarm64\nlibcurl4:arm64\t7.81.0-1ubuntu1.30\tarm64\nlibdata-dump-perl\t1.25-1\tall\nlibdb5.3:arm64\t5.3.28+dfsg1-0.8ubuntu3\tarm64\nlibdbus-1-3:arm64\t1.12.20-2ubuntu4.1\tarm64\nlibdebconfclient0:arm64\t0.261ubuntu1\tarm64\nlibdeflate0:arm64\t1.10-2\tarm64\nlibdevmapper-event1.02.1:arm64\t2:1.02.175-2.1ubuntu5\tarm64\nlibdevmapper1.02.1:arm64\t2:1.02.175-2.1ubuntu5\tarm64\nlibdns-export1110\t1:9.11.19+dfsg-2.1ubuntu3\tarm64\nlibdpkg-perl\t1.21.1ubuntu2.6\tall\nlibdrm-common\t2.4.113-2~ubuntu0.22.04.1\tall\nlibdrm2:arm64\t2.4.113-2~ubuntu0.22.04.1\tarm64\nlibdw1:arm64\t0.186-1ubuntu0.1\tarm64\nlibeatmydata1:arm64\t130-2build1\tarm64\nlibedit2:arm64\t3.1-20210910-1build1\tarm64\nlibefiboot1:arm64\t37-6ubuntu2\tarm64\nlibefivar1:arm64\t37-6ubuntu2\tarm64\nlibelf-dev:arm64\t0.186-1ubuntu0.1\tarm64\nlibelf1:arm64\t0.186-1ubuntu0.1\tarm64\nlibencode-locale-perl\t1.05-1.1\tall\nliberror-perl\t0.17029-1\tall\nlibestr0:arm64\t0.1.10-2.1build3\tarm64\nlibevent-core-2.1-7:arm64\t2.1.12-stable-1ubuntu0.2\tarm64\nlibexpat1:arm64\t2.4.7-1ubuntu0.9\tarm64\nlibexpat1-dev:arm64\t2.4.7-1ubuntu0.9\tarm64\nlibext2fs2:arm64\t1.46.5-2ubuntu1.2\tarm64\nlibfakeroot:arm64\t1.28-1ubuntu1\tarm64\nlibfastjson4:arm64\t0.99.9-1build2\tarm64\nlibfdisk1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibfdt1:arm64\t1.6.1-1\tarm64\nlibffi8:arm64\t3.4.2-4\tarm64\nlibfido2-1:arm64\t1.10.0-1\tarm64\nlibfile-fcntllock-perl\t0.22-3build7\tarm64\nlibfile-listing-perl\t6.14-1\tall\nlibfl-dev:arm64\t2.6.4-8build2\tarm64\nlibfl2:arm64\t2.6.4-8build2\tarm64\nlibflashrom1:arm64\t1.2-5build1\tarm64\nlibfont-afm-perl\t1.20-3\tall\nlibfontconfig1:arm64\t2.13.1-4.2ubuntu5\tarm64\nlibfreetype6:arm64\t2.11.1+dfsg-1ubuntu0.4\tarm64\nlibfribidi0:arm64\t1.0.8-2ubuntu3.1\tarm64\nlibftdi1-2:arm64\t1.5-5build3\tarm64\nlibfuse3-3:arm64\t3.10.5-1build1\tarm64\nlibfwupd2:arm64\t1.7.9-1~22.04.3\tarm64\nlibfwupdplugin5:arm64\t1.7.9-1~22.04.3\tarm64\nlibgcab-1.0-0:arm64\t1.4-3build2\tarm64\nlibgcc-11-dev:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibgcc-s1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibgcc-s1-amd64-cross\t12.3.0-1ubuntu1~22.04.3cross1\tall\nlibgcrypt20:arm64\t1.9.4-3ubuntu3.3\tarm64\nlibgd3:arm64\t2.3.0-2ubuntu2.3\tarm64\nlibgdbm-compat4:arm64\t1.23-1\tarm64\nlibgdbm6:arm64\t1.23-1\tarm64\nlibgirepository-1.0-1:arm64\t1.72.0-1\tarm64\nlibglib2.0-0:arm64\t2.72.4-0ubuntu2.10\tarm64\nlibglib2.0-bin\t2.72.4-0ubuntu2.10\tarm64\nlibglib2.0-data\t2.72.4-0ubuntu2.10\tall\nlibgmp10:arm64\t2:6.2.1+dfsg-3ubuntu1\tarm64\nlibgnutls30:arm64\t3.7.3-4ubuntu1.9\tarm64\nlibgomp1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibgpg-error0:arm64\t1.43-3\tarm64\nlibgpgme11:arm64\t1.16.0-1.2ubuntu4.2\tarm64\nlibgpm2:arm64\t1.20.7-10build1\tarm64\nlibgssapi-krb5-2:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibgstreamer1.0-0:arm64\t1.20.3-0ubuntu1.2\tarm64\nlibgudev-1.0-0:arm64\t1:237-2build1\tarm64\nlibgusb2:arm64\t0.3.10-1\tarm64\nlibhogweed6:arm64\t3.7.3-1build2\tarm64\nlibhtml-form-perl\t6.07-1\tall\nlibhtml-format-perl\t2.12-1.1\tall\nlibhtml-parser-perl:arm64\t3.76-1ubuntu0.1\tarm64\nlibhtml-tagset-perl\t3.20-4\tall\nlibhtml-tree-perl\t5.07-2\tall\nlibhttp-cookies-perl\t6.10-1\tall\nlibhttp-daemon-perl\t6.13-1ubuntu0.2\tall\nlibhttp-date-perl\t6.05-1ubuntu0.1\tall\nlibhttp-message-perl\t6.36-1\tall\nlibhttp-negotiate-perl\t6.01-1\tall\nlibhwasan0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibicu70:arm64\t70.1-2\tarm64\nlibidn2-0:arm64\t2.3.2-2build1\tarm64\nlibinih1:arm64\t53-1ubuntu3\tarm64\nlibiniparser1:arm64\t4.1-4ubuntu4.2\tarm64\nlibintl-perl\t1.26-3build2\tall\nlibintl-xs-perl\t1.26-3build2\tarm64\nlibio-html-perl\t1.004-2\tall\nlibio-socket-ssl-perl\t2.074-2\tall\nlibip4tc2:arm64\t1.8.7-1ubuntu5.2\tarm64\nlibip6tc2:arm64\t1.8.7-1ubuntu5.2\tarm64\nlibisc-export1105:arm64\t1:9.11.19+dfsg-2.1ubuntu3\tarm64\nlibisl23:arm64\t0.24-2build1\tarm64\nlibisns0:arm64\t0.101-0ubuntu2.1\tarm64\nlibitm1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibjansson4:arm64\t2.13.1-1.1build3\tarm64\nlibjbig0:arm64\t2.1-3.1ubuntu0.22.04.1\tarm64\nlibjcat1:arm64\t0.2.3-1~ubuntu0.22.04.1\tarm64\nlibjpeg-turbo8:arm64\t2.1.2-0ubuntu1\tarm64\nlibjpeg8:arm64\t8c-2ubuntu10\tarm64\nlibjs-jquery\t3.6.0+dfsg+~3.5.13-1\tall\nlibjs-sphinxdoc\t4.3.2-1\tall\nlibjs-underscore\t1.13.2~dfsg-2\tall\nlibjson-c5:arm64\t0.15-3~ubuntu1.22.04.2\tarm64\nlibjson-glib-1.0-0:arm64\t1.6.6-1build1\tarm64\nlibjson-glib-1.0-common\t1.6.6-1build1\tall\nlibk5crypto3:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibkeyutils1:arm64\t1.6.1-2ubuntu3\tarm64\nlibklibc:arm64\t2.0.10-4ubuntu0.2\tarm64\nlibkmod2:arm64\t29-1ubuntu1.1\tarm64\nlibkrb5-3:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibkrb5support0:arm64\t1.19.2-2ubuntu0.10\tarm64\nlibksba8:arm64\t1.6.0-2ubuntu0.2\tarm64\nlibldap-2.5-0:arm64\t2.5.20+dfsg-0ubuntu0.22.04.1\tarm64\nlibldap-common\t2.5.20+dfsg-0ubuntu0.22.04.1\tall\nliblmdb0:arm64\t0.9.24-1build2\tarm64\nliblocale-gettext-perl\t1.07-4build3\tarm64\nliblsan0:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nliblvm2cmd2.03:arm64\t2.03.11-2.1ubuntu5\tarm64\nliblwp-mediatypes-perl\t6.04-1\tall\nliblwp-protocol-https-perl\t6.10-1\tall\nliblz4-1:arm64\t1.9.3-2build2\tarm64\nliblz4-tool\t1.9.3-2build2\tall\nliblzma5:arm64\t5.2.5-2ubuntu1.2\tarm64\nliblzo2-2:arm64\t2.10-2build3\tarm64\nlibmagic-mgc\t1:5.41-3ubuntu0.1\tarm64\nlibmagic1:arm64\t1:5.41-3ubuntu0.1\tarm64\nlibmailtools-perl\t2.21-1\tall\nlibmaxminddb0:arm64\t1.5.2-1build2\tarm64\nlibmbim-glib4:arm64\t1.28.0-1~ubuntu20.04.2\tarm64\nlibmbim-proxy\t1.28.0-1~ubuntu20.04.2\tarm64\nlibmd0:arm64\t1.0.4-1build1\tarm64\nlibmm-glib0:arm64\t1.20.0-1~ubuntu22.04.4\tarm64\nlibmnl0:arm64\t1.0.4-3build2\tarm64\nlibmodule-find-perl\t0.15-1\tall\nlibmodule-scandeps-perl\t1.31-1ubuntu0.1\tall\nlibmount1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibmpc3:arm64\t1.2.1-2build1\tarm64\nlibmpdec3:arm64\t2.5.1-2build2\tarm64\nlibmpfr6:arm64\t4.1.0-3build3\tarm64\nlibmspack0:arm64\t0.10.1-2ubuntu0.1\tarm64\nlibncurses6:arm64\t6.3-2ubuntu0.3\tarm64\nlibncursesw6:arm64\t6.3-2ubuntu0.3\tarm64\nlibnet-http-perl\t6.22-1\tall\nlibnet-smtp-ssl-perl\t1.04-1\tall\nlibnet-ssleay-perl:arm64\t1.92-1build2\tarm64\nlibnetfilter-conntrack3:arm64\t1.0.9-1\tarm64\nlibnetplan0:arm64\t0.107.1-3ubuntu0.22.04.5\tarm64\nlibnettle8:arm64\t3.7.3-1build2\tarm64\nlibnewt0.52:arm64\t0.52.21-5ubuntu2\tarm64\nlibnfnetlink0:arm64\t1.0.1-3build3\tarm64\nlibnfsidmap1:arm64\t1:2.6.1-1ubuntu1.2\tarm64\nlibnftables1:arm64\t1.0.2-1ubuntu3.1\tarm64\nlibnftnl11:arm64\t1.2.1-1build1\tarm64\nlibnghttp2-14:arm64\t1.43.0-1ubuntu0.4\tarm64\nlibnl-3-200:arm64\t3.5.0-0.1\tarm64\nlibnl-genl-3-200:arm64\t3.5.0-0.1\tarm64\nlibnpth0:arm64\t1.6-3build2\tarm64\nlibnsl-dev:arm64\t1.3.0-2build2\tarm64\nlibnsl2:arm64\t1.3.0-2build2\tarm64\nlibnspr4:arm64\t2:4.35-0ubuntu0.22.04.1\tarm64\nlibnss-systemd:arm64\t249.11-0ubuntu3.23\tarm64\nlibnss3:arm64\t2:3.98-0ubuntu0.22.04.5\tarm64\nlibntfs-3g89\t1:2021.8.22-3ubuntu1.4\tarm64\nlibnuma1:arm64\t2.0.14-3ubuntu2\tarm64\nlibopeniscsiusr\t2.1.5-1ubuntu1.3\tarm64\nlibp11-kit0:arm64\t0.24.0-6ubuntu0.1\tarm64\nlibpackagekit-glib2-18:arm64\t1.2.5-2ubuntu3.1\tarm64\nlibpam-cap:arm64\t1:2.44-1ubuntu0.22.04.3\tarm64\nlibpam-modules:arm64\t1.4.0-11ubuntu2.8\tarm64\nlibpam-modules-bin\t1.4.0-11ubuntu2.8\tarm64\nlibpam-runtime\t1.4.0-11ubuntu2.8\tall\nlibpam-systemd:arm64\t249.11-0ubuntu3.23\tarm64\nlibpam0g:arm64\t1.4.0-11ubuntu2.8\tarm64\nlibparted-fs-resize0:arm64\t3.4-2build1\tarm64\nlibparted2:arm64\t3.4-2build1\tarm64\nlibpcap0.8:arm64\t1.10.1-4ubuntu1.22.04.2\tarm64\nlibpci3:arm64\t1:3.7.0-6\tarm64\nlibpcre2-8-0:arm64\t10.39-3ubuntu0.2\tarm64\nlibpcre3:arm64\t2:8.39-13ubuntu0.22.04.1\tarm64\nlibperl5.34:arm64\t5.34.0-3ubuntu1.10\tarm64\nlibpipeline1:arm64\t1.5.5-1\tarm64\nlibplymouth5:arm64\t0.9.5+git20211018-1ubuntu3\tarm64\nlibpng16-16:arm64\t1.6.37-3ubuntu0.7\tarm64\nlibpolkit-agent-1-0:arm64\t0.105-33ubuntu0.2\tarm64\nlibpolkit-gobject-1-0:arm64\t0.105-33ubuntu0.2\tarm64\nlibpopt0:arm64\t1.18-3build1\tarm64\nlibproc-processtable-perl:arm64\t0.634-1build1\tarm64\nlibprocps8:arm64\t2:3.3.17-6ubuntu2.1\tarm64\nlibpsl5:arm64\t0.21.0-1.2build2\tarm64\nlibpython3-dev:arm64\t3.10.6-1~22.04.1\tarm64\nlibpython3-stdlib:arm64\t3.10.6-1~22.04.1\tarm64\nlibpython3.10:arm64\t3.10.12-1~22.04.18\tarm64\nlibpython3.10-dev:arm64\t3.10.12-1~22.04.18\tarm64\nlibpython3.10-minimal:arm64\t3.10.12-1~22.04.18\tarm64\nlibpython3.10-stdlib:arm64\t3.10.12-1~22.04.18\tarm64\nlibqmi-glib5:arm64\t1.32.0-1ubuntu0.22.04.1\tarm64\nlibqmi-proxy\t1.32.0-1ubuntu0.22.04.1\tarm64\nlibreadline8:arm64\t8.1.2-1\tarm64\nlibrtmp1:arm64\t2.4+20151223.gitfa8646d.1-2build4\tarm64\nlibsasl2-2:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64\nlibsasl2-modules:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64\nlibsasl2-modules-db:arm64\t2.1.27+dfsg2-3ubuntu1.2\tarm64\nlibseccomp2:arm64\t2.5.3-2ubuntu3~22.04.1\tarm64\nlibselinux1:arm64\t3.3-1build2\tarm64\nlibsemanage-common\t3.3-1build2\tall\nlibsemanage2:arm64\t3.3-1build2\tarm64\nlibsepol2:arm64\t3.3-1build1\tarm64\nlibsgutils2-2:arm64\t1.46-1ubuntu0.22.04.2\tarm64\nlibsigsegv2:arm64\t2.13-1ubuntu3\tarm64\nlibslang2:arm64\t2.3.2-5build4\tarm64\nlibsmartcols1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibsodium23:arm64\t1.0.18-1ubuntu0.22.04.1\tarm64\nlibsort-naturally-perl\t1.03-2\tall\nlibsqlite3-0:arm64\t3.37.2-2ubuntu0.8\tarm64\nlibss2:arm64\t1.46.5-2ubuntu1.2\tarm64\nlibssh-4:arm64\t0.9.6-2ubuntu0.22.04.8\tarm64\nlibssl-dev:arm64\t3.0.2-0ubuntu1.30\tarm64\nlibssl3:arm64\t3.0.2-0ubuntu1.30\tarm64\nlibstdc++-11-dev:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibstdc++6:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibstdc++6-amd64-cross\t12.3.0-1ubuntu1~22.04.3cross1\tall\nlibstemmer0d:arm64\t2.2.0-1build1\tarm64\nlibsystemd0:arm64\t249.11-0ubuntu3.23\tarm64\nlibtasn1-6:arm64\t4.18.0-4ubuntu0.2\tarm64\nlibtcl8.6:arm64\t8.6.12+dfsg-1build1\tarm64\nlibterm-readkey-perl\t2.38-1build4\tarm64\nlibtext-charwidth-perl\t0.04-10build3\tarm64\nlibtext-iconv-perl\t1.7-7build3\tarm64\nlibtext-unidecode-perl\t1.30-1\tall\nlibtext-wrapi18n-perl\t0.06-9\tall\nlibtiff5:arm64\t4.3.0-6ubuntu0.13\tarm64\nlibtimedate-perl\t2.3300-2\tall\nlibtinfo6:arm64\t6.3-2ubuntu0.3\tarm64\nlibtirpc-common\t1.3.2-2ubuntu0.1\tall\nlibtirpc-dev:arm64\t1.3.2-2ubuntu0.1\tarm64\nlibtirpc3:arm64\t1.3.2-2ubuntu0.1\tarm64\nlibtry-tiny-perl\t0.31-1\tall\nlibtsan0:arm64\t11.4.0-1ubuntu1~22.04.3\tarm64\nlibtss2-esys-3.0.2-0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-mu0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-sys1:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-cmd0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-device0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-mssim0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibtss2-tcti-swtpm0:arm64\t3.2.0-1ubuntu1.1\tarm64\nlibubootenv-tool\t0.3.2-1build1\tarm64\nlibubootenv0.1:arm64\t0.3.2-1build1\tarm64\nlibubsan1:arm64\t12.3.0-1ubuntu1~22.04.3\tarm64\nlibuchardet0:arm64\t0.0.7-1build2\tarm64\nlibudev1:arm64\t249.11-0ubuntu3.23\tarm64\nlibudisks2-0:arm64\t2.9.4-1ubuntu2.3\tarm64\nlibunistring2:arm64\t1.0-1\tarm64\nlibunwind8:arm64\t1.3.2-2build2.1\tarm64\nliburcu8:arm64\t0.13.1-1\tarm64\nliburi-perl\t5.10-1\tall\nlibusb-1.0-0:arm64\t2:1.0.25-1ubuntu2\tarm64\nlibutempter0:arm64\t1.2.1-2build2\tarm64\nlibuuid1:arm64\t2.37.2-4ubuntu3.6\tarm64\nlibuv1:arm64\t1.43.0-1ubuntu0.1\tarm64\nlibvolume-key1\t0.3.12-3.1build3\tarm64\nlibwebp7:arm64\t1.2.2-2ubuntu0.22.04.2\tarm64\nlibwrap0:arm64\t7.6.q-31build2\tarm64\nlibwww-perl\t6.61-1ubuntu0.1\tall\nlibwww-robotrules-perl\t6.02-1\tall\nlibx11-6:arm64\t2:1.7.5-1ubuntu0.4\tarm64\nlibx11-data\t2:1.7.5-1ubuntu0.4\tall\nlibxau6:arm64\t1:1.0.9-1build5\tarm64\nlibxcb1:arm64\t1.14-3ubuntu3\tarm64\nlibxdmcp6:arm64\t1:1.1.3-0ubuntu5\tarm64\nlibxext6:arm64\t2:1.3.4-1build1\tarm64\nlibxml-libxml-perl\t2.0207+dfsg+really+2.0134-1\tarm64\nlibxml-namespacesupport-perl\t1.12-1.1\tall\nlibxml-parser-perl:arm64\t2.46-3ubuntu0.1\tarm64\nlibxml-sax-base-perl\t1.09-1.1\tall\nlibxml-sax-expat-perl\t0.51-1\tall\nlibxml-sax-perl\t1.02+dfsg-3\tall\nlibxml2:arm64\t2.9.13+dfsg-1ubuntu0.14\tarm64\nlibxmlb2:arm64\t0.3.24-1~ubuntu0.22.04.1\tarm64\nlibxmlsec1:arm64\t1.2.33-1build2\tarm64\nlibxmlsec1-openssl:arm64\t1.2.33-1build2\tarm64\nlibxmuu1:arm64\t2:1.1.3-3\tarm64\nlibxpm4:arm64\t1:3.5.12-1ubuntu0.22.04.4\tarm64\nlibxslt1.1:arm64\t1.1.34-4ubuntu0.22.04.5\tarm64\nlibxtables12:arm64\t1.8.7-1ubuntu5.2\tarm64\nlibxxhash0:arm64\t0.8.1-1\tarm64\nlibyaml-0-2:arm64\t0.2.2-1build2\tarm64\nlibzstd1:arm64\t1.4.8+dfsg-3build1\tarm64\nlinux-base\t4.5ubuntu9+22.04.1\tall\nlinux-headers-5.15.0-198\t5.15.0-198.208\tall\nlinux-headers-5.15.0-198-generic\t5.15.0-198.208\tarm64\nlinux-headers-5.15.0-204\t5.15.0-204.214\tall\nlinux-headers-5.15.0-204-generic\t5.15.0-204.214\tarm64\nlinux-headers-generic\t5.15.0.204.176\tarm64\nlinux-headers-virtual\t5.15.0.204.176\tarm64\nlinux-image-5.15.0-198-generic\t5.15.0-198.208\tarm64\nlinux-image-5.15.0-204-generic\t5.15.0-204.214\tarm64\nlinux-image-virtual\t5.15.0.204.176\tarm64\nlinux-libc-dev:arm64\t5.15.0-204.214\tarm64\nlinux-modules-5.15.0-198-generic\t5.15.0-198.208\tarm64\nlinux-modules-5.15.0-204-generic\t5.15.0-204.214\tarm64\nlinux-virtual\t5.15.0.204.176\tarm64\nlocales\t2.35-0ubuntu3.18\tall\nlogin\t1:4.8.1-2ubuntu2.2\tarm64\nlogrotate\t3.19.0-1ubuntu1.1\tarm64\nlogsave\t1.46.5-2ubuntu1.2\tarm64\nlsb-base\t11.1.0ubuntu4\tall\nlsb-release\t11.1.0ubuntu4\tall\nlshw\t02.19.git.2021.06.19.996aaad9c7-2ubuntu0.22.04.1\tarm64\nlsof\t4.93.2+dfsg-1.1build2\tarm64\nlto-disabled-list\t24\tall\nlvm2\t2.03.11-2.1ubuntu5\tarm64\nlxd-agent-loader\t0.5\tall\nlz4\t1.9.3-2build2\tarm64\nlzop\t1.04-2build2\tarm64\nm4\t1.4.18-5ubuntu2\tarm64\nmake\t4.3-4.1build1\tarm64\nman-db\t2.10.2-1\tarm64\nmanpages\t5.10-1ubuntu1\tall\nmanpages-dev\t5.10-1ubuntu1\tall\nmawk\t1.3.4.20200120-3\tarm64\nmdadm\t4.2-0ubuntu2\tarm64\nmedia-types\t7.0.0\tall\nmokutil\t0.6.0-2~22.04.2\tarm64\nmotd-news-config\t12ubuntu4.7\tall\nmount\t2.37.2-4ubuntu3.6\tarm64\nmtd-utils\t1:2.1.4-1\tarm64\nmtr-tiny\t0.95-1\tarm64\nmultipath-tools\t0.8.8-1ubuntu1.22.04.4\tarm64\nnano\t6.2-1ubuntu0.2\tarm64\nncurses-base\t6.3-2ubuntu0.3\tall\nncurses-bin\t6.3-2ubuntu0.3\tarm64\nncurses-term\t6.3-2ubuntu0.3\tall\nneedrestart\t3.5-5ubuntu2.6\tall\nnetbase\t6.3\tall\nnetcat-openbsd\t1.218-4ubuntu1\tarm64\nnetplan-generator\t0.107.1-3ubuntu0.22.04.5\tarm64\nnetplan.io\t0.107.1-3ubuntu0.22.04.5\tarm64\nnetworkd-dispatcher\t2.1-2ubuntu0.22.04.2\tall\nnfs-common\t1:2.6.1-1ubuntu1.2\tarm64\nnfs-kernel-server\t1:2.6.1-1ubuntu1.2\tarm64\nnftables\t1.0.2-1ubuntu3.1\tarm64\nninja-build\t1.10.1-1\tarm64\nntfs-3g\t1:2021.8.22-3ubuntu1.4\tarm64\nopen-iscsi\t2.1.5-1ubuntu1.3\tarm64\nopen-vm-tools\t2:12.3.5-3~ubuntu0.22.04.4\tarm64\nopenssh-client\t1:8.9p1-3ubuntu0.18\tarm64\nopenssh-server\t1:8.9p1-3ubuntu0.18\tarm64\nopenssh-sftp-server\t1:8.9p1-3ubuntu0.18\tarm64\nopenssl\t3.0.2-0ubuntu1.30\tarm64\noverlayroot\t0.47ubuntu1\tall\npackagekit\t1.2.5-2ubuntu3.1\tarm64\npackagekit-tools\t1.2.5-2ubuntu3.1\tarm64\nparted\t3.4-2build1\tarm64\npasswd\t1:4.8.1-2ubuntu2.2\tarm64\npastebinit\t1.5.1-1ubuntu1\tall\npatch\t2.7.6-7build2\tarm64\npci.ids\t0.0~2022.01.22-1ubuntu0.1\tall\npciutils\t1:3.7.0-6\tarm64\nperl\t5.34.0-3ubuntu1.10\tarm64\nperl-base\t5.34.0-3ubuntu1.10\tarm64\nperl-modules-5.34\t5.34.0-3ubuntu1.10\tall\nperl-openssl-defaults:arm64\t5build2\tarm64\npinentry-curses\t1.1.1-1build2\tarm64\npkexec\t0.105-33ubuntu0.2\tarm64\nplymouth\t0.9.5+git20211018-1ubuntu3\tarm64\nplymouth-theme-ubuntu-text\t0.9.5+git20211018-1ubuntu3\tarm64\npolicykit-1\t0.105-33ubuntu0.2\tarm64\npolkitd\t0.105-33ubuntu0.2\tarm64\npollinate\t4.33-3ubuntu2.3\tall\npowermgmt-base\t1.36ubuntu0.22.04.1\tall\nprocps\t2:3.3.17-6ubuntu2.1\tarm64\npsmisc\t23.4-2build3\tarm64\npublicsuffix\t20211207.1025-1\tall\npython-apt-common\t2.4.0ubuntu4.1\tall\npython-babel-localedata\t2.8.0+dfsg.1-7\tall\npython3\t3.10.6-1~22.04.1\tarm64\npython3-apport\t2.20.11-0ubuntu82.10\tall\npython3-apt\t2.4.0ubuntu4.1\tarm64\npython3-attr\t21.2.0-1ubuntu1\tall\npython3-automat\t20.2.0-1\tall\npython3-babel\t2.8.0+dfsg.1-7\tall\npython3-bcrypt\t3.2.0-1build1\tarm64\npython3-blinker\t1.4+dfsg1-0.4\tall\npython3-certifi\t2020.6.20-1\tall\npython3-cffi-backend:arm64\t1.15.0-1build2\tarm64\npython3-chardet\t4.0.0-1\tall\npython3-click\t8.0.3-1\tall\npython3-colorama\t0.4.4-1\tall\npython3-commandnotfound\t22.04.0\tall\npython3-configobj\t5.0.6-5ubuntu0.1\tall\npython3-constantly\t15.1.0-2\tall\npython3-cryptography\t3.4.8-1ubuntu2.4\tarm64\npython3-dbus\t1.2.18-3build1\tarm64\npython3-debconf\t1.5.79ubuntu1\tall\npython3-debian\t0.1.43ubuntu1.1\tall\npython3-dev\t3.10.6-1~22.04.1\tarm64\npython3-distro\t1.7.0-1\tall\npython3-distro-info\t1.1ubuntu0.2\tall\npython3-distupgrade\t1:22.04.21\tall\npython3-distutils\t3.10.8-1~22.04\tall\npython3-extras\t1.0.0-4build1\tall\npython3-fixtures\t3.0.0-4\tall\npython3-gdbm:arm64\t3.10.8-1~22.04\tarm64\npython3-gi\t3.42.1-0ubuntu1\tarm64\npython3-git\t3.1.24-1\tall\npython3-gitdb\t4.0.9-1\tall\npython3-hamcrest\t2.0.2-2\tall\npython3-httplib2\t0.20.2-2ubuntu0.1\tall\npython3-hyperlink\t21.0.0-3\tall\npython3-idna\t3.3-1ubuntu0.2\tall\npython3-importlib-metadata\t4.6.4-1\tall\npython3-incremental\t21.3.0-1\tall\npython3-jeepney\t0.7.1-3\tall\npython3-jinja2\t3.0.3-1ubuntu0.4\tall\npython3-json-pointer\t2.0-0ubuntu1\tall\npython3-jsonpatch\t1.32-2\tall\npython3-jsonschema\t3.2.0-0ubuntu2\tall\npython3-jwt\t2.3.0-1ubuntu0.7\tall\npython3-keyring\t23.5.0-1\tall\npython3-launchpadlib\t1.10.16-1\tall\npython3-lazr.restfulclient\t0.14.4-1\tall\npython3-lazr.uri\t1.0.6-2\tall\npython3-lib2to3\t3.10.8-1~22.04\tall\npython3-magic\t2:0.4.24-2\tall\npython3-markupsafe\t2.0.1-2build1\tarm64\npython3-minimal\t3.10.6-1~22.04.1\tarm64\npython3-more-itertools\t8.10.0-2\tall\npython3-netifaces:arm64\t0.11.0-1build2\tarm64\npython3-netplan\t0.107.1-3ubuntu0.22.04.5\tarm64\npython3-newt:arm64\t0.52.21-5ubuntu2\tarm64\npython3-oauthlib\t3.2.0-1ubuntu0.1\tall\npython3-openssl\t21.0.0-1ubuntu0.1\tall\npython3-packaging\t21.3-1\tall\npython3-pbr\t5.8.0-0ubuntu1\tall\npython3-pexpect\t4.8.0-2ubuntu1\tall\npython3-pip\t22.0.2+dfsg-1ubuntu0.7\tall\npython3-pkg-resources\t59.6.0-1.2ubuntu0.22.04.3\tall\npython3-problem-report\t2.20.11-0ubuntu82.10\tall\npython3-ptyprocess\t0.7.0-3\tall\npython3-pyasn1\t0.4.8-1ubuntu0.4\tall\npython3-pyasn1-modules\t0.2.1-1\tall\npython3-pyparsing\t2.4.7-1\tall\npython3-pyrsistent:arm64\t0.18.1-1build1\tarm64\npython3-requests\t2.25.1+dfsg-2ubuntu0.4\tall\npython3-secretstorage\t3.3.1-1\tall\npython3-serial\t3.5-1\tall\npython3-service-identity\t18.1.0-6\tall\npython3-setuptools\t59.6.0-1.2ubuntu0.22.04.3\tall\npython3-six\t1.16.0-3ubuntu1\tall\npython3-smmap\t5.0.0-1\tall\npython3-software-properties\t0.99.22.9\tall\npython3-subunit\t1.4.0-3\tall\npython3-systemd\t234-3ubuntu2\tarm64\npython3-testtools\t2.5.0-3ubuntu2\tall\npython3-twisted\t22.1.0-2ubuntu2.8\tall\npython3-tz\t2022.1-1ubuntu0.22.04.1\tall\npython3-update-manager\t1:22.04.22\tall\npython3-urllib3\t1.26.5-1~exp1ubuntu0.8\tall\npython3-wadllib\t1.3.6-1\tall\npython3-wheel\t0.37.1-2ubuntu0.22.04.1\tall\npython3-yaml\t5.4.1-1ubuntu1\tarm64\npython3-zipp\t1.0.0-3ubuntu0.1\tall\npython3-zope.interface\t5.4.0-1build1\tarm64\npython3.10\t3.10.12-1~22.04.18\tarm64\npython3.10-dev\t3.10.12-1~22.04.18\tarm64\npython3.10-minimal\t3.10.12-1~22.04.18\tarm64\nqemu-user-static\t1:6.2+dfsg-2ubuntu6.31\tarm64\nreadline-common\t8.1.2-1\tall\nrpcbind\t1.2.6-2build1\tarm64\nrpcsvc-proto\t1.4.2-0ubuntu6\tarm64\nrsync\t3.2.7-0ubuntu0.22.04.7\tarm64\nrsyslog\t8.2112.0-2ubuntu2.5\tarm64\nrun-one\t1.17-0ubuntu1\tall\nsbsigntool\t0.9.4-2ubuntu2\tarm64\nscreen\t4.9.0-1ubuntu0.1\tarm64\nsecureboot-db\t1.8\tarm64\nsed\t4.8-1ubuntu2.1\tarm64\nsensible-utils\t0.0.17\tall\nsg3-utils\t1.46-1ubuntu0.22.04.2\tarm64\nsg3-utils-udev\t1.46-1ubuntu0.22.04.2\tall\nshared-mime-info\t2.1-2\tarm64\nshim-signed\t1.51.4+15.8-0ubuntu1\tarm64\nsnapd\t2.76.3+ubuntu22.04.1\tarm64\nsocat\t1.7.4.1-3ubuntu4\tarm64\nsoftware-properties-common\t0.99.22.9\tall\nsosreport\t4.11.2-0ubuntu0~22.04.2\tarm64\nsquashfs-tools\t1:4.5-3build1\tarm64\nssh-import-id\t5.11-0ubuntu1\tall\nstrace\t5.16-0ubuntu3\tarm64\nsudo\t1.9.9-1ubuntu2.7\tarm64\nsystemd\t249.11-0ubuntu3.23\tarm64\nsystemd-hwe-hwdb\t249.11.6\tall\nsystemd-sysv\t249.11-0ubuntu3.23\tarm64\nsystemd-timesyncd\t249.11-0ubuntu3.23\tarm64\nsysvinit-utils\t3.01-1ubuntu1\tarm64\ntar\t1.34+dfsg-1ubuntu0.1.22.04.6\tarm64\ntcl\t8.6.11+1build2\tarm64\ntcl8.6\t8.6.12+dfsg-1build1\tarm64\ntcpdump\t4.99.1-3ubuntu0.2\tarm64\ntelnet\t0.17-44build1\tarm64\ntex-common\t6.17\tall\ntexinfo\t6.8-4build1\tarm64\nthin-provisioning-tools\t0.9.0-2ubuntu1\tarm64\ntime\t1.9-0.1build2\tarm64\ntmux\t3.2a-4ubuntu0.2\tarm64\ntnftp\t20210827-4build1\tarm64\ntpm-udev\t0.6\tall\ntzdata\t2026e-0ubuntu0.22.04.1\tall\nu-boot-tools\t2022.01+dfsg-2ubuntu2.9\tarm64\nubuntu-advantage-tools\t37.2ubuntu~22.04.1\tall\nubuntu-keyring\t2021.03.26\tall\nubuntu-minimal\t1.481.5\tarm64\nubuntu-pro-client\t37.2ubuntu~22.04.1\tarm64\nubuntu-pro-client-l10n\t37.2ubuntu~22.04.1\tarm64\nubuntu-release-upgrader-core\t1:22.04.21\tall\nubuntu-server\t1.481.5\tarm64\nubuntu-standard\t1.481.5\tarm64\nucf\t3.0043\tall\nudev\t249.11-0ubuntu3.23\tarm64\nudisks2\t2.9.4-1ubuntu2.3\tarm64\nufw\t0.36.1-4ubuntu0.1\tall\nunattended-upgrades\t2.8ubuntu1\tall\nunzip\t6.0-26ubuntu3.2\tarm64\nupdate-manager-core\t1:22.04.22\tall\nupdate-notifier-common\t3.192.54.8\tall\nusb-modeswitch\t2.6.1-3ubuntu2\tarm64\nusb-modeswitch-data\t20191128-4\tall\nusb.ids\t2022.04.02-1\tall\nusbutils\t1:014-1build1\tarm64\nusrmerge\t25ubuntu2\tall\nutil-linux\t2.37.2-4ubuntu3.6\tarm64\nuuid-runtime\t2.37.2-4ubuntu3.6\tarm64\nvim\t2:8.2.3995-1ubuntu2.36\tarm64\nvim-common\t2:8.2.3995-1ubuntu2.36\tall\nvim-runtime\t2:8.2.3995-1ubuntu2.36\tall\nvim-tiny\t2:8.2.3995-1ubuntu2.36\tarm64\nwget\t1.21.2-2ubuntu1.5\tarm64\nwhiptail\t0.52.21-5ubuntu2\tarm64\nxauth\t1:1.1-1build2\tarm64\nxdg-user-dirs\t0.17-2ubuntu4\tarm64\nxfsprogs\t5.13.0-1ubuntu2.1\tarm64\nxkb-data\t2.33-1\tall\nxxd\t2:8.2.3995-1ubuntu2.36\tarm64\nxz-utils\t5.2.5-2ubuntu1.2\tarm64\nzerofree\t1.1.1-1build3\tarm64\nzlib1g:arm64\t1:1.2.11.dfsg-2ubuntu9.2\tarm64\nzlib1g-dev:arm64\t1:1.2.11.dfsg-2ubuntu9.2\tarm64\nzstd\t1.4.8+dfsg-3build1\tarm64\n",
+      "packageCount": 744,
+      "git": [
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/codeberg.org.jmoyer.libaio.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 64,
+          "refsSha256": "bc37acd71417e0cbc5e4b9f8de6e22620c51e3737742c1ed89f96a24d8477b4c",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/codeberg.org.xmlto.xmlto.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 8,
+          "refsSha256": "43403a63a8b33c2e93964407419aa0008ba01eda6828fa10de4b26b1ad4fc32c",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.code.sf.net.p.dos2unix.dos2unix",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 65,
+          "refsSha256": "9a5fa5fe3ee69c913ff519281c7104da093b9bb7c04431adcf785d5608974cee",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.cryptomilk.org.projects.cmocka.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 23,
+          "refsSha256": "6a3808cdd61caca3eb93842a1af8b19512e78637c8f0cbe4b9c4e63eec4cbfc6",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.infradead.org.mtd-utils.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 33,
+          "refsSha256": "2a7c2d141aa107fd18317625e5ceee34a9fedace8213397f3664d2eedcea7852",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.fs.ext2.e2fsprogs.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 299,
+          "refsSha256": "f0e266a7714c4bc844512f3bcc8fe962cc62a4a18a3d522ffdb6df23ba1c6165",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.linux.kernel.git.kdave.btrfs-progs.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 176,
+          "refsSha256": "20ffcf2a58a8f423cd016a649ed52b0d49fc2aca81050a95ce686491d768c3c5",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.utils.dtc.dtc.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 29,
+          "refsSha256": "1597181f37de3fa1a90f298ecf9e5375d0e665372f358c2ceb3c4df42e72d4b7",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.kernel.org.pub.scm.utils.kernel.kmod.kmod.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 40,
+          "refsSha256": "5292feea121d2a635577ba828604cd7f612bbf53a05f301e69f341abac944a76",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.libssh.org.projects.libssh.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 83,
+          "refsSha256": "8c004da2276e3840b1e67fa269f70f9ad42de0c605707aebac20bc7c454e1598",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.netfilter.org.libnftnl",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 34,
+          "refsSha256": "b201b6d5c23dbdc6e1712e93cf1fa17c3af587c9584542f02cd0bf496e5ad5eb",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.savannah.gnu.org.git.config.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1,
+          "refsSha256": "43b0394de9e66f0591a7e814d3b201354612695c1d76fdae48c442bf581be2a1",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.opkg-utils",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 15,
+          "refsSha256": "b50350adeffffacdeb4387357e2248f48318a57829bc97b478712e3cd97d1f96",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.pseudo",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 112,
+          "refsSha256": "4013829db086fd7e105d6d8528c7e63537d74eb7f160047c7f12d72b29b030f6",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.ptest-runner2",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 21,
+          "refsSha256": "3b45c0277dfd50f5a5c932300922c6901b04313647778047f903499879c5335f",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.update-rc.d",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 4,
+          "refsSha256": "0f7757f2e031034dc917572b262a1922c0dcbcc1c5b6951fa823dd759cb495c2",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/git.yoctoproject.org.yocto-kernel-tools.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 16,
+          "refsSha256": "df856169874c74a5bbcf58bd65fb5208d0b2beceae95cc5fb2db458509d88f0e",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.ARMmbed.mbedtls",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 7851,
+          "refsSha256": "abdb2d61474afa94457366cff7dbe75673b5c3d909bb472e93c3dece21d6d02d",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.DMTF.libspdm.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 2458,
+          "refsSha256": "85518b3e1893e012cce2656de68cbaf523233404956d8e98b4863ba0addd052c",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.MIPI-Alliance.public-mipi-sys-t.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 16,
+          "refsSha256": "01776b2143c09afb539658d47856a4adcc50d9ebe1fefa6a5470eea95c7164b3",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.Mbed-TLS.mbedtls-framework",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 340,
+          "refsSha256": "2d8b1ba0f51200848cfe42196594aafe172753eea57ab4501e112fcf61240e93",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.NVIDIA.edk2-non-osi.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 205,
+          "refsSha256": "2f7daac24e94c0658851a2f3dc6d2ca392662c1591aa7ccb4a5e7b79ea3ef0a9",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.NVIDIA.edk2-nvidia-non-osi.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 209,
+          "refsSha256": "d664c7e9e70276059cce303f0b49867423e00a6d1e5111d08615ff4184dab6fe",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.NVIDIA.edk2-nvidia.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 340,
+          "refsSha256": "6f716e88c49aaf9a7855179c797be05557b9c40663d24609ae374a4abb9c6925",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.NVIDIA.edk2-platforms.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 211,
+          "refsSha256": "b0f4f79adc07fa89ee17d59f2243131933d3078f64b40a75dc604e01002756a9",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.NVIDIA.edk2.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 436,
+          "refsSha256": "8a236e3576e3d5db93411ad01dc989b9b83e0ef3bcdfaf9e785850d928736733",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.NVIDIA.egl-wayland.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 119,
+          "refsSha256": "dbd6ebf0ded8e70e3694b3c06350bb8db9184a05900baa6688512ed8e46745e8",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.NVIDIA.eglexternalplatform.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 7,
+          "refsSha256": "c654204b528693bcb290e90ad3f1bafe9fb87490c7e20f9296fe3924b1ccd605",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.OpenSC.OpenSC",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 2849,
+          "refsSha256": "66052fb0f5489ec235b99970ff3d6062cc546714f34d907af91abc2bf9341438",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.PCRE2Project.pcre2",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 741,
+          "refsSha256": "1a44e78ceb0f5e0f843f75486b109023759967fd404d9cfab507cccc2d295328",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.selinux.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1283,
+          "refsSha256": "f8a8717c206b3ea92bc2d8ec10b70cfd4139dfea8bfa909cfed0d8629a6f00ad",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.SELinuxProject.setools.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 149,
+          "refsSha256": "059cbf0313d4574f4d96372c58aaae0fec848f1938d7fa406f9dbc7b77f9b86c",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.ThomasDickey.ncurses-snapshots.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1719,
+          "refsSha256": "60bb4c147a7333a4566ffd584757146a3a46f15e36b43ac45fe8078eb6955817",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.abseil.abseil-cpp",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1759,
+          "refsSha256": "0e9eb89bd20d2d76fb6f2c02222ca2b6ac2a25c494a428314b0e2c1073430967",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.abseil.abseil-cpp.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1757,
+          "refsSha256": "d750e7211dfe6f83a4b9e37187e2d7c9c90fffbd9c82be804d40e24598fb5115",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.acpica.acpica",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1250,
+          "refsSha256": "5794b45221e087c9dc2694dec2e209e2f79440eb5b2f978dd21f33421efb8601",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.akheron.jansson",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 575,
+          "refsSha256": "fd351009635b0bf7a8ee785183066291556d10ce4cd5ea9cdc498a7335764454",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.anholt.libepoxy",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 244,
+          "refsSha256": "597ed2abe25131eccd4bcda02a2802bdb466aea38ac7b1fd9102e2d522848b4d",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.aosedge.aos_core_api.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 181,
+          "refsSha256": "360f9b6c370e02d7042a14a93377c75f4a74e18e3b153f2d44267ec6ba702543",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.aosedge.aos_core_cpp.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 367,
+          "refsSha256": "3a531330da2023fbb3e753c476ff7d9c9523af3fba572a76a46bbab8080720e1",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.aosedge.aos_core_lib_cpp.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 743,
+          "refsSha256": "c6dd9d1d2d398b89c1fe66579a35acca75cc860ff09e3e922f2645151a662ef0",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.aosedge.refpolicy.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 103,
+          "refsSha256": "9145d59236ca48985e183ace3f3162c67ce5e4b354280555253976b0d6142731",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.aquynh.capstone.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1935,
+          "refsSha256": "8fbe600b44cdb283cad04194d212e6cbffeff75b4fefa8c3284c950f0bca7eba",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.besser82.libxcrypt.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 211,
+          "refsSha256": "9e4bb123f5707e04125f09e2177fea81464c6ecd9660948320ec21af0a1655e8",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.c-ares.c-ares.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1120,
+          "refsSha256": "ce51a595f9c4b2ea9aa91c3125b27b64b08ee9c57d8adedff061f1492375327a",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.census-instrumentation.opencensus-proto.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 229,
+          "refsSha256": "e7c01c20c259b811e0755b26de2abcf2e73c4900eefd04ed91bea9dd584da3cf",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.cloudflare.quiche",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 2565,
+          "refsSha256": "4e9c0a5e450735dd9359b5aa9d0fe5376bca4203abe164e6919b9128188815ad",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.cncf.xds.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 135,
+          "refsSha256": "b0b5096233b4d58fd438244caa8fcd5238ef317f035fc5fa78c407798e7d35be",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.containers.crun.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1850,
+          "refsSha256": "c977639c1f5adfce9cd8146a0b7cb5e69719c1f97b25cbe2f0bbd6d40c491b56",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.containers.libocispec.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 161,
+          "refsSha256": "50efac0328e1aa76e72286829b0cb532d211e8954ee9ed36237bf51c75a1f19e",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.containers.yajl.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 35,
+          "refsSha256": "08aba893f413880f76c035065a63a1d0af3e9da4329be6c99994bc4e4872c75f",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.cpuguy83.go-md2man.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 144,
+          "refsSha256": "4a5becf24448afe2c7afaa53adec04c8ae20d287cb78bff2fcd0eef89cd16234",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.devicetree-org.pylibfdt.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 15,
+          "refsSha256": "31b5349a65b4ea9519f9f0ee8d58043db81ce2ac3a5b492a6e709f19db71620b",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.di.calver",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 28,
+          "refsSha256": "0138f7ba176b523bf64d2f13322d03bf048cedb5244419b21b793a21c0bbc6f1",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.envoyproxy.data-plane-api.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 612,
+          "refsSha256": "711dba894041f0cb1be2ec95208a0e964031a4e57ab388a8baf713b9ac9f2376",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.envoyproxy.protoc-gen-validate.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1257,
+          "refsSha256": "08e292bb926e3ea8c694cbfc47aeae043930307b14e60389df98fb945ce3298b",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.facebook.zstd.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 3762,
+          "refsSha256": "26c6b81180ea68378a9a277b1091d229a424540e5b315f3c578dc778e28f25e6",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.file.file.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 338,
+          "refsSha256": "41de436d9a4e2716efbd3547863020d232cecea45f435075473af546b8fa00cc",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.benchmark",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1688,
+          "refsSha256": "4ccd170c2f20d6733b6dabc57891d3b39c0979d45a8fe11f423572c1f42fb792",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.benchmark.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1688,
+          "refsSha256": "4ccd170c2f20d6733b6dabc57891d3b39c0979d45a8fe11f423572c1f42fb792",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.bloaty.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 367,
+          "refsSha256": "ec805ad2437654962cfdd93f7a70d5eb4519893d07d2b0f0003836ff769298e2",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.boringssl.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 154,
+          "refsSha256": "c9a6f81747eec96f7ed56b8e2c7f0b345c86710a5e90e89c5cd11467c964fdff",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.brotli",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1308,
+          "refsSha256": "d98f6b30a06db5a3d8b6582a27bff4c474b70f8d26d1e59554d58cc24365f3c2",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.googletest.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 3058,
+          "refsSha256": "3d5d1089f5ff0cbacf144a603ecd08d1e9d2e1a7624eefa1402e9e471238d254",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.re2",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 5224,
+          "refsSha256": "24432cac0d8cb243349f79962f251a259bcfa9734d107cf54561f63df21278ae",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.re2.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 5224,
+          "refsSha256": "24432cac0d8cb243349f79962f251a259bcfa9734d107cf54561f63df21278ae",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.google.wycheproof",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 190,
+          "refsSha256": "69bc015be028f38977e0f57fb45ed9a657f5acff153549861f8b7876b75caada",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.googleapis.googleapis.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1177,
+          "refsSha256": "3429585c83f8254024e28f5a3df40ac585661c35b13b15d526a50029f28d390f",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.gost-engine.engine",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 318,
+          "refsSha256": "d401e225809e72f9887b4dc00dc41282e5dc01550c819f05e44564eb9be37b02",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.grpc.grpc.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 39826,
+          "refsSha256": "d443c4d1b842a89411a432af8325df1c25060cf06ff48fba2fcaf1aceb90e75b",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.iputils.iputils",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 501,
+          "refsSha256": "2cf855add1c64039ad9a81877a2f3c1cc0e73207a084b1f6a08a631ad3e145f1",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.kkos.oniguruma",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 160,
+          "refsSha256": "6d81d1798da7d5e1c7b7a19067e42d233e7b9ef3dd92ce234a1ab0ef6ad3f4fa",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.kraj.localedef",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 5,
+          "refsSha256": "3fb86d203d5c427f025090a748bdcf4a9d71df31b9e2a7d1ec85ae54da847e26",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.krb5.krb5",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 2359,
+          "refsSha256": "c1fc0cabce5d71b9b85ff90320ac736c4fc3477fb9b004738fa6315575e02729",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.latchset.pkcs11-provider.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 516,
+          "refsSha256": "a583918ef88e4e93049fc13e0f942743701a648c3b08abe22799f430a77c5277",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.libusb.libusb-compat-0.1.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 33,
+          "refsSha256": "7b36c5ec21576560ea7b89c0a4e0b534645c926a796edaf155056bd50a3ef667",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.libusbgx.libusbgx.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 88,
+          "refsSha256": "427dbe4bc9fbd7015c394949119cb26920c160fb691cedae3d8e59469222a2e2",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.linux-audit.audit-userspace.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 393,
+          "refsSha256": "32d9a1516cd30e3884f9509ee0475f1c9a6b94010f6f255c9a8f3200182e741d",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.lloyd.yajl",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 284,
+          "refsSha256": "72bfd17f46a2a7a47bbabed38847419af2c9034e35346e5b65fad5062f55c023",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.lz4.lz4.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1587,
+          "refsSha256": "7ecf1b69ad535aa62906a28fa2c50e80944fafefbf2dc3ea85ed37ff864189d7",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.madler.zlib",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1125,
+          "refsSha256": "704d006072b1be6d02d6fddf6515b225b2bf77fc9807564b94bbdb6e279d912f",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.nico.demumble.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 44,
+          "refsSha256": "7c193ad14b81fef6c186d9375a6176a4c2b3475b32f27aea9ab6ed5787e59e7c",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.ninja-build.ninja.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 2435,
+          "refsSha256": "d74a83d7f3cc4ef6c5417242b979683e330dc14970cd19ec8609cbf74042ce74",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.open-quantum-safe.oqs-provider.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 514,
+          "refsSha256": "f2f0d749b8f10cb87df2b6c77f4e2222da81f82c2d97988a340cb0a52c03b780",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.open-source-parsers.jsoncpp.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1050,
+          "refsSha256": "03e76cfc5cbde21bad6b520bbbd70c4b39d17994a83eac4eac73c21dccc54cd0",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.open-telemetry.opentelemetry-proto.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 673,
+          "refsSha256": "19093ee8d8a70bb8ad9be714b4e52beb3e2e3d9abe4a1ac9a0d8bc6867066e4f",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.openSUSE.libsolv.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 494,
+          "refsSha256": "434d6ccac45d0158518fcf1d3c659824c3050a53374a0133199715d907a77f47",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.opencontainers.image-spec.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1033,
+          "refsSha256": "3795c62a2c19ff1808a708b888f1a58c41657a993e2ea3433962963c1682e497",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.opencontainers.runtime-spec.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1330,
+          "refsSha256": "776f7bf489b04172c85a7fe168ccc2b240060ca1b1c3659d4747836c9dec69ff",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.openssl.fuzz-corpora",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 38,
+          "refsSha256": "618b1615e2532dbcfe4fb7d08a6987d208a1e981b38c6a69546431e92dc7f1bd",
+          "shallow": false,
+          "reusedAfterIndependentByteVerification": true
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.openssl.openssl",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [
+            {
+              "object": "b990b74a5046258b964a1f4ced77ec31bc381f40",
+              "rule": "gitmodulesParse",
+              "severity": "warning"
+            }
+          ],
+          "refs": 26034,
+          "refsSha256": "4b56a0d9bf529ef8cda2c67d8b16775b0c0d1c73c80731d805166d6e4a1862a0",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.p11-glue.p11-kit",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 663,
+          "refsSha256": "176043cbfa98a4fac51f0aab9473eefe0f406de6c62a5105c346bb0386c6bc7a",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.p11-glue.pkcs11-json.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 11,
+          "refsSha256": "bc3c6f253ca1f03c23ca58dfa1466aee283a7088211a00d046f94ccc2943dfe8",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.pocoproject.poco.git",
+          "fsckPassed": true,
+          "strictFsckPassed": false,
+          "fsckPolicy": "exact-metadata-exception",
+          "knownMetadataDiagnostics": [
+            {
+              "object": "381ac1d9a82c9682a5046dd51802a687a81ace91",
+              "rule": "badTimezone",
+              "severity": "warning"
+            },
+            {
+              "object": "381ac1d9a82c9682a5046dd51802a687a81ace91",
+              "rule": "badTimezone",
+              "severity": "warning"
+            },
+            {
+              "object": "2195b74d5492e0d1ab5c5b0f60658ccb7924ac54",
+              "rule": "gitmodulesParse",
+              "severity": "warning"
+            }
+          ],
+          "refs": 2616,
+          "refsSha256": "834b0ae3b567cf227f88d836e480e969c9c2122f67155a4bab2fb3c2118f5724",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.protocolbuffers.protobuf.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 26387,
+          "refsSha256": "6e566de95290dd8574962f2f929de5445dc519676f9dec0380050984b59b2369",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.provider-corner.libprov.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 8,
+          "refsSha256": "ed6ef1643aeb796721ca17920c3cf98685652b6af576cca33f4c73015b3206de",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.pyca.cryptography.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 13954,
+          "refsSha256": "3ebb4a472501d53825d6f657bbd55ec3503c7a2ff84277e013067ad2da44ad1c",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.rhinstaller.efivar.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 303,
+          "refsSha256": "a36839428d6c4924e04511d15048c49b72a77ee956086752c8b540f8d7f5b144",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.rpm-software-management.rpm",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 2762,
+          "refsSha256": "47bc086ad9cb45d2b1dd98af876cc86a9a79974710321aea7c988824ba438371",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.seccomp.libseccomp.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 362,
+          "refsSha256": "710ee377b05cda8dc1dab4bfc6c07948c41798b82d385bb0dd0a37351c0c3042",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.stevegrubb.libcap-ng.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 77,
+          "refsSha256": "5cee68d66039e67e2be9f55adcd307275a3f3ef9a9aa8aae9966d2319e26f65b",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.systemd.systemd-stable.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [
+            {
+              "object": "2a440962bc639c674cef95f5dee6f184c5daf170",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "8f0382ac43d4bc4ac7a9f9e0f5429b66f68277e7",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "0ee9cce0fb70459dd4b242105189c08dce60c3cd",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "3e39ef377f9c16cf171048717d4f5a48f1ee86a9",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "2854cc89180bc49418b6da7782af54c9ad52fa92",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "36e67de9d076a7016d983a9e646573bd4c34c36a",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "10d5c9bbfb83f58282ae8c5b9bb03c89f6f7c1c3",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "95c505e822f2a4236de7826a71135a807d0e84e6",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "107675ab94583f3545e726665a0942a9418ffacd",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "4c53c65012f8f72fbec1704a45c3369b37669854",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "6acb15d604d161e6fe93acd3ad2ea5e0b6b8a81b",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "fe6149affe1ce5e99c89c96fe239585bc6280100",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "681c6bad2f70106b88d039975ab4632ea57cf83a",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "13d08844788c11915ffe8d2706ec9d6c3a092cdf",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "52ad35448f9d092448b0dce8bb6d779e5f7e3451",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "2a9bae5e358a1969ff8170d9d1f8e50a2e8451cb",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "92ebaca130775bd85ab95127ba7521470ed55ca5",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "a5c87ab3a38ed39e941f1578043ee4373478daf7",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "1c67b7911e5f44575e87a14ddab85cf1530b86fb",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "7ee8ac4901dd5677f3127797ab9817c1bd81bb03",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "d4762f52855dfcfdf00eaf2cd6d5a97dbb44cb6d",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "10d443f91077c6993940dea69ff36e3d4eac68dd",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "2e0ee0ba69685273e77d258e74985b216cd45d46",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "263aba6652ad425ceb5f69fca84d9c9bea3c7e1f",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "99cd46af09b682100e7f6dee91ada685804f6634",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "87b4318694bab466038400a7cda16d74f0124f9f",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "072ab46c604109c113bc910fd6785a3164ec6743",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "516966e5f321ee05982d60a22be2db9726067bf8",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "d33aa6a953b415371604f97ba24aadcecf305801",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "3b238e73fb93369347db994b7fbc6e3e94b60b5a",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "3f32591eda28dffa93bb251f37ecb23e2715263f",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "139d3552462c910ae3fa331242ced496ac86421d",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "5bc185871cd320bf96d979cab4d999bb1e155411",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "3dd5c69b467fafecb9de71f42b72bed14619d28e",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "3c42f818504298b3bcae70023575cc4e4cc31754",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "4c899ed27ad6b731bd5f49f9066f97cfc17b9163",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "b69420c6d92f2122831b90a5175e30d1bc2c03ff",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "5ee02a523aeb72890d5d04497f2f0e79f2942611",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "646cb8fcd9e3f3fe6a61faedea9a6761d059770b",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "c279121b842c839f40d0bab6616b6e6e2bc84703",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "ce6557d6665ad6ceaa79d944d9bcabf9d8c31c76",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "ee5a0f2f2cc4a287ff9c2afb0e7b5f1cbc385fb0",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "9e55ed480114eda23309a4d985c6b918ecc7d362",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "ef7a61a625c7b29ec4a5bf584dec5683f1039de8",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "dc85d0583edad13d4811ef013934e82a0b5a9ef1",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "b0261d4d129f33a7cdd0e1572e6263989fa84075",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "e089b6575d5ab547f45258f787291f6764935378",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "a8d43f4368439a28aaecb46136f1004e516c8ce1",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "9a6184d0a88d66526ea7730ae8e006d943eaae0e",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "4c3913ac0a403e6eaaf85ca5a4d5e87930370f9f",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "fdb49fbe3346aa4e5ff2775b367ec143c4bd2ee6",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "1c4f1270a894e460cb8d3bb02f2e4b54a6a96f2a",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "66bc28159ada0dcd8f0e64da781a9da83c86ca05",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "1c70ea02c295f330a65205fa7bdc56d643b7a7be",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "2322d03489bc1fe1fb861c4bc4357547675966e3",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "628c070a3260932bf1eb86677294aa1c72e5c724",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "cabf050a2026f3b85d8b930fca45ebc69f68d458",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "eda75f3e775391262441d7f65ed36a2fb216893a",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "e1ea4e5f1c429fbe62e76fc5b42bee32c2dcd770",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "f298b6a712bbe700fe1dbac5b81cdc7dd22be26d",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            },
+            {
+              "object": "4ea98ca6db3b84f5bc16eac8574e5c209ec823ce",
+              "rule": "missingTaggerEntry",
+              "severity": "warning"
+            }
+          ],
+          "refs": 1615,
+          "refsSha256": "f3b439eb90bcf3ccf95d75561bb390cacf0c7fb74bad4292e5b7623ea54754b9",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.thkukuk.libnsl",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 29,
+          "refsSha256": "8e8d38e31fe331d8b89f974785161ba9055ba0acf05cb4ef33ba55b3667c6f26",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.tianocore.edk2-cmocka.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 24,
+          "refsSha256": "7a6c384c3f1460a127d8b3baf574c5e03e45133b770bc8b6f492028d4df85f2c",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.tianocore.edk2-subhook.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1,
+          "refsSha256": "cbc27641c2066c640f4d81d5178821ec6d20a31388f4ea931e9ef009d96e37ae",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.tlsfuzzer.python-ecdsa",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 258,
+          "refsSha256": "eea031200d207752c06f7f7e77e5ecbe2eb9b2bfe1fdd5557eec3744ccde8cdb",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.tlsfuzzer.tlsfuzzer",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1228,
+          "refsSha256": "0507b35b234f41ea6425fcd49b20842d182afb618f79e75affcb6fbe8be480b6",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.tlsfuzzer.tlslite-ng",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 705,
+          "refsSha256": "bef337f6f46e1966bc43296e4d652ae45d6d0f8acd3fe3356818ab4c33864751",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.ucb-bar.berkeley-softfloat-3.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 41,
+          "refsSha256": "820bc9b4c645dd40d8a334b2aaf865e290f21a032eaa1de62a02453fab595896",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.vim.vim.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 33258,
+          "refsSha256": "45119925452b73888dd9f8238601c7cf5a640a2b18696b1d7b63bb05b15b5983",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/github.com.zeux.pugixml.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 315,
+          "refsSha256": "dfc5f3c46bbb7eae48a5b6cb5eaf91fa019aec070dd54f71bf027cbe5a5d2dda",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/gitlab.com.cmocka.cmocka.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 49,
+          "refsSha256": "f043fc01588f40a68facc1f82250d819b252706aeccb4200ace3803b8a52483b",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/gitlab.com.nvidia.nv-tegra.3rdparty.canonical.linux-jammy.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 62,
+          "refsSha256": "56cd49737ec852c2348dfebc41aae72a84a25f11f3afaed116b118e2215a845e",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/gitlab.com.procps-ng.procps.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 97,
+          "refsSha256": "05bbd49afbb14d28244bd3e2e7628204b9a0c1a5edb96b0575eac46d4057aaa4",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/gitlab.com.psmisc.psmisc.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 40,
+          "refsSha256": "4b81b68828094a1a586acd21610cda4e3224d9d0fe0e2eb3430aed23c4709d56",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/gitlab.com.rossburton.python-unittest-automake-output",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 5,
+          "refsSha256": "b32b87bde8818821db8f310a7f59ea59287785f556e2f258b1d61c55757240c7",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.glvnd.libglvnd.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 59,
+          "refsSha256": "8c9b565066589d4528f1b442f37f48ad7b594b05669f4b81fdd5cc4815e98cbb",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.pkg-config.pkg-config.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 47,
+          "refsSha256": "4c32251101819163b696d9c58be12276f643cc0b3dff322ef7c7e21305e85840",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/gitlab.freedesktop.org.xdg.shared-mime-info.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 163,
+          "refsSha256": "b490110023e1f1d9a17e0befca5b9d39e3011447049285ab469a5f222efa2ad9",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/gitlab.gnome.org.GNOME.gnome-desktop-testing.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 15,
+          "refsSha256": "cc4b09149916ba4553d9670bfb71b4b50add6cc2883c7496ef688cdcd41bf162",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/salsa.debian.org.debian.debianutils.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 114,
+          "refsSha256": "c091232d627779e086ba7409a4c1594b2efd67b52387bc3716b2845311e5c2e9",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/salsa.debian.org.debian.init-system-helpers.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 93,
+          "refsSha256": "9a900ffde2f00c4f63c7600014f909fd48143b4e33dc0b3d7016597742726652",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/sourceware.org.git.bzip2-tests.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 1,
+          "refsSha256": "3b14976d9fcffe3aa96fc66fee53b92bcd7e4ade4da9a82212fc570359fd3529",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/cache/downloads/git2/sourceware.org.git.lvm2.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 2875,
+          "refsSha256": "2d9ab9ce9bf2d541458a7b171f9537269f343f953b65da62454282e95e2219ab",
+          "shallow": false
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-aos/.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 0,
+          "refsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "shallow": true
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-openembedded/.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 0,
+          "refsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "shallow": true
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-security/.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 0,
+          "refsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "shallow": true
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-selinux/.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 0,
+          "refsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "shallow": true
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-tegra/.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 0,
+          "refsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "shallow": true
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-tegra-community/.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 0,
+          "refsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "shallow": true
+        },
+        {
+          "path": "/home/builder/jetson/sources/meta-virtualization/.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 0,
+          "refsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "shallow": true
+        },
+        {
+          "path": "/home/builder/jetson/sources/poky/.git",
+          "fsckPassed": true,
+          "strictFsckPassed": true,
+          "fsckPolicy": "stock",
+          "knownMetadataDiagnostics": [],
+          "refs": 0,
+          "refsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "shallow": true
+        }
+      ],
+      "gitMirrorCount": 124,
+      "gitLayerCount": 8,
+      "sbomMirrorCommitPairsVerified": 54,
+      "sstateArchiveCount": 6428,
+      "sstateDecoderChecks": [
+        "/home/builder/jetson/cache/sstate/5e/e2/sstate:gcc-cross-aarch64::13.5.0:r0::12:5ee20b1544d01cc4b4c4b58787023ab0e55997e3c8cbd1d58690c941641d7207_populate_lic.tar.zst",
+        "/home/builder/jetson/cache/sstate/86/99/sstate:gcc-for-nvcc-cross-aarch64::13.2.0:r0::12:869914c8534a9de8f19f82542fe796c866bdda56ad51e208e63a2d9b3b12cc72_populate_lic.tar.zst",
+        "/home/builder/jetson/cache/sstate/c0/72/sstate:binutils-cross-aarch64::2.42:r0::12:c0720ba2b805415f61d7989c8b84df5ff32ea3c682e450408b8e15158f694fff_populate_lic.tar.zst",
+        "/home/builder/jetson/cache/sstate/c7/56/sstate:gcc-cross-aarch64::13.5.0:r0::12:c7567819ae792ae47d39ae0f00cb0e4661d81942458728d9c531ff82190f5345_populate_lic.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/04/94/sstate:binutils-cross-aarch64:aarch64-poky-linux:2.42:r0:aarch64:12:0494fecda37979788c99dedf00af1c0183920a890b263f5f462eae670c008938_create_spdx.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/09/38/sstate:gcc-cross-aarch64:aarch64-poky-linux:13.5.0:r0:aarch64:12:09389d3e88c29ab7a04229971e5ac6068bcf3a301a3aeabfe874d69168032578_gcc_stash_builddir.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/14/35/sstate:binutils-cross-aarch64:aarch64-poky-linux:2.42:r0:aarch64:12:1435ac6be4d739420c5a41abf0a6aebdb232ea35cbcda046e0de2796d4ad738d_create_runtime_spdx.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/2f/8e/sstate:gcc-for-nvcc-cross-aarch64:aarch64-poky-linux:13.2.0:r0:aarch64:12:2f8ef35094621499e96156873b1da425c55b950d61db9cd3ee1d2165838773cf_gcc_stash_builddir.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/36/6f/sstate:binutils-cross-aarch64:aarch64-poky-linux:2.42:r0:aarch64:12:366f4bd5cd898c915f9c4055511e61a2e7b7710f269523659e1319d88c03d50b_populate_sysroot.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/3a/f7/sstate:gcc-cross-aarch64:aarch64-poky-linux:13.5.0:r0:aarch64:12:3af71bfc8ae45671d527ba0cb39a89d8b1621eb0c938a849f56a36444b2b4528_gcc_stash_builddir.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/4a/05/sstate:gcc-cross-aarch64:aarch64-poky-linux:13.5.0:r0:aarch64:12:4a056442f72bb20318623c9c7a7f923b4f9d5a37d504143a6e9146a97481834e_populate_sysroot.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/4a/49/sstate:binutils-cross-aarch64:aarch64-poky-linux:2.42:r0:aarch64:12:4a49abc31ee1caf196bed4280d44757e796ed84873c654bc4b7f41bd983cb6bc_create_runtime_spdx.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/4c/07/sstate:gcc-for-nvcc-cross-aarch64:aarch64-poky-linux:13.2.0:r0:aarch64:12:4c07798059f9b1aa999d213772ea1bb83cc3974dc3dc9e1e4f4a724479025ce5_deploy_source_date_epoch.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/4d/b1/sstate:gcc-for-nvcc-cross-aarch64:aarch64-poky-linux:13.2.0:r0:aarch64:12:4db192c977c5bf421f19e0ea7fe2ad737364f3182aabf3fc5c239d02e4c3789a_recipe_qa.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/52/01/sstate:gcc-cross-aarch64:aarch64-poky-linux:13.5.0:r0:aarch64:12:5201e3c840e2b1d26f1aa95a5a70f6e753598005464ba2662443be8f4dfdff76_create_runtime_spdx.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/56/ee/sstate:binutils-cross-aarch64:aarch64-poky-linux:2.42:r0:aarch64:12:56eefa7602273be19d8a20d95957fe139b8209adce2b194b391f5005bf6201dd_deploy_source_date_epoch.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/58/fb/sstate:gcc-cross-aarch64:aarch64-poky-linux:13.5.0:r0:aarch64:12:58fb1651c049ce22580019acca476228422522e8cbaab1466bf1e49cdce3010d_deploy_source_date_epoch.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/59/16/sstate:gcc-for-nvcc-cross-aarch64:aarch64-poky-linux:13.2.0:r0:aarch64:12:591693dc28258b979260e14b4b80cf0ae3232458c552deec1e20632bc58f5db0_populate_sysroot.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/5e/fc/sstate:gcc-cross-aarch64:aarch64-poky-linux:13.5.0:r0:aarch64:12:5efc97674200de4956cd1fd2ce1c82a852b40d44bb3c64cff316044724ae8333_create_runtime_spdx.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/69/4a/sstate:gcc-for-nvcc-cross-aarch64:aarch64-poky-linux:13.2.0:r0:aarch64:12:694ac72bf838dcbaae5ff86813ce3eb284ab536a2bfe7243bf109f12a1c712aa_populate_sysroot.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/6e/2f/sstate:gcc-for-nvcc-cross-aarch64:aarch64-poky-linux:13.2.0:r0:aarch64:12:6e2f0dddbffbbb84953318341a861dc982761ff81fec9b4a05faa57e77d331a3_gcc_stash_builddir.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/71/eb/sstate:binutils-cross-aarch64:aarch64-poky-linux:2.42:r0:aarch64:12:71ebf4716f93dd09ea0a0387dc09ee6302dd347e0ae5c35331a894f1453ea7b8_create_spdx.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/91/da/sstate:gcc-for-nvcc-cross-aarch64:aarch64-poky-linux:13.2.0:r0:aarch64:12:91da1dda6ac8e977e9bc06b1f040f70522da46026b0d3bfff344aff2b645b377_deploy_source_date_epoch.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/9e/0a/sstate:binutils-cross-aarch64:aarch64-poky-linux:2.42:r0:aarch64:12:9e0a63fce99cc3861f3731c0f6ec0f5f6c21d50511ad419e7dc92e661b4d5c75_populate_sysroot.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/b0/81/sstate:gcc-cross-aarch64:aarch64-poky-linux:13.5.0:r0:aarch64:12:b081418b059bc9006e98a8bd283898d7f7e84532ca1bbded2e25d99773aef829_populate_sysroot.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/c1/91/sstate:binutils-cross-aarch64:aarch64-poky-linux:2.42:r0:aarch64:12:c1910657703e76cbcd3567d9de76da2ccbfe08a3e56c22f5ffaa6a9e8bee990b_recipe_qa.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/c4/2e/sstate:gcc-for-nvcc-cross-aarch64:aarch64-poky-linux:13.2.0:r0:aarch64:12:c42e74776c93435238573adc69437cecf6dfe43e4928e556a0aafab40c697d15_create_spdx.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/cc/76/sstate:gcc-for-nvcc-cross-aarch64:aarch64-poky-linux:13.2.0:r0:aarch64:12:cc76704ffb892fc06c2eb777fea55144c182e590d55911e8ca983421e8b9a081_create_spdx.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/ce/87/sstate:gcc-cross-aarch64:aarch64-poky-linux:13.5.0:r0:aarch64:12:ce87324617271f96934150215ed769c3c0ca74ddb58ab7706f523dd0350354dd_deploy_source_date_epoch.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/d7/31/sstate:gcc-cross-aarch64:aarch64-poky-linux:13.5.0:r0:aarch64:12:d7310f026b741cdbc11c52cf5a314f57c57a5a4223f7a305924a1b3f6a533c61_create_spdx.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/da/c7/sstate:gcc-cross-aarch64:aarch64-poky-linux:13.5.0:r0:aarch64:12:dac7efa58e4993c5c4a1c004d39c841bbcb2256b3eafd5403f488c9f6afbeac2_recipe_qa.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/dc/d2/sstate:gcc-cross-aarch64:aarch64-poky-linux:13.5.0:r0:aarch64:12:dcd24c528d4980d5384045ecdb36a89c787318489ab8f350c54d0bd268096592_create_spdx.tar.zst",
+        "/home/builder/jetson/cache/sstate/universal/f3/65/sstate:gcc-for-nvcc-cross-aarch64:aarch64-poky-linux:13.2.0:r0:aarch64:12:f36513af37139758e9474862b53fa6575860639276e6b28cfe195fa046b9ed97_create_runtime_spdx.tar.zst"
+      ],
+      "networkFetches": 0,
+      "bitbakeTasks": 0,
+      "compilationRun": false
+    },
+    "compilationRun": false,
+    "originalBuilderUsed": false,
+    "originalBuilderDiskAttached": false,
+    "networkRestricted": true
+  },
+  "stoppedAt": "2026-11-29T03:16:55.580108+00:00",
+  "recoveryProcessExited": true,
+  "originalSshClosed": true,
+  "recoverySshClosed": true
+}
